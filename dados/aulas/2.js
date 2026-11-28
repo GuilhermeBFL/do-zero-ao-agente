@@ -2,7 +2,8 @@
 // Marcação no texto: {{termo}} ou {{termo|texto}} abre nota do glossário; `x` é código; **x** é destaque.
 export const AULAS = {
   "2-1": {
-    "tempo": 30,
+    "tempo": 26,
+    "peso": "tecnica",
     "video": "a2-1",
     "videoTipo": "curto",
     "opcional": false,
@@ -14,19 +15,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "Daqui para a frente, boa parte do que o {{claude-code|Claude Code}} faz por você é escrever {{programa|programas}}: um {{script}} que renomeia arquivos, uma planilha que se atualiza sozinha, um {{bot}} que responde mensagens. Você não vai escrever esses programas do zero, e não precisa. Mas precisa saber o que um programa é, para conferir o que recebeu, entender por que ele falhou e pedir a mudança certa."
+        "Daqui para a frente, boa parte do que o {{claude-code|Claude Code}} faz por você é escrever {{programa|programas}}: um {{script}} que renomeia arquivos, uma planilha que se atualiza sozinha, um {{bot}} que responde mensagens. Você não vai escrevê-los, mas precisa saber o que é um programa para conferir o que recebeu, entender por que falhou e pedir a mudança certa."
       ],
       [
         "p",
-        "A ideia central é uma só, e o resto do módulo se apoia nela: um programa é uma lista de instruções, escrita em ordem, que o computador segue de cima para baixo, uma de cada vez, sem pular nenhuma e sem adivinhar nada. Quando você entende isso, metade dos erros que vai ver daqui para a frente fica óbvia: uma instrução no lugar errado, um nome escrito de outro jeito, uma coisa usada antes de existir."
+        "A ideia central do módulo: um programa é uma lista de instruções, em ordem, que o computador segue de cima para baixo, sem pular nenhuma e sem adivinhar nada. Com ela, metade dos erros fica óbvia: uma instrução fora do lugar, um nome escrito de outro jeito, algo usado antes de existir."
       ],
       [
         "p",
-        "Isso vale também para quem só lê. Quando o Claude disser \"mudei a linha 12 para calcular o desconto antes do frete\", você vai entender por que a ordem importa. Quando ele disser \"o programa parou na linha 3\", você vai saber que as linhas 1 e 2 já fizeram o que mandavam. E quando a explicação dele não bater com o {{codigo|código}}, você vai ter como desconfiar."
-      ],
-      [
-        "p",
-        "Nesta aula você ainda não {{rodar|roda}} nada no seu PC. Vai ler programas curtos, prever o que fazem e colocar linhas na ordem certa. Nada para {{instalar}}, nada para pagar. Os resultados que aparecem aqui foram tirados de execuções reais, no {{python|Python}} 3.12."
+        "Nesta aula você não {{rodar|roda}} nada: vai ler programas curtos, prever o que fazem e pôr linhas na ordem. Nada para {{instalar}} nem pagar; os resultados vêm de execuções reais, no {{python|Python}} 3.12."
       ],
       [
         "h2",
@@ -42,7 +39,7 @@ export const AULAS = {
       ],
       [
         "quebra",
-        "Um cozinheiro de verdade preenche as lacunas da receita: \"sal a gosto\" vira uma pitada, \"forno médio\" vira 180 graus, e, se faltar um ovo, ele improvisa. O computador não faz nada disso. Ele não tem bom senso, não entende a intenção e não completa o que faltou: segue o texto exatamente como está, e para com uma {{mensagem-de-erro}} quando o texto não diz o suficiente. E há uma diferença na outra direção: um programa repete um passo mil vezes sem cansar e toma decisões sozinho, como \"se a compra passar de 200 reais, o frete é grátis\". As aulas 2.4 e 2.5 tratam disso."
+        "Um cozinheiro de verdade preenche as lacunas da receita: \"sal a gosto\" vira uma pitada e, se faltar um ovo, ele improvisa. O computador não: segue o texto como está e para com uma {{mensagem-de-erro}} quando o texto não diz o suficiente. E há uma diferença na outra direção: o programa repete um passo mil vezes sem cansar e decide sozinho, como em \"frete grátis acima de 200 reais\" (aulas 2.4 e 2.5)."
       ],
       [
         "h2",
@@ -98,19 +95,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "Repare no `.0` do final. A conta usou um número com casas decimais, o 0.05, e por isso o resultado vem como número decimal, que o Python mostra com pelo menos uma casa depois do ponto (só valores enormes ou minúsculos saem em outro formato, como `1e+16`). Não é erro, e a aula 2.3 explica os tipos de valor."
+        "O `.0` do final não é erro: a conta usou um decimal, o 0.05, e o resultado também é decimal, que o Python mostra com pelo menos uma casa depois do ponto. A aula 2.3 explica os tipos de valor."
       ],
       [
         "p",
-        "O que acontece por baixo: quem lê o arquivo e executa as instruções é o {{interpretador}} do Python, um programa instalado no seu PC. Antes de começar, ele confere se o texto inteiro segue as regras da linguagem; se uma linha estiver escrita de um jeito que ele não reconhece, ele avisa e não roda nada. Passada essa conferência, ele executa a linha 1, depois a 2, depois a 3, sempre na ordem escrita. Ele não reorganiza as linhas para \"chegar ao resultado\": o objetivo do programa só existe na cabeça de quem escreveu."
+        "O que acontece por baixo: o programa é um arquivo de texto comum, com a {{extensao|extensão}} `.py`, como `reajuste.py`. Para rodá-lo, alguém digita no {{terminal}} o {{comando}} `python reajuste.py`: você (aula 2.2) ou o Claude Code, quando você pede \"rode o programa\". Quem abre o arquivo é o {{interpretador}} do Python. Primeiro ele lê o texto inteiro só para conferir se segue as regras da linguagem; se uma linha estiver mal escrita, avisa e não roda nada. Depois executa a linha 1, a 2, a 3, na ordem escrita, sem reorganizar nada: o objetivo só existe na cabeça de quem escreveu."
       ],
       [
         "p",
-        "Por que isso importa para você: quando um programa do Claude para com erro na linha 40, as linhas de 1 a 39 já rodaram. Se uma delas criou um arquivo ou mandou uma mensagem, isso já aconteceu, mesmo que o resto tenha falhado. Saber onde o programa parou diz o que foi feito e o que faltou."
-      ],
-      [
-        "p",
-        "Quando essa leitura não basta: nem todo programa roda uma vez e termina. Um {{site}} ou um bot ficam ligados esperando, e só executam um trecho quando alguém clica ou manda uma mensagem. Mesmo assim, cada trecho que roda segue a mesma regra, de cima para baixo."
+        "Por que isso importa para você: quando um programa do Claude para com erro na linha 40, as linhas de 1 a 39 já rodaram. Se uma delas criou um arquivo ou mandou uma mensagem, isso já aconteceu, mesmo que o resto tenha falhado."
       ],
       [
         "h3",
@@ -126,15 +119,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Esse texto é um {{traceback|Traceback}}, o relatório de erro do Python, e se lê de baixo para cima. A última linha diz o tipo e a causa: {{nameerror|NameError}}, \"o nome `novo` não está definido\". A linha de cima mostra o trecho que falhou, e os acentos circunflexos `^^^^` apontam o nome exato. Mais acima, `line 1` diz em que linha do arquivo. Traduzindo: na linha 1, o computador recebeu a ordem de mostrar `novo`, mas ninguém tinha criado `novo` ainda. É a receita mandando servir o ovo antes de quebrá-lo."
+        "Esse texto é um {{traceback|Traceback}}, o relatório de erro do Python, e se lê de baixo para cima. A última linha diz o tipo e a causa: {{nameerror|NameError}}, \"o nome `novo` não está definido\". Acima dela vêm o trecho que falhou, com `^^^^` sob o nome exato, e `line 1`, a linha do arquivo. Traduzindo: na linha 1, mandaram mostrar `novo`, e ninguém tinha criado `novo` ainda. É a receita mandando servir o ovo antes de quebrá-lo."
       ],
       [
         "p",
-        "O mesmo acontece com qualquer linha fora do lugar. No programa do desconto, que você vai montar daqui a pouco, a linha `final = preco - desconto` usa dois nomes. Se ela vier antes da linha que cria `desconto`, o Python para ali, com `NameError: name 'desconto' is not defined`. Daí sai a regra prática que vale para todo o módulo: **uma linha só pode usar um nome que uma linha de cima já criou.**"
-      ],
-      [
-        "p",
-        "Nem toda troca de ordem dá erro, e esse é o caso mais perigoso: às vezes o programa roda até o fim, sem reclamar, e mostra um número errado. A aula 2.3 mostra um exemplo assim. Por isso, conferir a ordem vale mesmo quando não aparece mensagem nenhuma."
+        "Vale para qualquer linha fora do lugar: se `final = preco - desconto` vier antes da linha que cria `desconto`, o Python para ali, com `NameError: name 'desconto' is not defined`. Daí a regra do módulo inteiro: **uma linha só pode usar um nome que uma linha de cima já criou.**"
       ],
       [
         "h3",
@@ -173,7 +162,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O terceiro caso merece atenção, porque no Brasil a vírgula é o separador decimal. Para o Python, a vírgula separa itens, e `05`, com zero na frente, nem é um número válido. Esta é a saída real, inteira, do programa do reajuste com `0,05` na linha 2:"
+        "O terceiro caso merece atenção, porque no Brasil a vírgula separa os decimais, e no Python, não. Esta é a saída real, inteira, do programa do reajuste com `0,05` na linha 2:"
       ],
       [
         "saida",
@@ -181,27 +170,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "A última linha diz \"zeros à esquerda não são permitidos em números inteiros; use o prefixo 0o para números octais\". A sugestão do fim fala de octal, um jeito de escrever números que você não vai usar: o conserto aqui é trocar a vírgula por ponto. Repare que não há a linha `Traceback` nem o resultado de nenhuma conta. Erro de escrita, o {{syntaxerror|SyntaxError}}, é pego na conferência que o interpretador faz antes de começar: nenhuma linha roda, nem a primeira."
+        "A última linha fala de zeros à esquerda e de números octais; esqueça o octal: o conserto é trocar a vírgula por ponto. Repare que não há `Traceback` nem resultado nenhum: erro de escrita, o {{syntaxerror|SyntaxError}}, é pego na conferência de antes de começar, e nenhuma linha roda, nem a primeira."
       ],
       [
         "p",
-        "Maiúsculas e minúsculas também contam: `Novo` e `novo` são dois nomes diferentes. E o computador não completa nada: se você esquecer de fechar um parêntese, ele não supõe onde ia o parêntese; ele para e avisa. Isso parece chato, mas é o que torna o programa confiável: rodando hoje ou daqui a um ano, as mesmas linhas com os mesmos valores dão o mesmo resultado."
-      ],
-      [
-        "h3",
-        "Linguagem, interpretador e arquivo"
-      ],
-      [
-        "p",
-        "Um programa em Python é um arquivo de texto comum, com a {{extensao|extensão}} `.py`, como `reajuste.py`. Você pode abri-lo no Bloco de Notas e ler. A linguagem é o conjunto de regras desse texto: palavras como `print`, sinais como `=` e `*`, e o jeito de escrever números e textos. Existem centenas de linguagens; o {{javascript|JavaScript}}, que roda dentro das páginas, você vai aprender a ler na aula 2.10. Todas seguem a mesma ideia desta aula: instruções em ordem."
-      ],
-      [
-        "p",
-        "Para rodar o arquivo, alguém precisa digitar no {{terminal}} o {{comando}} `python reajuste.py`. Esse alguém pode ser você, como a aula 2.2 ensina, ou o Claude Code, quando você pede \"rode o programa\". Em qualquer caso, o que acontece é o mesmo: o interpretador abre o arquivo e executa as linhas na ordem."
-      ],
-      [
-        "p",
-        "Por que Python neste curso: é das linguagens mais fáceis de ler, porque usa poucas pontuações e muitas palavras, e é a mais usada para dados, automação e programas que conversam com a IA. Quando não usar Python: para a parte visível de um site, o {{navegador}} entende {{html|HTML}}, {{css|CSS}} e JavaScript, não Python. O módulo 15 trata disso."
+        "Maiúsculas e minúsculas também contam: `Novo` e `novo` são dois nomes diferentes. Parece chato, mas é o que torna o programa confiável: hoje ou daqui a um ano, as mesmas linhas com os mesmos valores dão o mesmo resultado."
       ],
       [
         "h3",
@@ -250,7 +223,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Você não precisa entender a segunda coluna agora. O ponto é que, por mais complicado que um programa pareça, ele é feito dessas peças, empilhadas em ordem. Até um programa que conversa com o Claude é uma lista assim: preparar o pedido, enviar, mostrar a resposta. No \"Preveja antes de ver\" há um desses, opcional, para você ler sem medo."
+        "Você não precisa entender a segunda coluna agora, nem decorar nada: quem escreve é o Claude. O seu trabalho é ler: seguir a ordem, reconhecer os nomes e perceber o que está fora do lugar. O segundo \"Preveja antes de ver\" mostra, só para ler, um programa que conversa com o Claude."
       ],
       [
         "h3",
@@ -259,28 +232,9 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso instalar alguma coisa?** Para esta aula, não. Para rodar Python no PC, ele precisa estar instalado; o laboratório da aula 2.2 confere, com o comando `python --version`, e, se faltar, instala.",
-          "**Preciso decorar os comandos do Python?** Não. Quem escreve é o Claude. O seu trabalho é ler: seguir a ordem, reconhecer os nomes e perceber quando algo está fora do lugar.",
-          "**E se eu errar a ordem?** O Python avisa com uma mensagem de erro, dizendo a linha, e para. Nada quebra no seu PC por causa disso.",
-          "**Por que tanto inglês?** As palavras da linguagem, como `print`, são em inglês. Os nomes que você cria, como `valor` e `reajuste`, podem ser em português; acentos funcionam, mas o costume é escrever sem.",
-          "**Programa e script são a mesma coisa?** Quase. Script é o nome que se dá a um programa pequeno, que faz uma tarefa só. Tudo nesta aula vale para os dois."
+          "**Preciso instalar alguma coisa?** Para esta aula, não. O laboratório da aula 2.2 confere se o Python está no seu PC e, se faltar, instala.",
+          "**E se eu errar a ordem?** O Python para com uma mensagem de erro que diz a linha. Nada quebra no seu PC por causa disso."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: algoritmo e bug",
-          "blocos": [
-            [
-              "p",
-              "Algoritmo é a sequência de passos para resolver um problema, antes de virar código numa linguagem. A palavra vem do nome de al-Khwarizmi, matemático persa do século 9, cujos livros levaram à Europa o jeito de fazer contas com os algarismos que usamos hoje. A receita do ovo frito é um algoritmo; o programa é esse algoritmo escrito para o computador."
-            ],
-            [
-              "p",
-              "Bug é o nome popular de um defeito no programa. A palavra já era usada para defeitos em máquinas antes dos computadores, mas ficou famosa por causa de uma mariposa achada dentro de um computador da Universidade Harvard em 1947 e colada no caderno de registro da equipe. Hoje, quase todo bug é uma instrução escrita diferente do que se queria: a ordem errada, um nome trocado, uma conta mal feita."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -507,6 +461,90 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 4,
+          "blocos": [
+            [
+              "h3",
+              "Ler programas para conferir o Claude"
+            ],
+            [
+              "p",
+              "Ler programas serve mesmo para quem nunca vai escrever um. Quando o Claude disser \"mudei a linha 12 para calcular o desconto antes do frete\", você entende por que a ordem importa e pode conferir se a linha que usa o desconto ficou mesmo abaixo da que o cria. E quando a explicação dele não bater com o código, por exemplo quando ele disser que uma linha usa um valor que só aparece mais abaixo, você tem como desconfiar e pedir que ele confira."
+            ],
+            [
+              "h3",
+              "Programas que ficam esperando"
+            ],
+            [
+              "p",
+              "Nem todo programa roda uma vez e termina, como o do reajuste. Um {{site}} ou um bot ficam ligados o tempo todo, esperando, e só executam um trecho quando alguém clica num botão ou manda uma mensagem. Mesmo assim, cada trecho que roda segue a regra desta aula: de cima para baixo, uma linha de cada vez. O que muda é quem decide a hora de começar: não é alguém digitando um comando, é um acontecimento lá fora."
+            ],
+            [
+              "h3",
+              "Quando a ordem errada não dá erro"
+            ],
+            [
+              "p",
+              "O NameError é o caso fácil, porque o Python avisa. O perigoso é a troca de ordem que não quebra nada: o programa roda até o fim, sem reclamar, e mostra um número errado com cara de certo. Acontece quando a linha fora do lugar usa um nome que já existe, só que com o valor de antes, e não com o que deveria ter. A aula 2.3 mostra um caso assim, com preço e total. Por isso, conferir a ordem vale mesmo quando não aparece mensagem nenhuma."
+            ],
+            [
+              "h3",
+              "Mais sobre o que aparece na tela"
+            ],
+            [
+              "p",
+              "O `.0` não é o único jeito de um decimal aparecer. Valores enormes ou minúsculos saem em notação científica: `1e+16` quer dizer 1 seguido de 16 zeros. Se um programa do Claude mostrar algo assim, é o mesmo tipo de número, só escrito de outro jeito."
+            ],
+            [
+              "p",
+              "A mensagem do `0,05` fala de octal porque, para o Python, a vírgula separa itens, e o que vem depois dela, `05`, seria um número inteiro escrito com zero na frente. Em versões antigas da linguagem, o zero na frente marcava um número na base 8, a octal; hoje isso é proibido, e o octal se escreve com o prefixo `0o`. Daí a sugestão estranha, que não tem nada a ver com o seu programa."
+            ],
+            [
+              "p",
+              "O computador também não completa o que faltou. Se um parêntese ficar sem fechar, ele não supõe onde o parêntese ia: para antes de rodar e avisa, com outro SyntaxError."
+            ],
+            [
+              "h3",
+              "Linguagens: por que Python, e quando não"
+            ],
+            [
+              "p",
+              "A linguagem é o conjunto de regras do texto do programa: palavras como `print`, sinais como `=` e `*`, o jeito de escrever números e textos. Existem centenas. O {{javascript|JavaScript}}, que roda dentro das páginas da internet, você aprende a ler na aula 2.10. Todas seguem a ideia desta aula: instruções em ordem."
+            ],
+            [
+              "p",
+              "Este curso usa Python porque ele é das linguagens mais fáceis de ler, com poucas pontuações e muitas palavras, e porque é a mais usada para dados, automação e programas que conversam com a IA. Quando não usar Python: na parte visível de um site. O {{navegador}} entende {{html|HTML}}, {{css|CSS}} e JavaScript, não Python; o módulo 15 trata disso."
+            ],
+            [
+              "h3",
+              "Perguntas de quem está começando"
+            ],
+            [
+              "lista",
+              [
+                "**Por que tanto inglês?** As palavras da linguagem, como `print`, são em inglês. Os nomes que você cria, como `valor` e `reajuste`, podem ser em português.",
+                "**Posso usar acento nos nomes?** Pode: acentos funcionam nos nomes do Python 3. Mesmo assim, o costume é escrever sem, e os programas do Claude quase sempre seguem o costume.",
+                "**Programa e script são a mesma coisa?** Quase. Script é o nome que se dá a um programa pequeno, que faz uma tarefa só. Tudo nesta aula vale para os dois."
+              ]
+            ],
+            [
+              "h3",
+              "Algoritmo e bug"
+            ],
+            [
+              "p",
+              "{{algoritmo|Algoritmo}} é a sequência de passos para resolver um problema, antes de virar código numa linguagem. A palavra vem do nome de al-Khwarizmi, matemático persa do século 9, cujos livros levaram à Europa o jeito de fazer contas com os algarismos que usamos hoje. A receita do ovo frito é um algoritmo; o programa é esse algoritmo escrito para o computador."
+            ],
+            [
+              "p",
+              "{{bug|Bug}} é o nome popular de um defeito no programa. A palavra já era usada para defeitos em máquinas antes dos computadores, mas ficou famosa por causa de uma mariposa achada dentro de um computador da Universidade Harvard em 1947 e colada no caderno de registro da equipe. Hoje, quase todo bug é uma instrução escrita diferente do que se queria: a ordem errada, um nome trocado, uma conta mal feita."
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -611,7 +649,8 @@ export const AULAS = {
     ]
   },
   "2-2": {
-    "tempo": 50,
+    "tempo": 44,
+    "peso": "tecnica",
     "video": "a2-2",
     "videoTipo": "conversa",
     "opcional": false,
@@ -623,19 +662,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O terminal é a janela onde você conversa com o computador por texto. O Claude Code mora nele, e quase tudo o que o Claude faz no seu PC, como criar uma {{pasta}}, rodar um {{programa}} ou {{instalar}} uma {{biblioteca}}, acontece ali, por comandos. Quando ele diz \"rodei `python relatorio.py` e deu erro\", o erro saiu do terminal. Entender o terminal é entender o que o Claude está fazendo por você, e conferir."
+        "O terminal é a janela onde você conversa com o computador por texto, e o Claude Code mora nele: quando cria uma {{pasta}}, roda um {{programa}} ou {{instalar|instala}} uma {{biblioteca}}, faz isso ali, por comandos. Quando ele diz \"rodei e deu erro\", o erro saiu do terminal."
       ],
       [
         "p",
-        "Você não vai virar especialista, e não precisa. Precisa de quatro coisas: saber em que pasta está, ver o que tem nela, mudar de pasta e rodar um comando. E reconhecer três tropeços que respondem por boa parte dos erros de quem começa: o {{caminho}} com espaço sem aspas, o comando que o Windows não encontra e a pasta errada. Com isso, você lê a {{mensagem-de-erro}} e diz ao Claude o que corrigir."
-      ],
-      [
-        "p",
-        "Você também vai conhecer o {{codigo-de-saida|código de saída}}, um número que todo programa devolve ao terminar: 0 quer dizer que deu certo. Ele volta mais tarde no curso: os {{hook|hooks}} do Claude Code, na aula 7.6, e a {{integracao-continua|integração contínua}}, na aula 16.6, decidem o que fazer olhando para esse número."
-      ],
-      [
-        "p",
-        "O {{powershell|PowerShell}} vem com o Windows 11. O único programa que talvez falte é o {{python|Python}}, que as próximas aulas usam: o laboratório confere se ele está no PC e, se não estiver, instala. Nada para pagar, e nada do que você vai digitar apaga arquivos seus."
+        "Você precisa de quatro coisas: saber em que pasta está, ver o que tem nela, mudar de pasta e rodar um comando. E de reconhecer três tropeços: o {{caminho}} com espaço sem aspas, o comando que o Windows não encontra e a pasta errada. Com isso, você lê a {{mensagem-de-erro}} e diz ao Claude o que corrigir. O {{powershell|PowerShell}} vem com o Windows; o {{python|Python}}, se faltar, o laboratório instala."
       ],
       [
         "h2",
@@ -643,7 +674,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Pense no seu disco como um prédio, e em cada pasta como uma sala. Abrir o terminal é entrar no prédio com um porteiro que só entende ordens escritas. Você está sempre em alguma sala, e a placa na porta, que o terminal mostra antes do cursor, diz qual é. Você pode pedir: \"diga o que tem nesta sala\", \"vamos para a sala Projetos\", \"ligue a calculadora do corredor\". Para achar a calculadora, o porteiro procura numa lista de corredores que conhece; se ela não estiver em nenhum, ele diz que não conhece essa máquina. E, ao fim de cada ordem, entrega um recibo com um número: 0 se deu tudo certo, outro se algo falhou."
+        "Pense no disco como um prédio, e em cada pasta como uma sala. Abrir o terminal é entrar com um porteiro que só entende ordens escritas. Você está sempre em alguma sala, e a placa na porta, que o terminal mostra antes do cursor, diz qual. Você pede: \"o que tem nesta sala?\", \"vamos para a sala Projetos\", \"ligue a calculadora do corredor\". Para achar a calculadora, ele procura numa lista de corredores que conhece; se não achar, diz que não conhece essa máquina. E, ao fim de cada ordem, entrega um recibo com um número: 0 se deu tudo certo, outro se algo falhou."
       ],
       [
         "quebra",
@@ -655,11 +686,11 @@ export const AULAS = {
       ],
       [
         "h3",
-        "Abrir o PowerShell e ler a linha do cursor"
+        "Abrir o PowerShell e ler a placa"
       ],
       [
         "p",
-        "Aperte a tecla Windows junto com X e escolha **Terminal** (em alguns PCs, **Windows PowerShell**). No Windows 11, o Terminal abre o PowerShell por padrão. Aparece uma janela com uma linha parecida com esta, e o cursor piscando depois do sinal de maior:"
+        "Aperte a tecla Windows junto com X e escolha **Terminal** (em alguns PCs, **Windows PowerShell**). Aparece uma linha assim, com o cursor piscando depois do sinal de maior:"
       ],
       [
         "saida",
@@ -667,11 +698,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Essa linha é o {{prompt-terminal|prompt do terminal}}, a placa na porta. Ela não tem nada a ver com o {{prompt}} que você escreve para a IA: é a mesma palavra em inglês, usada para \"o terminal está pronto, esperando uma ordem\". `PS` quer dizer PowerShell. `C:\\Users\\SeuNome` é a {{pasta-atual}}, a sala onde você está; ao abrir, costuma ser a sua pasta de usuário. E o `>` marca onde você digita. Depois de digitar um comando, aperte Enter para enviá-lo."
-      ],
-      [
-        "p",
-        "Se a linha aparecer sem o `PS` no começo, como `C:\\Users\\SeuNome>`, você abriu o Prompt de Comando, o CMD, um terminal mais antigo com outros comandos. Feche e abra o PowerShell."
+        "É o {{prompt-terminal|prompt do terminal}}, a placa na porta, que não tem nada a ver com o {{prompt}} que você escreve para a IA. `PS` quer dizer PowerShell, e o resto é a {{pasta-atual}}, a sala onde você está. Digite depois do `>` e aperte Enter. Sem o `PS`, você abriu o CMD, um terminal mais antigo: feche e abra o PowerShell."
       ],
       [
         "h3",
@@ -679,7 +706,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O comando `Get-Location` responde \"em que pasta estou\". Esta é a saída real, com a pasta de teste do laboratório:"
+        "`Get-Location` responde \"em que pasta estou\". Saída real, na pasta de teste do laboratório:"
       ],
       [
         "saida",
@@ -687,7 +714,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O comando `Get-ChildItem` lista o que tem na pasta atual. Ele tem dois apelidos, `ls` e `dir`, que fazem exatamente o mesmo; a maioria das pessoas digita `ls`, que é mais curto. Saída real de `ls` na pasta de teste, que tem uma pasta dentro:"
+        "`ls` lista o que tem na pasta atual. Saída real, com uma pasta dentro:"
       ],
       [
         "saida",
@@ -695,11 +722,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Linha por linha: `Directory` diz de que pasta é a lista. Na tabela, a coluna `Mode` começa com `d` quando o item é uma pasta (de *directory*, diretório) e com `-` quando é um arquivo. `LastWriteTime` é a data da última alteração, no formato de data configurado no seu Windows. `Length` é o tamanho em bytes, e fica vazio para pastas. `Name` é o nome. Uma pasta vazia não mostra nada: o `ls` simplesmente volta ao prompt."
-      ],
-      [
-        "p",
-        "Os comandos próprios do PowerShell se chamam {{cmdlet|cmdlets}} e têm nomes de verbo e substantivo, como `Get-Location` e `Set-Location`. Os {{alias|apelidos}} curtos, como `ls`, `cd` e `pwd`, apontam para eles. Nas mensagens de erro, mais abaixo, a primeira linha às vezes traz o nome verdadeiro (`Set-Location : ...`) e às vezes o que você digitou (`cd : ...`); a linha `+ CategoryInfo` sempre traz o verdadeiro."
+        "Na coluna `Mode`, o `d` quer dizer pasta (de *directory*, diretório), e um `-`, arquivo. O nome fica na última coluna. Pasta vazia não mostra nada."
       ],
       [
         "h3",
@@ -707,7 +730,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O `cd` (de *change directory*, mudar de diretório) leva você para outra pasta. Há três jeitos de dizer para onde:"
+        "O `cd` (de *change directory*, mudar de diretório) leva você para outra pasta:"
       ],
       [
         "tabela",
@@ -719,38 +742,34 @@ export const AULAS = {
           "linhas": [
             [
               "`cd Projetos`",
-              "Para a pasta Projetos que está **dentro** da pasta atual. É um {{caminho-relativo|caminho relativo}}: depende de onde você está."
+              "Para a pasta Projetos **dentro** da atual: um {{caminho-relativo|caminho relativo}}, que depende de onde você está."
             ],
             [
               "`cd ..`",
-              "Sobe uma pasta: de `C:\\Users\\SeuNome\\terminal-teste` para `C:\\Users\\SeuNome`. Os dois pontos querem dizer \"a pasta de cima\"."
+              "Sobe uma pasta. Os dois pontos querem dizer \"a pasta de cima\"."
             ],
             [
               "`cd C:\\Users\\SeuNome\\Documents`",
-              "Para esse endereço exato, de qualquer lugar. É um caminho completo, que começa pela letra do disco."
+              "Para esse endereço exato, de qualquer lugar: um caminho completo, que começa pela letra do disco."
             ],
             [
               "`cd $HOME`",
-              "Volta para a sua pasta de usuário. `$HOME` é um nome que o PowerShell troca pelo caminho dela."
+              "Volta para a sua pasta de usuário: o PowerShell troca `$HOME` pelo caminho dela."
             ]
           ]
         }
       ],
       [
         "p",
-        "Quando o `cd` dá certo, ele não escreve nada. O silêncio é o sucesso; o que muda é o prompt, que passa a mostrar a pasta nova: olhe a placa na porta."
-      ],
-      [
-        "p",
-        "Um atalho que evita erros: digite o começo do nome da pasta e aperte a tecla Tab. O PowerShell completa o nome para você, e, se o nome tiver espaço, já põe as aspas. Na pasta de teste, `cd Meu` seguido de Tab vira `cd '.\\Meus Projetos'`. O `.\\` quer dizer \"aqui, na pasta atual\"."
+        "Quando o `cd` dá certo, ele não escreve nada: o silêncio é o sucesso, e o que muda é a placa. Um atalho de ouro: digite o começo do nome e aperte Tab. O PowerShell completa e, se houver espaço, já põe as aspas: `cd Meu` mais Tab vira `cd '.\\Meus Projetos'` (o `.\\` quer dizer \"aqui\")."
       ],
       [
         "h3",
-        "Rodar um comando ou um programa"
+        "Rodar um comando"
       ],
       [
         "p",
-        "Todo comando tem um nome e, muitas vezes, {{argumento|argumentos}}, separados por espaço. Em `python --version`, o nome é `python` e o argumento é `--version`, que pede ao programa só o número da versão. Saída real:"
+        "Todo comando tem um nome e, muitas vezes, {{argumento|argumentos}}, separados por espaço. Em `python --version`, o nome é `python`, e o argumento `--version` pede só o número da versão. Saída real:"
       ],
       [
         "saida",
@@ -758,7 +777,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Para rodar um programa seu, o argumento é o nome do arquivo: `python ola.py` pede ao Python que abra o arquivo `ola.py` **na pasta atual** e execute as linhas dele, como a aula 2.1 explicou. No laboratório, o `ola.py` tem uma linha só, e a saída real é `Oi, terminal`. Guarde duas coisas: o espaço separa os argumentos, e o terminal precisa achar o programa `python` em algum lugar do PC. Os três tropeços saem daí."
+        "Em `python ola.py`, o argumento é o arquivo: o Python abre o `ola.py` **na pasta atual** e executa as linhas dele (no laboratório, a saída real é `Oi, terminal`). Os três tropeços saem de duas regras: o espaço separa os argumentos, e o terminal precisa achar o `python` em algum lugar do PC."
       ],
       [
         "h3",
@@ -766,7 +785,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Pastas com espaço no nome são comuns no Windows: \"Meus Projetos\", \"Meus Documentos\", \"OneDrive - Pessoal\". Agora digite `cd Meus Projetos`, sem aspas. Para o PowerShell, o espaço separa argumentos, então ele entende que você mandou o `cd` com duas coisas: `Meus` e `Projetos`. O `cd` aceita um caminho só, e reclama do que sobrou. Saída real:"
+        "Pastas com espaço no nome são comuns no Windows. Digite `cd Meus Projetos`, sem aspas: para o PowerShell, o espaço separa argumentos, e o `cd`, que aceita um caminho só, reclama do que sobrou. Saída real:"
       ],
       [
         "saida",
@@ -774,23 +793,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "Como ler: a primeira linha é a que importa, \"não foi encontrado um parâmetro que aceite o argumento 'Projetos'\", ou seja, \"sobrou um Projetos\". `At line:1 char:1` e a fileira de `~` mostram onde está o problema no que você digitou. As linhas com `+ CategoryInfo` e `+ FullyQualifiedErrorId` são detalhes técnicos; pode pular. E nada mudou: você continua na mesma pasta."
-      ],
-      [
-        "p",
-        "O conserto é pôr o caminho entre aspas: `cd \"Meus Projetos\"`. Aspas duplas e simples servem para um caminho, com uma diferença: dentro das aspas duplas, nomes como `$HOME` são trocados pelo valor; dentro das simples, ficam como estão. Por isso o laboratório usa `\"$HOME\\terminal-teste\"`, com aspas duplas."
-      ],
-      [
-        "p",
-        "Com o Claude: quando ele escrever um comando com um caminho que tem espaço, confira se o caminho está entre aspas."
+        "Leia a primeira linha: \"não foi encontrado um parâmetro que aceite o argumento 'Projetos'\", ou seja, sobrou um `Projetos`. As linhas que começam com `+` são detalhes técnicos, e você continua na mesma pasta. O conserto é pôr o caminho entre aspas: `cd \"Meus Projetos\"`. Quando o Claude escrever um comando com caminho que tem espaço, confira as aspas."
       ],
       [
         "h3",
-        "Tropeço 2: o comando que o Windows não encontra"
+        "Tropeço 2: o comando não encontrado"
       ],
       [
         "p",
-        "Digite o nome errado, `pyhton ola.py`, com as letras trocadas. Saída real:"
+        "Digite o nome errado, `pyhton ola.py`. Saída real:"
       ],
       [
         "saida",
@@ -798,19 +809,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "A primeira linha diz: \"o termo 'pyhton' não é reconhecido como nome de cmdlet, função, arquivo de {{script}} ou programa\". A segunda sugere conferir a grafia. Quando você vê \"is not recognized\", há duas causas possíveis: o nome digitado errado, como aqui, ou o programa não estar instalado, ou estar num lugar onde o terminal não procura. A segunda causa é o {{path|PATH}}."
+        "\"O termo 'pyhton' não é reconhecido como nome de {{cmdlet}}, função, arquivo de {{script}} ou programa\"; a segunda linha sugere conferir a grafia. \"Is not recognized\" tem duas causas: o nome errado, como aqui, ou um programa que o terminal não acha, porque não foi instalado ou está fora do {{path|PATH}}."
       ],
       [
         "h3",
-        "O PATH: a lista de pastas onde o Windows procura programas"
+        "O PATH, a lista de corredores"
       ],
       [
         "p",
-        "Quando você digita `python`, o PowerShell primeiro confere se é um comando dele mesmo, como um cmdlet ou um apelido. Se não for, ele percorre, em ordem, uma lista de pastas procurando um programa com esse nome, o `python.exe`. Essa lista é o PATH, uma {{variavel|variável de ambiente}} do Windows: as pastas ficam separadas por ponto e vírgula, e a primeira que tiver o programa ganha. São os corredores que o porteiro conhece."
-      ],
-      [
-        "p",
-        "Para ver em que pasta o Windows achou o Python, use `(Get-Command python).Source`. Saída real, no PC em que esta aula foi escrita:"
+        "Quando você digita `python`, o PowerShell confere se é um comando dele, como o `Get-Location`, ou um {{alias|apelido}}, como o `ls`. Se não for, percorre, em ordem, uma lista de pastas atrás do `python.exe`. Essa lista é o PATH, uma {{variavel|variável de ambiente}} do Windows: os corredores que o porteiro conhece. A primeira pasta que tiver o programa ganha; se nenhuma tiver, ele não é achado, mesmo instalado. `(Get-Command python).Source` mostra onde o Python foi achado. Saída real:"
       ],
       [
         "saida",
@@ -818,19 +825,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "E `($env:Path -split \";\").Count` conta as pastas da lista; naquele PC, eram algumas dezenas. O seu número vai ser outro, e não importa: o que importa é que, se a pasta de um programa não está na lista, o terminal não acha o programa, mesmo instalado."
-      ],
-      [
-        "p",
-        "O caso clássico: você instala um programa, ou o Claude instala, e o terminal que já estava aberto continua dizendo \"is not recognized\". Cada terminal lê o PATH na hora em que abre; o instalador acrescenta a pasta dele à lista, mas só os terminais abertos **depois** enxergam. O conserto é fechar o terminal e abrir outro. Se ainda não reconhecer, o instalador não acrescentou a pasta; o guia de terminal do Claude Code mostra esse caso com o próprio `claude`."
-      ],
-      [
-        "p",
-        "Uma variação comum no Windows: digitar `python3`, como mandam tutoriais feitos para Mac e Linux. No Windows, esse nome aponta para um atalho da Microsoft Store, e a saída real começa com `Python was not found; run without arguments to install from the Microsoft Store`. O nome é que está errado: use `python`."
-      ],
-      [
-        "p",
-        "Quando não mexer: não edite o PATH à mão. Uma lista estragada faz comandos sumirem de uma vez. Se precisar, peça ao Claude para explicar a mudança antes."
+        "O caso clássico: você instala um programa, ou o Claude instala, e o terminal que já estava aberto continua dizendo \"is not recognized\". Cada terminal lê o PATH na hora em que abre: feche e abra outro. Outro tropeço: `python3`, dos tutoriais de Mac e Linux, que no Windows cai num atalho da Microsoft Store; a saída real começa com `Python was not found`. Use `python`. E não edite o PATH à mão: uma lista estragada faz comandos sumirem."
       ],
       [
         "h3",
@@ -838,7 +833,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O `python ola.py` procura o arquivo só na pasta atual. Se você estiver uma pasta acima, a saída real é esta (o `2` da última linha é o código de saída, explicado logo abaixo):"
+        "O `python ola.py` procura o arquivo só na pasta atual. Uma pasta acima, a saída real é esta (o `2` do fim é o {{codigo-de-saida|código de saída}}, logo abaixo):"
       ],
       [
         "saida",
@@ -846,23 +841,19 @@ export const AULAS = {
       ],
       [
         "p",
-        "Quem reclama agora é o Python, não o PowerShell: \"não consegui abrir o arquivo; esse arquivo ou pasta não existe\". A parte mais útil é o caminho entre aspas, que mostra onde ele procurou. Compare com onde o arquivo está, e a causa aparece. As barras dobradas, `\\\\`, são só o jeito de o Python escrever uma barra dentro de um texto; no disco, é uma barra só."
+        "Agora quem reclama é o Python: \"não consegui abrir o arquivo\". O mais útil é o caminho entre aspas, que mostra onde ele procurou; as barras dobradas são só o jeito de o Python escrever uma barra num texto. Um `cd` para uma pasta que não existe ali dá algo parecido, do PowerShell: `Cannot find path`, seguido do caminho."
       ],
       [
         "p",
-        "O `cd` para uma pasta que não existe ali dá uma mensagem parecida, do PowerShell. A primeira linha da saída real de `cd Projetos`, na pasta de teste, é `cd : Cannot find path 'C:\\Users\\SeuNome\\terminal-teste\\Projetos' because it does not exist.` Compare com o tropeço 1: lá, a pasta existia e o problema era o espaço."
-      ],
-      [
-        "p",
-        "O conserto: `Get-Location` para ver onde você está, `ls` para ver se o arquivo está ali, `cd` para a pasta certa. Isso importa com o Claude porque o Claude Code trabalha na pasta em que você o abriu: aberto na pasta errada, ele cria e procura arquivos no lugar errado."
+        "O conserto: `Get-Location` para ver onde você está, `ls` para ver se o arquivo está ali, `cd` para a pasta certa. E o Claude Code trabalha na pasta em que você o abriu: aberto na pasta errada, cria e procura arquivos no lugar errado."
       ],
       [
         "h3",
-        "O código de saída: 0 quer dizer que deu certo"
+        "O código de saída"
       ],
       [
         "p",
-        "Todo programa, ao terminar, devolve um número para quem o chamou: o código de saída. A regra é a mesma em todo sistema: **0 quer dizer que deu certo**; qualquer outro número quer dizer que algo falhou, e o que cada número significa depende do programa. No PowerShell, a variável `$LASTEXITCODE` guarda o código do último programa que rodou, como `python`, `git` ou `claude`. Saídas reais de `python ola.py; $LASTEXITCODE`, primeiro na pasta certa, depois na errada:"
+        "Todo programa, ao terminar, devolve um número a quem o chamou: o código de saída. Em todo sistema, **0 quer dizer que deu certo**, e qualquer outro número, que algo falhou. No PowerShell, `$LASTEXITCODE` guarda o código do último programa que rodou, como `python`, `git` ou `claude`. Saídas reais de `python ola.py; $LASTEXITCODE` (o ponto e vírgula põe dois comandos numa linha):"
       ],
       [
         "tabela",
@@ -893,23 +884,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O ponto e vírgula separa dois comandos numa linha só. Os comandos do próprio PowerShell, como o `cd`, não mexem no `$LASTEXITCODE`; para eles existe `$?`, que vale `True` se o último comando deu certo e `False` se falhou. Depois do `cd Meus Projetos` sem aspas, a saída real de `$?` é `False`."
+        "Os comandos do próprio PowerShell, como o `cd`, não mexem no `$LASTEXITCODE`: para eles existe o `$?`, que vale `True` se o último comando deu certo e `False` se falhou."
       ],
       [
         "p",
-        "Por que isso importa: pessoas leem a mensagem; programas leem o número. Um hook do Claude Code é um programa que roda sozinho em certos momentos; pela documentação oficial, se ele terminar com o código 2 logo antes de rodar uma ferramenta, o Claude Code bloqueia essa chamada; depois dela, o 2 só leva o aviso ao Claude. Na integração contínua, o {{github|GitHub}} roda testes a cada envio, e qualquer código diferente de 0 marca falha."
-      ],
-      [
-        "p",
-        "Um cuidado: 0 quer dizer que o programa não relatou falha, não que o resultado está certo. Um programa pode terminar com 0 e mostrar um número errado, se a conta dele estiver errada. O código de saída é o recibo da execução, não a garantia do conteúdo."
-      ],
-      [
-        "h3",
-        "Quando quem digita é o Claude"
-      ],
-      [
-        "p",
-        "O Claude Code no Windows roda comandos pelo PowerShell; com o {{git|Git}} instalado, também pelo {{bash|Bash}} do Git Bash, outro shell. No Bash, `ls`, `cd` e `pwd` também existem e as três armadilhas são as mesmas; só o texto das mensagens muda. Se o seu Claude Code estiver no modo bypass, ele roda comandos sem pedir confirmação; no padrão Auto, um revisor automático bloqueia o que parece arriscado e avisa na tela. Nos dois, ler o que voltou do terminal é o seu jeito de saber o que aconteceu. Quando ele relatar um erro, peça a saída exata, sem resumo, e confira em que pasta ele estava, qual comando rodou e o que a mensagem diz."
+        "Por que isso importa: pessoas leem a mensagem; programas leem o número. Um {{hook}}, programinha que o Claude Code roda sozinho, pode bloquear uma ação terminando com o código 2 (aula 7.6). Na {{integracao-continua|integração contínua}} (aula 16.6), o {{github|GitHub}} roda testes a cada envio, e código diferente de 0 marca falha. Mas 0 quer dizer só que o programa não relatou falha, não que o resultado está certo: é o recibo da execução, não a garantia do conteúdo."
       ],
       [
         "h3",
@@ -918,36 +897,8 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso instalar alguma coisa?** O PowerShell e o Terminal vêm com o Windows 11. Para o laboratório, só o Python: o passo 2 confere se ele já está no PC, e os passos 3 a 5 instalam, se faltar. As aulas 2.7, 2.9, 2.11 e 2.12 contam com ele.",
-          "**Posso estragar o PC digitando errado?** Os comandos desta aula só olham, mudam de pasta e criam uma pasta de teste. Perigosos são os que apagam ou movem, como `Remove-Item`, `rm` e `del`, e comandos colados da {{internet}} sem você saber o que fazem: peça ao Claude para explicar antes.",
-          "**Terminal, PowerShell, CMD e Bash: qual é qual?** O Terminal é a janela. PowerShell, CMD e Bash são shells, os programas que interpretam o que você digita nela.",
-          "**Por que as mensagens estão em inglês?** O PowerShell segue o idioma do Windows; num Windows em português, as dele podem vir traduzidas. As do Python vêm sempre em inglês.",
-          "**Como copio uma mensagem para o Claude?** Selecione com o mouse e aperte Ctrl+Shift+C, ou Ctrl+C. Sem nada selecionado, o Ctrl+C interrompe o comando que está rodando."
+          "**Posso estragar o PC digitando errado?** Não com os comandos desta aula, que só olham, mudam de pasta e criam uma pasta de teste. Perigosos são os que apagam ou movem, como `Remove-Item`, `rm` e `del`, e comandos colados da {{internet}} sem você saber o que fazem."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: versões, apelidos, ajuda e atalhos",
-          "blocos": [
-            [
-              "p",
-              "O Windows traz o Windows PowerShell 5.1. Existe também o PowerShell 7, um programa à parte, instalado separado. As mensagens desta aula são do 5.1; no 7, os comandos são os mesmos e as mensagens de erro são parecidas, só mais curtas. No Mac e no Linux, `pwd`, `ls` e `cd` têm os mesmos nomes, e o comando desconhecido aparece como `command not found`."
-            ],
-            [
-              "p",
-              "Para ver o nome verdadeiro por trás de um apelido, use `Get-Alias`. Saída real de `Get-Alias ls, cd, pwd, dir`, com as colunas vazias cortadas:"
-            ],
-            [
-              "saida",
-              "CommandType     Name\n-----------     ----\nAlias           ls -> Get-ChildItem\nAlias           cd -> Set-Location\nAlias           pwd -> Get-Location\nAlias           dir -> Get-ChildItem"
-            ],
-            [
-              "p",
-              "Todo cmdlet tem ajuda embutida: `Get-Help Set-Location` mostra o que ele faz e os argumentos que aceita. A seta para cima repete os comandos anteriores, para você não digitar de novo, e `cls` limpa a tela. E, no PowerShell, `cd ~` funciona como `cd $HOME`."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -1184,6 +1135,130 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 5,
+          "blocos": [
+            [
+              "h3",
+              "A listagem do ls por inteiro"
+            ],
+            [
+              "p",
+              "O `ls` é um apelido: o nome verdadeiro do comando é `Get-ChildItem`, e o `dir` é outro apelido dele. Os três fazem exatamente a mesma coisa. Na tabela que ele mostra, `Directory` diz de que pasta é a lista, `LastWriteTime` é a data da última alteração, no formato de data configurado no seu Windows, e `Length` é o tamanho em bytes, que fica vazio para pastas."
+            ],
+            [
+              "h3",
+              "Cmdlets, apelidos e ajuda"
+            ],
+            [
+              "p",
+              "Os cmdlets, os comandos próprios do PowerShell, têm nomes de verbo e substantivo, como `Get-Location` (pegar o local) e `Set-Location` (definir o local). Os apelidos curtos, como `ls`, `cd` e `pwd`, apontam para eles. Por isso, nas mensagens de erro, a primeira linha às vezes traz o nome verdadeiro, como no `Set-Location :` do tropeço 1, e às vezes o que você digitou, como `cd :`; a linha `+ CategoryInfo` sempre traz o verdadeiro."
+            ],
+            [
+              "p",
+              "Para ver o nome verdadeiro por trás de um apelido, use `Get-Alias`. Saída real de `Get-Alias ls, cd, pwd, dir`, com as colunas vazias cortadas:"
+            ],
+            [
+              "saida",
+              "CommandType     Name\n-----------     ----\nAlias           ls -> Get-ChildItem\nAlias           cd -> Set-Location\nAlias           pwd -> Get-Location\nAlias           dir -> Get-ChildItem"
+            ],
+            [
+              "p",
+              "Todo cmdlet tem ajuda embutida: `Get-Help Set-Location` mostra o que ele faz e os argumentos que aceita. A seta para cima repete os comandos anteriores, para você não digitar de novo, e `cls` limpa a tela. E, no PowerShell, `cd ~` funciona como `cd $HOME`."
+            ],
+            [
+              "h3",
+              "O resto de uma mensagem do PowerShell"
+            ],
+            [
+              "p",
+              "Na mensagem do tropeço 1, `At line:1 char:1` e a fileira de `~` mostram onde está o problema no que você digitou: linha 1, a partir do primeiro caractere. As linhas `+ CategoryInfo` e `+ FullyQualifiedErrorId` trazem a categoria do erro e o nome interno dele, como `PositionalParameterNotFound`. Para entender o que aconteceu, a primeira linha basta; o resto ajuda quando você copia a mensagem inteira para o Claude."
+            ],
+            [
+              "h3",
+              "Aspas simples e aspas duplas"
+            ],
+            [
+              "p",
+              "As duas servem para um caminho com espaço, com uma diferença: dentro das duplas, nomes como `$HOME` são trocados pelo valor; dentro das simples, ficam do jeito que estão escritos. Com aspas simples, `'$HOME\\terminal-teste'` faria o PowerShell procurar uma pasta chamada literalmente `$HOME`. Por isso o laboratório usa `\"$HOME\\terminal-teste\"`, com aspas duplas, e é melhor preferir as duplas quando o caminho começa com `$HOME`. Já o Tab, quando completa um nome com espaço, usa as simples, porque ali não há nada para trocar."
+            ],
+            [
+              "h3",
+              "O PATH por dentro"
+            ],
+            [
+              "p",
+              "As pastas do PATH ficam numa linha só, separadas por ponto e vírgula. O comando `($env:Path -split \";\").Count` conta quantas são; no PC em que esta aula foi escrita, eram algumas dezenas. O seu número vai ser outro, e não importa."
+            ],
+            [
+              "p",
+              "O instalador de um programa costuma acrescentar a pasta dele ao PATH. Se, mesmo num terminal aberto depois da instalação, o comando continuar \"not recognized\", o instalador não acrescentou a pasta; o guia de terminal do Claude Code mostra esse caso com o próprio `claude`. Se precisar mexer no PATH, peça ao Claude para explicar a mudança antes de fazer."
+            ],
+            [
+              "p",
+              "A mensagem completa do `python3` no Windows é `Python was not found; run without arguments to install from the Microsoft Store`. Ela não quer dizer que falta o Python: quer dizer que esse nome aponta para o atalho da loja, e não para o Python instalado."
+            ],
+            [
+              "h3",
+              "Dois tropeços que se parecem"
+            ],
+            [
+              "p",
+              "A primeira linha da saída real de `cd Projetos`, na pasta de teste, é `cd : Cannot find path 'C:\\Users\\SeuNome\\terminal-teste\\Projetos' because it does not exist.` Ela parece parente de \"A positional parameter cannot be found\", mas a causa é outra. No \"Cannot find path\", a pasta não existe onde você procurou: é a pasta errada. No \"positional parameter\", a pasta existe, e o problema é o espaço sem aspas, que dividiu o nome em dois."
+            ],
+            [
+              "h3",
+              "O $? na prática"
+            ],
+            [
+              "p",
+              "Depois do `cd Meus Projetos` sem aspas, a saída real de `$?` é `False`; depois de um `cd` que deu certo, `True`. Enquanto isso, o `$LASTEXITCODE` continua guardando o número do último programa externo, como o `python`, que pode ter rodado bem antes. Por isso, para conferir um comando do próprio PowerShell, olhe o `$?`."
+            ],
+            [
+              "h3",
+              "Hooks: o código 2 antes e depois da ferramenta"
+            ],
+            [
+              "p",
+              "O detalhe, pela documentação oficial: se um hook termina com o código 2 logo antes de o Claude Code rodar uma ferramenta, essa chamada é bloqueada. Se termina com 2 depois que a ferramenta já rodou, não há mais o que bloquear, e o 2 só leva o aviso ao Claude. A aula 7.6 mostra os dois casos."
+            ],
+            [
+              "h3",
+              "Terminal, shells e versões"
+            ],
+            [
+              "p",
+              "O Terminal é a janela. PowerShell, CMD e {{bash|Bash}} são shells, os programas que interpretam o que você digita nela."
+            ],
+            [
+              "p",
+              "O Windows traz o Windows PowerShell 5.1. Existe também o PowerShell 7, um programa à parte, instalado separado. As mensagens desta aula são do 5.1; no 7, os comandos são os mesmos e as mensagens de erro são parecidas, só mais curtas. No Mac e no Linux, `pwd`, `ls` e `cd` têm os mesmos nomes, e o comando desconhecido aparece como `command not found`."
+            ],
+            [
+              "p",
+              "As mensagens do PowerShell seguem o idioma do Windows: num Windows em português, podem vir traduzidas. As do Python vêm sempre em inglês."
+            ],
+            [
+              "p",
+              "E o Python que o laboratório confere, ou instala, não serve só para esta aula: as aulas 2.7, 2.9, 2.11 e 2.12 contam com ele no seu PC."
+            ],
+            [
+              "h3",
+              "Quando quem digita é o Claude"
+            ],
+            [
+              "p",
+              "O Claude Code no Windows roda comandos pelo PowerShell; com o {{git|Git}} instalado, também pelo Bash do Git Bash. No Bash, `ls`, `cd` e `pwd` também existem e as três armadilhas são as mesmas; só o texto das mensagens muda. Se o seu Claude Code estiver no modo bypass, ele roda comandos sem pedir confirmação; no padrão Auto, um revisor automático bloqueia o que parece arriscado e avisa na tela. Nos dois, ler o que voltou do terminal é o seu jeito de saber o que aconteceu. Quando ele relatar um erro, peça a saída exata, sem resumo, e confira em que pasta ele estava, qual comando rodou e o que a mensagem diz. E, antes de colar no terminal um comando que você não conhece, peça ao Claude para explicar o que ele faz."
+            ],
+            [
+              "p",
+              "Para copiar uma mensagem do terminal e mandar ao Claude, selecione com o mouse e aperte Ctrl+Shift+C, ou Ctrl+C. Sem nada selecionado, o Ctrl+C interrompe o comando que está rodando."
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -1342,7 +1417,8 @@ export const AULAS = {
     ]
   },
   "2-3": {
-    "tempo": 30,
+    "tempo": 26,
+    "peso": "tecnica",
     "video": "a2-3",
     "videoTipo": "curto",
     "opcional": false,
@@ -1354,15 +1430,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Quase tudo o que um programa usa fica guardado em variáveis: o valor de um contrato, a taxa, a pergunta que você quer fazer ao Claude, a resposta que ele devolveu, o total das parcelas. Uma variável é um nome que guarda um valor. Para ler qualquer programa, você precisa acompanhar, a cada linha, qual nome guarda qual valor. Isso se chama rastrear, e é a habilidade que esta aula treina."
+        "Quase tudo o que um programa usa fica guardado em variáveis: o valor de um contrato, a taxa, a pergunta para o Claude. Uma variável é um nome que guarda um valor, e ler um programa é acompanhar, a cada linha, qual nome guarda qual valor. Isso se chama rastrear."
       ],
       [
         "p",
-        "Rastrear é ver a máquina por baixo: os nomes, os valores e a ordem em que eles mudam. Parece simples, e é das ideias que mais confundem quem começa, porque o sinal de igual da programação não quer dizer o que quer dizer na matemática, e porque um valor guardado não se atualiza sozinho. Os dois enganos produzem o tipo de erro mais traiçoeiro: o programa {{rodar|roda}} até o fim, sem reclamar, e mostra o número errado."
-      ],
-      [
-        "p",
-        "Para você, que não escreve o {{codigo|código}}, rastrear serve para conferir. Quando o Claude disser \"o problema era que a taxa ainda valia 5% na hora da conta\", você vai conseguir seguir o raciocínio. E quando um resultado vier estranho sem {{mensagem-de-erro}} nenhuma, você vai saber procurar a linha em que o valor mudou, ou deixou de mudar."
+        "Parece simples, mas confunde por dois motivos: o sinal de igual não quer dizer o que quer dizer na matemática, e um valor guardado não se atualiza sozinho. Os dois enganos dão o erro mais traiçoeiro: o programa {{rodar|roda}} até o fim, sem {{mensagem-de-erro}}, e mostra o número errado. Rastrear é como você confere o {{codigo|código}} que o Claude escreveu."
       ],
       [
         "p",
@@ -1378,7 +1450,7 @@ export const AULAS = {
       ],
       [
         "quebra",
-        "Na planilha, `total` guarda a fórmula: se você trocar o preço para 500, o total vira 510 na hora. Em Python, não. A linha `total = preco + 10` faz a conta uma vez, quando roda, e guarda só o resultado, 110. Se o preço mudar depois, o total continua 110 até que alguma linha refaça a conta. É exatamente aqui que muita gente erra a leitura, e esta aula volta a esse ponto com um exemplo real."
+        "Na planilha, `total` guarda a fórmula: se você trocar o preço para 500, o total vira 510 na hora. Em Python, não. A linha `total = preco + 10` faz a conta uma vez, quando roda, e guarda só o resultado, 110. Se o preço mudar depois, o total continua 110 até que alguma linha refaça a conta. É aqui que muita gente erra a leitura."
       ],
       [
         "h2",
@@ -1394,7 +1466,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Por isso uma linha como `saldo = saldo - 200`, que na matemática não faz sentido, em Python é comum. Ela quer dizer: pegue o valor que `saldo` tem agora, tire 200 e guarde o resultado de novo com o nome `saldo`. O valor antigo é substituído. Quando o programa precisa perguntar se dois valores são iguais, usa outro sinal, o `==`, com dois iguais, que a aula 2.4 explica."
+        "Por isso `saldo = saldo - 200`, um absurdo na matemática, é comum em Python: pegue o valor que `saldo` tem agora, tire 200 e guarde o resultado de novo em `saldo`, no lugar do antigo. Para perguntar se dois valores são iguais, existe outro sinal, o `==`, da aula 2.4."
       ],
       [
         "h3",
@@ -1439,10 +1511,6 @@ export const AULAS = {
       [
         "p",
         "A saída real é `1600`. Repare em duas regras do rastreio. Primeira: em cada linha, só muda o nome que está à esquerda do `=`; os outros ficam como estavam. Segunda: a conta da direita usa o valor que o nome tem **naquele momento**, não o primeiro valor nem o último. Na linha 3, `saldo` vale 800, e não 1000."
-      ],
-      [
-        "p",
-        "O que acontece por baixo: enquanto o programa roda, o Python mantém uma lista de nomes, e cada nome aponta para um valor guardado na memória do computador. Atribuir é criar um nome nessa lista ou fazê-lo apontar para um valor novo. Quando o programa termina, a lista inteira some. Nada fica guardado no PC, a não ser que o programa grave num arquivo, assunto da aula 2.7."
       ],
       [
         "h3",
@@ -1491,11 +1559,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "A saída real é `110`. Na linha 2, o Python calculou 100 mais 10 e guardou o número 110 em `total`; ele não guardou \"preço mais dez\". Na linha 3, só o nome da esquerda, `preco`, mudou. O `total` ficou com o valor que recebeu na linha 2. Se a intenção era mostrar 510, falta refazer a conta depois de mudar o preço: com as linhas na ordem `preco = 100`, `preco = 500`, `total = preco + 10`, a saída real é `510`."
+        "A saída real é `110`. Na linha 2, o Python calculou 100 mais 10 e guardou o número 110 em `total`, e não \"preço mais dez\". Na linha 3, só `preco` mudou. Para mostrar 510, a conta precisa vir depois da mudança: na ordem `preco = 100`, `preco = 500`, `total = preco + 10`, a saída real é `510`."
       ],
       [
         "p",
-        "Por que isso importa: esse é o bug silencioso que a aula 2.1 prometeu. O programa não dá erro nenhum, roda até o fim e mostra um número que parece razoável. Num programa que calcula parcelas, mudar a taxa no meio sem recalcular a parcela produz um valor errado com cara de certo. Quando o resultado não bater, rastreie: procure a linha em que o valor foi calculado e confira o que valiam os nomes naquele momento."
+        "Por que isso importa: é o bug silencioso que a aula 2.1 prometeu, sem erro nenhum e com um número com cara de certo. Quando o resultado não bater, rastreie: ache a linha em que o valor foi calculado e confira quanto valia cada nome naquele momento."
       ],
       [
         "h3",
@@ -1538,11 +1606,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Um exemplo com dinheiro, do começo ao fim: um conversor de moeda com `reais = 250`, `cotacao = 5` (uma cotação de exemplo) e `dolares = reais / cotacao`. A saída real de `print(dolares)` é `50.0`, com o `.0`, porque a divisão sempre produz um decimal, mesmo quando a conta é exata."
+        "Repare na divisão: com `reais = 250` e `cotacao = 5`, `print(reais / cotacao)` mostra `50.0`, com o `.0`, porque a divisão com `/` sempre dá um decimal, mesmo quando a conta é exata."
       ],
       [
         "p",
-        "O tipo muda o sentido do sinal de mais. Com números, `+` soma. Com textos, `+` cola um no outro: `\"10\" + \"5\"` dá `105`, saída real, e não 15, porque as aspas fazem de `\"10\"` um texto que só parece número. E misturar os dois tipos dá erro. Este é o resultado real de `\"Total: \" + total`, com `total` valendo 110:"
+        "O tipo também muda o sentido do sinal de mais. Com números, `+` soma: `10 + 5` dá `15`. Com textos, cola: `\"10\" + \"5\"` dá `105`, saída real, porque as aspas fazem de `\"10\"` um texto que só parece número. Números que chegam de um arquivo ou de um site muitas vezes vêm como texto e, em vez de somar, colam. E misturar os dois tipos dá erro. Saída real de `\"Total: \" + total`, com `total` valendo 110:"
       ],
       [
         "saida",
@@ -1554,11 +1622,7 @@ export const AULAS = {
       ],
       [
         "h3",
-        "Nomes: as regras e o que muda com uma letra"
-      ],
-      [
-        "p",
-        "Um nome de variável pode ter letras, números e o sublinhado `_`, mas não pode começar com número nem ter espaço. Para nomes de duas palavras, o costume do Python é o sublinhado: `taxa_mensal`. Com espaço, como em `taxa mensal = 2`, o Python para antes de rodar a primeira linha, com `SyntaxError: invalid syntax`, saída real."
+        "Uma letra muda o nome"
       ],
       [
         "p",
@@ -1570,15 +1634,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Repare no final da última linha: `Did you mean: 'total'?`, \"você quis dizer total?\". Desde a versão 3.10, o Python sugere o nome parecido quando acha um. É uma pista valiosa: quase sempre a sugestão é a causa. E, para ler programas, vale a regra de que bons nomes dizem o que guardam: `taxa_mensal` explica mais do que `t`. Quando o Claude usar nomes de uma letra num programa que você vai manter, peça nomes que digam o que é cada coisa."
-      ],
-      [
-        "h3",
-        "Variáveis num programa que conversa com a IA"
-      ],
-      [
-        "p",
-        "Um programa que fala com o Claude guarda tudo em variáveis também. O pedido, por exemplo, é um texto: `pedido = \"Resuma este contrato em 3 linhas\"`. Depois disso, `print(pedido)` mostra a frase, e `print(\"pedido\")` mostra só a palavra pedido; as duas saídas foram conferidas. No programa da aula 2.1, a variável `resposta` guarda o que o Claude devolveu, e a aula 2.7 mostra o que tem dentro dela. Entender que cada coisa tem um nome, e que o nome guarda o valor do momento, é o que permite ler esses programas sem medo."
+        "Repare no fim da última linha: `Did you mean: 'total'?`, \"você quis dizer total?\". O Python sugere o nome parecido quando acha um, e quase sempre a sugestão é a causa."
       ],
       [
         "h3",
@@ -1586,11 +1642,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O Python Tutor é um site gratuito que roda um programa pequeno e desenha cada passo: uma seta mostra a linha que acabou de rodar e a próxima, e um quadro chamado Global frame mostra cada nome com o valor que ele guarda naquele momento. É a tabela de rastreio desenhada pelo próprio computador. O laboratório desta aula abre nele o programa do preço e do total, já carregado."
+        "O Python Tutor é um site gratuito que roda um programa pequeno e desenha cada passo: uma seta mostra a linha que rodou e a próxima, e um quadro chamado Global frame mostra cada nome com o valor daquele momento. É a tabela de rastreio desenhada pelo computador. O laboratório abre nele o programa do preço e do total."
       ],
       [
         "p",
-        "Quando não usar: o site só roda programas pequenos, sem internet e sem arquivos. As próprias páginas do autor discordam sobre o limite: uma fala em cerca de 100 passos, outra em até 1.000; este curso usa o número menor. E o site registra o código, os cliques e o endereço de internet de quem usa, e o autor pede que ninguém mande informação confidencial. Por isso, lá só entra código de exemplo, como os desta aula, nunca um programa com dado de cliente ou com uma {{chave-api|chave de API}}."
+        "Quando não usar: o site só roda programas pequenos, sem internet e sem arquivos, e registra o código, os cliques e o endereço de internet de quem usa. Lá só entra código de exemplo, nunca um programa com dado de cliente ou com uma {{chave-api|chave de API}}."
       ],
       [
         "h3",
@@ -1599,28 +1655,8 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso instalar alguma coisa?** Não. Os programas desta aula são para ler, e o Python Tutor roda no {{navegador}}.",
-          "**Esta variável é a mesma \"variável de ambiente\" das chaves?** Não. A variável de ambiente é guardada pelo Windows, fora do programa, e a aula 10.3 trata dela. A variável desta aula vive dentro do programa e some quando ele termina.",
-          "**Posso dar qualquer nome?** Quase: letras, números e sublinhado, sem começar com número, sem espaço. Acentos funcionam no Python 3, mas o costume é escrever sem.",
-          "**E se eu usar um nome que não existe?** O Python para com NameError, como na aula 2.1, e muitas vezes sugere o nome parecido.",
-          "**Os valores ficam guardados depois que o programa termina?** Não. Para guardar, o programa precisa gravar num arquivo, como mostra a aula 2.7."
+          "**Preciso instalar alguma coisa?** Não. Os programas desta aula são para ler, e o Python Tutor roda no {{navegador}}."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: etiqueta, não caixa",
-          "blocos": [
-            [
-              "p",
-              "A planilha ajuda a começar, mas a imagem mais fiel do Python é a de uma etiqueta presa a um valor. `b = a` não copia o valor para outra caixa: cola uma segunda etiqueta no mesmo valor. Com números e textos, isso não faz diferença visível. Com listas, que a aula 2.7 apresenta, faz: depois de `a = [100]`, `b = a` e `b.append(200)`, o `print(a)` mostra `[100, 200]`, saída real. As duas etiquetas apontam para a mesma lista."
-            ],
-            [
-              "p",
-              "Para perguntar o tipo de um valor, existe a {{funcao|função}} `type`. A saída real de `print(type(50.0), type(50), type(\"50\"))` é `<class 'float'> <class 'int'> <class 'str'>`: decimal, inteiro e texto."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -1836,6 +1872,82 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 3,
+          "blocos": [
+            [
+              "h3",
+              "Rastrear para seguir o raciocínio do Claude"
+            ],
+            [
+              "p",
+              "Rastrear é ver a máquina por baixo: os nomes, os valores e a ordem em que eles mudam. Para quem não escreve o código, serve para conferir. Quando o Claude disser \"o problema era que a taxa ainda valia 5% na hora da conta\", você consegue seguir o raciocínio na tabela de rastreio. O bug silencioso aparece assim em programas de verdade: num programa de parcelas, mudar a taxa no meio sem recalcular a parcela produz uma parcela errada, sem mensagem nenhuma."
+            ],
+            [
+              "h3",
+              "Por baixo: a lista de nomes na memória"
+            ],
+            [
+              "p",
+              "Enquanto o programa roda, o Python mantém uma lista de nomes, e cada nome aponta para um valor guardado na memória do computador. Atribuir é criar um nome nessa lista ou fazê-lo apontar para um valor novo. Quando o programa termina, a lista inteira some: os valores não ficam guardados no PC, a não ser que o programa grave num arquivo, assunto da aula 2.7."
+            ],
+            [
+              "h3",
+              "Etiqueta, não caixa"
+            ],
+            [
+              "p",
+              "A planilha ajuda a começar, mas a imagem mais fiel do Python é a de uma etiqueta presa a um valor. `b = a` não copia o valor para outra caixa: cola uma segunda etiqueta no mesmo valor. Com números e textos, isso não faz diferença visível. Com listas, que a aula 2.7 apresenta, faz: depois de `a = [100]`, `b = a` e `b.append(200)`, o `print(a)` mostra `[100, 200]`, saída real. As duas etiquetas apontam para a mesma lista."
+            ],
+            [
+              "h3",
+              "Perguntando o tipo de um valor"
+            ],
+            [
+              "p",
+              "Para perguntar o tipo de um valor, existe a {{funcao|função}} `type`. A saída real de `print(type(50.0), type(50), type(\"50\"))` é `<class 'float'> <class 'int'> <class 'str'>`: decimal, inteiro e texto."
+            ],
+            [
+              "h3",
+              "As regras dos nomes"
+            ],
+            [
+              "p",
+              "Um nome de variável pode ter letras, números e o sublinhado `_`, mas não pode começar com número nem ter espaço. Para nomes de duas palavras, o costume do Python é o sublinhado: `taxa_mensal`. Com espaço, como em `taxa mensal = 2`, o Python para antes de rodar a primeira linha, com `SyntaxError: invalid syntax`, saída real. Acentos funcionam no Python 3, mas o costume é escrever sem."
+            ],
+            [
+              "p",
+              "A sugestão `Did you mean` existe desde a versão 3.10 do Python; em versões mais antigas, o NameError vem sem ela. E vale a regra de que bons nomes dizem o que guardam: `taxa_mensal` explica mais do que `t`. Quando o Claude usar nomes de uma letra num programa que você vai manter, peça nomes que digam o que é cada coisa."
+            ],
+            [
+              "h3",
+              "Variável do programa e variável de ambiente"
+            ],
+            [
+              "p",
+              "A palavra variável aparece em outro lugar do curso, na variável de ambiente, onde ficam as chaves. Não é a mesma coisa. A variável de ambiente é guardada pelo Windows, fora do programa, e a aula 10.3 trata dela. A variável desta aula vive dentro do programa e some quando ele termina."
+            ],
+            [
+              "h3",
+              "Variáveis num programa que conversa com a IA"
+            ],
+            [
+              "p",
+              "Um programa que fala com o Claude guarda tudo em variáveis também. O pedido, por exemplo, é um texto: `pedido = \"Resuma este contrato em 3 linhas\"`. Depois disso, `print(pedido)` mostra a frase, e `print(\"pedido\")` mostra só a palavra pedido; as duas saídas foram conferidas. No programa da aula 2.1, a variável `resposta` guarda o que o Claude devolveu, e a aula 2.7 mostra o que tem dentro dela. Entender que cada coisa tem um nome, e que o nome guarda o valor do momento, é o que permite ler esses programas sem medo."
+            ],
+            [
+              "h3",
+              "O Python Tutor: tamanho e privacidade"
+            ],
+            [
+              "p",
+              "Quanto é um programa pequeno para o Python Tutor? As próprias páginas do autor discordam: uma fala em cerca de 100 passos de execução, outra em até 1.000. Este curso usa o número menor; o programa do laboratório tem 4. Sobre privacidade, a política do site diz que ele registra o que você roda, e o autor pede, com todas as letras, que ninguém mande informação confidencial."
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -1944,7 +2056,8 @@ export const AULAS = {
     ]
   },
   "2-4": {
-    "tempo": 25,
+    "tempo": 22,
+    "peso": "tecnica",
     "video": "a2-4",
     "videoTipo": "curto",
     "opcional": false,
@@ -1956,15 +2069,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Programas tomam decisões: se uma condição for verdadeira, fazem uma coisa; se não for, fazem outra. Toda regra de negócio vira uma condição: desconto por faixa de valor, multa quando o pagamento atrasa, frete grátis acima de um valor, aviso quando a resposta da IA vem vazia. Ler condições é conferir se a regra que está no código é a regra que você pediu."
+        "Programas tomam decisões: se uma condição for verdadeira, fazem uma coisa; se não for, fazem outra. Toda regra de negócio vira uma condição: desconto por faixa, multa por atraso, frete grátis acima de um valor. Ler condições é conferir se a regra que está no código é a que você pediu."
       ],
       [
         "p",
-        "E os erros de condição são dos mais perigosos, porque quase nunca aparecem como {{mensagem-de-erro}}. Eles aparecem como uma decisão errada: a compra de exatamente 200 reais pagando frete, a faixa de 10% que nunca é usada, a mensagem de \"aprovado\" que aparece para todo mundo. O programa {{rodar|roda}}, termina e entrega o resultado com cara de certo. Só quem lê a condição percebe."
-      ],
-      [
-        "p",
-        "Nesta aula você vai aprender a prever qual caminho um programa segue, olhando três coisas: a comparação (é maior, é maior ou igual, é igual?), a ordem das condições e o recuo, os espaços no começo da linha, que em {{python|Python}} dizem quais linhas pertencem a qual caminho. Tudo com saídas reais, tiradas do Python 3.12. Nada para {{instalar}} nem pagar."
+        "E os erros de condição são dos mais perigosos, porque quase nunca aparecem como {{mensagem-de-erro}}: o programa {{rodar|roda}} e entrega uma decisão errada com cara de certa, como a compra de exatamente 200 reais pagando frete. Para prever o caminho, você vai olhar três coisas: a comparação, a ordem das condições e o {{recuo}}. Saídas reais, do {{python|Python}} 3.12; nada para {{instalar}} nem pagar."
       ],
       [
         "h2",
@@ -2034,11 +2143,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Rastreie com `total = 250`. Na linha 2, 250 é maior ou igual a 200: sim. O programa entra no bloco do `if`, roda a linha 3 e guarda 0 em `frete`. O `else` e a linha 5 são pulados inteiros. Na linha 6, os caminhos se juntam, e a saída real é `250`. Com `total = 150`, a resposta da linha 2 é não: o programa pula a linha 3, entra no `else`, guarda 30, e a saída real é `180`."
+        "Rastreie com `total = 250`. Na linha 2, 250 é maior ou igual a 200: sim. O programa entra no bloco do `if`, guarda 0 em `frete` e pula o `else` inteiro. Na linha 6, os caminhos se juntam, e a saída real é `250`. Com `total = 150`, a resposta é não: o programa pula a linha 3, entra no `else`, guarda 30, e a saída real é `180`."
       ],
       [
         "p",
-        "Dois detalhes de escrita que o Python exige: os dois pontos no fim da linha do `if` e do `else`, que abrem o bloco, e o recuo das linhas de dentro. Sem os dois pontos, a saída real é `SyntaxError: expected ':'`, e nenhuma linha roda. O `else` é opcional: um `if` sozinho quer dizer \"se for verdade, faça isto; se não, siga em frente\"."
+        "Repare nos dois pontos no fim da linha do `if` e do `else`: eles abrem o bloco, e sem eles o Python nem começa (`SyntaxError: expected ':'`). O `else` é opcional: um `if` sozinho quer dizer \"se for verdade, faça isto; se não, siga em frente\"."
       ],
       [
         "h3",
@@ -2099,7 +2208,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "A diferença entre `>` e `>=` é a pergunta que mais importa nas regras de negócio. A saída real de `print(200 >= 200, 200 > 200, 199.90 >= 200)` é `True False False`. No programa do frete, trocar `>=` por `>` muda o caminho de uma compra de exatamente 200: com `>=`, a saída real é `200`, sem frete; com `>`, é `230`, com frete. Nenhum dos dois dá erro. Quando a regra disser \"acima de\", pergunte ao Claude, com essas palavras, o que acontece com o valor exato do limite."
+        "A diferença entre `>` e `>=` é a que mais importa nas regras de negócio. A saída real de `print(200 >= 200, 200 > 200, 199.90 >= 200)` é `True False False`. No programa do frete, uma compra de exatamente 200 dá `200`, sem frete, com `>=`, e `230`, com frete, com `>`. Nenhum dos dois dá erro. Quando a regra disser \"acima de\", pergunte ao Claude, com essas palavras, o que acontece com o valor exato do limite."
       ],
       [
         "p",
@@ -2111,7 +2220,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "A última linha até sugere: \"talvez você quisesse `==`\". E a comparação de textos é exata, letra por letra: com `resposta = \"sim\"`, a condição `resposta == \"Sim\"` é falsa, porque o S maiúsculo é outra letra, e um programa que testa assim responde \"Não confirmado\" para quem digitou \"sim\". Saída real."
+        "A última linha até sugere: \"talvez você quisesse `==`\". E a comparação de textos é exata, letra por letra: com `resposta = \"sim\"`, a condição `resposta == \"Sim\"` é falsa, porque o S maiúsculo é outra letra."
       ],
       [
         "h3",
@@ -2160,11 +2269,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "No programa A, `print(\"Fim\")` está fora do bloco e roda sempre. No B, ele está dentro do `if`, e como a nota 4 não passa na condição, nada aparece. Quatro espaços de diferença, nenhum erro, e o comportamento mudou. Com `nota = 7`, o programa A mostra `Aprovado` e depois `Fim`."
-      ],
-      [
-        "p",
-        "Esquecer o recuo de vez dá erro antes de rodar. Saída real de um `if` cuja linha de dentro ficou sem recuo:"
+        "No programa A, `print(\"Fim\")` está fora do bloco e roda sempre. No B, está dentro do `if` e, como a nota 4 não passa, nada aparece. Quatro espaços de diferença, nenhum erro, e o comportamento mudou. Já esquecer o recuo de vez dá erro antes de rodar. Saída real de um `if` cuja linha de dentro ficou sem recuo:"
       ],
       [
         "saida",
@@ -2172,7 +2277,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "\"Esperava um bloco com recuo depois do if da linha 2.\" Por que isso importa para você: quando o Claude disser \"movi o print para dentro do if\", ele mudou o recuo de uma linha, e isso muda quando ela roda. Nas outras linguagens, como o {{javascript|JavaScript}} da aula 2.10, os blocos são marcados com chaves; em Python, com o recuo."
+        "\"Esperava um bloco com recuo depois do if da linha 2.\" Por que isso importa para você: quando o Claude disser \"movi o print para dentro do if\", ele mudou o recuo de uma linha, e isso muda quando ela roda."
       ],
       [
         "h3",
@@ -2231,23 +2336,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Agora a armadilha: troque a ordem, testando primeiro `valor > 500` e depois `valor > 1000`. Com 1.200, a primeira condição, `1200 > 500`, já é verdadeira, e o programa dá 5%. A faixa de 10% nunca mais é usada, porque todo valor acima de 1.000 também passa de 500. A saída real é `1140.0`, sem erro nenhum. Regra para ler faixas: a condição mais exigente vem primeiro."
-      ],
-      [
-        "h3",
-        "Juntando condições: and e or"
-      ],
-      [
-        "p",
-        "Às vezes a regra tem duas partes. `and` quer dizer \"e\": as duas precisam ser verdadeiras. `or` quer dizer \"ou\": basta uma. Com `valor = 800` e `cliente_novo = False`, a condição `valor > 500 and cliente_novo` é falsa, porque a segunda parte falha, e a saída real é `Sem brinde`; já `valor > 500 or cliente_novo` é verdadeira, e aparece `Frete grátis`. Com `cliente_novo = True`, a primeira vira verdadeira e a saída real é `Ganha brinde`."
-      ],
-      [
-        "h3",
-        "Uma condição no programa que fala com a IA"
-      ],
-      [
-        "p",
-        "O programa da aula 2.1 tem uma condição no fim: `if bloco.type == \"text\":`. A resposta do Claude chega em pedaços, e nem todo pedaço é texto para mostrar. A condição faz o programa imprimir só os pedaços do tipo texto e pular os outros. É o mesmo `if` desta aula, com `==` comparando um texto, aplicado a uma resposta de IA."
+        "Agora a armadilha: troque a ordem, testando primeiro `valor > 500` e depois `valor > 1000`. Com 1.200, `1200 > 500` já é verdadeiro, e o programa dá 5%: saída real `1140.0`, sem erro nenhum. A faixa de 10% nunca mais é usada, porque todo valor acima de 1.000 também passa de 500. Regra para ler faixas: a condição mais exigente vem primeiro."
       ],
       [
         "h3",
@@ -2257,27 +2346,8 @@ export const AULAS = {
         "lista",
         [
           "**Preciso instalar alguma coisa?** Não. Os programas são para ler, e as saídas foram tiradas de execuções reais.",
-          "**Quantos elif posso ter?** Quantos a regra pedir. O `else` é opcional e, se existir, vem por último.",
-          "**E se nenhuma condição for verdadeira e não houver else?** Nenhum bloco roda, e o programa segue para a próxima linha sem recuo.",
-          "**Espaço ou Tab no recuo?** O padrão do Python é quatro espaços. Quem escreve é o Claude ou o editor; para você, o que importa é ver quais linhas estão mais para dentro.",
-          "**Se duas condições forem verdadeiras, as duas rodam?** Numa sequência de if, elif e else, não: só a primeira verdadeira. Dois if separados, um embaixo do outro, são duas perguntas independentes, e os dois podem rodar."
+          "**E se nenhuma condição for verdadeira e não houver else?** Nenhum bloco roda, e o programa segue para a próxima linha sem recuo."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: o que o Python considera verdadeiro",
-          "blocos": [
-            [
-              "p",
-              "Uma condição não precisa ser uma comparação. `if resposta:` pergunta se `resposta` tem alguma coisa. Texto vazio, `\"\"`, e o número 0 contam como falso; qualquer texto não vazio, até `\" \"` ou `\"0\"`, e qualquer número diferente de zero contam como verdadeiro. Num teste real, com `resposta = \"\"`, o programa mostrou `Resposta vazia`, e com `parcelas = 0`, `Nenhuma parcela`. Os programas do Claude usam muito esse atalho para conferir se veio alguma resposta."
-            ],
-            [
-              "p",
-              "Existe ainda o `not`, que inverte: `not cliente_novo` é verdadeiro quando `cliente_novo` é falso. E a documentação oficial do Python lembra que as partes `elif` podem ser zero ou mais, e que o `else` é opcional."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -2505,6 +2575,70 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 2,
+          "blocos": [
+            [
+              "h3",
+              "Juntando condições: and, or e not"
+            ],
+            [
+              "p",
+              "Às vezes a regra tem duas partes. `and` quer dizer \"e\": as duas precisam ser verdadeiras. `or` quer dizer \"ou\": basta uma. Com `valor = 800` e `cliente_novo = False`, a condição `valor > 500 and cliente_novo` é falsa, porque a segunda parte falha, e a saída real é `Sem brinde`; já `valor > 500 or cliente_novo` é verdadeira, e aparece `Frete grátis`. Com `cliente_novo = True`, a primeira vira verdadeira e a saída real é `Ganha brinde`."
+            ],
+            [
+              "p",
+              "Existe ainda o `not`, que inverte: `not cliente_novo` é verdadeiro quando `cliente_novo` é falso."
+            ],
+            [
+              "h3",
+              "O que o Python considera verdadeiro"
+            ],
+            [
+              "p",
+              "Uma condição não precisa ser uma comparação. `if resposta:` pergunta se `resposta` tem alguma coisa. Texto vazio, `\"\"`, e o número 0 contam como falso; qualquer texto não vazio, até `\" \"` ou `\"0\"`, e qualquer número diferente de zero contam como verdadeiro. Num teste real, com `resposta = \"\"`, o programa mostrou `Resposta vazia`, e com `parcelas = 0`, `Nenhuma parcela`. Os programas do Claude usam muito esse atalho para conferir se veio alguma resposta."
+            ],
+            [
+              "h3",
+              "Uma condição no programa que fala com a IA"
+            ],
+            [
+              "p",
+              "O programa da aula 2.1 tem uma condição no fim: `if bloco.type == \"text\":`. A resposta do Claude chega em pedaços, e nem todo pedaço é texto para mostrar. A condição faz o programa imprimir só os pedaços do tipo texto e pular os outros. É o mesmo `if` desta aula, com `==` comparando um texto, aplicado a uma resposta de IA."
+            ],
+            [
+              "h3",
+              "Quantos elif, e dois if separados"
+            ],
+            [
+              "p",
+              "Uma sequência pode ter quantos `elif` a regra pedir, inclusive nenhum, como lembra a documentação oficial do Python; o `else`, se existir, vem por último. E atenção a uma diferença que parece pequena: numa sequência de `if`, `elif` e `else`, só roda o bloco da primeira condição verdadeira. Já dois `if` separados, um embaixo do outro, são duas perguntas independentes, e os dois blocos podem rodar."
+            ],
+            [
+              "h3",
+              "Mais sobre o recuo"
+            ],
+            [
+              "p",
+              "No programa A, com `nota = 7`, aparecem `Aprovado` e depois `Fim`: a linha de dentro roda porque a condição é verdadeira, e a de fora roda sempre. Recuar com espaços ou com a tecla Tab não é decisão sua: quem escreve é o Claude ou o editor. Para você, o que importa é ver quais linhas estão mais para dentro."
+            ],
+            [
+              "p",
+              "Nas outras linguagens, como o {{javascript|JavaScript}} da aula 2.10, os blocos são marcados com chaves, e o recuo serve só para facilitar a leitura. Em Python, o recuo é a própria marcação do bloco."
+            ],
+            [
+              "h3",
+              "Comparar respostas digitadas"
+            ],
+            [
+              "p",
+              "A comparação exata de textos pega programas que perguntam algo a uma pessoa. Num teste real, um programa que pergunta \"Confirma?\" e testa `resposta == \"Sim\"` respondeu `Não confirmado` para quem digitou \"sim\", com minúscula. Ao ler um programa que compara respostas digitadas, confira se ele trata maiúsculas e minúsculas."
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -2602,7 +2736,8 @@ export const AULAS = {
     ]
   },
   "2-5": {
-    "tempo": 30,
+    "tempo": 27,
+    "peso": "tecnica",
     "video": "a2-5",
     "videoTipo": "relembrar",
     "opcional": false,
@@ -2614,19 +2749,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "Repetir é onde o programa ganha do trabalho manual. Somar as 36 parcelas de um contrato, conferir 300 linhas de uma planilha, mandar dez perguntas ao Claude, tentar de novo até a conexão voltar: tudo isso é um laço, um bloco de {{codigo|código}} que se repete. Você escreve o passo uma vez, e o computador o executa quantas vezes for preciso, sem cansar e sem pular nenhuma."
+        "Repetir é onde o programa ganha do trabalho manual. Somar as 36 parcelas de um contrato, conferir 300 linhas de uma planilha, mandar dez perguntas ao Claude: tudo isso é um laço, um bloco de {{codigo|código}} que se repete. Você escreve o passo uma vez, e o computador o repete sem cansar."
       ],
       [
         "p",
-        "Ler um laço é responder duas perguntas: quantas vezes ele roda e o que muda a cada volta. Errar a primeira dá uma parcela a menos, ou a mais, num cálculo. Errar a segunda dá o total que zera a cada volta. E há um terceiro risco: o laço que nunca termina. Num programa comum, ele trava o {{terminal}}. Num programa que chama a IA a cada volta, ele pode gastar dinheiro a cada volta, porque cada chamada é cobrada."
+        "Ler um laço é responder duas perguntas: quantas vezes ele roda e o que muda a cada volta. Errar a primeira dá uma parcela a menos, ou a mais; errar a segunda dá o total que zera a cada volta. E há o laço que nunca termina: num programa comum, trava o {{terminal}}; num que chama a IA a cada volta, gasta dinheiro, porque cada chamada é cobrada."
       ],
       [
         "p",
-        "Isso importa mais do que parece para quem vai usar agentes. Um {{agente}} é, por dentro, um laço: reunir contexto, agir, verificar o resultado e repetir até terminar, o {{ciclo-do-agente|ciclo do agente}} que o módulo 12 detalha. Entender o laço pequeno desta aula é o primeiro passo para entender por que um agente às vezes \"fica rodando\"."
-      ],
-      [
-        "p",
-        "Nada para {{instalar}} nem pagar. As saídas foram tiradas de execuções reais, no {{python|Python}} 3.12, e no fim da aula um simulador mostra o laço girando, volta por volta."
+        "Nada para {{instalar}} nem pagar. As saídas foram tiradas de execuções reais, no {{python|Python}} 3.12, e no fim da aula um simulador, que roda no próprio {{site}}, mostra o laço girando, volta por volta."
       ],
       [
         "h2",
@@ -2694,11 +2825,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Três itens, três {{iteracao|voltas}}. Na primeira volta, `pedido` vale \"Resuma o contrato\"; na segunda, \"Traduza o e-mail\"; na terceira, \"Liste os riscos\". Depois da última, o laço acaba e o programa segue para a linha sem recuo. A regra de contagem do `for` sobre uma lista é simples: uma volta por item. Com quatro pedidos na lista, saem quatro linhas \"Enviando\"; com a lista vazia, `[]`, o bloco não roda nenhuma vez, e a saída real é só `Fim`."
+        "Três itens, três {{iteracao|voltas}}: em cada uma, `pedido` recebe o próximo item, de \"Resuma o contrato\" a \"Liste os riscos\". Depois da última, o programa segue para a linha sem recuo. A regra de contagem do `for` sobre uma lista: uma volta por item. Com a lista vazia, `[]`, o bloco não roda nenhuma vez, e a saída real é só `Fim`."
       ],
       [
         "p",
-        "O recuo decide o que repete, como decidia o que pertencia ao `if` na aula 2.4. Se o `print(\"Fim\")` também tiver recuo, ele entra no bloco e aparece três vezes, uma depois de cada pedido; saída real conferida. Quando o Claude disser \"pus o aviso dentro do laço\", isso quer dizer que o aviso vai se repetir."
+        "O recuo decide o que repete, como decidia o que pertencia ao `if` na aula 2.4. Se o `print(\"Fim\")` também tiver recuo, ele entra no bloco e aparece três vezes, uma depois de cada pedido. Quando o Claude disser \"pus o aviso dentro do laço\", o aviso vai se repetir."
       ],
       [
         "h3",
@@ -2747,11 +2878,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O código do bloco é uma linha só, `total = total + parcela`, a mesma {{atribuicao|atribuição}} da aula 2.3: pega o total de agora, soma a parcela desta volta e guarda de novo em `total`. Essa {{variavel-python|variável}} que cresce a cada volta se chama {{acumulador}}. A saída real é `1000`. Repare que, depois do laço, `parcela` continua valendo 450, o último item."
+        "O bloco é uma linha só, `total = total + parcela`, a mesma {{atribuicao|atribuição}} da aula 2.3: pega o total de agora, soma a parcela desta volta e guarda de novo em `total`. Essa {{variavel-python|variável}} que cresce a cada volta se chama {{acumulador}}. A saída real é `1000`."
       ],
       [
         "p",
-        "Dois erros de leitura que esse programa ensina. Se o `print(total)` tiver recuo, ele roda em toda volta e mostra os totais parciais: `300`, `550` e `1000`, saída real. E se a linha `total = 0` estiver dentro do laço, o total é zerado no começo de cada volta, e o programa mostra `450`, só a última parcela, saída real e sem erro nenhum. É o bug silencioso da aula 2.3, agora girando."
+        "Dois erros de leitura que esse programa ensina. Se o `print(total)` tiver recuo, ele roda em toda volta e mostra os totais parciais: `300`, `550` e `1000`, saída real. E se `total = 0` estiver dentro do laço, o total é zerado a cada volta, e o programa mostra `450`, só a última parcela, sem erro nenhum. É o bug silencioso da aula 2.3, agora girando."
       ],
       [
         "h3",
@@ -2759,11 +2890,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Quando não há lista, mas um número de repetições, o Python usa o `range`. `for mes in range(1, 4):` faz `mes` valer 1, depois 2, depois 3, e a saída real de `print(\"Mês\", mes)` dentro dele é `Mês 1`, `Mês 2` e `Mês 3`. Três voltas, não quatro: o número de parada nunca entra. A documentação oficial diz isso com todas as letras, e é o tropeço mais comum com `range`."
+        "Quando não há lista, mas um número de repetições, o Python usa o `range`. `for mes in range(1, 4):` faz `mes` valer 1, depois 2, depois 3: dentro dele, `print(\"Mês\", mes)` mostra `Mês 1`, `Mês 2` e `Mês 3`, saída real. Três voltas, não quatro: o número de parada nunca entra, e esse é o tropeço mais comum com `range`."
       ],
       [
         "p",
-        "A regra de contagem: `range(a, b)` dá `b - a` voltas. `range(1, 13)` dá 12 voltas, de 1 a 12, conferido. E `range(3)`, com um número só, começa do zero: a saída real é `0`, `1` e `2`. Por isso, num programa que conta meses de 1 a 12, procure `range(1, 13)`; se aparecer `range(1, 12)`, falta dezembro."
+        "A regra de contagem: `range(a, b)` dá `b - a` voltas. `range(1, 13)` dá 12 voltas, de 1 a 12. Num programa que conta os meses do ano, procure `range(1, 13)`; se aparecer `range(1, 12)`, falta dezembro."
       ],
       [
         "h3",
@@ -2806,15 +2937,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Rastreie: antes da primeira volta, `tentativas` vale 0, e 0 < 3 é verdadeiro. Na volta 1, ela vira 1 e aparece \"Tentativa 1\". Volta 2: vira 2. Volta 3: vira 3. No teste seguinte, 3 < 3 é falso, e o laço termina. Saída real: `Tentativa 1`, `Tentativa 2`, `Tentativa 3` e `Parei`. A linha 3 é a que faz o laço terminar um dia: ela faz subir o {{contador}}, `tentativas`, que se aproxima do limite a cada volta."
+        "Rastreie: antes da primeira volta, `tentativas` vale 0, e 0 < 3 é verdadeiro. A cada volta, a linha 3 soma 1 e a linha 4 mostra o valor. Depois da terceira, `tentativas` vale 3, e 3 < 3 é falso: o laço termina. Saída real: `Tentativa 1`, `Tentativa 2`, `Tentativa 3` e `Parei`. A linha 3 é a que faz o laço terminar um dia: ela faz subir o {{contador}}, que se aproxima do limite a cada volta."
       ],
       [
         "p",
-        "Trocar `<` por `<=` dá uma volta a mais: a saída real vai até `Tentativa 4`. E, se `tentativas` já começar valendo 5, a condição é falsa logo no primeiro teste, o bloco não roda nenhuma vez, e a saída real é só `Parei`."
-      ],
-      [
-        "p",
-        "O `while` brilha quando você não sabe quantas voltas vão ser. Quantos meses um saldo de 1.000 reais leva para dobrar, a 10% ao mês? O programa `while saldo < 2000:` multiplica o saldo por 1,1 e soma um mês a cada volta. A saída real é `8`: depois de 7 meses o saldo é 1.948,72, ainda abaixo de 2.000, e no oitavo chega a 2.143,59. A 20% ao mês, a saída real é `4`. Ninguém escreveu esses números no código: o laço descobriu girando."
+        "O `while` serve quando você não sabe quantas voltas vão ser, como os meses que um saldo leva para dobrar rendendo 10% ao mês: o laço descobre girando, sem ninguém escrever o número no código. O terceiro \"Preveja antes de ver\" mostra esse programa."
       ],
       [
         "h3",
@@ -2822,7 +2949,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Agora tire a linha 3 do programa das tentativas, a que soma 1. A condição `tentativas < 3` testa uma variável que ninguém muda; ela continua 0 para sempre, a condição nunca fica falsa, e o programa repete \"Tentativa 0\" sem parar. Isso é o {{laco-infinito|laço infinito}}. Num teste real, gravando num arquivo, saíram mais de 3 milhões de linhas em cerca de 6 segundos; na tela, é mais lento, mas não para."
+        "Agora tire a linha 3 do programa das tentativas, a que soma 1. A condição `tentativas < 3` testa uma variável que ninguém muda: ela fica 0 para sempre, a condição nunca fica falsa, e o programa repete \"Tentativa 0\" sem parar. Isso é o {{laco-infinito|laço infinito}}."
       ],
       [
         "p",
@@ -2834,19 +2961,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "A linha citada no Traceback, aqui a 3, é só onde o programa estava no instante do Ctrl+C; pode ser a 2 ou a 3. Não é erro do Python: foi você quem parou. No {{claude-code|Claude Code}}, a tecla para interromper o Claude é Esc, segundo o guia oficial de terminal."
+        "Não é erro do Python: foi você quem parou, e a linha citada é só onde o programa estava naquele instante. No {{claude-code|Claude Code}}, a tecla para interromper o Claude é Esc, segundo o guia oficial de terminal."
       ],
       [
         "p",
         "Como reconhecer o risco lendo: dentro de todo `while`, procure a linha que muda o que a condição testa. Se ela não existir, ou se mudar na direção errada, o laço não termina. E desconfie em dobro de laços que chamam a IA ou mandam mensagens: cada volta é uma chamada, e cada chamada pode custar."
-      ],
-      [
-        "h3",
-        "break: sair antes do fim"
-      ],
-      [
-        "p",
-        "Às vezes o laço deve parar assim que achar o que procura. A palavra `break` sai do laço na hora, mesmo que ainda haja itens. Num teste com a lista de respostas `[\"\", \"\", \"Contrato resumido\", \"Outra resposta\"]`, um `for` que para na primeira resposta não vazia mostra `Primeira resposta: Contrato resumido` e depois `Fim`, saída real: a quarta resposta nem é olhada. É comum em programas que tentam várias vezes e param no primeiro sucesso."
       ],
       [
         "h3",
@@ -2855,28 +2974,8 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso instalar alguma coisa?** Não. Os programas são para ler, e o simulador roda no próprio {{site}}.",
-          "**Quando usar for e quando usar while?** O `for` quando há uma lista ou um número de voltas conhecido. O `while` quando o fim depende de uma condição, como \"até o saldo dobrar\".",
-          "**O laço infinito estraga o PC?** Não. Ele ocupa o processador e enche a tela até você apertar Ctrl+C. O risco real é quando cada volta faz algo que custa ou que fica feito, como chamar uma {{api|API}} ou mandar uma mensagem.",
-          "**Quantas voltas um laço aguenta?** Milhões, num programa simples. O limite prático é o tempo e o que cada volta faz.",
-          "**Um laço pode ficar dentro de outro?** Pode, e as voltas se multiplicam: 3 clientes com 4 parcelas cada dão 12 execuções do bloco de dentro, número conferido num teste real."
+          "**Quando usar for e quando usar while?** O `for` quando há uma lista ou um número de voltas conhecido; o `while` quando o fim depende de uma condição, como \"até o saldo dobrar\"."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: o laço do agente",
-          "blocos": [
-            [
-              "p",
-              "O Claude Code, quando trabalha numa tarefa, faz um laço parecido com o `while`: enquanto a tarefa não estiver pronta, ele lê, age e confere. A condição de parada é ele julgar que terminou, ou você interromper. É por isso que um pedido mal definido pode render muitas voltas e muito consumo: a condição de \"pronto\" estava vaga. A aula 6.1 ensina a escrever o \"pronto quando\", e o módulo 12 mostra o ciclo por dentro."
-            ],
-            [
-              "p",
-              "No Python Tutor, o site da aula 2.3, laços curtos funcionam bem, mas o autor avisa que um laço infinito pode derrubar a execução sem mostrar os passos. Para ver o laço girando com segurança, use o simulador desta aula."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -3079,6 +3178,78 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 3,
+          "blocos": [
+            [
+              "h3",
+              "O laço do agente"
+            ],
+            [
+              "p",
+              "Um {{agente}} é, por dentro, um laço: reunir contexto, agir, verificar o resultado e repetir até terminar, o {{ciclo-do-agente|ciclo do agente}} que o módulo 12 detalha. O Claude Code, quando trabalha numa tarefa, faz um laço parecido com o `while`: enquanto a tarefa não estiver pronta, ele lê, age e confere. A condição de parada é ele julgar que terminou, ou você interromper."
+            ],
+            [
+              "p",
+              "É por isso que um agente às vezes \"fica rodando\", e que um pedido mal definido pode render muitas voltas e muito consumo: a condição de \"pronto\" estava vaga. A aula 6.1 ensina a escrever o \"pronto quando\", e o módulo 12 mostra o ciclo por dentro. Entender o laço pequeno desta aula é o primeiro passo para entender o grande."
+            ],
+            [
+              "h3",
+              "Mais sobre o range"
+            ],
+            [
+              "p",
+              "Com um número só, o `range` começa do zero: `range(3)` dá `0`, `1` e `2`, saída real, três voltas. A documentação oficial diz com todas as letras que o número de parada nunca faz parte da sequência. A vantagem desse jeito de contar é que a conta de voltas fica fácil: `b - a`."
+            ],
+            [
+              "h3",
+              "Uma volta a mais, ou nenhuma"
+            ],
+            [
+              "p",
+              "Pequenas mudanças na condição do `while` mudam a contagem. Trocar `<` por `<=` no programa das tentativas dá uma volta a mais: a saída real vai até `Tentativa 4`. E, se `tentativas` já começar valendo 5, a condição é falsa logo no primeiro teste, o bloco não roda nenhuma vez, e a saída real é só `Parei`. Com quatro pedidos na lista do `for`, saem quatro linhas \"Enviando\": a contagem acompanha a lista."
+            ],
+            [
+              "h3",
+              "Quão rápido gira um laço infinito"
+            ],
+            [
+              "p",
+              "Num teste real, o laço infinito das tentativas, gravando num arquivo em vez de mostrar na tela, escreveu mais de 3 milhões de linhas em cerca de 6 segundos. Na tela é mais lento, mas não para. Depois do Ctrl+C, a linha citada no Traceback muda de uma vez para outra: pode ser a 2 ou a 3, conforme o ponto em que o programa estava."
+            ],
+            [
+              "p",
+              "O laço infinito não estraga o PC: ele ocupa o computador e enche a tela até você apertar Ctrl+C. O risco real é quando cada volta faz algo que custa ou que fica feito, como chamar uma {{api|API}} ou mandar uma mensagem. E quantas voltas um laço aguenta? Milhões, num programa simples. O limite prático é o tempo e o que cada volta faz."
+            ],
+            [
+              "h3",
+              "break: sair antes do fim"
+            ],
+            [
+              "p",
+              "Às vezes o laço deve parar assim que achar o que procura. A palavra `break` sai do laço na hora, mesmo que ainda haja itens. Num teste com a lista de respostas `[\"\", \"\", \"Contrato resumido\", \"Outra resposta\"]`, um `for` que para na primeira resposta não vazia mostra `Primeira resposta: Contrato resumido` e depois `Fim`, saída real: a quarta resposta nem é olhada. É comum em programas que tentam várias vezes e param no primeiro sucesso."
+            ],
+            [
+              "h3",
+              "Laço dentro de laço"
+            ],
+            [
+              "p",
+              "Um laço pode ficar dentro de outro, e aí as voltas se multiplicam: 3 clientes com 4 parcelas cada dão 12 execuções do bloco de dentro, número conferido num teste real."
+            ],
+            [
+              "h3",
+              "Laços no Python Tutor"
+            ],
+            [
+              "p",
+              "No Python Tutor, o site da aula 2.3, laços curtos funcionam bem, mas o autor avisa que um laço infinito pode derrubar a execução sem mostrar os passos. Para ver o laço girando com segurança, use o simulador desta aula."
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -3182,7 +3353,8 @@ export const AULAS = {
     ]
   },
   "2-6": {
-    "tempo": 28,
+    "tempo": 24,
+    "peso": "tecnica",
     "video": "a2-6",
     "videoTipo": "curto",
     "opcional": false,
@@ -3194,15 +3366,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Uma função é um grupo de passos com um nome. Em vez de repetir a conta do reajuste em dez lugares do {{programa}}, alguém escreve a conta uma vez, dá a ela o nome `reajustar` e depois só chama esse nome, passando os valores da vez. Quase todo programa que o Claude escreve é um punhado de funções chamando umas às outras."
+        "Uma função é um grupo de passos com um nome. Em vez de repetir a conta do reajuste em dez lugares do {{programa}}, alguém a escreve uma vez, com o nome `reajustar`, e depois só chama esse nome com os valores da vez. Quase todo programa do Claude é um punhado de funções, e você já usa uma: o `print`."
       ],
       [
         "p",
-        "E você já usa funções sem saber: o `print` das aulas anteriores é uma função. As {{biblioteca|bibliotecas}} do módulo 4 são, no fundo, coleções de funções prontas, e falar com o Claude por um programa, na aula 10.4, é chamar uma função do {{sdk|SDK}} da Anthropic. Ler funções é o que permite ler a {{documentacao|documentação}} de uma biblioteca e conferir o código que usa essa biblioteca."
-      ],
-      [
-        "p",
-        "Para quem só lê, três perguntas resolvem quase tudo: o que entra na função, o que sai dela e o que ela faz no meio. Os erros mais comuns, como passar os valores na ordem errada, esquecer um valor ou mostrar o resultado em vez de devolvê-lo, aparecem quando uma dessas três respostas não bate com o que você esperava. Alguns dão {{mensagem-de-erro}}; outros dão um número errado, em silêncio."
+        "Para quem só lê, três perguntas resolvem quase tudo: o que entra, o que sai e o que a função faz no meio. Os erros comuns, como trocar a ordem dos valores ou mostrar o resultado em vez de devolvê-lo, nascem quando uma resposta não bate. No fim, você lê a chamada ao Claude pelo {{sdk|SDK}} da Anthropic."
       ],
       [
         "p",
@@ -3214,11 +3382,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Uma função do Python é como uma função do Excel. Quando você escreve `=PGTO(taxa; nper; vp)` numa célula, você não vê a conta das parcelas: você põe os valores na ordem que a função pede, e ela devolve um número, que aparece na célula. Em Python é igual: `reajustar(2000, 0.05)` recebe os valores entre parênteses, faz a conta lá dentro e devolve o resultado para quem chamou. O nome diz o que ela faz, os parênteses levam o que entra, e o resultado é o que sai."
+        "Uma função do Python é como uma função do Excel. Quando você escreve `=PGTO(taxa; nper; vp)` numa célula, não vê a conta das parcelas: põe os valores na ordem que a função pede, e ela devolve um número para a célula. Em Python é igual: `reajustar(2000, 0.05)` recebe os valores entre parênteses, faz a conta lá dentro e devolve o resultado a quem chamou. O nome diz o que ela faz, os parênteses levam o que entra, e o resultado é o que sai."
       ],
       [
         "quebra",
-        "A função do Excel só devolve um valor para a célula. A do Python pode, além disso, fazer coisas pelo caminho: mostrar texto na tela, criar um arquivo, mandar uma mensagem, chamar a IA. E pode não devolver nada. Outra diferença: no Excel você usa as funções que já existem; em Python, criar a sua é uma linha com `def`, e é o que o Claude faz o tempo todo. Por fim, o Excel em português separa os valores com ponto e vírgula; o Python, com vírgula."
+        "A função do Excel só devolve um valor para a célula. A do Python pode, além disso, fazer coisas pelo caminho: mostrar texto na tela, criar um arquivo, chamar a IA. E pode não devolver nada. E, no Excel, você só usa as que existem; em Python, cria a sua com `def`, como o Claude faz o tempo todo."
       ],
       [
         "h2",
@@ -3271,11 +3439,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "A saída real é `2100.0`. Agora a ordem em que as coisas acontecem, que é o que confunde. As linhas de 1 a 3 **não fazem conta nenhuma** quando o programa passa por elas: só ensinam ao Python a receita, com o nome `reajustar`. Um arquivo só com essas três linhas roda e não mostra nada, saída real conferida. A conta acontece na linha 5, quando a função é **chamada**: o Python pula para dentro dela com `valor` valendo 2000 e `taxa` valendo 0.05, roda as linhas 2 e 3, e o `return` leva o 2100.0 de volta para a linha 5, onde ele é guardado em `aluguel`."
+        "A saída real é `2100.0`. O que confunde é a ordem. As linhas de 1 a 3 **não fazem conta nenhuma**: só ensinam a receita ao Python, com o nome `reajustar`. A conta acontece na linha 5, quando a função é **chamada**: o Python entra nela com `valor` valendo 2000 e `taxa` valendo 0.05, roda as linhas 2 e 3, e o `return` leva o 2100.0 de volta à linha 5, que o guarda em `aluguel`."
       ],
       [
         "p",
-        "O ganho está em chamar de novo. `reajustar(1500, 0.05)` dá `1575.0`, saída real, com a mesma receita e outros valores. Se a regra do reajuste mudar, muda num lugar só. Por isso o Claude organiza programas em funções, e por isso, quando ele diz \"corrigi a função reajustar\", a correção vale para todo lugar que a chama."
+        "O ganho está em chamar de novo: `reajustar(1500, 0.05)` dá `1575.0`, saída real. Se a regra mudar, muda num lugar só: quando o Claude diz \"corrigi a função reajustar\", vale para todo lugar que a chama."
       ],
       [
         "h3",
@@ -3283,19 +3451,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Os nomes entre parênteses no `def`, `valor` e `taxa`, são os {{parametro|parâmetros}}: as vagas da função. Os valores que você põe na chamada, 2000 e 0.05, são os {{argumento|argumentos}}: o que ocupa as vagas naquela vez. Sem nome, os argumentos ocupam as vagas na ordem: o primeiro vai para `valor`, o segundo para `taxa`."
+        "Os nomes entre parênteses no `def`, `valor` e `taxa`, são os {{parametro|parâmetros}}: as vagas da função. Os valores da chamada, 2000 e 0.05, são os {{argumento|argumentos}}: o que ocupa as vagas naquela vez. Sem nome, os argumentos ocupam as vagas na ordem: o primeiro vai para `valor`, o segundo para `taxa`."
       ],
       [
         "p",
-        "E é aí que mora o erro silencioso. Com a ordem trocada, `reajustar(0.05, 2000)`, o Python não reclama: põe 0.05 em `valor` e 2000 em `taxa`, e a saída real é `100.05000000000001`, um número absurdo sem mensagem nenhuma. O número feio do final, aliás, é o jeito de o computador guardar decimais, assunto para outra hora. Já esquecer um argumento dá erro na hora. Saída real de `reajustar(2000)`:"
-      ],
-      [
-        "saida",
-        "Traceback (most recent call last):\n  File \"C:\\Users\\SeuNome\\estudo\\reajustar.py\", line 5, in <module>\n    aluguel = reajustar(2000)\n              ^^^^^^^^^^^^^^^\nTypeError: reajustar() missing 1 required positional argument: 'taxa'"
-      ],
-      [
-        "p",
-        "A última linha é clara: \"falta 1 argumento posicional obrigatório: 'taxa'\". Posicional quer dizer \"passado pela posição, sem nome\"."
+        "E é aí que mora o erro silencioso. Com a ordem trocada, `reajustar(0.05, 2000)`, o Python não reclama: põe 0.05 em `valor` e 2000 em `taxa`, e a saída real é `100.05000000000001`, um número absurdo sem mensagem nenhuma."
       ],
       [
         "h3",
@@ -3303,15 +3463,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "Para não depender da ordem, dá para passar cada argumento com o nome da vaga: `reajustar(taxa=0.05, valor=2000)`. A ordem deixa de importar, e a saída real é `2100.0`. Isso se chama {{argumento-nomeado|argumento com nome}}, e é o que você vai ver em quase toda chamada de biblioteca, porque deixa claro qual valor é qual."
+        "Para não depender da ordem, dá para passar cada argumento com o nome da vaga: `reajustar(taxa=0.05, valor=2000)` dá `2100.0`, saída real. Isso se chama {{argumento-nomeado|argumento com nome}}, e aparece em quase toda chamada de biblioteca, porque deixa claro qual valor é qual."
       ],
       [
         "p",
-        "Uma vaga também pode ter um valor padrão, que vale quando ninguém passa nada para ela. Com `def converter(reais, cotacao=5):` e o corpo `return reais / cotacao`, a chamada `converter(250)` usa a cotação 5 e devolve `50.0`; `converter(250, cotacao=4)` troca o padrão e devolve `62.5`. As duas saídas são reais. Na assinatura, o `=5` depois do parâmetro avisa: este é opcional."
+        "Uma vaga também pode ter um valor padrão, que vale quando ninguém passa nada para ela. Com `def converter(reais, cotacao=5):` e o corpo `return reais / cotacao`, `converter(250)` usa a cotação 5 e devolve `50.0`, e `converter(250, cotacao=4)` troca o padrão e devolve `62.5`, saídas reais. Na assinatura, o `=5` avisa: este é opcional."
       ],
       [
         "h3",
-        "O que sai: return, e a diferença para o print"
+        "O que sai: return ou print"
       ],
       [
         "p",
@@ -3346,15 +3506,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "A saída real tem duas linhas: `180.0` e depois `None`. O 180.0 foi mostrado pelo `print` de dentro da função; mas a função não devolveu nada, e, quando uma função não tem `return`, ela devolve `None`, o valor que quer dizer \"nada\" em Python. Então `final` guardou `None`, e a linha 5 mostrou isso. Trocando o `print` de dentro por `return preco * 0.9`, a saída real passa a ser só `180.0`, e `final` guarda o número para ser usado depois."
+        "A saída real tem duas linhas: `180.0` e depois `None`. O 180.0 veio do `print` de dentro da função; mas uma função sem `return` devolve `None`, o valor que quer dizer \"nada\" em Python, e foi isso que `final` guardou. Com `return preco * 0.9` no lugar do `print`, a saída real é só `180.0`, e `final` guarda o número."
       ],
       [
         "p",
-        "Outro detalhe do `return`: ele encerra a função na hora. Uma linha escrita depois dele, dentro da função, nunca roda. Num teste real, um `print(\"Convertido!\")` posto depois do `return` não apareceu nenhuma vez. Por que isso importa para você: quando o resultado de um programa vier `None` onde deveria haver um número, procure a função que deveria devolvê-lo e confira se ela tem `return`."
+        "O `return` também encerra a função na hora: uma linha escrita depois dele, dentro da função, nunca roda. Na prática: quando aparecer `None` onde deveria haver um número, procure a função que deveria devolvê-lo e confira se ela tem `return`."
       ],
       [
         "h3",
-        "Ler a assinatura: tipos do que entra e do que sai"
+        "Ler a assinatura"
       ],
       [
         "p",
@@ -3389,31 +3549,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "Os tipos são os da aula 2.3: `int` para inteiro, `float` para decimal, `str` para texto, e `bool` para o verdadeiro ou falso da aula 2.4. Também aparecem `list`, para lista, `None`, para \"não devolve nada\", e nomes de coisas da própria biblioteca, como `Message`. Com essa assinatura, `reajustar(2000)` devolve `2100.0` e `reajustar(2000, taxa=0.10)` devolve `2200.0`, saídas reais."
-      ],
-      [
-        "p",
-        "Um cuidado: as anotações são um aviso para quem lê, e para o editor de código, não uma trava. A documentação do Python diz que elas não afetam o comportamento da função. Se alguém passar um texto, `reajustar(\"2000\")`, o Python aceita a chamada e o erro só aparece lá dentro, na conta. Saída real:"
-      ],
-      [
-        "saida",
-        "Traceback (most recent call last):\n  File \"C:\\Users\\SeuNome\\estudo\\tipos.py\", line 6, in <module>\n    print(reajustar(\"2000\"))\n          ^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SeuNome\\estudo\\tipos.py\", line 2, in reajustar\n    return valor * (1 + taxa)\n           ~~~~~~^~~~~~~~~~~~\nTypeError: can't multiply sequence by non-int of type 'float'"
-      ],
-      [
-        "p",
-        "Repare que o {{traceback|Traceback}} tem dois andares: a linha 6, onde a função foi chamada, e a linha 2, dentro de `reajustar`, onde a conta falhou. Leia de baixo para cima, como sempre: a última linha diz que não dá para multiplicar um texto por um decimal. A causa, porém, está no andar de cima, no argumento errado."
+        "Os tipos são os da aula 2.3 (`int`, `float`, `str`), o `bool` da aula 2.4, `None` e nomes da própria {{biblioteca}}, como `Message`. Um cuidado: anotações são um aviso para quem lê, não uma trava. Com um texto, `reajustar(\"2000\")`, o Python aceita a chamada, e o erro só aparece lá dentro, na conta."
       ],
       [
         "h3",
-        "Método: a função que vem depois do ponto"
+        "Método: a função depois do ponto"
       ],
       [
         "p",
-        "Alguns valores trazem as próprias funções. Um texto, por exemplo, sabe virar maiúsculas. Com `contrato = \"contrato de cessão\"`, a chamada `contrato.upper()` devolve `CONTRATO DE CESSÃO`, e `contrato.replace(\"cessão\", \"compra\")` devolve `contrato de compra`; depois das duas, `print(contrato)` ainda mostra `contrato de cessão`, porque elas devolvem um texto novo e não mexem no original. Saídas reais."
-      ],
-      [
-        "p",
-        "Uma função que pertence a um valor se chama {{metodo|método}}, e o ponto é o jeito de chegar a ela: `contrato.upper()` se lê \"do contrato, use a função upper\". O valor que carrega métodos se chama {{objeto}}. Ler código de biblioteca é, em boa parte, ler cadeias de pontos assim."
+        "Alguns valores trazem funções próprias. Um texto sabe virar maiúsculas: com `contrato = \"contrato de cessão\"`, `contrato.upper()` devolve `CONTRATO DE CESSÃO`, saída real. Uma função que pertence a um valor é um {{metodo|método}}, e o ponto é o caminho até ela: `contrato.upper()` se lê \"do contrato, use a função upper\". O valor que carrega métodos é um {{objeto}}."
       ],
       [
         "h3",
@@ -3421,7 +3565,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Agora você tem tudo para ler a linha da aula 2.1. Ela é assim: `resposta = cliente.messages.create(model=\"claude-opus-5-5\", max_tokens=16000, system=\"Responda como um professor paciente, em duas frases.\", messages=[{\"role\": \"user\", \"content\": \"O que são juros compostos?\"}])`, só que quebrada em várias linhas para caber na tela. Pedaço por pedaço:"
+        "Agora você lê a linha da aula 2.1 que chama o Claude, `resposta = cliente.messages.create(`, com os argumentos quebrados em várias linhas, pedaço por pedaço:"
       ],
       [
         "tabela",
@@ -3468,11 +3612,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "No código-fonte do SDK de Python, a assinatura desse método começa com `def create(self, *, max_tokens: int, messages: Iterable[MessageParam], model: ModelParam,`, segue com cerca de vinte parâmetros opcionais, como o `system`, e, na versão que devolve a resposta inteira de uma vez, termina com `-> Message`. O `self` é o próprio objeto e você não passa. O `*` sozinho quer dizer: daqui em diante, todo argumento vai com nome. Por isso a ordem de `model`, `max_tokens` e `messages` não importa. Esses três não têm valor padrão: são obrigatórios. `system` tem padrão: é opcional. E a seta diz que sai uma `Message`, um objeto com a resposta, cujo texto o programa da aula 2.1 lê em `resposta.content`."
-      ],
-      [
-        "p",
-        "Um aviso que vale para a aula 10.4: tutoriais antigos passam também um argumento `temperature`. Na versão da API de 21/10/2026, a documentação oficial diz que enviar `temperature`, `top_p` ou `top_k` direto para a API devolve um erro 400. E no SDK de Python 2.x, que já usa essa versão, esses argumentos nem existem mais: o Python para antes de enviar o pedido, com um erro que diz \"argumento com nome inesperado\", `TypeError: Messages.create() got an unexpected keyword argument 'temperature'` (teste real com o SDK 2.3.0 e o 2.6.0, em 08/11/2026). Ler a assinatura e a documentação atual evita copiar um argumento que não existe mais."
+        "Todos os argumentos vão com nome. Na assinatura do método, no código-fonte do SDK, um `*` sozinho antes dos parâmetros quer dizer: daqui em diante, todo argumento vai com nome. Por isso a ordem de `model`, `max_tokens` e `messages` não importa. Os três, sem valor padrão, são obrigatórios; o `system`, com padrão, é opcional. E a assinatura termina com `-> Message`: sai um objeto com a resposta, cujo texto o programa da aula 2.1 lê em `resposta.content`."
       ],
       [
         "h3",
@@ -3481,28 +3621,8 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso instalar alguma coisa?** Não para esta aula. Para rodar a chamada ao Claude, a biblioteca `anthropic` e uma chave, na aula 10.4.",
-          "**Função e método são diferentes?** Método é uma função que pertence a um objeto e se chama com ponto, como `contrato.upper()`. Fora isso, funcionam igual: recebem argumentos e devolvem um valor.",
-          "**Toda função precisa de return?** Não. Sem `return`, ela devolve `None`. Funções que só fazem algo, como mostrar texto ou gravar um arquivo, muitas vezes não devolvem nada.",
-          "**Por que algumas chamadas têm argumentos com nome e outras não?** Os dois jeitos funcionam quando a função permite. Com nome é mais claro e não depende da ordem; algumas funções, como o `create` do SDK, exigem nome.",
-          "**Onde vejo a assinatura de uma função de biblioteca?** Na documentação da biblioteca, ou pedindo ao Claude: \"mostre a assinatura desta função e diga o que entra e o que sai\"."
+          "**Preciso instalar alguma coisa?** Não para esta aula. Para rodar a chamada ao Claude, a biblioteca `anthropic` e uma chave, na aula 10.4."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: as funções que já vêm com o Python",
-          "blocos": [
-            [
-              "p",
-              "O Python traz dezenas de funções prontas, chamadas de embutidas. `print` é uma. `len` conta o tamanho: `len(\"Resuma este contrato\")` devolve `20`, o número de caracteres, espaços incluídos. `round` arredonda: `round(2143.5888, 2)` devolve `2143.59`. `type`, da aula 2.3, diz o tipo. As três saídas são reais."
-            ],
-            [
-              "p",
-              "Funções de bibliotecas se chamam com o nome da biblioteca e um ponto, como `requests.get(\"https://api.github.com\")`, que você vai usar na aula 4.1: é a função `get` do módulo `requests`. A leitura é a mesma desta aula: o que entra, o que sai e o que a assinatura promete."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -3711,6 +3831,127 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 5,
+          "blocos": [
+            [
+              "h3",
+              "Funções em toda parte"
+            ],
+            [
+              "p",
+              "As bibliotecas do módulo 4 são, no fundo, coleções de funções prontas. Saber ler uma função é o que permite ler a {{documentacao|documentação}} de uma biblioteca e conferir o código que a usa. E um detalhe de escrita que confunde quem vem do Excel: no Excel em português, os valores de uma função são separados por ponto e vírgula; no Python, por vírgula."
+            ],
+            [
+              "h3",
+              "Definir não é rodar"
+            ],
+            [
+              "p",
+              "Um arquivo só com as três linhas do `def` roda e não mostra nada, saída real conferida: o `def` ensina a receita e para por aí. Nada acontece até alguma linha chamar a função pelo nome, com parênteses."
+            ],
+            [
+              "h3",
+              "Quando falta um argumento"
+            ],
+            [
+              "p",
+              "Trocar a ordem dos argumentos passa em silêncio; esquecer um dá erro na hora. Saída real de `reajustar(2000)`:"
+            ],
+            [
+              "saida",
+              "Traceback (most recent call last):\n  File \"C:\\Users\\SeuNome\\estudo\\reajustar.py\", line 5, in <module>\n    aluguel = reajustar(2000)\n              ^^^^^^^^^^^^^^^\nTypeError: reajustar() missing 1 required positional argument: 'taxa'"
+            ],
+            [
+              "p",
+              "A última linha é clara: \"falta 1 argumento posicional obrigatório: 'taxa'\". Posicional quer dizer \"passado pela posição, sem nome\"."
+            ],
+            [
+              "h3",
+              "O número feio do final"
+            ],
+            [
+              "p",
+              "O `100.05000000000001` da ordem trocada tem um detalhe a mais: o `1` lá no fim. É o jeito de o computador guardar números decimais, em binário, que não representa exatamente alguns valores, como 0,05. A diferença é minúscula e quase nunca importa, mas explica por que às vezes uma conta com decimais sai com uma cauda de zeros e um dígito perdido."
+            ],
+            [
+              "h3",
+              "A anotação não trava: o Traceback de dois andares"
+            ],
+            [
+              "p",
+              "A documentação do Python diz que as anotações não afetam o comportamento da função: servem para quem lê e para o editor de código. Por isso o tipo errado só dá erro lá dentro. Saída real de `reajustar(\"2000\")`, com a assinatura anotada:"
+            ],
+            [
+              "saida",
+              "Traceback (most recent call last):\n  File \"C:\\Users\\SeuNome\\estudo\\tipos.py\", line 6, in <module>\n    print(reajustar(\"2000\"))\n          ^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\SeuNome\\estudo\\tipos.py\", line 2, in reajustar\n    return valor * (1 + taxa)\n           ~~~~~~^~~~~~~~~~~~\nTypeError: can't multiply sequence by non-int of type 'float'"
+            ],
+            [
+              "p",
+              "Repare que o {{traceback|Traceback}} tem dois andares: a linha 6, onde a função foi chamada, e a linha 2, dentro de `reajustar`, onde a conta falhou. Leia de baixo para cima, como sempre: a última linha diz que não dá para multiplicar um texto por um decimal. A causa, porém, está no andar de cima, no argumento errado."
+            ],
+            [
+              "p",
+              "Com a mesma assinatura, as chamadas certas funcionam como esperado: `reajustar(2000)` devolve `2100.0`, porque usa a taxa padrão, e `reajustar(2000, taxa=0.10)` devolve `2200.0`, saídas reais. Além dos tipos da base, também aparece `list`, para lista."
+            ],
+            [
+              "h3",
+              "Métodos devolvem um valor novo"
+            ],
+            [
+              "p",
+              "Os métodos de texto não mexem no texto original. `contrato.replace(\"cessão\", \"compra\")` devolve `contrato de compra`, mas, depois dele e do `upper()`, `print(contrato)` ainda mostra `contrato de cessão`, saídas reais: as duas chamadas devolvem um texto novo, que precisa ser guardado num nome para ser usado. Ler código de biblioteca é, em boa parte, ler cadeias de pontos assim, como `cliente.messages.create`."
+            ],
+            [
+              "h3",
+              "A assinatura completa do create"
+            ],
+            [
+              "p",
+              "A linha da aula 2.1, escrita numa linha só, é `resposta = cliente.messages.create(model=\"claude-opus-5-5\", max_tokens=16000, system=\"Responda como um professor paciente, em duas frases.\", messages=[{\"role\": \"user\", \"content\": \"O que são juros compostos?\"}])`. No programa, ela vem quebrada em várias linhas só para caber na tela; para o Python, é a mesma coisa."
+            ],
+            [
+              "p",
+              "No código-fonte do SDK de Python, a assinatura começa com `def create(self, *, max_tokens: int, messages: Iterable[MessageParam], model: ModelParam,` e segue com cerca de vinte parâmetros opcionais, como o `system`. O `self` é o próprio objeto, e você não passa: o Python passa sozinho quando você escreve `cliente.messages.create(`. `Iterable[MessageParam]` quer dizer \"uma sequência de mensagens\", como a lista do exemplo. E a seta `-> Message` vale para a versão que devolve a resposta inteira de uma vez."
+            ],
+            [
+              "h3",
+              "Argumentos que deixaram de existir"
+            ],
+            [
+              "p",
+              "Um aviso que vale para a aula 10.4: tutoriais antigos passam também um argumento `temperature`. Na versão da API de 21/10/2026, a documentação oficial diz que enviar `temperature`, `top_p` ou `top_k` direto para a API devolve um erro 400. E no SDK de Python 2.x, que já usa essa versão, esses argumentos nem existem mais: o Python para antes de enviar o pedido, com um erro que diz \"argumento com nome inesperado\", `TypeError: Messages.create() got an unexpected keyword argument 'temperature'` (teste real com o SDK 2.3.0 e o 2.6.0, em 08/11/2026). Ler a assinatura e a documentação atual evita copiar um argumento que não existe mais."
+            ],
+            [
+              "h3",
+              "As funções que já vêm com o Python"
+            ],
+            [
+              "p",
+              "O Python traz dezenas de funções prontas, chamadas de embutidas. `print` é uma. `len` conta o tamanho: `len(\"Resuma este contrato\")` devolve `20`, o número de caracteres, espaços incluídos. `round` arredonda: `round(2143.5888, 2)` devolve `2143.59`. `type`, da aula 2.3, diz o tipo. As três saídas são reais."
+            ],
+            [
+              "p",
+              "Funções de bibliotecas se chamam com o nome da biblioteca e um ponto, como `requests.get(\"https://api.github.com\")`, que você vai usar na aula 4.1: é a função `get` do módulo `requests`. A leitura é a mesma desta aula: o que entra, o que sai e o que a assinatura promete."
+            ],
+            [
+              "h3",
+              "Perguntas de quem está começando"
+            ],
+            [
+              "lista",
+              [
+                "**Toda função precisa de return?** Não. Funções que só fazem algo, como mostrar texto ou gravar um arquivo, muitas vezes não têm `return` e devolvem `None`.",
+                "**Função e método são diferentes?** Método é uma função que pertence a um objeto e se chama com ponto, como `contrato.upper()`. Fora isso, funcionam igual: recebem argumentos e devolvem um valor.",
+                "**Por que algumas chamadas têm argumentos com nome e outras não?** Os dois jeitos funcionam quando a função permite. Com nome é mais claro e não depende da ordem; algumas funções, como o `create` do SDK, exigem nome.",
+                "**Onde vejo a assinatura de uma função de biblioteca?** Na documentação da biblioteca, ou pedindo ao Claude: \"mostre a assinatura desta função e diga o que entra e o que sai\"."
+              ]
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -3821,10 +4062,11 @@ export const AULAS = {
     ]
   },
   "2-7": {
-    "tempo": 40,
+    "tempo": 34,
     "video": "a2-7",
     "videoTipo": "curto",
     "opcional": false,
+    "peso": "tecnica",
     "abertura": "Você já pediu ao Claude os dados de um {{site}} e recebeu um bloco cheio de chaves, colchetes e aspas, ou abriu um arquivo {{json|.json}} que parecia uma bagunça. Esta aula ensina a ler esse bloco como quem lê uma ficha de cadastro, achando o valor que importa em segundos.",
     "blocos": [
       [
@@ -3833,15 +4075,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Quase todo dado que circula entre {{programa|programas}} hoje viaja num formato chamado {{json|JSON}}. A resposta da {{api|API}} do Claude vem em JSON. A do {{github|GitHub}}, a do {{bot}} do Telegram e a da previsão do tempo também. O arquivo de configurações do {{claude-code|Claude Code}}, o {{settings-json|settings.json}}, é JSON. E, dentro de um programa em {{python|Python}}, esse texto vira duas estruturas que você vai encontrar em todo {{codigo|código}}: a {{lista}} e o {{dicionario|dicionário}}."
+        "Quase todo dado que circula entre {{programa|programas}} hoje viaja num formato chamado {{json|JSON}}. A resposta da {{api|API}} do Claude vem em JSON, e a do {{github|GitHub}} e a do {{bot}} do Telegram também. O {{settings-json|settings.json}}, o {{arquivo}} de configurações do {{claude-code|Claude Code}}, é JSON. E, dentro de um programa em {{python|Python}}, esse texto vira duas estruturas que aparecem em todo {{codigo|código}}: a {{lista}} e o {{dicionario|dicionário}}."
       ],
       [
         "p",
-        "Saber ler os três muda o que você consegue conferir sozinho. Quando o Claude disser \"a API devolveu 30 itens e o primeiro é o contrato da Ana\", você abre a resposta e confere. Quando um programa parar com {{keyerror|KeyError}}, você sabe que ele procurou um nome que não estava na ficha. E quando abrir o `settings.json` e vir uma linha como `\"defaultMode\": \"bypassPermissions\"`, vai saber o que ela diz: a chave `defaultMode` guarda o modo de {{permissao|permissão}} com que o Claude Code começa."
-      ],
-      [
-        "p",
-        "Esta aula também é a ponte para o resto do módulo. A aula 2.9 faz um pedido de verdade a um site e recebe JSON de volta; a 2.12 mostra, na aba Rede do {{navegador}}, cada pedido de uma página e o código que voltou. Aqui, o exemplo lê um {{arquivo}}, coisa que o {{python-tutor|Python Tutor}} da aula 2.3 não faz; por isso esta aula usa o Prever e {{rodar|roda}} no seu PC."
+        "Saber ler os três muda o que você confere sozinho. Quando um programa parar com {{keyerror|KeyError}}, você vai saber que ele procurou um nome que não estava lá. E a linha `\"defaultMode\": \"bypassPermissions\"` do `settings.json` passa a dizer alguma coisa: a chave `defaultMode` guarda o modo de {{permissao|permissão}} com que o Claude Code começa."
       ],
       [
         "h2",
@@ -3849,11 +4087,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Pense num escritório antigo, de papel. O **dicionário** é uma ficha de cadastro: cada linha tem um rótulo e um valor ao lado, como Nome: Ana, Valor: 50.000, Parcelas: 12. Você não lê a ficha inteira para achar o valor; vai direto ao rótulo. A **lista** é uma pasta com folhas numeradas, em ordem: a folha 0, a folha 1, a folha 2. E o **JSON** é a ficha preenchida num formulário padrão, que pode ir pelo correio para qualquer outro escritório, onde vai ser entendida do mesmo jeito. Uma ficha pode ter uma pasta presa nela, e uma pasta pode ter fichas dentro: é assim que as respostas de API ganham camadas."
+        "Pense num escritório antigo, de papel. O **dicionário** é uma ficha de cadastro: cada linha tem um rótulo e um valor ao lado, como Nome: Ana, Valor: 50.000, Parcelas: 12. Você não lê a ficha inteira; vai direto ao rótulo. A **lista** é uma pasta com folhas numeradas, em ordem. E o **JSON** é a ficha preenchida num formulário padrão, que vai pelo correio para qualquer escritório e é entendida do mesmo jeito. Uma ficha pode ter uma pasta presa nela, e uma pasta pode ter fichas dentro: é assim que as respostas de API ganham camadas."
       ],
       [
         "quebra",
-        "Três diferenças importam. A numeração da pasta começa no zero, não no um: a primeira folha é a 0. Na ficha, cada rótulo aparece uma vez só; se o mesmo rótulo for escrito duas vezes, vale o último. E o JSON, ao contrário de uma ficha de papel, é só texto: para o Python usar, ele precisa primeiro ler esse texto e montar o dicionário na memória, e esse passo tem nome, que você vai ver adiante."
+        "Três diferenças importam. A pasta começa na folha zero, e não na um. Na ficha, cada rótulo aparece uma vez só: escrito duas vezes, vale o último. E o JSON é só texto: para o Python usar, ele precisa primeiro ler esse texto e montar o dicionário na memória."
       ],
       [
         "h2",
@@ -3865,15 +4103,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Uma lista guarda vários valores em ordem, entre colchetes e separados por vírgula. Um exemplo do seu mundo: as três primeiras parcelas de um financiamento, `parcelas = [1200, 1180, 1160]`. O nome `parcelas` é uma {{variavel-python|variável}}, como na aula 2.3, só que agora ela guarda três valores em vez de um."
+        "Uma lista guarda vários valores em ordem, entre colchetes e separados por vírgula, como as três primeiras parcelas de um financiamento: `parcelas = [1200, 1180, 1160]`. Para pegar um item, escreva entre colchetes a posição dele, o {{indice|índice}}, e lembre a pegadinha número um da programação: a contagem começa no zero. `parcelas[0]` é 1200; `parcelas[1]`, 1180; `parcelas[2]`, 1160. O atalho `parcelas[-1]` pega a última, seja qual for o tamanho da lista, e `len(parcelas)` conta os itens: 3."
       ],
       [
         "p",
-        "Para pegar um item, você escreve o nome da lista e, entre colchetes, a posição dele, o {{indice|índice}}. E aqui está a pegadinha número um da programação: a contagem começa no zero. `parcelas[0]` é 1200, a primeira; `parcelas[1]` é 1180; `parcelas[2]` é 1160. Existe um atalho para o fim: `parcelas[-1]` é a última, seja qual for o tamanho da lista. E `len(parcelas)` conta os itens: 3."
-      ],
-      [
-        "p",
-        "O que acontece se você pedir uma posição que não existe? Uma lista de três itens tem as posições 0, 1 e 2. Pedir `parcelas[3]` faz o Python parar e avisar. Saída real:"
+        "Pedir uma posição que não existe, como `parcelas[3]` numa lista de três, faz o Python parar. Saída real:"
       ],
       [
         "saida",
@@ -3881,11 +4115,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Em português: \"índice de lista fora do alcance\". A aula 2.8 ensina a ler esse bloco inteiro; por ora, basta a última linha. Listas também crescem: `parcelas.append(1140)` acrescenta um item no fim, e a lista passa a ter quatro. E a repetição da aula 2.5, `for p in parcelas:`, passa por cada item, em ordem."
-      ],
-      [
-        "p",
-        "Quando usar: quando a ordem importa ou quando os itens são do mesmo tipo, como uma fila de parcelas, uma lista de nomes de arquivo, os tópicos de um {{repositorio|repositório}}. Quando não usar: quando cada valor tem um significado diferente. Guardar um cliente como `[\"Ana\", 50000, 12]` obriga você a lembrar que a posição 1 é o valor e a 2 são as parcelas; para isso existe o dicionário."
+        "Em português: \"índice de lista fora do alcance\". Por ora, basta a última linha; a aula 2.8 ensina a ler o bloco inteiro."
       ],
       [
         "h3",
@@ -3893,11 +4123,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Um dicionário guarda pares de chave e valor, entre chaves `{ }`. A chave é o rótulo; o valor é o que está escrito ao lado. `contrato = {\"cliente\": \"Ana\", \"valor\": 50000, \"parcelas\": 12}` tem três pares. Para ler um valor, você usa a chave entre colchetes: `contrato[\"cliente\"]` devolve `Ana`, e `contrato[\"parcelas\"]` devolve `12`. Repare que não há posição: num dicionário, você acha pelo nome."
+        "Um dicionário guarda pares de chave e valor, entre chaves `{ }`: a chave é o rótulo, e o valor é o que está escrito ao lado. Em `contrato = {\"cliente\": \"Ana\", \"valor\": 50000, \"parcelas\": 12}`, `contrato[\"cliente\"]` devolve `Ana`, e `contrato[\"parcelas\"]` devolve `12`. Não há posição: você acha pelo nome."
       ],
       [
         "p",
-        "As chaves são únicas e exatas. `\"cliente\"` e `\"Cliente\"` são chaves diferentes, e acento conta. Se o mesmo rótulo for escrito duas vezes, como em `{\"a\": 1, \"a\": 2}`, o Python guarda só o último: o resultado é `{'a': 2}`. E se você pedir uma chave que não existe, o programa para com o `KeyError`. Saída real, pedindo `\"License\"`, com L maiúsculo, num dicionário que só tem `\"license\"`:"
+        "A chave é exata, letra por letra: `\"cliente\"` e `\"Cliente\"` são chaves diferentes, e acento conta. Pedir uma chave que não existe faz o programa parar com o `KeyError`. Saída real, pedindo `\"License\"`, com L maiúsculo, num dicionário que só tem `\"license\"`:"
       ],
       [
         "saida",
@@ -3905,11 +4135,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Quando a chave pode não existir, há um jeito educado de perguntar: `contrato.get(\"avalista\")` devolve `None`, a palavra do Python para \"nada\", em vez de parar o programa; e `contrato.get(\"avalista\", \"sem avalista\")` devolve o texto que você escolheu. Os valores podem ser de qualquer tipo: texto, número, `True` ou `False`, outra lista, outro dicionário."
-      ],
-      [
-        "p",
-        "Quando usar: para uma coisa com várias características, como um cliente, um contrato, um repositório. Quando não usar: para uma sequência de coisas iguais, em que a ordem importa, porque aí o certo é a lista. E nunca para guardar segredo escrito no código: a {{chave-api|chave de API}} vai num arquivo `.env`, como a aula 11.1 ensina."
+        "Quando a chave pode faltar, pergunte com `get`: `contrato.get(\"avalista\")` devolve `None`, a palavra do Python para \"nada\", em vez de parar o programa, e `contrato.get(\"avalista\", \"sem avalista\")` devolve o texto que você escolheu. Só nunca guarde assim, escrita no código, uma {{chave-api|chave de API}}: ela vai num arquivo `.env`, como a aula 11.1 ensina."
       ],
       [
         "h3",
@@ -3925,15 +4151,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Como achar o texto que o Claude escreveu? Siga o caminho, um passo de cada vez. O bloco todo abre com `{`: é um dicionário, que no programa vamos chamar de `resposta`. A chave `\"content\"` guarda um valor que abre com `[`: uma lista. O primeiro item dessa lista, o da posição 0, abre com `{`: outro dicionário. Dentro dele, a chave `\"text\"` guarda `\"Hello!\"`. Escrito em Python, o caminho é `resposta[\"content\"][0][\"text\"]`: chave, posição, chave. Do mesmo jeito, `resposta[\"usage\"][\"output_tokens\"]` dá 6, o número de {{token|tokens}} que o Claude escreveu, que é parte do que se paga. Os dois caminhos foram rodados de verdade e devolveram `Hello!` e `6`."
+        "Para achar o texto que o Claude escreveu, siga o caminho, uma camada por vez. O bloco todo abre com `{`: é um dicionário, que no programa vamos chamar de `resposta`. A chave `\"content\"` guarda um valor que abre com `[`: uma lista. O item da posição 0 abre com `{`: outro dicionário, em que a chave `\"text\"` guarda `\"Hello!\"`. Em Python, o caminho é `resposta[\"content\"][0][\"text\"]`: chave, posição, chave. Do mesmo jeito, `resposta[\"usage\"][\"output_tokens\"]` dá 6, o número de {{token|tokens}} que o Claude escreveu. Os dois caminhos foram {{rodar|rodados}} de verdade."
       ],
       [
         "p",
-        "Essa é a habilidade inteira desta aula: olhar o primeiro sinal de cada camada. `{` quer dizer \"procure por nome\"; `[` quer dizer \"procure por posição\". Ler da esquerda para a direita, uma camada por vez, funciona em qualquer resposta, por maior que seja."
-      ],
-      [
-        "p",
-        "Por que o texto fica dentro de uma lista, se veio uma frase só? Porque uma resposta pode ter vários blocos: um de pensamento, em que o Claude raciocina antes de responder; um de texto; outro pedindo para usar uma {{ferramenta}}; outro de texto de novo. A lista guarda os blocos em ordem. Nos modelos atuais, quando o Claude pensa, o bloco de pensamento vem primeiro, de tipo `\"thinking\"` e sem a chave `\"text\"`: ali, `[0][\"text\"]` daria o `KeyError` desta aula. Por isso um programa bem feito procura o bloco de tipo `\"text\"`, em vez de supor que ele é sempre o primeiro."
+        "O truque vale para qualquer resposta, por maior que seja: olhe o primeiro sinal de cada camada. `{` quer dizer \"procure por nome\"; `[` quer dizer \"procure por posição\"."
       ],
       [
         "h3",
@@ -3941,62 +4163,27 @@ export const AULAS = {
       ],
       [
         "p",
-        "JSON quer dizer JavaScript Object Notation, notação de objetos do {{javascript|JavaScript}}, a linguagem em que ele nasceu. Mas hoje ele é de todo mundo: Python, JavaScript, planilhas e o próprio Claude leem e escrevem JSON. Ele é texto puro, com poucos tipos de peça: objeto entre chaves, que vira dicionário no Python; lista entre colchetes; {{string|texto}} entre aspas duplas; números; e as palavras `true`, `false` e `null`."
+        "O JSON é texto puro, com poucos tipos de peça: objeto entre chaves, que vira dicionário no Python; lista entre colchetes; {{string|texto}} entre aspas duplas; números; e as palavras `true`, `false` e `null`. Parece Python, e quase é, mas a leitura é exigente: texto só entre aspas duplas; `true` e `false` com minúscula, onde o Python usa `True` e `False`; `null` no lugar do `None`; e nada de vírgula depois do último item, nem de comentário."
       ],
       [
         "p",
-        "Parece Python, e quase é, mas há quatro diferenças que derrubam muita gente. No JSON, texto só vai entre aspas duplas; no Python, aspas simples também valem. No JSON, verdadeiro e falso são `true` e `false`, com letra minúscula; no Python, `True` e `False`. O \"nada\" do JSON é `null`; o do Python, `None`. E o JSON não aceita vírgula depois do último item, nem comentário."
+        "JSON e dicionário não são a mesma coisa. O JSON é o texto que viaja entre programas e fica em arquivos; o dicionário é o que o Python monta na memória ao ler esse texto. Quem faz a leitura é a {{biblioteca}} `json`, que já vem com o Python, sem {{instalar}} nada: `json.loads(texto)` lê um texto, `json.load(arquivo)` lê de um arquivo aberto, e `json.dumps(dados)` faz o caminho de volta. Se o texto quebrar uma regra, como usar aspas simples, a leitura para com `JSONDecodeError`, \"erro ao decodificar JSON\", dizendo a linha e a coluna onde travou."
       ],
       [
         "p",
-        "Para o Python usar um JSON, ele precisa ler o texto e montar o dicionário na memória. Quem faz isso é a {{biblioteca}} `json`, que já vem com o Python, sem {{instalar}} nada. `json.loads(texto)` lê um texto; `json.load(arquivo)` lê direto de um arquivo aberto. O caminho contrário, do dicionário para o texto, é `json.dumps(dados)`. Veja o que o Python 3.12 respondeu, de verdade, a quatro textos, três deles escritos do jeito errado:"
-      ],
-      [
-        "tabela",
-        {
-          "colunas": [
-            "O texto lido",
-            "O que o Python respondeu"
-          ],
-          "linhas": [
-            [
-              "`{'cliente': 'Ana', 'valor': 50000}`, com aspas simples",
-              "`Expecting property name enclosed in double quotes: line 1 column 2 (char 1)`"
-            ],
-            [
-              "`{\"cliente\": \"Ana\", \"valor\": 50000,}`, com vírgula sobrando",
-              "`Expecting property name enclosed in double quotes: line 1 column 35 (char 34)`"
-            ],
-            [
-              "`{\"cliente\": \"Ana\", \"pago\": True}`, com True maiúsculo",
-              "`Expecting value: line 1 column 28 (char 27)`"
-            ],
-            [
-              "`{\"cliente\": \"Ana\", \"pago\": true, \"obs\": null}`",
-              "Leu sem erro: `{'cliente': 'Ana', 'pago': True, 'obs': None}`"
-            ]
-          ]
-        }
+        "Um cuidado no Windows: os acentos. O JSON quase sempre é gravado em {{utf8|UTF-8}}, e o Python no Windows, se você não disser nada, lê arquivos com outra {{codificacao|codificação}}; num teste real, `João` virou `JoÃ£o`. Por isso todo programa desta aula abre o arquivo com `open(\"arquivo.json\", encoding=\"utf-8\")`."
       ],
       [
         "p",
-        "As três mensagens de erro são do tipo `JSONDecodeError`, \"erro ao decodificar JSON\", e todas dizem a linha e a coluna onde a leitura travou. Na última linha da tabela, repare na tradução automática: o `true` virou `True`, e o `null` virou `None`. E perceba que a mensagem da vírgula sobrando é igual à das aspas simples: depois da vírgula, o Python esperava mais um nome entre aspas duplas. A mensagem diz onde travou; o motivo, às vezes, você deduz."
-      ],
-      [
-        "p",
-        "Mais um detalhe que pega no Windows: os acentos. O JSON quase sempre é gravado em {{utf8|UTF-8}}, e o Python no Windows, se você não disser nada, lê arquivos com outra {{codificacao|codificação}}, outra tabela de letras para bytes. Teste real, com um arquivo que contém `{\"cliente\": \"João\", \"ação\": \"reajuste\"}`: lido sem dizer nada, saiu `{\"cliente\": \"JoÃ£o\", \"aÃ§Ã£o\": \"reajuste\"}`; lido com `encoding=\"utf-8\"`, saiu certo. Por isso todo programa desta aula abre o arquivo com `open(\"arquivo.json\", encoding=\"utf-8\")`. Se o Claude esquecer essa parte e os acentos saírem estranhos, você já sabe o que pedir."
+        "Quando não usar JSON: para tabelas que vão para o Excel, o {{csv|CSV}} é mais simples; para anotações que pessoas leem e editam, o {{markdown|Markdown}}."
       ],
       [
         "h3",
-        "Do arquivo ao valor: um caso do começo ao fim"
+        "Do arquivo ao valor: o caso do laboratório"
       ],
       [
         "p",
-        "Juntando tudo, num caso real, que é o do laboratório. A API do GitHub responde, para qualquer pessoa e sem chave, os dados públicos de um {{repositorio|repositório}}. A resposta para o repositório da pandas, a biblioteca de planilhas que a aula 4.1 vai usar como exemplo, foi salva num arquivo `pandas.json` de cerca de 6.500 caracteres, numa linha só, que começa com `{\"id\":858127,\"node_id\":`. Uma linha só não é defeito: o JSON não precisa de quebras de linha, e o Python não liga para elas."
-      ],
-      [
-        "p",
-        "O programa que lê esse arquivo tem quatro partes. Traz a biblioteca com `import json`. Abre o arquivo com `with open(\"pandas.json\", encoding=\"utf-8\") as arquivo:`, um jeito de abrir que fecha o arquivo sozinho no fim. Transforma o texto em dicionário com `dados = json.load(arquivo)`. E mostra os valores com `print`; o primeiro deles usa `type(dados).__name__`, que pergunta ao Python o tipo do valor e devolve só o nome desse tipo. Cada `print` segue um caminho, do jeito que você aprendeu: `dados[\"full_name\"]` é uma chave só; `dados[\"owner\"][\"login\"]` entra no dicionário do dono e pega o nome de usuário; `dados[\"license\"][\"name\"]` faz o mesmo com a {{licenca|licença}}; `dados[\"topics\"][0]` entra na lista de tópicos e pega o primeiro. A saída real, em 02/11/2026:"
+        "A API do GitHub responde, para qualquer pessoa e sem chave, os dados públicos de um {{repositorio|repositório}}. A resposta sobre o repositório da pandas, uma biblioteca de planilhas, foi salva no arquivo `pandas.json`. O programa traz a biblioteca com `import json`, abre o arquivo com `with open(\"pandas.json\", encoding=\"utf-8\") as arquivo:` e monta o dicionário com `dados = json.load(arquivo)`. Depois, cada `print` segue um caminho: `dados[\"owner\"][\"login\"]` entra no dicionário do dono e pega o nome de usuário; `dados[\"topics\"][0]` pega o primeiro tópico; e `type(dados).__name__` diz o tipo do que veio. A saída real, em 02/11/2026:"
       ],
       [
         "saida",
@@ -4004,23 +4191,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Três coisas para notar. A primeira linha diz `dict`: o JSON virou um dicionário. A linha dos tópicos mostra a lista inteira com colchetes e aspas simples, porque é assim que o Python escreve uma lista na tela, mesmo que ela tenha vindo de um JSON com aspas duplas. E o número de estrelas muda todo dia: quando você rodar, vai ser outro."
-      ],
-      [
-        "p",
-        "E se o repositório não tiver tópicos? O do próprio Python, `python/cpython`, devolveu em 02/11/2026 a lista vazia, `\"topics\":[]`. Nesse caso, `dados[\"topics\"][0]` dá o `IndexError` que você viu acima, porque uma lista vazia não tem nem a posição 0. É o tipo de caso que um programa precisa prever, e que agora você sabe reconhecer."
-      ],
-      [
-        "h3",
-        "Por que isso importa para você"
-      ],
-      [
-        "p",
-        "O Claude escreve esse tipo de código num piscar de olhos. O seu papel é outro: saber se o caminho faz sentido, reconhecer o erro quando o caminho não existe e conferir a resposta na fonte. Quando ele disser \"o campo de licença está em `dados[\"licence\"]`\", você abre o JSON e vê que a chave é `license`, com s. Quando um programa dele parar com `KeyError: 'data'`, você abre a resposta e procura a chave `data`; se ela não estiver lá, a API mudou ou devolveu um erro, e é isso que você pergunta a ele."
-      ],
-      [
-        "p",
-        "Quando não usar JSON: para tabelas grandes que vão para o Excel, o {{csv|CSV}} é mais simples; para anotações que pessoas leem e editam, {{markdown|Markdown}}; e para arquivos de configuração que precisam de comentários, porque o JSON não aceita comentário nenhum."
+        "A primeira linha diz `dict`: o JSON virou um dicionário. A lista de tópicos aparece com aspas simples, porque é assim que o Python escreve uma lista na tela. E o número de estrelas muda todo dia. Se o repositório não tiver tópicos, como o `python/cpython`, que devolveu `\"topics\":[]`, o `dados[\"topics\"][0]` dá `IndexError`: uma lista vazia não tem nem a posição 0. E quando o Claude disser que uma chave é outra, você abre o JSON e confere."
       ],
       [
         "h3",
@@ -4029,32 +4200,9 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso instalar alguma coisa?** Não. A biblioteca `json` vem com o Python. Só o próprio Python precisa estar instalado: se `python --version` responder com um número, como `Python 3.12.10`, está.",
-          "**Por que a contagem começa no zero?** Herança das linguagens antigas, em que o número era a distância a partir do começo: o primeiro item está a zero passos do início. Quase todas as linguagens de hoje seguem isso, inclusive o JavaScript.",
-          "**JSON e dicionário são a mesma coisa?** Não. O JSON é texto, que viaja entre programas e fica em arquivos. O dicionário é a estrutura que o Python monta na memória depois de ler esse texto. `json.load` vai do texto para o dicionário; `json.dumps`, do dicionário para o texto.",
-          "**E se o JSON for enorme?** O caminho é o mesmo. Para olhar a estrutura, `python -m json.tool arquivo.json` mostra o arquivo com recuos, uma chave por linha; o laboratório usa esse {{comando}}.",
+          "**E se o JSON for enorme?** O caminho se lê do mesmo jeito. Para olhar a estrutura, `python -m json.tool arquivo.json` mostra o arquivo com recuos, um par por linha; o laboratório usa esse {{comando}}.",
           "**Custa alguma coisa pedir dados ao GitHub?** Não, para dados públicos. Sem login, o limite é de 60 pedidos por hora para cada endereço de {{internet}}, segundo a documentação do GitHub (conferida em 02/11/2026); o laboratório usa um."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: tupla, conjunto e JSON Lines",
-          "blocos": [
-            [
-              "p",
-              "O Python tem mais dois parentes da lista. A tupla, escrita com parênteses, como `(1200, 1180)`, é uma lista que não pode mudar depois de criada. O conjunto, escrito com chaves e sem pares, como `{\"ana\", \"bia\"}`, guarda valores sem repetição e sem ordem. Você vai ver os dois em código do Claude; para ler JSON, lista e dicionário bastam."
-            ],
-            [
-              "p",
-              "Alguns serviços gravam um JSON por linha, num formato chamado JSON Lines, com a {{extensao|extensão}} `.jsonl`: cada linha é um registro completo. É comum em registros de uso e em resultados de lotes de pedidos. Para ler, o programa lê linha por linha e passa cada uma pelo `json.loads`."
-            ],
-            [
-              "p",
-              "Ao gravar um JSON com acentos, `json.dumps` troca cada letra acentuada por um código, como `\\u00e7` no lugar de ç, a menos que você peça `ensure_ascii=False`. Os dois jeitos são JSON válido; o segundo é o legível. Teste real: `\"ação\"` saiu `\"a\\u00e7\\u00e3o\"` no primeiro jeito e `\"ação\"` no segundo."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -4249,6 +4397,157 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 7,
+          "blocos": [
+            [
+              "h3",
+              "Por que a contagem começa no zero"
+            ],
+            [
+              "p",
+              "É herança das linguagens antigas, em que o número da posição era a distância a partir do começo da lista: o primeiro item está a zero passos do início, o segundo a um passo, e assim por diante. Quase todas as linguagens de hoje seguem essa regra, inclusive o {{javascript|JavaScript}}, que a aula 2.10 compara com o Python. O índice negativo conta do outro lado, sem zero no meio: `[-1]` é o último item, `[-2]` o penúltimo."
+            ],
+            [
+              "h3",
+              "Listas que crescem, são percorridas e são fatiadas"
+            ],
+            [
+              "p",
+              "Uma lista não tem tamanho fixo. `parcelas.append(1140)` acrescenta um item no fim, e a lista de três parcelas passa a ter quatro: `len(parcelas)` passa a dar 4. A repetição da aula 2.5, `for p in parcelas:`, passa por cada item, em ordem, do primeiro ao último, sem você escrever posição nenhuma."
+            ],
+            [
+              "p",
+              "Também dá para pegar um pedaço da lista, uma fatia, com dois-pontos entre os colchetes. Com as quatro parcelas, `parcelas[0:2]` deu `[1200, 1180]`, da posição 0 até antes da 2; e `parcelas[-2:]` deu `[1160, 1140]`, as duas últimas. A fatia não dá `IndexError`: se você pedir além do fim, ela só vem mais curta."
+            ],
+            [
+              "h3",
+              "Lista ou dicionário: quando cada um"
+            ],
+            [
+              "p",
+              "A lista é a escolha quando a ordem importa ou quando os itens são do mesmo tipo: uma fila de parcelas, os nomes dos arquivos de uma pasta, os tópicos de um repositório. Ela é a escolha errada quando cada valor tem um significado diferente. Guardar um cliente como `[\"Ana\", 50000, 12]` obriga quem lê a lembrar que a posição 1 é o valor e a 2 são as parcelas, e uma posição trocada não dá erro nenhum. O mesmo cliente num dicionário, `{\"cliente\": \"Ana\", \"valor\": 50000, \"parcelas\": 12}`, diz o que é cada coisa. O caminho inverso também erra: uma sequência de coisas iguais guardada num dicionário com chaves inventadas, como `\"parcela1\"`, `\"parcela2\"`, perde o `len`, o `for` em ordem e o `[-1]`."
+            ],
+            [
+              "h3",
+              "Chave repetida: vale a última"
+            ],
+            [
+              "p",
+              "A ficha de papel até deixa escrever o mesmo rótulo duas vezes; o dicionário, não. Em `{\"a\": 1, \"a\": 2}`, o Python guarda só o último valor, e o resultado é `{'a': 2}`, sem aviso nenhum: o primeiro valor simplesmente some. A biblioteca `json` faz o mesmo ao ler um texto com uma chave repetida, o que também foi conferido de verdade. Num JSON escrito à mão ou montado por outro programa, uma chave duplicada é um erro silencioso."
+            ],
+            [
+              "h3",
+              "Por que o texto da resposta vem dentro de uma lista"
+            ],
+            [
+              "p",
+              "Na resposta da API do Claude, o texto fica dentro da lista `content`, mesmo quando é uma frase só. É que uma resposta pode ter vários blocos, em ordem: um de {{pensamento}}, em que o Claude raciocina antes de responder; um de texto; outro pedindo para usar uma {{ferramenta}}; outro de texto de novo. Nos modelos atuais, quando o Claude pensa, o bloco de pensamento vem primeiro, de tipo `\"thinking\"` e sem a chave `\"text\"`. Aí o caminho `resposta[\"content\"][0][\"text\"]` dá `KeyError`. Por isso um programa bem feito percorre a lista e procura o bloco de tipo `\"text\"`, em vez de supor que ele é sempre o primeiro."
+            ],
+            [
+              "h3",
+              "De onde vem o nome JSON"
+            ],
+            [
+              "p",
+              "JSON quer dizer JavaScript Object Notation, notação de objetos do JavaScript, a linguagem em que ele nasceu. Hoje ele é de todo mundo: Python, JavaScript, planilhas e o próprio Claude leem e escrevem JSON. Mas a origem explica a grafia: `true`, `false` e `null`, em minúsculas, são palavras do JavaScript, e é por isso que diferem do `True`, `False` e `None` do Python."
+            ],
+            [
+              "h3",
+              "O que a mensagem de erro do JSON diz, e o que não diz"
+            ],
+            [
+              "p",
+              "Veja o que o Python 3.12 respondeu, de verdade, a quatro textos, três deles escritos do jeito errado:"
+            ],
+            [
+              "tabela",
+              {
+                "colunas": [
+                  "O texto lido",
+                  "O que o Python respondeu"
+                ],
+                "linhas": [
+                  [
+                    "`{'cliente': 'Ana', 'valor': 50000}`, com aspas simples",
+                    "`Expecting property name enclosed in double quotes: line 1 column 2 (char 1)`"
+                  ],
+                  [
+                    "`{\"cliente\": \"Ana\", \"valor\": 50000,}`, com vírgula sobrando",
+                    "`Expecting property name enclosed in double quotes: line 1 column 35 (char 34)`"
+                  ],
+                  [
+                    "`{\"cliente\": \"Ana\", \"pago\": True}`, com True maiúsculo",
+                    "`Expecting value: line 1 column 28 (char 27)`"
+                  ],
+                  [
+                    "`{\"cliente\": \"Ana\", \"pago\": true, \"obs\": null}`",
+                    "Leu sem erro: `{'cliente': 'Ana', 'pago': True, 'obs': None}`"
+                  ]
+                ]
+              }
+            ],
+            [
+              "p",
+              "Na última linha, repare na tradução automática: o `true` virou `True`, e o `null` virou `None`. Nas três primeiras, a mensagem diz onde a leitura travou, e não por quê: a vírgula sobrando e as aspas simples dão a mesma frase, `Expecting property name enclosed in double quotes`, porque, depois da vírgula, o Python esperava mais um nome entre aspas duplas e achou o fecha-chaves. Os dois números também contam de jeitos diferentes: `char 34` é a posição contada a partir do zero, como num índice de lista, e `column 35` é a mesma posição contada a partir do um. O motivo, você deduz olhando o que vem logo antes do ponto apontado."
+            ],
+            [
+              "h3",
+              "O arquivo numa linha só e o json.tool"
+            ],
+            [
+              "p",
+              "Respostas de API costumam vir sem nenhuma quebra de linha: o `pandas.json` do laboratório tem cerca de 6.500 caracteres numa linha única, que começa com `{\"id\":858127,\"node_id\":`. Não é defeito: o JSON não precisa de quebras de linha, e o Python não liga para elas. Para os seus olhos, `python -m json.tool arquivo.json` mostra o mesmo conteúdo com um par por linha e um recuo a cada camada; ele só muda a exibição, e o arquivo continua do jeito que veio."
+            ],
+            [
+              "h3",
+              "Acentos, ao ler e ao gravar"
+            ],
+            [
+              "p",
+              "O teste completo da aula: um arquivo com `{\"cliente\": \"João\", \"ação\": \"reajuste\"}`, lido sem dizer a codificação, saiu `{\"cliente\": \"JoÃ£o\", \"aÃ§Ã£o\": \"reajuste\"}`; lido com `encoding=\"utf-8\"`, saiu certo. Em UTF-8, cada letra acentuada ocupa dois {{byte|bytes}}, e a tabela que o Windows usa por padrão lê cada byte como uma letra separada: daí o par `Ã£` no lugar do `ã`. Se o Claude esquecer o `encoding=\"utf-8\"` e os acentos saírem estranhos, você já sabe o que pedir."
+            ],
+            [
+              "p",
+              "Ao gravar, acontece o contrário: `json.dumps` troca cada letra acentuada por um código, como `\\u00e7` no lugar de ç, a menos que você peça `ensure_ascii=False`. Os dois jeitos são JSON válido; o segundo é o legível. Teste real: `\"ação\"` saiu `\"a\\u00e7\\u00e3o\"` no primeiro jeito e `\"ação\"` no segundo."
+            ],
+            [
+              "h3",
+              "O programa do laboratório, por dentro"
+            ],
+            [
+              "p",
+              "O `with open(\"pandas.json\", encoding=\"utf-8\") as arquivo:` é um jeito de abrir que fecha o arquivo sozinho no fim do bloco recuado, mesmo que dê erro no meio; sem o `with`, o programa precisaria lembrar de fechar. O laboratório imprime mais caminhos do que a aula comenta, todos do mesmo tipo: `dados[\"full_name\"]` e `dados[\"stargazers_count\"]` são uma chave só; `dados[\"license\"][\"name\"]` entra no dicionário da {{licenca|licença}} e pega o nome dela, como o do dono; e `len(dados[\"topics\"])` conta os tópicos. Antes de tudo, `python --version` confere se o Python está instalado: no PC do teste, respondeu `Python 3.12.10`."
+            ],
+            [
+              "h3",
+              "Conferindo o Claude com o JSON aberto"
+            ],
+            [
+              "p",
+              "O Claude escreve esse tipo de código num piscar de olhos; o seu papel é saber se o caminho faz sentido, reconhecer o erro quando o caminho não existe e conferir na fonte. Quando ele disser \"o campo de licença está em `dados[\"licence\"]`\", você abre o JSON e vê que a chave é `license`, com s. Quando um programa dele parar com `KeyError: 'data'`, você procura a chave `data` na resposta; se ela não estiver lá, a API mudou ou devolveu um erro, e é isso que você pergunta a ele. E, se ele propuser um arquivo de configuração em JSON cheio de explicações, lembre que o JSON não aceita comentário nenhum: para configuração comentada, existem outros formatos."
+            ],
+            [
+              "h3",
+              "Tupla e conjunto, os parentes da lista"
+            ],
+            [
+              "p",
+              "O Python tem mais dois parentes da lista. A {{tupla}}, escrita com parênteses, como `(1200, 1180)`, é uma lista que não pode mudar depois de criada. O {{conjunto-python|conjunto}}, escrito com chaves e sem pares, como `{\"ana\", \"bia\"}`, guarda valores sem repetição e sem ordem. Você vai ver os dois em código do Claude; para ler JSON, lista e dicionário bastam."
+            ],
+            [
+              "h3",
+              "JSON Lines: um JSON por linha"
+            ],
+            [
+              "p",
+              "Alguns serviços gravam um JSON por linha, num formato chamado {{json-lines|JSON Lines}}, com a {{extensao|extensão}} `.jsonl`: cada linha é um registro completo. É comum em registros de uso e em resultados de lotes de pedidos. Para ler, o programa lê linha por linha e passa cada uma pelo `json.loads`."
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -4382,10 +4681,11 @@ export const AULAS = {
     ]
   },
   "2-8": {
-    "tempo": 33,
+    "tempo": 27,
     "video": "a2-8",
     "videoTipo": "curto",
     "opcional": false,
+    "peso": "tecnica",
     "abertura": "O {{programa}} parou, a tela encheu de inglês, e o primeiro impulso foi colar tudo no Claude e escrever \"deu erro\". Esta aula ensina a achar, em poucos segundos, a linha e o tipo do erro num {{traceback}}, e a reconhecer o {{codigo|código}} que esconde o erro em vez de resolvê-lo.",
     "blocos": [
       [
@@ -4394,15 +4694,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Uma {{mensagem-de-erro|mensagem de erro}} do {{python|Python}} parece um muro de texto, mas é um relatório organizado: diz o que deu errado, em que {{arquivo}}, em que linha e por qual caminho o programa chegou lá. Quem aprende a ler esse relatório resolve sozinho boa parte dos problemas, e leva ao Claude, nos outros, uma pergunta precisa, em vez de \"não funciona\"."
+        "Uma {{mensagem-de-erro|mensagem de erro}} do {{python|Python}} parece um muro de texto, mas é um relatório organizado: diz o que deu errado, em que {{arquivo}}, em que linha e por qual caminho o {{programa}} chegou lá. Quem aprende a ler esse relatório resolve sozinho boa parte dos problemas e, nos outros, leva ao Claude uma pergunta precisa, em vez de \"não funciona\"."
       ],
       [
         "p",
-        "Isso importa mais para quem não lê código, e não menos. Quando o Claude diz \"corrigi\", você confere {{rodar|rodando}} de novo e lendo a última linha da saída. Quando ele ataca o sintoma errado, você percebe, porque sabe qual era o tipo do erro. E quando ele \"resolve\" um erro escondendo a mensagem, o que acontece mais do que deveria, você reconhece o truque no arquivo, mesmo sem saber escrever uma linha."
-      ],
-      [
-        "p",
-        "Todo exemplo desta aula foi rodado de verdade no Python 3.12, no Windows, e as saídas estão como apareceram, só com o caminho da pasta encurtado. As mensagens estão em inglês porque o Python só fala inglês; as traduções vêm ao lado. Nas versões mais novas do Python, a mesma mensagem pode vir colorida, com as mesmas partes na mesma ordem."
+        "Isso importa mais para quem não lê {{codigo|código}}, e não menos. Quando o Claude diz \"corrigi\", você confere {{rodar|rodando}} de novo e lendo a última linha da saída. E quando ele \"resolve\" um erro escondendo a mensagem, você reconhece o truque no arquivo, mesmo sem saber escrever uma linha."
       ],
       [
         "h2",
@@ -4414,7 +4710,7 @@ export const AULAS = {
       ],
       [
         "quebra",
-        "No trânsito, o local da batida costuma ser o lugar do problema. No programa, nem sempre: a linha apontada é onde o Python percebeu o erro, e a causa pode estar antes, numa linha que criou um valor errado e passou adiante. Além disso, o trajeto pode passar por ruas que não são suas, dentro de {{biblioteca|bibliotecas}} que você não escreveu; o que importa é a última rua que é sua."
+        "No trânsito, o local da batida costuma ser o lugar do problema. No programa, nem sempre: a linha apontada é onde o Python percebeu o erro, e a causa pode estar antes, numa linha que passou um valor errado adiante. E o trajeto pode passar por ruas que não são suas, dentro de {{biblioteca|bibliotecas}}: o que importa é a última rua sua."
       ],
       [
         "h2",
@@ -4426,7 +4722,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Comece por um caso inteiro. O arquivo `parcelas.py` calcula o valor de uma parcela dividindo o total pelo número de meses. Ele tem duas {{funcao|funções}}, como as da aula 2.6: `valor_parcela` faz a conta, e `resumo` monta a frase com uma {{f-string}}, o texto com `f` antes das aspas, na linha 6: o que está entre chaves é trocado pelo valor, e o `:.2f` pede duas casas decimais. A aula 2.11 volta a ela com calma. Depois, pede dois resumos: um em 12 meses e outro em 0 meses, por engano. Este é o arquivo, mostrado no {{terminal}} com `Get-Content parcelas.py`:"
+        "Comece por um caso inteiro. O arquivo `parcelas.py` tem duas {{funcao|funções}}: `valor_parcela` divide o total pelo número de meses, e `resumo` monta a frase com uma {{f-string}}, o texto com `f` antes das aspas, que a aula 2.11 explica. No fim, ele pede dois resumos, um em 12 meses e outro em 0 meses, por engano. O arquivo, mostrado no {{terminal}} com `Get-Content parcelas.py`:"
       ],
       [
         "saida",
@@ -4442,19 +4738,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "A primeira linha, `12x de R$ 1000.00`, não é erro: é o primeiro resumo, que deu certo. O programa roda em ordem, linha por linha, e só para quando bate no erro. Por isso a última linha do arquivo, a do \"Fim do relatório\", nunca apareceu: o programa parou antes."
+        "A primeira linha, `12x de R$ 1000.00`, é o primeiro resumo, que deu certo. O programa roda em ordem e para no erro; por isso o \"Fim do relatório\" nunca apareceu."
       ],
       [
         "p",
-        "Daí para baixo vem o relatório, em três partes. O cabeçalho, `Traceback (most recent call last):`, quer dizer \"rastro, com a chamada mais recente por último\": avisa que a ordem é de cima para baixo no tempo e que o fim é o mais importante. O meio é o trajeto: cada parada diz um arquivo, um número de linha e onde o programa estava (`in <module>` é o corpo do arquivo, fora de função; `in resumo` é dentro da função `resumo`), seguido da linha de código e, embaixo dela, sinais `^` ou `~` apontando o trecho exato. A última linha é a conclusão: o tipo do erro, antes dos dois-pontos, e a explicação, depois."
+        "Daí para baixo vem o relatório, em três partes. O cabeçalho, `Traceback (most recent call last):`, \"rastro, com a chamada mais recente por último\", é igual em todo erro. O meio é o trajeto: cada parada diz o arquivo, a linha e onde o programa estava (`in <module>` é o corpo do arquivo; `in resumo`, dentro da função `resumo`), com a linha de código e sinais `^` ou `~` apontando o trecho exato. A última linha é a conclusão: o tipo do erro, antes dos dois-pontos, e a explicação, depois."
       ],
       [
         "p",
-        "Agora leia de baixo para cima. Conclusão: `ZeroDivisionError: division by zero`, \"erro de divisão por zero\". Logo acima, o lugar onde explodiu: linha 2, dentro de `valor_parcela`, na conta `total / meses`, com o `^` embaixo da barra de divisão. Subindo mais, quem chamou essa função foi a linha 5, dentro de `resumo`. E quem chamou `resumo` foi a linha 9, com `resumo(12000, 0)`. Aí está a causa: o zero veio da linha 9. A conta da linha 2 está certa; quem mandou o valor errado foi a 9."
-      ],
-      [
-        "p",
-        "Esse é o ponto que a analogia já avisou: o lugar da explosão, a linha 2, e o lugar da causa, a linha 9, são diferentes. Ler o trajeto inteiro, de baixo para cima, é o que liga um ao outro."
+        "Agora leia de baixo para cima. Conclusão: `ZeroDivisionError: division by zero`, \"divisão por zero\". Logo acima, onde explodiu: linha 2, na conta `total / meses`. Subindo, quem chamou essa função foi a linha 5, e quem chamou a 5 foi a linha 9, com `resumo(12000, 0)`. A conta estava certa; o zero veio da linha 9. O lugar da explosão e o da causa são diferentes, e é o trajeto que liga um ao outro."
       ],
       [
         "h3",
@@ -4462,23 +4754,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Meia dúzia de tipos responde pela maioria dos erros de quem começa, e cada um tem uma primeira coisa a conferir. Todas as saídas abaixo são reais."
-      ],
-      [
-        "p",
-        "**NameError**, \"erro de nome\": o programa usou um nome que não existe. Quase sempre é erro de digitação, e o Python 3.12 até sugere o nome parecido:"
-      ],
-      [
-        "saida",
-        "Traceback (most recent call last):\n  File \"C:\\Projetos\\erros\\nome.py\", line 2, in <module>\n    print(totl)\n          ^^^^\nNameError: name 'totl' is not defined. Did you mean: 'total'?"
-      ],
-      [
-        "p",
-        "Em português: \"o nome totl não está definido. Você quis dizer total?\". Primeira coisa a conferir: a grafia, letra por letra, e se a {{variavel-python|variável}} foi criada antes dessa linha."
-      ],
-      [
-        "p",
-        "**TypeError**, \"erro de tipo\": o programa juntou coisas de tipos que não combinam, como texto e número:"
+        "Meia dúzia de tipos responde pela maioria dos erros de quem começa, e cada um tem uma primeira coisa a conferir. Um exemplo, o **TypeError**, \"erro de tipo\", que aparece quando o programa junta coisas que não combinam, como texto e número. Saída real:"
       ],
       [
         "saida",
@@ -4486,47 +4762,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Em português: \"só dá para juntar texto com texto, e não com número inteiro\". O `+` entre `\"Total: \"` e o número 12000 não sabe o que fazer. Primeira coisa a conferir: de onde veio cada valor. Um número que chegou como texto, lido de um arquivo, de um {{json|JSON}} ou de uma pergunta ao usuário, é a causa mais comum, e a aula 2.11 mostra um caso."
-      ],
-      [
-        "p",
-        "**IndentationError**, \"erro de {{recuo}}\": em Python, os espaços no começo da linha dizem o que está dentro de um `if`, de um `for` ou de uma função. Se o recuo falta ou sobra, o Python nem começa a rodar:"
-      ],
-      [
-        "saida",
-        "  File \"C:\\Projetos\\erros\\recuo.py\", line 3\n    print(\"Saldo positivo\")\n    ^^^^^\nIndentationError: expected an indented block after 'if' statement on line 2"
-      ],
-      [
-        "p",
-        "Em português: \"esperava um bloco recuado depois do if da linha 2\". Repare em duas diferenças: não há a linha `Traceback`, e nenhum resultado apareceu antes do erro. Esse tipo de erro, como o {{syntaxerror|SyntaxError}}, o erro de escrita, é achado na leitura do arquivo, antes de a primeira linha rodar. Primeira coisa a conferir: a linha apontada e a de cima. O mesmo vale para um parêntese aberto e nunca fechado, que dá `SyntaxError: '(' was never closed` e aponta a linha onde ele abriu."
-      ],
-      [
-        "p",
-        "**FileNotFoundError**, \"arquivo não encontrado\":"
-      ],
-      [
-        "saida",
-        "Traceback (most recent call last):\n  File \"C:\\Projetos\\erros\\arquivo.py\", line 1, in <module>\n    with open(\"dados.json\", encoding=\"utf-8\") as arquivo:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'dados.json'"
-      ],
-      [
-        "p",
-        "Em português: \"não existe esse arquivo ou pasta: dados.json\". Duas causas respondem por quase tudo: o terminal está aberto em outra pasta, e o caminho aparece antes do cursor, como a aula 2.2 mostrou; ou o nome é outro, como `dados.json.txt`, com a {{extensao|extensão}} escondida pelo Windows. Primeira coisa a conferir: em que pasta você está e o nome exato do arquivo."
-      ],
-      [
-        "p",
-        "**ModuleNotFoundError**, \"módulo não encontrado\": o programa pediu uma biblioteca que não está {{instalar|instalada}}:"
-      ],
-      [
-        "saida",
-        "Traceback (most recent call last):\n  File \"C:\\Projetos\\erros\\modulo.py\", line 1, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'"
-      ],
-      [
-        "p",
-        "Em português: \"não há módulo chamado requests\". Quase sempre a biblioteca não foi instalada naquele ambiente, ou o nome está escrito errado. Não é sinal de que a biblioteca seja ruim. Primeira coisa a conferir: o nome, letra por letra, e se ela foi instalada; a aula 4.1 mostra como instalar com segurança."
-      ],
-      [
-        "p",
-        "E dois que você já conhece da aula 2.7: **KeyError**, chave que não existe num dicionário, e **IndexError**, posição que não existe numa lista. A tabela junta todos, para consulta:"
+        "Em português: \"só dá para juntar texto com texto, e não com número inteiro\". Primeira coisa a conferir: de onde veio cada valor; um número que chegou como texto, lido de um arquivo ou de um {{json|JSON}}, é a causa mais comum. A tabela junta os mais comuns, para consulta:"
       ],
       [
         "tabela",
@@ -4539,7 +4775,7 @@ export const AULAS = {
           "linhas": [
             [
               "NameError",
-              "Esse nome não existe",
+              "Esse nome não existe; quase sempre, erro de digitação",
               "A grafia e se a variável foi criada antes"
             ],
             [
@@ -4549,11 +4785,11 @@ export const AULAS = {
             ],
             [
               "IndentationError",
-              "Recuo errado",
+              "{{recuo|Recuo}} errado",
               "A linha apontada e a de cima"
             ],
             [
-              "SyntaxError",
+              "{{syntaxerror|SyntaxError}}",
               "Erro de escrita",
               "Parêntese, aspas ou dois-pontos faltando"
             ],
@@ -4565,17 +4801,7 @@ export const AULAS = {
             [
               "ModuleNotFoundError",
               "Biblioteca não encontrada",
-              "Se foi instalada e se o nome está certo"
-            ],
-            [
-              "KeyError",
-              "Chave que não existe",
-              "A chave, letra por letra, no dicionário"
-            ],
-            [
-              "IndexError",
-              "Posição que não existe",
-              "O tamanho da lista; ela pode estar vazia"
+              "Se foi {{instalar|instalada}} e se o nome está certo; não é biblioteca ruim"
             ],
             [
               "ZeroDivisionError",
@@ -4591,7 +4817,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Muitas vezes o trajeto do traceback entra em arquivos que não são seus. Veja um programa que tenta ler, com a biblioteca `json`, um texto escrito com aspas simples, o erro da aula 2.7. A saída real tem quatro paradas:"
+        "Este programa tenta ler, com a biblioteca `json`, um texto escrito com aspas simples, o erro da aula 2.7. A saída real tem quatro paradas:"
       ],
       [
         "saida",
@@ -4599,11 +4825,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "De baixo para cima. A conclusão é `json.decoder.JSONDecodeError`, o erro de leitura de JSON, travado na coluna 2 da linha 1 do texto. As três paradas logo acima estão na pasta `Lib\\json`, onde mora a biblioteca `json`, que veio com o Python. Você não escreveu esses arquivos e não deve mexer neles: o erro não é deles, eles só reclamaram do texto que receberam. Subindo até a primeira parada que é um arquivo seu, aparece `json_aspas.py`, linha 4, `dados = json.loads(resposta)`. É aí que você começa; e a causa, como no caso das parcelas, está numa linha de antes, onde o texto foi escrito com aspas simples."
-      ],
-      [
-        "p",
-        "A regra prática: pule as paradas que estão na pasta do Python, aquela com `AppData\\Local\\Programs\\Python` no caminho, ou numa pasta de bibliotecas instaladas, com `site-packages` ou `.venv` no caminho, e procure a última parada que é um arquivo do seu projeto."
+        "A conclusão é um `JSONDecodeError`, erro de leitura de JSON. As três paradas acima estão na pasta `Lib\\json`, da biblioteca que veio com o Python: elas só reclamaram do texto que receberam. A regra: pule as paradas da pasta do Python, com `AppData\\Local\\Programs\\Python` no caminho, ou de bibliotecas instaladas, com `site-packages` ou `.venv`, e comece pela última que é um arquivo seu. Aqui, `json_aspas.py`, linha 4."
       ],
       [
         "h3",
@@ -4611,7 +4833,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Com o relatório lido, a pergunta muda de qualidade. Em vez de \"deu erro\", você manda o {{comando}} que rodou, o traceback inteiro, copiado sem cortar, e uma frase com o que esperava. Algo como: \"Rodei `python parcelas.py` e deu este erro. Esperava dois resumos. Acho que o problema vem da linha 9, que passa 0 meses.\" Mesmo que o seu palpite esteja errado, o Claude agora sabe onde olhar, e você sabe conferir a resposta dele."
+        "Com o relatório lido, a pergunta muda. Em vez de \"deu erro\": \"Rodei `python parcelas.py` e deu este erro. Esperava dois resumos. Acho que vem da linha 9.\" Mesmo com o palpite errado, o Claude sabe onde olhar."
       ],
       [
         "lista",
@@ -4628,11 +4850,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Existe um jeito de um programa \"nunca dar erro\": mandar o Python ignorar todos eles. Isso se escreve com um par de palavras, {{try-except|try e except}}. O `try` diz \"tente este trecho\"; o `except` diz \"se der qualquer erro, faça isto\". Quando o \"isto\" é `pass`, a palavra do Python para \"não faça nada\", o erro some sem deixar rastro. É o padrão `except: pass`, e ele aparece em código escrito às pressas, inclusive pela IA, quando o pedido foi só \"faça funcionar\"."
+        "Existe um jeito de um programa \"nunca dar erro\": mandar o Python ignorar todos eles, com o par {{try-except|try e except}}. O `try` diz \"tente este trecho\"; o `except`, \"se der qualquer erro, faça isto\". Quando o \"isto\" é `pass`, a palavra do Python para \"não faça nada\", o erro some sem rastro. É o `except: pass`, comum em código feito às pressas, inclusive pela IA."
       ],
       [
         "p",
-        "Um caso real. Este programa tenta ler um arquivo de configuração, mas o arquivo não existe na pasta. O arquivo, com `Get-Content config.py`:"
+        "Um caso real: este programa tenta ler um arquivo de configuração que não existe na pasta. O arquivo, com `Get-Content config.py`:"
       ],
       [
         "saida",
@@ -4648,15 +4870,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Repare no que aconteceu. A leitura falhou na linha 4, com um `FileNotFoundError`, mas o `except: pass` engoliu o erro. O programa seguiu e imprimiu, todo contente, \"Configuração carregada.\", o que é mentira. Só na linha 10, quando precisou do `config`, ele parou, com um `NameError` que fala de outra coisa: \"o nome config não está definido\". O erro de verdade sumiu, e o que sobrou aponta para o lugar errado. Imagine isso num programa de 300 linhas."
+        "A leitura falhou na linha 4, com um `FileNotFoundError`, mas o `except: pass` engoliu o erro. O programa imprimiu \"Configuração carregada.\", o que é mentira, e só parou na linha 10, com um `NameError` que fala de outra coisa. Pior: se o programa não usar o valor depois, nada aparece, e o {{codigo-de-saida|código de saída}}, o número que a aula 2.2 mostrou com `$LASTEXITCODE`, sai 0, o de \"deu certo\"."
       ],
       [
         "p",
-        "Pior ainda: se o programa não usar o valor depois, nada aparece. O exemplo da seção \"Preveja antes de ver\", logo abaixo, divide por zero dentro de um `try` com `except: pass`, e a tela fica em branco. E o {{codigo-de-saida|código de saída}}, aquele número que a aula 2.2 mostrou com `$LASTEXITCODE`, sai 0, o de \"deu certo\"; conferido de verdade. Um robô que olhe só esse número, como os {{hook|hooks}} da aula 7.6, também vai achar que deu certo."
-      ],
-      [
-        "p",
-        "O jeito certo é tratar só o erro que você espera, e dizer o que aconteceu. A versão corrigida troca `except:` por `except FileNotFoundError:` e, em vez de `pass`, avisa na tela e usa um valor padrão, `config = {\"modo\": \"padrão\"}`. Saída real:"
+        "O jeito certo é tratar só o erro que você espera, e dizer o que aconteceu. A versão corrigida troca `except:` por `except FileNotFoundError:` e, em vez de `pass`, avisa na tela e usa um valor padrão. Saída real:"
       ],
       [
         "saida",
@@ -4664,15 +4882,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Agora o programa conta a verdade, e um erro de outro tipo, como um JSON mal escrito dentro do arquivo, continua aparecendo, em vez de ser engolido. O guia de estilo oficial do Python, o PEP 8, recomenda exatamente isso: citar o erro específico sempre que possível, em vez de um `except` vazio."
-      ],
-      [
-        "p",
-        "Como reconhecer sem ler código: procure no arquivo a palavra `except` seguida de dois-pontos e, logo abaixo, `pass`; ou `except Exception:` seguido de `pass`. Quando achar, pergunte ao Claude: \"o que acontece se der erro aqui? Quero ver a mensagem, não escondê-la\". E quando ele disser \"corrigi o erro\" e o código novo tiver um `try` em volta do trecho que falhava, desconfie: ele pode ter escondido em vez de corrigir."
-      ],
-      [
-        "p",
-        "Quando o `try` é bom: quando você sabe qual erro pode acontecer e tem um plano para ele, como \"se o arquivo não existir, use um valor padrão e avise\" ou \"se a {{internet}} cair, tente de novo daqui a pouco\". Tratar um erro específico, com um plano, é programação cuidadosa; engolir todos, sem plano, é esconder."
+        "Como reconhecer sem ler código: procure `except` seguido de dois-pontos, ou `except Exception:`, e, logo abaixo, `pass`. Quando achar, pergunte ao Claude: \"o que acontece se der erro aqui? Quero ver a mensagem\". E se ele disser \"corrigi\" e o código novo tiver um `try` em volta do trecho que falhava, desconfie: ele pode ter escondido em vez de corrigir."
       ],
       [
         "h3",
@@ -4681,32 +4891,8 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso decorar os tipos de erro?** Não. Saber que a última linha traz o tipo, e ter a tabela acima à mão, basta. Com o tempo, os mais comuns ficam de cabeça.",
-          "**E se a mensagem tiver 50 linhas?** O método é o mesmo: última linha primeiro, depois a última parada que é um arquivo seu. A maioria das linhas de um traceback longo está dentro de bibliotecas.",
-          "**O erro pode estar numa linha que não aparece no traceback?** Pode. O traceback mostra o caminho até a explosão; a linha que criou o valor errado pode ter rodado antes e não estar no caminho. Por isso, depois de achar a linha, olhe de onde veio cada valor dela.",
-          "**Posso colar o traceback no Claude?** Deve. Só confira antes se nenhuma linha mostra uma chave ou uma senha, por exemplo dentro de um endereço.",
-          "**Erro em {{javascript|JavaScript}} é igual?** Parecido, mas na ordem inversa: o lugar do erro vem primeiro, e o caminho vem embaixo. A aula 2.10 mostra."
+          "**Posso colar o traceback no Claude?** Deve, inteiro. Só confira antes se nenhuma linha mostra uma chave ou uma senha, por exemplo dentro de um endereço."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: avisos, raise e a pilha de chamadas",
-          "blocos": [
-            [
-              "p",
-              "Nem toda mensagem é erro. Um aviso, o warning, aparece, o programa segue e o código de saída continua 0. Avisos dizem \"isto vai parar de funcionar um dia\" ou \"isto é estranho\"; vale ler, mas eles não param nada."
-            ],
-            [
-              "p",
-              "Um programa também pode criar o próprio erro, com a palavra `raise`, como em `raise ValueError(\"o número de meses precisa ser maior que zero\")`. É o jeito certo de parar quando um valor não faz sentido, com uma mensagem que explica. Em código do Claude, um `raise` com mensagem clara é bom sinal."
-            ],
-            [
-              "p",
-              "O trajeto do traceback tem um nome técnico: pilha de chamadas, ou call stack. Cada função chamada entra na pilha; quando termina, sai. O traceback é uma foto dessa pilha no instante do erro. E um `except` vazio também pega o Ctrl+C, que você usa para interromper um programa, o que o PEP 8 cita como mais um motivo para evitá-lo."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -4856,6 +5042,130 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 5,
+          "blocos": [
+            [
+              "h3",
+              "As saídas desta aula"
+            ],
+            [
+              "p",
+              "Todo exemplo desta aula foi rodado de verdade no Python 3.12, no Windows, e as saídas estão como apareceram, só com o caminho da pasta encurtado. As mensagens vêm em inglês porque o Python só fala inglês. Nas versões mais novas do Python, a mesma mensagem pode vir colorida, com as mesmas partes na mesma ordem. E os sinais embaixo do código mudam de forma: `^` sublinha um trecho inteiro, como uma chamada de função; `~` com um `^` no meio aponta uma conta, com o `^` embaixo do sinal da operação, como a barra da divisão do `parcelas.py`."
+            ],
+            [
+              "h3",
+              "Os outros tipos, com a saída real de cada um"
+            ],
+            [
+              "p",
+              "**NameError**, \"erro de nome\": o programa usou um nome que não existe. Quase sempre é erro de digitação, e o Python 3.12 até sugere o nome parecido:"
+            ],
+            [
+              "saida",
+              "Traceback (most recent call last):\n  File \"C:\\Projetos\\erros\\nome.py\", line 2, in <module>\n    print(totl)\n          ^^^^\nNameError: name 'totl' is not defined. Did you mean: 'total'?"
+            ],
+            [
+              "p",
+              "Em português: \"o nome totl não está definido. Você quis dizer total?\". Confira a grafia, letra por letra, e se a {{variavel-python|variável}} foi criada antes dessa linha."
+            ],
+            [
+              "p",
+              "**IndentationError**, \"erro de recuo\": em Python, os espaços no começo da linha dizem o que está dentro de um `if`, de um `for` ou de uma função. Se o recuo falta ou sobra, o Python nem começa a rodar:"
+            ],
+            [
+              "saida",
+              "  File \"C:\\Projetos\\erros\\recuo.py\", line 3\n    print(\"Saldo positivo\")\n    ^^^^^\nIndentationError: expected an indented block after 'if' statement on line 2"
+            ],
+            [
+              "p",
+              "Em português: \"esperava um bloco recuado depois do if da linha 2\". Repare em duas diferenças: não há a linha `Traceback`, e nenhum resultado apareceu antes do erro. Esse tipo de erro, como o SyntaxError, o erro de escrita, é achado na leitura do arquivo, antes de a primeira linha rodar. Confira a linha apontada e a de cima. O mesmo vale para um parêntese aberto e nunca fechado, que dá `SyntaxError: '(' was never closed` e aponta a linha onde ele abriu."
+            ],
+            [
+              "p",
+              "**FileNotFoundError**, \"arquivo não encontrado\":"
+            ],
+            [
+              "saida",
+              "Traceback (most recent call last):\n  File \"C:\\Projetos\\erros\\arquivo.py\", line 1, in <module>\n    with open(\"dados.json\", encoding=\"utf-8\") as arquivo:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'dados.json'"
+            ],
+            [
+              "p",
+              "Em português: \"não existe esse arquivo ou pasta: dados.json\". Duas causas respondem por quase tudo: o terminal está aberto em outra pasta, e o caminho aparece antes do cursor, como a aula 2.2 mostrou; ou o nome é outro, como `dados.json.txt`, com a {{extensao|extensão}} escondida pelo Windows."
+            ],
+            [
+              "p",
+              "**ModuleNotFoundError**, \"módulo não encontrado\":"
+            ],
+            [
+              "saida",
+              "Traceback (most recent call last):\n  File \"C:\\Projetos\\erros\\modulo.py\", line 1, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'"
+            ],
+            [
+              "p",
+              "Em português: \"não há módulo chamado requests\". A biblioteca não foi instalada naquele ambiente, ou o nome está escrito errado no `import`. A aula 4.1 mostra como instalar com segurança."
+            ],
+            [
+              "p",
+              "E dois que você já conhece da aula 2.7: **KeyError**, chave que não existe num dicionário, em que vale conferir a chave letra por letra; e **IndexError**, posição que não existe numa lista, em que vale conferir o tamanho dela, que pode até estar vazia."
+            ],
+            [
+              "h3",
+              "Mensagens de 50 linhas"
+            ],
+            [
+              "p",
+              "Num programa que usa várias bibliotecas, um traceback pode passar de 50 linhas. O método não muda: a última linha primeiro, depois a última parada que é um arquivo seu. A maioria das linhas de um traceback longo está dentro de bibliotecas, e o tamanho só diz que o caminho foi longo, não que o problema é grave. Com o tempo, os tipos mais comuns ficam de cabeça, sem decorar."
+            ],
+            [
+              "h3",
+              "Quando a causa nem aparece no traceback"
+            ],
+            [
+              "p",
+              "O traceback mostra o caminho até a explosão, parada por parada. Mas a linha que criou o valor errado pode ter rodado antes e já ter terminado, sem estar no caminho. No `parcelas.py`, o zero estava escrito na própria chamada da linha 9, que aparece no trajeto. Se ele tivesse sido lido de um arquivo três linhas antes, guardado numa variável e só depois passado adiante, a linha da leitura não apareceria no traceback. Por isso, depois de achar a linha, olhe de onde veio cada valor dela, subindo pelo arquivo."
+            ],
+            [
+              "h3",
+              "E erro em JavaScript, é igual?"
+            ],
+            [
+              "p",
+              "Parecido, mas na ordem inversa: o lugar do erro vem primeiro, e o caminho vem embaixo, com o mais recente em cima. A aula 2.10 mostra um caso real, rodado no {{node|Node.js}}."
+            ],
+            [
+              "h3",
+              "Por que o except vazio é tão perigoso"
+            ],
+            [
+              "p",
+              "No exemplo do `config.py`, o erro de verdade foi um `FileNotFoundError` na linha 4, e a tela mostrou um `NameError` na linha 10, \"o nome config não está definido\", que aponta para o lugar errado. Agora imagine isso num programa de 300 linhas: você vai procurar o problema onde ele não está. E quando o programa nem usa o valor depois, como no Preveja, a tela fica em branco e o código de saída sai 0. Um robô que olhe só esse número, como os {{hook|hooks}} da aula 7.6, também vai achar que deu certo."
+            ],
+            [
+              "p",
+              "A versão corrigida do `config.py` troca `except:` por `except FileNotFoundError:` e, em vez de `pass`, avisa na tela e usa `config = {\"modo\": \"padrão\"}`. Com isso, um erro de outro tipo, como um JSON mal escrito dentro do arquivo, continua aparecendo, em vez de ser engolido. O guia de estilo oficial do Python, o PEP 8, recomenda exatamente isso: citar o erro específico sempre que possível, em vez de um `except` vazio. O `try` é bom quando você sabe qual erro pode acontecer e tem um plano para ele, como \"se o arquivo não existir, use um valor padrão e avise\" ou \"se a {{internet}} cair, tente de novo daqui a pouco\": tratar um erro específico, com um plano, é programação cuidadosa; engolir todos, sem plano, é esconder."
+            ],
+            [
+              "h3",
+              "Avisos, raise e a pilha de chamadas"
+            ],
+            [
+              "p",
+              "Nem toda mensagem é erro. Um {{aviso-python|aviso}}, o warning, aparece, o programa segue e o código de saída continua 0. Avisos dizem \"isto vai parar de funcionar um dia\" ou \"isto é estranho\"; vale ler, mas eles não param nada."
+            ],
+            [
+              "p",
+              "Um programa também pode criar o próprio erro, com a palavra `raise`, como em `raise ValueError(\"o número de meses precisa ser maior que zero\")`. É o jeito certo de parar quando um valor não faz sentido, com uma mensagem que explica. Em código do Claude, um `raise` com mensagem clara é bom sinal."
+            ],
+            [
+              "p",
+              "O trajeto do traceback tem um nome técnico: {{pilha-de-chamadas|pilha de chamadas}}, ou call stack. Cada função chamada entra na pilha; quando termina, sai. O traceback é uma foto dessa pilha no instante do erro. E um `except` vazio também pega o Ctrl+C que você usa para interromper um programa, que o Python chama de {{keyboardinterrupt|KeyboardInterrupt}}; o PEP 8 cita isso como mais um motivo para evitá-lo."
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -4959,10 +5269,11 @@ export const AULAS = {
     ]
   },
   "2-9": {
-    "tempo": 45,
+    "tempo": 39,
     "video": "a2-9",
     "videoTipo": "conversa",
     "opcional": false,
+    "peso": "tecnica",
     "abertura": "Você já abriu um link e deu de cara com um \"404\", ou viu o {{claude-code|Claude Code}} parar com \"API Error\" e um número, e não soube se o problema era seu ou do outro lado. Esta aula mostra o pedido que o {{navegador}} e os seus {{programa|programas}} fazem a um {{servidor}} da web, o que quer dizer cada número, como 401, 404 e 500, e de que lado está o problema em cada um.",
     "blocos": [
       [
@@ -4971,15 +5282,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O {{http|HTTP}} é a língua da web, a parte da {{internet}} feita de navegadores, {{site|sites}} e da maioria das APIs: as regras de como um programa pede alguma coisa a outro e de como a resposta volta. Nem tudo na internet fala HTTP: o e-mail e o {{dns|DNS}} da aula 0.6 usam outras regras. O navegador fala HTTP para abrir cada página de um site. O Claude Code fala HTTP com os servidores da Anthropic a cada mensagem sua. E cada {{api|API}} que você vai usar neste curso, a do Claude, a do {{github|GitHub}}, a do Telegram, a do Supabase, é uma porta que entende HTTP."
+        "O {{http|HTTP}} é a língua da web: as regras de como um programa pede algo a outro e de como a resposta volta. O {{navegador}} fala HTTP para abrir cada página, o {{claude-code|Claude Code}} fala HTTP com a Anthropic a cada mensagem sua, e cada {{api|API}} deste curso, a do Claude, a do {{github|GitHub}}, a do Telegram, é uma porta que entende HTTP."
       ],
       [
         "p",
-        "Você não vai escrever HTTP à mão. Mas vai ler o resultado dele o tempo todo, principalmente quando dá errado. \"Erro 401\" e \"erro 500\" parecem a mesma coisa para quem não sabe, e são opostos: um diz que o problema está do seu lado, a chave; o outro, que está do lado deles, o servidor. Saber isso é a diferença entre passar uma hora mexendo num {{codigo|código}} que estava certo e esperar cinco minutos para tentar de novo."
-      ],
-      [
-        "p",
-        "A aula termina com um laboratório em que você faz um pedido de verdade, com um programa em {{python|Python}} de vinte linhas, e recebe um 200, o \"deu certo\", e um 404, o \"não achei\", de propósito. Para isso ele usa a {{urllib}}, uma {{biblioteca}} que já vem com o Python: não é preciso {{instalar}} nada. A biblioteca mais famosa para essa tarefa, a `requests`, recomendada pela própria documentação do Python, é mais confortável de usar, mas precisa ser instalada, e a aula 4.1 ensina a instalar uma biblioteca com segurança."
+        "Você não vai escrever HTTP à mão, mas vai ler o resultado dele o tempo todo. \"Erro 401\" e \"erro 500\" parecem iguais e são opostos: um diz que o problema está do seu lado, a chave; o outro, do lado deles. É a diferença entre passar uma hora mexendo num {{codigo|código}} que estava certo e esperar cinco minutos."
       ],
       [
         "h2",
@@ -4987,15 +5294,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "Pense no balcão de um cartório. Você chega com um formulário preenchido. No alto, uma palavra diz o que você quer: \"consultar\" ou \"registrar\". Logo abaixo, o endereço do balcão e do documento: \"balcão de imóveis, matrícula 1234\". Presos ao formulário vão os seus dados de identificação e, se for registro, os papéis a registrar. O atendente lê, faz o que pode e devolve uma resposta com um carimbo: \"feito\", \"não existe essa matrícula\", \"falta identificação\" ou \"o sistema do cartório caiu\". Junto com o carimbo, quando há, vem o documento pedido."
+        "Pense no balcão de um cartório. Você chega com um formulário preenchido. No alto, uma palavra diz o que você quer: \"consultar\" ou \"registrar\". Logo abaixo, o endereço: \"balcão de imóveis, matrícula 1234\". Presos ao formulário vão os seus dados de identificação e, se for registro, os papéis. O atendente lê e devolve um carimbo, \"feito\", \"não existe essa matrícula\", \"falta identificação\" ou \"o sistema caiu\", e, quando há, o documento pedido."
       ],
       [
         "p",
-        "Cada peça tem um nome técnico. O formulário é o **pedido**. A palavra do alto é o {{metodo-http|método}}: GET para consultar, POST para registrar. O endereço é a {{url|URL}}. Os dados de identificação são os {{cabecalho|cabeçalhos}}. Os papéis a registrar são o **corpo** do pedido. O carimbo é o {{codigo-de-status|código de status}}: 200, 404, 401, 500. E o documento devolvido é o corpo da resposta, quase sempre em {{json|JSON}}, como na aula 2.7."
+        "Cada peça tem um nome técnico. O formulário é o **pedido**. A palavra do alto é o {{metodo-http|método}}: GET para consultar, POST para registrar. O endereço é a {{url|URL}}. A identificação são os {{cabecalho|cabeçalhos}}. Os papéis são o **corpo** do pedido. O carimbo é o {{codigo-de-status|código de status}}: 200, 404, 401, 500. E o documento devolvido é o corpo da resposta, quase sempre em {{json|JSON}}, como na aula 2.7."
       ],
       [
         "quebra",
-        "O atendente de verdade se lembra de você entre um pedido e outro; o HTTP, não. Cada pedido chega como se fosse o primeiro, e por isso a identificação, como a {{chave-api|chave de API}}, vai em todos eles. O cartório atende uma pessoa por vez, e o servidor atende milhares ao mesmo tempo, em milissegundos. E o formulário de papel passa só pela sua mão e pela do atendente; o pedido HTTP atravessa vários computadores no caminho, e só não é lido por eles porque vai lacrado, no {{https|HTTPS}}."
+        "O atendente de verdade se lembra de você; o HTTP, não: cada pedido chega como se fosse o primeiro, e por isso a identificação, como a {{chave-api|chave de API}}, vai em todos. O {{servidor}} atende milhares ao mesmo tempo, em milissegundos. E o pedido atravessa vários computadores no caminho, e só não é lido por eles porque vai lacrado, no {{https|HTTPS}}."
       ],
       [
         "h2",
@@ -5007,7 +5314,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Um pedido HTTP é texto. Este é o pedido real que o programa do laboratório manda ao GitHub, capturado com o modo de depuração do Python, uma linha por item:"
+        "Um pedido HTTP é texto. Este é o pedido real que o programa do laboratório manda ao GitHub, um item por linha:"
       ],
       [
         "saida",
@@ -5015,11 +5322,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Linha por linha. `GET` é o método: \"quero ler\". `/repos/psf/requests` é o caminho, o documento pedido: o {{repositorio|repositório}} `requests`, do dono `psf`. `HTTP/1.1` é a versão das regras. Daí para baixo vêm os cabeçalhos, sempre no formato `nome: valor`. `Host: api.github.com` diz a que servidor o pedido se dirige; `User-Agent: Python-urllib/3.12` diz quem está pedindo, um programa Python; os outros dois são detalhes de transporte. Um pedido GET não tem corpo: não há nada a entregar, só a perguntar."
+        "`GET` é o método: \"quero ler\". `/repos/psf/requests` é o caminho, o {{repositorio|repositório}} `requests`, do dono `psf`, e `HTTP/1.1` é a versão das regras. Daí para baixo vêm os cabeçalhos, sempre `nome: valor`: `Host` diz a que servidor o pedido vai, e `User-Agent`, quem pede, um programa Python. Um GET não tem corpo: não há nada a entregar, só a perguntar."
       ],
       [
         "p",
-        "O endereço completo, `https://api.github.com/repos/psf/requests`, junta três partes. `https://` é o protocolo, as regras da conversa, aqui na versão lacrada. `api.github.com` é o nome do servidor. E `/repos/psf/requests` é o caminho dentro dele. Às vezes vem uma quarta parte, depois de um `?`, como `?per_page=5`, com opções: \"me mande cinco por página\". Essa parte fica gravada no histórico do navegador e nos registros dos servidores, e por isso nunca deve levar senha nem chave."
+        "O endereço completo, `https://api.github.com/repos/psf/requests`, junta o protocolo, `https://`, o servidor, `api.github.com`, e o caminho. Às vezes vem uma quarta parte, depois de um `?`, com opções, como `?per_page=5`, \"cinco por página\". Ela fica gravada no histórico e nos registros dos servidores, e por isso nunca leva senha nem chave."
       ],
       [
         "h3",
@@ -5027,11 +5334,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O método diz a intenção do pedido. Os dois que você mais vai ver são o GET e o POST. O **GET** pede para ler: uma página, uma imagem, os dados de um repositório. Ele não muda nada no servidor e pode ser repetido à vontade; cada vez que você recarrega uma página, o navegador faz um GET de novo. O **POST** envia algo para o servidor processar: um formulário, um pagamento, uma mensagem. Ele leva um corpo, quase sempre em JSON, e costuma criar ou mudar alguma coisa lá."
+        "O **GET** pede para ler: uma página, uma imagem, os dados de um repositório. Não muda nada no servidor e pode ser repetido à vontade: cada recarregar de página é um GET novo. O **POST** envia algo para processar: um formulário, um pagamento, uma mensagem. Leva um corpo, quase sempre em JSON, e costuma criar ou mudar alguma coisa; repetido sem querer, pode criar duas vezes a mesma coisa, como dois pedidos de compra."
       ],
       [
         "p",
-        "Um exemplo que você vai usar no módulo 10: mandar uma pergunta ao Claude pela API é um POST para `https://api.anthropic.com/v1/messages`, com um corpo em JSON que diz o {{modelo}} e a sua mensagem, e com a chave num cabeçalho chamado `x-api-key`. A resposta vem em JSON, no formato que a aula 2.7 ensinou a ler. A documentação oficial avisa que essa API é sem estado: a cada pedido, o programa reenvia a conversa inteira; só um recurso ainda em teste guarda a conversa no servidor. É o HTTP sem memória, na prática."
+        "Mandar uma pergunta ao Claude pela API é um POST para `https://api.anthropic.com/v1/messages`, com o {{modelo}} e a mensagem num corpo em JSON e a chave num cabeçalho, o `x-api-key`. A documentação avisa que essa API é sem estado: a cada pedido, o programa reenvia a conversa inteira: o HTTP sem memória, na prática."
       ],
       [
         "tabela",
@@ -5066,16 +5373,12 @@ export const AULAS = {
         }
       ],
       [
-        "p",
-        "Quando não usar GET: para mandar dados que mudam alguma coisa, ou que são sensíveis, porque tudo vai no endereço. Quando não usar POST: para só consultar; um POST repetido pode criar duas vezes a mesma coisa, como dois pedidos de compra."
-      ],
-      [
         "h3",
         "A resposta: o carimbo e o documento"
       ],
       [
         "p",
-        "A resposta volta no mesmo formato: uma primeira linha com o carimbo, os cabeçalhos e, por fim, o corpo. Estas são a primeira linha e alguns dos cabeçalhos reais da resposta do GitHub ao pedido acima, em 02/11/2026:"
+        "A resposta volta no mesmo formato: o carimbo, os cabeçalhos e o corpo. Parte da resposta real do GitHub ao pedido acima, em 02/11/2026:"
       ],
       [
         "saida",
@@ -5083,7 +5386,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "`200 OK` é o carimbo de \"deu certo\". `Content-Type: application/json; charset=utf-8` avisa que o corpo é JSON, em UTF-8, a codificação da aula 2.7. `Server` diz o nome do servidor. E os três `X-RateLimit` contam o seu limite: sem login, o GitHub aceita 60 pedidos por hora de cada endereço de internet, segundo a documentação dele, e esta resposta avisa que restavam 43. Esse tipo de regra, o {{limite-de-pedidos|limite de pedidos}}, existe em quase toda API, inclusive na do Claude, e é a causa do erro 429. Depois dos cabeçalhos vem o corpo: os 6 mil caracteres de JSON com os dados do repositório, como diz o `Content-Length`."
+        "`200 OK` é o carimbo de \"deu certo\", e `Content-Type: application/json` avisa que o corpo, que vem depois dos cabeçalhos, é JSON. Os três `X-RateLimit` contam o seu limite: sem login, o GitHub aceita 60 pedidos por hora de cada endereço de {{internet}}, e restavam 43. Esse {{limite-de-pedidos|limite de pedidos}} existe em quase toda API, inclusive na do Claude."
       ],
       [
         "h3",
@@ -5091,7 +5394,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O código de status tem três dígitos, e o primeiro diz a família. Saber a família já responde à pergunta mais importante, \"de quem é o problema?\":"
+        "O código tem três dígitos, e o primeiro diz a família, que já responde à pergunta \"de quem é o problema?\":"
       ],
       [
         "tabela",
@@ -5102,11 +5405,6 @@ export const AULAS = {
             "De quem é o problema"
           ],
           "linhas": [
-            [
-              "1xx",
-              "Informação: ainda processando",
-              "De ninguém; é raro de ver"
-            ],
             [
               "2xx",
               "Deu certo",
@@ -5132,48 +5430,28 @@ export const AULAS = {
       ],
       [
         "p",
-        "E os códigos que você mais vai encontrar, com o que fazer em cada um. Os significados seguem a documentação da Mozilla e a da API do Claude, conferidas em 02/11/2026:"
+        "Todo código é uma resposta: sem internet, não vem código nenhum, e sim um erro de conexão."
+      ],
+      [
+        "p",
+        "Os mais comuns (Mozilla e documentação do Claude, 02/11/2026):"
       ],
       [
         "lista",
         [
-          "**200 OK:** deu certo, e o que você pediu está no corpo da resposta. O **201 Created** é o primo do POST: \"deu certo, e criei o que você mandou\".",
-          "**304 Not Modified:** \"não mudou\". O navegador já guarda uma cópia e pergunta se ela ainda vale; o servidor diz que sim, sem mandar o arquivo de novo. Aparece ao recarregar uma página, e não é erro.",
-          "**401 Unauthorized:** apesar do nome, quer dizer \"não sei quem você é\". A chave faltou, está errada, expirou ou foi revogada. Na API do Claude, vem com o tipo `authentication_error`. Confira a chave, não o código.",
-          "**403 Forbidden:** \"sei quem você é, mas você não pode\". A chave vale, mas não tem permissão para aquilo. O GitHub também usa o 403 para o limite de pedidos estourado.",
-          "**404 Not Found:** \"não achei\". O endereço está errado, a coisa não existe, ou é privada e o servidor prefere não dizer que existe. Confira cada letra do endereço.",
-          "**429 Too Many Requests:** \"pedidos demais em pouco tempo\". Você bateu no limite. Espere; se a resposta trouxer o cabeçalho `retry-after`, ele diz quanto tempo.",
-          "**500 Internal Server Error:** \"deu um problema aqui dentro\". O defeito é do servidor, não do seu pedido. Tente de novo daqui a pouco.",
-          "**503 e 529:** \"estou sobrecarregado ou em manutenção\". O 529 é próprio da API do Claude, para quando ela está sobrecarregada. A receita é a do 500: esperar e tentar de novo."
+          "**200 OK:** deu certo; o que você pediu está no corpo.",
+          "**304 Not Modified:** \"não mudou\": o navegador pergunta se a cópia que já tem ainda vale, e o servidor diz que sim. Não é erro.",
+          "**401 Unauthorized:** apesar do nome, \"não sei quem você é\": a chave faltou, está errada, expirou ou foi revogada. Na API do Claude, vem com o tipo `authentication_error`.",
+          "**403 Forbidden:** \"sei quem você é, mas você não pode\". O GitHub também o usa para o limite estourado.",
+          "**404 Not Found:** \"não achei\": endereço errado, coisa que não existe, ou privada.",
+          "**429 Too Many Requests:** pedidos demais em pouco tempo. Espere.",
+          "**500 Internal Server Error:** \"deu problema aqui dentro\", do lado do servidor.",
+          "**529:** a API do Claude sobrecarregada. A receita é a do 500: esperar e tentar de novo."
         ]
       ],
       [
         "p",
-        "A regra que sai daí: diante de um 4xx, mexer no seu lado pode resolver, seja a chave, o endereço, os dados ou o ritmo. Diante de um 5xx, mexer no seu código não adianta; o que adianta é esperar e tentar de novo, com intervalos crescentes. O {{sdk|kit oficial}} do Claude, segundo a documentação, já repete sozinho os erros passageiros, duas vezes, antes de desistir."
-      ],
-      [
-        "h3",
-        "Cabeçalhos: o que vai preso ao formulário"
-      ],
-      [
-        "p",
-        "Os cabeçalhos são as linhas `nome: valor` que acompanham o pedido e a resposta. Você não precisa decorar nenhum, mas quatro aparecem sempre. `Content-Type` diz o tipo do corpo: `application/json` para JSON, `text/html` para uma página. `User-Agent` diz que programa fez o pedido; o navegador manda um texto longo com o nome e a versão dele. `Authorization`, ou um nome próprio do serviço, como o `x-api-key` da Anthropic, carrega a credencial. E `Accept` diz que formato você aceita receber."
-      ],
-      [
-        "p",
-        "O ponto de segurança está aí: a {{chave-api|chave de API}} viaja num cabeçalho, em todo pedido, porque o HTTP não lembra de você. Por isso ela precisa de HTTPS, que lacra o pedido inteiro, cabeçalhos incluídos, e nunca deve ir na URL, onde ficaria gravada em registros e históricos. Quando um tutorial antigo mostrar algo como `?api_key=` no endereço, desconfie."
-      ],
-      [
-        "h3",
-        "O que é uma API REST"
-      ],
-      [
-        "p",
-        "Muitas APIs se apresentam como {{api-rest|API REST}}. REST não é um programa nem uma lei: é um estilo de organizar uma API em cima do HTTP, com três ideias. Cada coisa tem um endereço próprio, como um substantivo: `/repos/psf/requests` é um repositório; `/repos/psf/requests/issues` é a lista de problemas abertos nele. O método diz o verbo: GET nesse endereço lê, POST nele cria um problema novo. E nenhum pedido depende de outro: cada um leva tudo o que é preciso, inclusive a identificação."
-      ],
-      [
-        "p",
-        "Na prática, isso dá à documentação de uma API a cara de um cardápio: uma lista de {{endpoint|endpoints}}, cada um com método, endereço, o que mandar e o que volta. A documentação do GitHub lista \"Get a repository\" como `GET /repos/{owner}/{repo}`, em que `{owner}` é o dono e `{repo}` é o nome, e é exatamente esse o endpoint do laboratório. Nem toda API segue o estilo à risca, mas o cardápio se lê do mesmo jeito."
+        "A regra: diante de um 4xx, mexer no seu lado pode resolver, seja a chave, o endereço, os dados ou o ritmo. Diante de um 5xx, mexer no código não adianta: espere e tente de novo, com intervalos crescentes."
       ],
       [
         "h3",
@@ -5181,7 +5459,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O programa do laboratório, `pedido.py`, faz um GET e conta o que veio. Ele recebe o nome do repositório no próprio {{comando}}, como em `python pedido.py psf/requests`: o que vem depois do nome do arquivo chega ao programa numa lista chamada `sys.argv`, e `sys.argv[1]` é o primeiro item depois do nome. Com o repositório certo, a saída real foi esta:"
+        "O programa do laboratório, `pedido.py`, escrito em {{python|Python}} com a {{urllib}}, uma {{biblioteca}} que já vem com o Python, faz um GET e conta o que veio. O repositório vai no próprio {{comando}}, como em `python pedido.py psf/requests`: o que vem depois do nome do arquivo chega ao programa na lista `sys.argv`, e `sys.argv[1]` é o primeiro item. Com o repositório certo, a saída real foi:"
       ],
       [
         "saida",
@@ -5189,7 +5467,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Com um nome que não existe, `psf/requestss`, com dois \"s\", a saída real foi:"
+        "Com um nome que não existe, `psf/requestss`, com dois \"s\":"
       ],
       [
         "saida",
@@ -5197,11 +5475,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Os dois são respostas completas do servidor; só o carimbo muda. No 404, o corpo também é JSON; o GitHub devolveu, de verdade, `{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}`."
-      ],
-      [
-        "p",
-        "Um detalhe da `urllib`: diante de um 4xx ou 5xx, ela não devolve a resposta do jeito normal; ela levanta um erro, o `HTTPError`. Sem tratamento, o programa para com um {{traceback}} de sete paradas, quase todas dentro da biblioteca, terminando em `urllib.error.HTTPError: HTTP Error 404: Not Found`. Por isso o programa tem um `try` com `except urllib.error.HTTPError`, que trata esse erro específico, como a aula 2.8 recomenda, e mostra o código e a mensagem do servidor. A `requests` se comporta diferente: devolve a resposta com o código dentro, e o programa é que confere o número."
+        "Os dois são respostas completas; só o carimbo muda, e no 404 o corpo também é JSON. Um detalhe da `urllib`: diante de um 4xx ou 5xx, ela levanta o erro `HTTPError`, e, sem tratamento, o programa para com um {{traceback}}. Por isso o programa tem um `try` com `except urllib.error.HTTPError`, que trata esse erro específico e mostra o código e a mensagem do servidor."
       ],
       [
         "p",
@@ -5213,19 +5487,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "\"Requires authentication\" é \"exige autenticação\". O servidor não disse que o endereço não existe: disse que não sabe quem você é. Com uma chave válida e um nome no corpo, o pedido criaria um repositório. É o mesmo 401 que o seu {{bot}} vai receber se a chave do Claude estiver errada ou tiver sido revogada."
-      ],
-      [
-        "h3",
-        "Por que isso importa para você"
-      ],
-      [
-        "p",
-        "Quando o Claude disser \"a API está fora do ar\", pergunte qual foi o código. Se foi 401, a API está no ar e recusou a chave. Se foi 404, o endereço pode estar errado. Se foi 429, você bateu no limite, e mexer no código não adianta. Se foi 500 ou 529, aí sim, o problema é do lado deles. E quando ele sugerir \"colocar a chave na URL para simplificar\", você já sabe responder."
-      ],
-      [
-        "p",
-        "Quando não usar HTTP direto: quando o serviço oferece um kit oficial, como o SDK do Claude, use o kit; ele monta os cabeçalhos, trata os erros e repete o que é passageiro. Escrever o pedido à mão, como no laboratório, serve para entender o que o kit faz por baixo, e para ler os erros dele quando aparecerem."
+        "\"Requires authentication\" é \"exige autenticação\": o servidor não disse que o endereço não existe, e sim que não sabe quem você é. É o mesmo 401 que o seu {{bot}} recebe se a chave do Claude estiver errada ou revogada. E a chave viaja num cabeçalho, em todo pedido, lacrada pelo HTTPS; nunca na URL, onde ficaria gravada. Tutorial com `?api_key=` no endereço: desconfie."
       ],
       [
         "h3",
@@ -5234,32 +5496,8 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso instalar algo para o laboratório?** Não. A `urllib` e a `json` vêm com o Python. Só é preciso internet.",
-          "**Custa alguma coisa?** Não. A API do GitHub é gratuita para dados públicos, com o limite de 60 pedidos por hora sem login, conferido na documentação em 02/11/2026. O laboratório gasta quatro.",
-          "**Um GET pode estragar alguma coisa?** Não deveria: pela regra, GET só lê. O cuidado é com POST, PUT e DELETE, que mudam coisas, e com os pedidos feitos com a sua chave, que gastam em seu nome.",
-          "**E o navegador, faz isso também?** O tempo todo. Abrir uma página dispara vários GETs, um para cada imagem, fonte e {{script}}. A aula 2.12 mostra todos eles, um por linha, na aba Rede do navegador.",
-          "**E o cadeado do navegador?** É o HTTPS da aula 0.6. O que ele acrescenta aqui: o lacre cobre o pedido inteiro, inclusive os cabeçalhos, e é por isso que a chave pode viajar num cabeçalho sem ser lida no caminho."
+          "**Um GET pode estragar alguma coisa?** Não deveria: GET só lê. O cuidado é com POST, PUT e DELETE, que mudam coisas, e com pedidos feitos com a sua chave, que gastam em seu nome."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: HTTP/2, idempotência e o 418",
-          "blocos": [
-            [
-              "p",
-              "O HTTP/1.1 do laboratório manda texto. As versões 2 e 3, usadas pela maioria dos sites grandes, mandam a mesma informação em binário e aproveitam melhor a conexão, mas os métodos, os cabeçalhos e os códigos de status são os mesmos. O que você aprendeu vale para as três."
-            ],
-            [
-              "p",
-              "Os engenheiros têm uma palavra para \"repetir não muda o resultado\": idempotente. GET, PUT e DELETE são idempotentes; POST não é. Por isso um programa pode repetir um GET sem medo, e precisa de cuidado para repetir um POST."
-            ],
-            [
-              "p",
-              "Para testar códigos sem depender de erro de verdade, existe o httpbin.org, um serviço de teste: um GET em `https://httpbin.org/status/500` responde sempre 500. Teste real em 02/11/2026: `Status: 500 Internal Server Error`. E um código de brincadeira: o 418, \"I'm a teapot\", \"sou uma chaleira\", nasceu de uma piada de 1º de abril de 1998 e ainda aparece em alguns servidores."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -5444,6 +5682,114 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 6,
+          "blocos": [
+            [
+              "h3",
+              "Nem tudo na internet fala HTTP"
+            ],
+            [
+              "p",
+              "O HTTP é a língua da web, a parte da internet feita de navegadores, {{site|sites}} e da maioria das APIs. Outras partes usam outras regras: o e-mail tem os protocolos dele, e o {{dns|DNS}} da aula 0.6, que traduz um nome como `api.github.com` num endereço numérico, também. Antes de o seu pedido HTTP sair, o DNS já trabalhou para descobrir para onde mandá-lo."
+            ],
+            [
+              "h3",
+              "A urllib e a requests"
+            ],
+            [
+              "p",
+              "A biblioteca mais famosa para pedidos HTTP em Python é a `requests`, recomendada pela própria documentação do Python para uso no dia a dia. Ela é mais confortável que a `urllib`, mas não vem com o Python: precisa ser {{instalar|instalada}}, e a aula 4.1 ensina a instalar uma biblioteca com segurança. Por isso o laboratório usa a `urllib`, que já está lá."
+            ],
+            [
+              "p",
+              "As duas também se comportam diferente diante de um erro. A `urllib` transforma um 4xx ou 5xx em `HTTPError`; sem `try`, o programa para com um traceback de sete paradas, quase todas dentro da biblioteca. A `requests` devolve a resposta normalmente, com o código dentro, e é o programa que confere o número. Quando o Claude escrever código com uma ou com a outra, é isso que muda no tratamento de erros."
+            ],
+            [
+              "h3",
+              "Os cabeçalhos que aparecem sempre"
+            ],
+            [
+              "p",
+              "Você não precisa decorar nenhum, mas quatro aparecem o tempo todo. `Content-Type` diz o tipo do corpo: `application/json` para JSON, `text/html` para uma página; o `charset=utf-8` que vem junto é a codificação da aula 2.7. `User-Agent` diz que programa fez o pedido; o navegador manda um texto longo, com o nome e a versão dele. `Authorization`, ou um nome próprio do serviço, como o `x-api-key` da Anthropic, carrega a credencial. E `Accept` diz que formato você aceita receber. No pedido do laboratório, os outros dois, `Accept-Encoding` e `Connection`, são detalhes de transporte; e na resposta, `Server` diz o nome do servidor e `Content-Length` conta o tamanho do corpo, cerca de 6 mil caracteres."
+            ],
+            [
+              "h3",
+              "O que é uma API REST"
+            ],
+            [
+              "p",
+              "Muitas APIs se apresentam como {{api-rest|API REST}}. REST não é um programa nem uma lei: é um estilo de organizar uma API em cima do HTTP, com três ideias. Cada coisa tem um endereço próprio, como um substantivo: `/repos/psf/requests` é um repositório; `/repos/psf/requests/issues` é a lista de problemas abertos nele. O método diz o verbo: GET nesse endereço lê, POST nele cria um problema novo. E nenhum pedido depende de outro: cada um leva tudo o que é preciso, inclusive a identificação."
+            ],
+            [
+              "p",
+              "Na prática, isso dá à documentação de uma API a cara de um cardápio: uma lista de {{endpoint|endpoints}}, cada um com método, endereço, o que mandar e o que volta. A documentação do GitHub lista \"Get a repository\" como `GET /repos/{owner}/{repo}`, em que `{owner}` é o dono e `{repo}` é o nome, e é exatamente esse o endpoint do laboratório. Nem toda API segue o estilo à risca, mas o cardápio se lê do mesmo jeito."
+            ],
+            [
+              "h3",
+              "Mais códigos que aparecem"
+            ],
+            [
+              "p",
+              "A família 1xx, \"informação: ainda processando\", quase nunca aparece para quem usa um programa ou um navegador. O **201 Created** é o primo do POST: \"deu certo, e criei o que você mandou\". O **503 Service Unavailable** é \"estou sobrecarregado ou em manutenção\", com a mesma receita do 500 e do 529. No 429, a resposta às vezes traz o cabeçalho `retry-after`, que diz quanto tempo esperar. E quase todo erro também tem corpo: o 404 do laboratório, por exemplo, veio com o JSON `{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}`, de onde o programa tira a mensagem do servidor."
+            ],
+            [
+              "h3",
+              "Quando o Claude disser que a API caiu"
+            ],
+            [
+              "p",
+              "Pergunte qual foi o código. Se foi 401, a API está no ar e recusou a chave. Se foi 404, o endereço pode estar errado. Se foi 429, você bateu no limite, e mexer no código não adianta. Se foi 500 ou 529, aí sim, o problema é do lado deles. E quando ele sugerir \"colocar a chave na URL para simplificar\", você já sabe responder: a chave vai no cabeçalho."
+            ],
+            [
+              "h3",
+              "O kit oficial e as novas tentativas"
+            ],
+            [
+              "p",
+              "Quando o serviço oferece um kit oficial, como o {{sdk|SDK}} do Claude, use o kit: ele monta os cabeçalhos, trata os erros e repete sozinho o que é passageiro. Segundo a documentação, o SDK do Claude tenta de novo duas vezes, com intervalos crescentes, antes de desistir. Escrever o pedido à mão, como no laboratório, serve para entender o que o kit faz por baixo, e para ler os erros dele quando aparecerem."
+            ],
+            [
+              "p",
+              "Sobre a API ser sem estado: segundo a documentação da Anthropic conferida em 08/11/2026, só um recurso ainda em teste, as threads de mensagens, guarda a conversa no servidor. No uso comum, cada pedido leva a conversa inteira, e por isso, numa conversa longa, cada pedido carrega mais texto que o anterior."
+            ],
+            [
+              "h3",
+              "Quanto custa testar"
+            ],
+            [
+              "p",
+              "Nada. A API do GitHub é gratuita para dados públicos, com o limite de 60 pedidos por hora sem login, conferido na documentação em 02/11/2026. O laboratório gasta quatro: o do navegador, os dois do programa e a repetição do fim. A API do Claude é diferente: cada pedido feito com a sua chave gasta em seu nome."
+            ],
+            [
+              "h3",
+              "O navegador e o cadeado"
+            ],
+            [
+              "p",
+              "O navegador faz pedidos HTTP o tempo todo: abrir uma página dispara vários GETs, um para cada imagem, fonte e {{script}}. A aula 2.12 mostra todos eles, um por linha, na aba Rede do navegador. E o cadeado do navegador é o HTTPS da aula 0.6. O que ele acrescenta aqui: o lacre cobre o pedido inteiro, inclusive os cabeçalhos, e é por isso que a chave pode viajar num cabeçalho sem ser lida no caminho. O caminho e as opções da URL também vão lacrados, mas ficam gravados nas pontas, no histórico do navegador e nos registros do servidor, e é esse o motivo de a chave nunca ir neles."
+            ],
+            [
+              "h3",
+              "HTTP/2, idempotência e o 418"
+            ],
+            [
+              "p",
+              "O HTTP/1.1 do laboratório manda texto. As versões 2 e 3, usadas pela maioria dos sites grandes, mandam a mesma informação em binário e aproveitam melhor a conexão, mas os métodos, os cabeçalhos e os códigos de status são os mesmos. O que você aprendeu vale para as três."
+            ],
+            [
+              "p",
+              "Os engenheiros têm uma palavra para \"repetir não muda o resultado\": {{idempotente}}. GET, PUT e DELETE são idempotentes; POST não é. Por isso um programa pode repetir um GET sem medo, e precisa de cuidado para repetir um POST."
+            ],
+            [
+              "p",
+              "Para testar códigos sem depender de erro de verdade, existe o httpbin.org, um serviço de teste: um GET em `https://httpbin.org/status/500` responde sempre 500. Teste real em 02/11/2026: `Status: 500 Internal Server Error`. E um código de brincadeira: o 418, \"I'm a teapot\", \"sou uma chaleira\", nasceu de uma piada de 1º de abril de 1998 e ainda aparece em alguns servidores."
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -5584,10 +5930,11 @@ export const AULAS = {
     ]
   },
   "2-10": {
-    "tempo": 25,
+    "tempo": 21,
     "video": "a2-10",
     "videoTipo": "relembrar",
     "opcional": false,
+    "peso": "tecnica",
     "abertura": "O Claude montou uma página para você e, ao abrir o arquivo, metade era um {{codigo|código}} em {{javascript|JavaScript}}, cheio de chaves, `const` e `=>`, que não se parece com o {{python|Python}} das últimas aulas. Esta aula mostra que as ideias são as mesmas, com outra grafia, e ensina a reconhecê-las sem escrever uma linha.",
     "blocos": [
       [
@@ -5600,11 +5947,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Neste curso, você escreve só Python até o módulo 15. Mas vai ler JavaScript muito antes disso: quando o Claude montar uma página, quando abrir o {{devtools|F12}} na aula 2.12 e vir um erro vermelho no Console, quando um arquivo `package.json` aparecer num projeto. Ler, aqui, é reconhecer as cinco ideias que você já viu em Python, {{variavel-python|variável}}, condição, repetição, {{funcao|função}} e dados em {{json|JSON}}, e saber onde o JavaScript se comporta diferente, porque é aí que os erros se escondem."
-      ],
-      [
-        "p",
-        "Todos os exemplos desta aula foram rodados de verdade com o Node.js 24, no Windows, em 02/11/2026, e as saídas estão como apareceram. Para rodar um arquivo de JavaScript no terminal, o {{comando}} é `node nome.js`, do mesmo jeito que `python nome.py`."
+        "Você escreve só {{python|Python}} até o módulo 15, mas vai ler JavaScript muito antes: quando o Claude montar uma página, ou quando abrir o {{devtools|F12}} na aula 2.12 e vir um erro vermelho. Ler, aqui, é reconhecer as ideias que você já viu em Python, {{variavel-python|variável}}, condição, repetição, {{funcao|função}} e dados em {{json|JSON}}, e saber onde o JavaScript se comporta diferente, porque é aí que os erros se escondem."
       ],
       [
         "h2",
@@ -5612,11 +5955,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Pense num contrato escrito em português e no mesmo contrato traduzido para o espanhol. As cláusulas são as mesmas: as partes, o objeto, o preço, o prazo, a multa. Muda a grafia: \"prazo\" vira \"plazo\", \"multa\" continua \"multa\", e a pontuação tem suas manias, como o ponto de interrogação de cabeça para baixo no começo da pergunta. Quem lê bem o contrato em português lê a versão em espanhol devagar, reconhecendo cada cláusula pelo lugar e pelo formato. Python e JavaScript são assim: as mesmas cláusulas, outra grafia."
+        "Pense num contrato escrito em português e no mesmo contrato traduzido para o espanhol. As cláusulas são as mesmas: as partes, o objeto, o preço, o prazo, a multa. Muda a grafia: \"prazo\" vira \"plazo\", e a pontuação tem suas manias, como o ponto de interrogação de cabeça para baixo no começo da pergunta. Quem lê bem o contrato em português lê a versão em espanhol devagar, reconhecendo cada cláusula pelo lugar e pelo formato. Python e JavaScript são assim: as mesmas cláusulas, outra grafia."
       ],
       [
         "quebra",
-        "Entre português e espanhol existem os falsos amigos: \"exquisito\" quer dizer delicioso, não estranho. Entre Python e JavaScript também, e eles são mais perigosos que no contrato: em vários casos o JavaScript não reclama, segue em frente com um valor estranho e deixa o erro aparecer longe da causa. A seção dos falsos amigos, mais abaixo, mostra os cinco que mais enganam."
+        "Entre português e espanhol existem os falsos amigos: \"exquisito\" quer dizer delicioso, não estranho. Entre Python e JavaScript também, e eles são mais perigosos que no contrato: em vários casos o JavaScript não reclama, segue em frente com um valor estranho e deixa o erro aparecer longe da causa."
       ],
       [
         "h2",
@@ -5628,15 +5971,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Em dois lugares. O primeiro é o navegador: toda página pode trazer {{script|scripts}} em JavaScript, que o navegador baixa e roda no seu computador. Lá, o JavaScript enxerga a página como uma árvore de peças, o {{dom|DOM}}, e pode ler e mudar qualquer uma delas: trocar um texto, esconder um botão, mostrar a resposta de um exercício. O segundo lugar é o terminal, com o Node.js, um programa que roda JavaScript fora do navegador, usando o mesmo motor do Chrome, segundo a documentação do próprio Node. Com o Node, JavaScript vira uma linguagem de programas comuns, como o Python."
-      ],
-      [
-        "p",
-        "Uma diferença de segurança importa aqui. O JavaScript de uma página roda dentro de uma caixa fechada do navegador: não lê os seus arquivos nem roda comandos no seu PC. O Node não tem essa caixa: um script de Node roda com as mesmas permissões que você, como um programa Python. Por isso a regra que a aula 4.1 ensina, conferir um {{pacote}} antes de {{instalar}}, vale igual para o npm."
-      ],
-      [
-        "p",
-        "Precisa instalar algo para ler? Não. Para rodar fora do navegador, o Node.js, que você confere com `node --version`; no PC em que esta aula foi testada, a resposta foi `v24.18.0`. Para rodar no navegador, nada: ele já vem com JavaScript."
+        "Em dois lugares. No navegador, toda página pode trazer {{script|scripts}} em JavaScript, que ele baixa e roda; lá, o JavaScript enxerga a página como uma árvore de peças, o {{dom|DOM}}, e pode trocar um texto ou esconder um botão. E no terminal, com o Node.js, pelo {{comando}} `node nome.js`, como `python nome.py`. A diferença que importa: o JavaScript de uma página roda numa caixa fechada do navegador e não lê os seus arquivos; um script de Node roda com as mesmas permissões que você."
       ],
       [
         "h3",
@@ -5644,7 +5979,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O mesmo programa nas duas linguagens: some as três parcelas de uma lista e mostre o total. Primeiro em Python, como você leu nas aulas 2.3 a 2.5, mostrado no terminal com `Get-Content soma.py`:"
+        "O mesmo programa nas duas linguagens: some três parcelas e mostre o total. Primeiro em Python, como nas aulas 2.3 a 2.5, mostrado com `Get-Content soma.py`:"
       ],
       [
         "saida",
@@ -5652,7 +5987,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Agora o mesmo programa em JavaScript, com `Get-Content soma.js`:"
+        "Agora em JavaScript, com `Get-Content soma.js`:"
       ],
       [
         "saida",
@@ -5660,11 +5995,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Rodando cada um, com `python soma.py` e `node soma.js`, a saída real é idêntica nas duas linguagens: `Total: 3540`. Compare linha por linha. A lista é igual, com colchetes. A {{variavel-python|variável}} ganha uma palavra na frente, `const` ou `let`, e cada linha pode terminar com ponto e vírgula. A repetição troca `for p in parcelas:` por `for (const p of parcelas)`, com parênteses, e o bloco de dentro, que em Python é marcado pelo recuo, em JavaScript fica entre chaves `{ }`. E o `print` vira `console.log`."
+        "Rodando cada um, com `python soma.py` e `node soma.js`, a saída real é a mesma: `Total: 3540`. A lista é igual. A variável ganha uma palavra na frente: `let` para o que vai mudar, como o total, e `const` para o nome que não recebe outro valor. A repetição vira `for (const p of parcelas)`, e o `print` vira `console.log`."
       ],
       [
         "p",
-        "Essa é a maior diferença visual entre as duas: em Python, o recuo manda; em JavaScript, mandam as chaves, e o recuo só ajuda a leitura. Um JavaScript sem recuo nenhum roda igual; um Python sem recuo dá o `IndentationError` da aula 2.8. A tabela junta as grafias mais comuns:"
+        "E o bloco de dentro, que em Python é marcado pelo {{recuo}}, em JavaScript fica entre chaves `{ }`. Essa é a maior diferença visual: em JavaScript mandam as chaves, e o recuo só ajuda a ler. A tabela junta as grafias mais comuns:"
       ],
       [
         "tabela",
@@ -5689,11 +6024,6 @@ export const AULAS = {
               "Mostrar na tela",
               "`print(\"Total:\", total)`",
               "`console.log(\"Total:\", total);`"
-            ],
-            [
-              "Comentário",
-              "`# uma nota`",
-              "`// uma nota`"
             ],
             [
               "Condição",
@@ -5754,7 +6084,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Um trecho que junta condição e função, do tipo que aparece numa página feita pelo Claude, mostrado com `Get-Content credito.js`:"
+        "Um trecho do tipo que aparece numa página feita pelo Claude, mostrado com `Get-Content credito.js`:"
       ],
       [
         "saida",
@@ -5762,11 +6092,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "A saída real de `node credito.js` são duas linhas: `Ana pode pedir o empréstimo` e `2612.50`. Leia como em Python. A {{funcao|função}} começa com `function` em vez de `def`, e o que ela faz fica entre chaves; o `return` é igual. A condição vai entre parênteses, e `&&` é o `and` do Python: as duas coisas precisam ser verdade. O `!==` é \"diferente de\", na versão estrita, que você vai entender nos falsos amigos."
-      ],
-      [
-        "p",
-        "Duas grafias novas aparecem aí. O texto entre crases, com `${nome}` dentro, é o primo da {{f-string}} do Python, que você viu no `parcelas.py` da aula 2.8: o que está entre `${ }` é trocado pelo valor. E o `.toFixed(2)` mostra o número com duas casas decimais, como o `:.2f` daquela mesma linha do Python. Em código moderno você ainda vai ver a função escrita com uma flecha: `const reajustar = (valor, porcentagem) => valor * (1 + porcentagem / 100);` faz exatamente o mesmo, e também deu `2612.50` no teste. Leia a flecha como \"recebe isto e devolve aquilo\"."
+        "A saída real de `node credito.js` são duas linhas: `Ana pode pedir o empréstimo` e `2612.50`. A função começa com `function` em vez de `def`, e o que ela faz fica entre chaves. A condição vai entre parênteses, `&&` é o `and` do Python, e `!==` é \"diferente de\". O texto entre crases, com `${nome}` dentro, é o primo da {{f-string}} do Python: o `${ }` é trocado pelo valor. E `.toFixed(2)` mostra duas casas decimais."
       ],
       [
         "h3",
@@ -5774,11 +6100,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O dicionário do Python, em JavaScript, se chama objeto, e a lista se chama array. A grafia é quase igual, com duas facilidades: as chaves podem ir sem aspas, como em `{ nome: \"Ana\", saldo: 1500 }`, e o valor pode ser lido com ponto, `cliente.nome`, além do jeito do Python, `cliente[\"nome\"]`. O caminho da aula 2.7, `resposta[\"content\"][0][\"text\"]`, em JavaScript costuma aparecer como `resposta.content[0].text`."
-      ],
-      [
-        "p",
-        "E o JSON se sente em casa: ele nasceu do JavaScript, e o nome quer dizer justamente \"notação de objetos do JavaScript\". Ler um texto JSON é `JSON.parse(texto)`, o `json.loads` do Python; transformar um objeto em texto JSON é `JSON.stringify(objeto)`, o `json.dumps`. Teste real: depois de `const pedido = JSON.parse('{\"cliente\": \"Ana\", \"itens\": [\"caderno\", \"caneta\"], \"pago\": true}')`, a linha `console.log(pedido.itens[1], pedido.itens.length, pedido.pago)` mostrou `caneta 2 true`; e `JSON.stringify({ nome: \"Ana\", saldo: 1500 })` mostrou `{\"nome\":\"Ana\",\"saldo\":1500}`, já com as aspas duplas que o JSON exige."
+        "O dicionário do Python, em JavaScript, se chama {{objeto-js|objeto}}, e a lista, {{array}}. As chaves do objeto podem ir sem aspas, `{ nome: \"Ana\", saldo: 1500 }`, e o valor pode ser lido com ponto, `cliente.nome`, além de `cliente[\"nome\"]`. O caminho da aula 2.7, `resposta[\"content\"][0][\"text\"]`, costuma aparecer como `resposta.content[0].text`. E `JSON.parse(texto)` é o `json.loads` do Python; `JSON.stringify(objeto)`, o `json.dumps`."
       ],
       [
         "h3",
@@ -5786,7 +6108,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Aqui mora o motivo de ler com atenção. Em cada caso abaixo, o Python para com um erro ou responde o esperado, e o JavaScript segue em frente com um resultado estranho. Os resultados são reais, do Node 24 e do Python 3.12:"
+        "Em cada caso abaixo, o Python para com um erro ou responde o esperado, e o JavaScript segue em frente com um resultado estranho. Resultados reais, do Node 24 e do Python 3.12:"
       ],
       [
         "tabela",
@@ -5827,31 +6149,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O mais traiçoeiro é o {{undefined}}. Num objeto `cliente` que tem `nome` e `saldo`, `cliente.idade` não para nada: devolve `undefined`, que quer dizer \"não definido\", e o programa continua. O erro só aparece depois, quando alguém tenta usar esse valor. Teste real: a linha `console.log(cliente.idade.toFixed(0));`, que tenta formatar a idade inexistente, parou o Node com:"
-      ],
-      [
-        "saida",
-        "C:\\Projetos\\js\\chave.js:2\nconsole.log(cliente.idade.toFixed(0));\n                          ^\n\nTypeError: Cannot read properties of undefined (reading 'toFixed')\n    at Object.<anonymous> (C:\\Projetos\\js\\chave.js:2:27)\n    at Module._compile (node:internal/modules/cjs/loader:1871:14)\n    at Object..js (node:internal/modules/cjs/loader:2002:10)\n    at Module.load (node:internal/modules/cjs/loader:1594:32)\n    at Module._load (node:internal/modules/cjs/loader:1396:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\n\nNode.js v24.18.0"
+        "O mais traiçoeiro é o {{undefined}}. Num objeto `cliente` que tem `nome` e `saldo`, `cliente.idade` não para nada: devolve `undefined`, \"não definido\", e o programa continua. O erro só aparece depois, quando alguém tenta usar esse valor: no teste real, `cliente.idade.toFixed(0)` parou o Node com `TypeError: Cannot read properties of undefined`. A mensagem fala do `toFixed`, mas a causa é a chave `idade`, que não existe."
       ],
       [
         "p",
-        "Leia: \"não consigo ler propriedades de `undefined` (lendo toFixed)\". A mensagem fala do `toFixed`, mas a causa é a chave `idade`, que não existe. Repare também no formato: o Node mostra primeiro o arquivo e a linha, `chave.js:2`, a linha de código com um `^` embaixo e o tipo do erro; as linhas com `at`, embaixo, são o trajeto, com o mais recente em cima, e quase todas estão dentro do próprio Node. É a ordem inversa do {{traceback}} do Python, que deixa o mais recente por último. Em JavaScript, o lugar do erro vem primeiro."
-      ],
-      [
-        "p",
-        "O `==` merece destaque. Ele compara de um jeito frouxo, convertendo os tipos antes: `\"1\" == 1` dá `true`. O `===` compara de um jeito estrito, sem converter: `\"1\" === 1` dá `false`. Código moderno usa quase sempre `===`, e quando você vir `==` num trecho que compara um valor vindo de um formulário, vale perguntar ao Claude se é de propósito."
-      ],
-      [
-        "h3",
-        "Por que isso importa para você"
-      ],
-      [
-        "p",
-        "Ler JavaScript não é para você corrigir o código à mão. É para reconhecer o que o Claude fez e fazer a pergunta certa: \"esta função `reajustar` recebe o valor e a porcentagem, certo?\"; \"este `if` mostra a mensagem só quando o saldo passa de mil?\"; \"por que aqui é `==` e não `===`?\". E, quando um erro vermelho aparecer no Console do navegador, reconhecer o tipo, a linha e o arquivo, como a aula 2.12 vai mostrar."
-      ],
-      [
-        "p",
-        "Quando não precisa ler: se o Claude fez um script em Python, nada disto entra. E num projeto grande de {{site}}, você não vai ler arquivo por arquivo; vai ler o trecho que o erro aponta. Uma variação que você vai encontrar é o TypeScript, que é JavaScript com o tipo de cada valor escrito ao lado, como em `valor: number`; para ler, ignore a parte depois dos dois-pontos."
+        "E o `==` compara de um jeito frouxo, convertendo os tipos antes: `\"1\" == 1` dá `true`. O `===` compara sem converter: `\"1\" === 1` dá `false`. Código moderno usa quase sempre `===`; quando vir `==`, vale perguntar ao Claude se é de propósito."
       ],
       [
         "h3",
@@ -5860,32 +6162,10 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso aprender a escrever JavaScript agora?** Não. Até o módulo 15, só ler. Quem escreve é o Claude; o seu trabalho é reconhecer o que ele fez.",
+          "**Preciso aprender a escrever JavaScript agora?** Não. Até o módulo 15, só ler; quem escreve é o Claude.",
           "**JavaScript tem a ver com Java?** Não. Os nomes se parecem por uma decisão de marketing dos anos 1990, e as linguagens são diferentes.",
-          "**Onde vejo o JavaScript de uma página?** No F12, nas abas Elementos e Fontes. A aula 2.12 mostra como abrir.",
-          "**Custa alguma coisa?** Não. O Node.js é gratuito, e o navegador já traz JavaScript.",
-          "**E se eu errar lendo?** Nada quebra: ler é seguro. O cuidado é na hora de rodar um script de Node que você não conhece, porque ele tem as suas permissões no PC."
+          "**E se eu errar lendo?** Nada quebra. O cuidado é ao rodar um script de Node que você não conhece, porque ele tem as suas permissões no PC."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: var, ponto e vírgula e await",
-          "blocos": [
-            [
-              "p",
-              "Em código antigo você vai ver `var` no lugar de `let`. Os dois criam variáveis, mas o `var` tem regras confusas, como deixar usar a variável antes da linha que a cria; a MDN recomenda `let` sempre que possível, e `const` para o que não recebe outro valor. Ver `var` é sinal de código antigo, não de erro."
-            ],
-            [
-              "p",
-              "O ponto e vírgula no fim da linha é opcional na maioria dos casos: o JavaScript tenta colocar sozinho. Alguns projetos usam, outros não; os dois estilos funcionam."
-            ],
-            [
-              "p",
-              "As palavras `async` e `await`, muito comuns em código que faz pedidos de rede, marcam trechos que esperam uma resposta sem travar a página. Quando você vir `await fetch(endereço)`, leia como \"faça este pedido {{http|HTTP}} e espere a resposta\", o mesmo trabalho do `urlopen` da aula 2.9."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -6046,6 +6326,126 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 5,
+          "blocos": [
+            [
+              "h3",
+              "Como os exemplos foram testados"
+            ],
+            [
+              "p",
+              "Todos os exemplos desta aula foram rodados de verdade com o Node.js 24, no Windows, em 02/11/2026, e as saídas estão como apareceram. Para ler JavaScript, você não precisa {{instalar}} nada. Para rodar fora do navegador, precisa do Node.js, que você confere com `node --version`; no PC do teste, a resposta foi `v24.18.0`. Para rodar no navegador, nada: ele já vem com JavaScript. O Node.js é gratuito."
+            ],
+            [
+              "h3",
+              "O motor do Chrome fora do navegador"
+            ],
+            [
+              "p",
+              "O Node.js roda JavaScript fora do navegador usando o mesmo motor do Chrome, o V8, segundo a documentação do próprio Node. Com ele, JavaScript vira uma linguagem de programas comuns, como o Python: lê arquivos, chama APIs, roda no terminal. É também por causa dele que muitas ferramentas de programação se instalam pelo npm."
+            ],
+            [
+              "p",
+              "A caixa fechada do navegador é o que permite abrir qualquer site sem medo de ele ler a sua pasta de documentos. O Node não tem essa caixa: um script de Node faz o que você faria no PC. Por isso a regra que a aula 4.1 ensina, conferir um {{pacote}} antes de instalar, vale igual para o npm."
+            ],
+            [
+              "h3",
+              "Comentário, var e ponto e vírgula"
+            ],
+            [
+              "p",
+              "O comentário, que em Python começa com `#`, em JavaScript começa com `//`: `// uma nota`. O que vem depois é ignorado, como no Python."
+            ],
+            [
+              "p",
+              "Em código antigo você vai ver `var` no lugar de `let`. Os dois criam variáveis, mas o `var` tem regras confusas, como deixar usar a variável antes da linha que a cria; a MDN recomenda `let` sempre que possível, e `const` para o que não recebe outro valor. Ver `var` é sinal de código antigo, não de erro."
+            ],
+            [
+              "p",
+              "O ponto e vírgula no fim da linha é opcional na maioria dos casos: o JavaScript tenta colocar sozinho. Alguns projetos usam, outros não; os dois estilos funcionam."
+            ],
+            [
+              "h3",
+              "A função com flecha"
+            ],
+            [
+              "p",
+              "Em código moderno, você vai ver a mesma função escrita com uma flecha: `const reajustar = (valor, porcentagem) => valor * (1 + porcentagem / 100);` faz exatamente o mesmo que a versão com `function`, e também deu `2612.50` no teste. Leia a flecha como \"recebe isto e devolve aquilo\": à esquerda, o que a função recebe; à direita, o que ela devolve."
+            ],
+            [
+              "h3",
+              "O JSON por dentro do JavaScript"
+            ],
+            [
+              "p",
+              "O nome JSON quer dizer justamente \"notação de objetos do JavaScript\". Teste real: depois de `const pedido = JSON.parse('{\"cliente\": \"Ana\", \"itens\": [\"caderno\", \"caneta\"], \"pago\": true}')`, a linha `console.log(pedido.itens[1], pedido.itens.length, pedido.pago)` mostrou `caneta 2 true`; e `JSON.stringify({ nome: \"Ana\", saldo: 1500 })` mostrou `{\"nome\":\"Ana\",\"saldo\":1500}`, já com as aspas duplas que o JSON exige, mesmo que o objeto tenha sido escrito sem aspas nas chaves."
+            ],
+            [
+              "h3",
+              "Lendo um erro do Node por inteiro"
+            ],
+            [
+              "p",
+              "A saída completa do teste do `undefined` foi esta:"
+            ],
+            [
+              "saida",
+              "C:\\Projetos\\js\\chave.js:2\nconsole.log(cliente.idade.toFixed(0));\n                          ^\n\nTypeError: Cannot read properties of undefined (reading 'toFixed')\n    at Object.<anonymous> (C:\\Projetos\\js\\chave.js:2:27)\n    at Module._compile (node:internal/modules/cjs/loader:1871:14)\n    at Object..js (node:internal/modules/cjs/loader:2002:10)\n    at Module.load (node:internal/modules/cjs/loader:1594:32)\n    at Module._load (node:internal/modules/cjs/loader:1396:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\n\nNode.js v24.18.0"
+            ],
+            [
+              "p",
+              "O Node mostra primeiro o arquivo e a linha, `chave.js:2`, a linha de código com um `^` embaixo e o tipo do erro. As linhas com `at`, embaixo, são o trajeto, com o mais recente em cima, e quase todas estão dentro do próprio Node, com `node:internal` no caminho: pule-as, como você pula as paradas da pasta do Python. É a ordem inversa do {{traceback}} do Python, que deixa o mais recente por último. Em JavaScript, o lugar do erro vem primeiro."
+            ],
+            [
+              "h3",
+              "Os falsos amigos, um a um"
+            ],
+            [
+              "p",
+              "O `\"2\" + 1` dá `\"21\"` porque, quando um dos lados é texto, o `+` do JavaScript junta em vez de somar; o Python, no mesmo caso, para com `TypeError`. A posição que não existe, como `parcelas[5]` numa lista de três, dá `undefined`, onde o Python daria `IndexError`. E a lista vazia num `if` conta como verdadeira em JavaScript: para saber se ela tem itens, o código precisa perguntar `parcelas.length > 0`. Em todos os casos, o valor estranho segue adiante, e o erro aparece longe."
+            ],
+            [
+              "h3",
+              "Uma lista em const ainda muda"
+            ],
+            [
+              "p",
+              "O `const` impede que o nome receba outro valor, mas não congela o que está dentro: uma lista criada com `const` ainda pode ganhar itens, como mostra a MDN. O que o `const` proíbe é trocar a lista inteira por outra, com um novo `=`."
+            ],
+            [
+              "h3",
+              "TypeScript, async e await"
+            ],
+            [
+              "p",
+              "Uma variação que você vai encontrar é o {{typescript|TypeScript}}, que é JavaScript com o tipo de cada valor escrito ao lado, como em `valor: number`. Para ler, ignore a parte depois dos dois-pontos."
+            ],
+            [
+              "p",
+              "As palavras `async` e `await`, muito comuns em código que faz pedidos de rede, marcam trechos que esperam uma resposta sem travar a página. Quando você vir `await fetch(endereço)`, leia como \"faça este pedido {{http|HTTP}} e espere a resposta\", o mesmo trabalho do `urlopen` da aula 2.9."
+            ],
+            [
+              "h3",
+              "As perguntas certas ao Claude"
+            ],
+            [
+              "p",
+              "Ler JavaScript não é para corrigir o código à mão. É para reconhecer o que o Claude fez e perguntar o que importa: \"esta função `reajustar` recebe o valor e a porcentagem, certo?\"; \"este `if` mostra a mensagem só quando o saldo passa de mil?\"; \"por que aqui é `==` e não `===`?\". A última vale ouro quando o `==` compara um valor vindo de um formulário, que chega sempre como texto: `\"1000\" == 1000` dá `true`, e o erro passa despercebido."
+            ],
+            [
+              "h3",
+              "Onde ver o JavaScript de uma página, e quando não precisa"
+            ],
+            [
+              "p",
+              "O JavaScript de qualquer página aparece no F12, nas abas Elementos e Fontes, que a aula 2.12 mostra como abrir. E, quando um erro vermelho aparecer no Console, você vai reconhecer o tipo, a linha e o arquivo, do jeito desta aula. Quando não precisa ler: se o Claude fez um script em Python, nada disto entra; e num projeto grande de {{site}}, você não vai ler arquivo por arquivo, e sim o trecho que o erro aponta."
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -6164,10 +6564,11 @@ export const AULAS = {
     ]
   },
   "2-11": {
-    "tempo": 45,
+    "tempo": 43,
     "video": "a2-11",
     "videoTipo": "relembrar",
     "opcional": false,
+    "peso": "tecnica",
     "abertura": "Você já recebeu do Claude um {{programa}} que funcionava e, ao pedir \"só um ajuste\", recebeu de volta algo que não funcionava mais, sem saber o que tinha mudado no {{codigo|código}}. Esta aula ensina o jeito de mexer num programa pronto que evita isso: uma mudança de cada vez, {{rodar|rodando}} depois de cada uma.",
     "blocos": [
       [
@@ -6176,15 +6577,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Até aqui você leu pedaços de código: uma {{variavel-python|variável}}, um `if`, um `for`, uma {{funcao|função}}, um {{json|JSON}}, uma {{mensagem-de-erro|mensagem de erro}}. Agora junta tudo num programa inteiro, de catorze linhas, que faz uma coisa útil: calcula o reajuste de um valor por um índice, como um aluguel corrigido pelo índice acumulado em 12 meses. Você não vai escrevê-lo: ele vem pronto. O seu trabalho é o de quem cuida de um programa feito por outra pessoa, ou pelo Claude: ler, prever, mudar uma coisa, rodar e conferir."
+        "Até aqui você leu pedaços de código: uma {{variavel-python|variável}}, um `if`, um `for`, uma {{funcao|função}}, uma {{mensagem-de-erro|mensagem de erro}}. Agora junta tudo num programa de catorze linhas que calcula o reajuste de um valor por um índice, como um aluguel corrigido pelo índice acumulado em 12 meses. Ele vem pronto: o seu trabalho é o de quem cuida de um programa feito por outra pessoa, ou pelo Claude, e consiste em ler, prever, mudar, rodar e conferir."
       ],
       [
         "p",
-        "Esse é o trabalho que você mais vai fazer daqui para a frente. Quase nunca se começa do zero; quase sempre se parte de algo que funciona e se ajusta. E a maior fonte de dor de quem não lê código é pedir cinco mudanças de uma vez, ver o programa quebrar e não saber qual das cinco quebrou. A regra desta aula resolve isso sem exigir que você leia tudo."
-      ],
-      [
-        "p",
-        "O mesmo programa vai voltar duas vezes no curso. Na aula 10.4, ele ganha uma parte que chama o Claude pela {{api|API}}, para explicar o reajuste em português. Na aula 16.1, ele ganha testes, programas que conferem sozinhos se a conta continua certa. Guarde a pasta do laboratório: é o começo de um projeto que cresce com você."
+        "É o trabalho que você mais vai fazer daqui para a frente, porque quase nunca se começa do zero. E a maior dor de quem não lê código é pedir cinco mudanças de uma vez, ver o programa quebrar e não saber qual das cinco quebrou. A regra desta aula resolve isso sem exigir que você leia tudo. Guarde a pasta do laboratório: o programa volta nas aulas 10.4 e 16.1."
       ],
       [
         "h2",
@@ -6196,7 +6593,7 @@ export const AULAS = {
       ],
       [
         "quebra",
-        "No carro, cada volta no quarteirão custa tempo e gasolina; num programa, rodar de novo custa um segundo, então não há desculpa para pular a conferência. Por outro lado, o carro avisa com barulho, e o programa às vezes erra calado: dá um número errado sem mensagem nenhuma. Por isso a conferência é ler a saída e comparar com o que você previu, e não só ver se apareceu erro."
+        "No carro, cada volta no quarteirão custa tempo e gasolina; num programa, rodar de novo custa um segundo, então não há desculpa para pular a conferência. E o carro avisa com barulho, mas o programa às vezes erra calado, com um número errado e nenhuma mensagem. Por isso conferir é comparar a saída com o que você previu, e não só ver se apareceu erro."
       ],
       [
         "h2",
@@ -6216,11 +6613,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Antes de mudar qualquer coisa, divida em partes. As linhas 2 e 3 são as **entradas**: o valor atual, 2.500 reais, e o índice, 4,5%, um número de exemplo, e não o índice de verdade de mês nenhum. O que vem depois do `#` na linha 3 é um comentário: o {{python|Python}} ignora, e ele serve para quem lê. As linhas 5 e 6 são a **regra**: a função `reajustar` recebe um valor e uma porcentagem e devolve o valor corrigido. As linhas 8 e 9 são a **conta**: usam a função e calculam o aumento. E as linhas 11 a 14 são a **saída**: o que aparece na tela."
+        "Antes de mudar qualquer coisa, divida em partes. As linhas 2 e 3 são as **entradas**: o valor atual, 2.500 reais, e o índice, 4,5%, um número de exemplo. O que vem depois do `#` na linha 3 é um comentário, que o {{python|Python}} ignora. As linhas 5 e 6 são a **regra**: a função `reajustar` recebe um valor e uma porcentagem e devolve o valor corrigido. As linhas 8 e 9 são a **conta**. E as linhas 11 a 14 são a **saída**, o que aparece na tela."
       ],
       [
         "p",
-        "Essa divisão é o mapa que guia cada mudança. Quer outro valor? Mexa na entrada. Quer outra fórmula? Mexa na regra. Quer outro texto na tela? Mexa na saída. Quase sempre, uma mudança boa mexe numa parte só. Rodando com `python reajuste.py`, a saída real é:"
+        "Essa divisão é o mapa de cada mudança: outro valor, mexa na entrada; outra fórmula, na regra; outro texto na tela, na saída. Rodando com `python reajuste.py`, a saída real é:"
       ],
       [
         "saida",
@@ -6228,11 +6625,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "A conta confere: 2.500 vezes 1,045 dá 2.612,50, e o aumento é 112,50. O programa usa ponto como separador decimal, do jeito americano, porque é assim que o Python escreve números; trocar para o jeito brasileiro é uma mudança possível, e das mais pedidas."
-      ],
-      [
-        "p",
-        "As linhas de saída usam a {{f-string}}, que apareceu de passagem nas aulas 2.8 e 2.10 e aqui ganha explicação: um texto com um `f` antes das aspas, em que o que está entre chaves é trocado pelo valor. `f\"Novo valor: R$ {novo_valor:.2f}\"` mostra o texto e, no lugar das chaves, o novo valor com duas casas decimais; é o `:.2f` que diz \"duas casas\". Sem ele, apareceria `2612.5`."
+        "A conta confere: 2.500 vezes 1,045 dá 2.612,50. As linhas de saída usam a {{f-string}}, que apareceu de passagem nas aulas 2.8 e 2.10: um texto com `f` antes das aspas, em que o que está entre chaves é trocado pelo valor. Em `f\"Novo valor: R$ {novo_valor:.2f}\"`, o `:.2f` diz \"duas casas decimais\"; sem ele, apareceria `2612.5`. O ponto no lugar da vírgula é o jeito americano, que o Python usa."
       ],
       [
         "h3",
@@ -6240,11 +6633,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "A regra tem quatro passos, e vale tanto para quando você mexe quanto para quando pede ao Claude: 1) diga, antes, o que espera ver na tela; 2) mude uma coisa só; 3) rode; 4) compare a saída com o que você previu. Se bateu, a mudança está boa, e você segue para a próxima. Se não bateu, você sabe exatamente qual mudança causou a diferença, porque foi a única."
+        "A regra tem quatro passos, e vale tanto para quando você mexe quanto para quando pede ao Claude: 1) diga, antes, o que espera ver na tela; 2) mude uma coisa só; 3) rode; 4) compare a saída com o que você previu. Se bateu, siga para a próxima. Se não bateu, você sabe qual mudança causou a diferença, porque foi a única."
       ],
       [
         "p",
-        "Primeira mudança, numa entrada: o valor atual passa de 2.500 para 3.200. Previsão: o novo valor é 3.200 vezes 1,045, que dá 3.344, e o aumento, 144. Saída real depois da mudança:"
+        "Primeira mudança, numa entrada: o valor atual passa de 2.500 para 3.200. Previsão: 3.200 vezes 1,045, que dá 3.344, e o aumento, 144. Saída real:"
       ],
       [
         "saida",
@@ -6252,7 +6645,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Bateu. Segunda mudança, na outra entrada: o índice passa de 4,5 para menos 1,2, como num ano de deflação, em que o índice acumulado fica negativo. Previsão: 3.200 vezes 0,988, que dá 3.161,60, uma queda de 38,40. Saída real:"
+        "Bateu. Segunda mudança, na outra entrada: o índice passa de 4,5 para menos 1,2, como num ano de deflação. Previsão: 3.200 vezes 0,988, que dá 3.161,60, uma queda de 38,40. Saída real:"
       ],
       [
         "saida",
@@ -6260,19 +6653,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "A conta está certa, mas a última linha diz \"Aumento: R$ -38.40\", um aumento negativo. Ninguém escreveria assim num relatório. Isso não é erro do Python: é uma regra que faltava. E é o que a analogia avisou: o programa não reclamou, só disse uma coisa esquisita, e quem percebe é quem lê a saída."
+        "A conta está certa, mas a última linha diz \"Aumento: R$ -38.40\", um aumento negativo. Não é erro do Python: é uma regra que faltava, e é o que a analogia avisou. O programa não reclamou; quem percebe é quem lê a saída."
       ],
       [
         "p",
-        "Terceira mudança, na saída: se o aumento for negativo, escrever \"Redução\" com o valor positivo. Isso é uma condição, como as da aula 2.4. A última linha do programa vira quatro, mostradas aqui com `Get-Content reajuste.py | Select-Object -Last 4`:"
+        "Terceira mudança, na saída: se o aumento for negativo, escrever \"Redução\" com o valor positivo. É uma condição, como as da aula 2.4, e a última linha do programa vira quatro; o `-aumento` troca o sinal:"
       ],
       [
         "saida",
         "if aumento >= 0:\n    print(f\"Aumento: R$ {aumento:.2f}\")\nelse:\n    print(f\"Redução: R$ {-aumento:.2f}\")"
-      ],
-      [
-        "p",
-        "O `-aumento` troca o sinal: menos com menos dá mais. Saída real:"
       ],
       [
         "saida",
@@ -6288,7 +6677,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Mudanças na regra são as mais perigosas, porque o programa continua rodando e só o número fica errado. Um exemplo clássico: esquecer de dividir a porcentagem por 100, escrevendo `valor * (1 + porcentagem)`. Com o valor de 2.500 e o índice de 4,5, a saída real é:"
+        "Mudanças na regra são as mais perigosas, porque o programa continua rodando e só o número fica errado. Um exemplo clássico: esquecer de dividir a porcentagem por 100, escrevendo `valor * (1 + porcentagem)`. Com 2.500 e 4,5, a saída real é:"
       ],
       [
         "saida",
@@ -6296,7 +6685,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Nenhuma mensagem de erro, e um aluguel que mais que quintuplicou. A previsão feita antes, \"por volta de 2.600\", é o que denuncia o problema na hora. Por isso o passo 1 da regra, prever, não é enfeite: é ele que transforma \"rodou\" em \"está certo\"."
+        "Nenhuma mensagem de erro, e um aluguel que mais que quintuplicou. A previsão feita antes, \"por volta de 2.600\", denuncia o problema na hora. Por isso prever não é enfeite: é o que transforma \"rodou\" em \"está certo\"."
       ],
       [
         "h3",
@@ -6304,11 +6693,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Uma mudança natural é fazer o programa perguntar o índice, em vez de deixá-lo escrito no código. Para isso, o Python tem o `input`: `input(\"Índice em %: \")` mostra a pergunta, espera a pessoa digitar e apertar Enter, e devolve o que ela digitou. O detalhe que derruba todo mundo: o `input` devolve sempre texto, uma {{string}}, mesmo que a pessoa digite um número. O texto `\"4.5\"` não é o número 4,5, e conta com texto dá o `TypeError` da aula 2.8."
+        "Uma mudança natural é fazer o programa perguntar o índice. Para isso, o Python tem o `input`: `input(\"Índice em %: \")` mostra a pergunta, espera a pessoa digitar e apertar Enter, e devolve o que ela digitou. O detalhe que derruba todo mundo: o `input` devolve sempre texto, uma {{string}}, mesmo que a pessoa digite um número. O texto `\"4.5\"` não é o número 4,5, e conta com texto dá o `TypeError` da aula 2.8."
       ],
       [
         "p",
-        "Para transformar o texto em número com casas decimais, existe o {{float}}: `float(\"4.5\")` dá o número 4.5. Por isso a linha certa é `indice = float(input(\"Índice em %: \"))`: primeiro pergunta, depois converte. Com essa linha, digitando 4.5, a saída real traz `Novo valor: R$ 2612.50`. E se a pessoa digitar `4,5`, com vírgula, do jeito brasileiro? O `float` não entende vírgula, e o programa para. Saída real, com o `4,5` que a pessoa digitou aparecendo depois da pergunta:"
+        "Para transformar o texto em número com casas decimais, existe o {{float}}: `float(\"4.5\")` dá o número 4.5. A linha certa é `indice = float(input(\"Índice em %: \"))`: primeiro pergunta, depois converte; para números inteiros, o par é o `int`. E se a pessoa digitar `4,5`, com vírgula? O `float` não entende vírgula, e o programa para. Saída real:"
       ],
       [
         "saida",
@@ -6316,7 +6705,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Em português: \"não consegui converter o texto em número: 4,5\". É um `ValueError`, \"erro de valor\": o tipo certo, texto, com um conteúdo que não serve. Num programa feito para brasileiros, uma mudança a pedir seria aceitar as duas formas, trocando a vírgula por ponto antes de converter. É mais uma mudança, e, pela regra, vem depois, sozinha. O laboratório quebrado, no fim da aula, mostra o que acontece quando o `float` é esquecido."
+        "Em português: \"não consegui converter o texto em número: 4,5\". É um `ValueError`, \"erro de valor\": o tipo certo, texto, com um conteúdo que não serve. Aceitar a vírgula também seria mais uma mudança, e, pela regra, vem depois, sozinha."
       ],
       [
         "h3",
@@ -6324,15 +6713,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Quase sempre quem vai editar é o Claude, e a regra vira o jeito de pedir. Um pedido por vez, com o limite e a conferência: \"No reajuste.py, mude só o valor atual para 3200. Não mexa em mais nada. Rode e me mostre a saída exata.\" O \"não mexa em mais nada\" importa, porque modelos gostam de melhorar o que ninguém pediu, e uma melhoria não pedida é uma segunda mudança escondida. O \"me mostre a saída exata\" deixa a conferência com você, e não com o resumo dele."
+        "Quase sempre quem vai editar é o Claude, e a regra vira o jeito de pedir. Um pedido por vez, com o limite e a conferência: \"No reajuste.py, mude só o valor atual para 3200. Não mexa em mais nada. Rode e me mostre a saída exata.\" O \"não mexa em mais nada\" importa, porque modelos gostam de melhorar o que ninguém pediu, e uma melhoria não pedida é uma mudança escondida. O \"saída exata\" deixa a conferência com você."
       ],
       [
         "p",
-        "Depois de cada mudança que funcionou, guarde a versão. No módulo 3, isso vai ser um {{commit}} no {{git|Git}}; por enquanto, uma cópia do arquivo com outro nome basta. Assim, se a próxima mudança der errado, você volta para a última que funcionava, em vez de tentar desfazer de memória."
-      ],
-      [
-        "p",
-        "Quando não seguir a regra ao pé da letra: numa mudança grande de propósito, como \"transforme este programa numa página com botões\", não dá para ir de linha em linha. Aí a regra vira: um pedido grande por vez, com uma previsão clara do resultado, como \"uma página com dois campos e um botão que mostra o novo valor\", e a conferência no fim, antes do próximo pedido."
+        "Depois de cada mudança que funcionou, guarde a versão. No módulo 3, isso vai ser um {{commit}} no {{git|Git}}; por enquanto, uma cópia do arquivo com outro nome basta. Se a próxima mudança der errado, você volta para a última que funcionava, em vez de tentar desfazer de memória."
       ],
       [
         "h3",
@@ -6341,28 +6726,9 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso {{instalar}} algo?** Só o Python, que entra no seu PC no laboratório da aula 2.2. O programa não usa nenhuma {{biblioteca}} de fora.",
           "**E se eu estragar o arquivo?** O {{comando}} do laboratório recria o arquivo original em um segundo. Por isso o laboratório começa por ele.",
-          "**Posso usar o Bloco de Notas para mudar o código?** Pode, para mudanças pequenas, como trocar um número. Só cuide de manter os espaços do começo das linhas, que em Python fazem parte do código, como a aula 2.8 mostrou. Para mudanças maiores, peça ao Claude.",
-          "**Por que o resultado sai com ponto, e não com vírgula?** Porque o Python escreve números do jeito americano. Mostrar 2.612,50 é possível, e é uma boa mudança para pedir ao Claude depois do laboratório, sozinha.",
-          "**Por que guardar este programa?** Porque ele volta na aula 10.4, chamando o Claude, e na 16.1, com testes."
+          "**Posso usar o Bloco de Notas para mudar o código?** Pode, para mudanças pequenas, como trocar um número. Só mantenha os espaços do começo das linhas, que em Python fazem parte do código. Para mudanças maiores, peça ao Claude."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: centavos que somem e o tipo Decimal",
-          "blocos": [
-            [
-              "p",
-              "O computador guarda números com casas decimais em binário, e alguns valores simples não cabem exatos: `0.1 + 0.2` dá `0.30000000000000004`, no Python e no {{javascript|JavaScript}}, em teste real. Na maioria das contas, o `:.2f` arredonda e ninguém percebe. Em contabilidade, em que um centavo errado em mil linhas vira problema, o Python tem o tipo `Decimal`, que faz contas decimais exatas; a documentação oficial o recomenda para aplicações contábeis."
-            ],
-            [
-              "p",
-              "Para mostrar o número no padrão brasileiro, um caminho simples é formatar com separador de milhar e depois trocar ponto por vírgula, com cuidado para não trocar duas vezes. É uma mudança típica para pedir ao Claude, com a regra: sozinha, com a previsão \"2.612,50\"."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -6613,6 +6979,106 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 4,
+          "blocos": [
+            [
+              "h3",
+              "O programa que cresce com você"
+            ],
+            [
+              "p",
+              "O `reajuste.py` volta duas vezes no curso. Na aula 10.4, ele ganha uma parte que chama o Claude pela {{api|API}}, para explicar o reajuste em português. Na aula 16.1, ele ganha testes, programas que conferem sozinhos se a conta continua certa. É por isso que o laboratório termina guardando a pasta: é o começo de um projeto. E ele não depende de nada além do Python, que entra no seu PC na aula 2.2: nenhuma {{biblioteca}} de fora, nada a {{instalar}}."
+            ],
+            [
+              "h3",
+              "O índice do exemplo e o que ele não é"
+            ],
+            [
+              "p",
+              "O 4,5% do programa é um número de exemplo, e não o índice de verdade de mês nenhum. Num contrato real, o índice acumulado em 12 meses vem de uma fonte oficial e muda todo mês; o programa só faz a conta com o número que receber. É mais um motivo para a previsão: se um dia o número vier de fora, conferir a ordem de grandeza do resultado é o que pega um índice digitado errado."
+            ],
+            [
+              "h3",
+              "Quando a regra não cabe: mudanças grandes"
+            ],
+            [
+              "p",
+              "Numa mudança grande de propósito, como \"transforme este programa numa página com botões\", não dá para ir de linha em linha. Aí a regra vira: um pedido grande por vez, com uma previsão clara do resultado, como \"uma página com dois campos e um botão que mostra o novo valor\", e a conferência no fim, antes do próximo pedido. O princípio é o mesmo: entre duas conferências, uma mudança só, seja ela pequena ou grande."
+            ],
+            [
+              "h3",
+              "Ponto, vírgula e o jeito brasileiro"
+            ],
+            [
+              "p",
+              "O Python escreve números do jeito americano, com ponto decimal, e por isso a saída mostra `2612.50`. Mostrar `2.612,50` é possível e é uma das mudanças mais pedidas. Um caminho simples é formatar com separador de milhar e depois trocar ponto por vírgula, com cuidado para não trocar duas vezes. É uma mudança típica para pedir ao Claude, com a regra: sozinha, com a previsão \"2.612,50\"."
+            ],
+            [
+              "p",
+              "O mesmo vale para a entrada: num programa feito para brasileiros, uma boa mudança seria aceitar `4,5` e `4.5`, trocando a vírgula por ponto antes do `float`. Também é uma mudança sozinha, com a sua própria previsão: digitar `4,5` e ver `Novo valor: R$ 2612.50`."
+            ],
+            [
+              "h3",
+              "Ver o que mudou entre duas versões"
+            ],
+            [
+              "p",
+              "Com uma cópia guardada antes de mudar, o {{powershell|PowerShell}} mostra o que mudou entre ela e o arquivo atual. Num teste real, com a versão original em `reajuste_v1.py` e o valor trocado para 3200 no `reajuste.py`, o comando `Compare-Object (Get-Content reajuste_v1.py) (Get-Content reajuste.py)` respondeu:"
+            ],
+            [
+              "saida",
+              "InputObject           SideIndicator\n-----------           -------------\nvalor_atual = 3200.00 =>\nvalor_atual = 2500.00 <="
+            ],
+            [
+              "p",
+              "A seta `=>` marca a linha que só existe no arquivo da direita, o atual; a `<=`, a que só existe no da esquerda, a cópia. Uma mudança numa linha aparece como um par. Se o Claude disser que mudou só o valor e a comparação mostrar dez linhas, ele mexeu em mais coisa. No módulo 3, o Git faz o mesmo com mais conforto, no {{diff}}."
+            ],
+            [
+              "h3",
+              "O :.2f arredonda só na tela"
+            ],
+            [
+              "p",
+              "O `:.2f` muda o jeito de mostrar, e não o valor guardado. Teste real: com `novo_valor = 2612.5`, a linha `print(f\"{novo_valor:.2f}\")` mostrou `2612.50`, e `print(novo_valor)`, logo depois, mostrou `2612.5`. Para a conta seguinte, o número continua com todas as casas que tinha. Isso importa quando um programa soma muitos valores já mostrados com duas casas: a soma usa os valores completos, e o total pode diferir num centavo da soma do que aparece na tela."
+            ],
+            [
+              "h3",
+              "Prever para vários valores de uma vez"
+            ],
+            [
+              "p",
+              "Quando a regra muda, vale conferir mais de um caso. Uma repetição da aula 2.5 sobre uma lista da aula 2.7 faz isso em poucas linhas. O arquivo `varios.py`, mostrado com `Get-Content varios.py`:"
+            ],
+            [
+              "saida",
+              "def reajustar(valor, porcentagem):\n    return valor * (1 + porcentagem / 100)\n\nfor valor in [1000, 2500, 3200]:\n    print(f\"{valor} vira {reajustar(valor, 4.5):.2f}\")"
+            ],
+            [
+              "p",
+              "A saída real de `python varios.py`:"
+            ],
+            [
+              "saida",
+              "1000 vira 1045.00\n2500 vira 2612.50\n3200 vira 3344.00"
+            ],
+            [
+              "p",
+              "Com a previsão de cabeça para o primeiro, 1.000 vira 1.045, você confere a regra nos três de uma vez. Se alguém esquecer o `/ 100`, os três números saltam juntos, e o erro aparece no primeiro olhar. É a semente dos testes da aula 16.1, que fazem essa conferência sozinhos."
+            ],
+            [
+              "h3",
+              "Centavos que somem e o tipo Decimal"
+            ],
+            [
+              "p",
+              "O computador guarda números com casas decimais em binário, e alguns valores simples não cabem exatos: `0.1 + 0.2` dá `0.30000000000000004`, no Python e no {{javascript|JavaScript}}, em teste real. Na maioria das contas, o `:.2f` arredonda e ninguém percebe. Em contabilidade, em que um centavo errado em mil linhas vira problema, o Python tem o tipo `Decimal`, que faz contas decimais exatas; a documentação oficial o recomenda para aplicações contábeis."
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -6731,10 +7197,11 @@ export const AULAS = {
     ]
   },
   "2-12": {
-    "tempo": 45,
+    "tempo": 42,
     "video": "a2-12",
     "videoTipo": "curto",
     "opcional": false,
+    "peso": "tecnica",
     "abertura": "O Claude disse \"pronto, a página está funcionando\", você abriu e a foto não apareceu, ou o botão não fez nada. Esta aula ensina a abrir o raio-X do {{navegador}}, as {{devtools|ferramentas do desenvolvedor}}, e achar com os próprios olhos o elemento, o erro vermelho e o pedido que falhou.",
     "blocos": [
       [
@@ -6743,15 +7210,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Todo navegador de computador, o Chrome e o Edge inclusive, traz um painel escondido, aberto pela tecla F12, chamado {{devtools|ferramentas do desenvolvedor}}. Ele mostra a página por dentro: as peças de {{html|HTML}} de que ela é feita, os erros que o {{javascript|JavaScript}} encontrou e cada pedido que a página fez à {{internet}}, com o {{codigo-de-status|código de status}} da aula 2.9. É a mesma ferramenta que os programadores usam o dia inteiro, e não exige {{instalar}} nada."
+        "Todo {{navegador}} de computador, o Chrome e o Edge inclusive, traz um painel escondido, aberto pela tecla F12, chamado {{devtools|ferramentas do desenvolvedor}}. Ele mostra a página por dentro: as peças de {{html|HTML}} de que ela é feita, os erros que o {{javascript|JavaScript}} encontrou e cada pedido que a página fez à {{internet}}, com o {{codigo-de-status|código de status}} da aula 2.9. Não exige {{instalar}} nada."
       ],
       [
         "p",
-        "Para quem não lê {{codigo|código}}, ela é o jeito de conferir sem depender da palavra do Claude. \"Funcionou\" vira uma pergunta que você responde sozinho: tem erro vermelho no Console? Algum pedido saiu com 404 na aba Rede? E, quando houver, você leva ao Claude o recado exato: \"a imagem foto.jpg deu 404\" vale mais que \"a foto não aparece\". Para quem mexe em páginas de venda toda semana, isso economiza conversas inteiras."
-      ],
-      [
-        "p",
-        "O F12 também mostra uma coisa que muita gente não sabe: qualquer texto de qualquer página pode ser mudado na sua tela, em segundos. Saber disso protege você de um golpe comum, e a seção sobre editar a página explica."
+        "Para quem não lê {{codigo|código}}, é o jeito de conferir sem depender da palavra do Claude. \"Funcionou\" vira uma pergunta que você responde sozinho: tem erro vermelho no Console? Algum pedido saiu com 404 na aba Rede? E você leva ao Claude o recado exato: \"a imagem foto.jpg deu 404\" vale mais que \"a foto não aparece\"."
       ],
       [
         "h2",
@@ -6775,11 +7238,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "No Chrome ou no Edge, no computador, há três jeitos: a tecla F12; o atalho Ctrl+Shift+I; ou clicar com o botão direito em qualquer parte da página e escolher Inspecionar. O painel abre ao lado ou embaixo da página, com abas no alto. No Edge em português, as três que importam se chamam Elementos, Console e Rede, segundo a documentação da Microsoft; o Chrome usa os mesmos nomes quando está em português, ou Elements, Console e Network, em inglês. Se uma aba não aparecer, ela está guardada no botão de mais ferramentas, ao lado das abas."
-      ],
-      [
-        "p",
-        "No celular não há F12: os navegadores de celular não trazem esse painel. Existe um jeito de inspecionar um celular ligado ao PC por cabo, a depuração remota, mas é coisa para depois. O que você pode fazer no PC é imitar uma tela de celular: no painel, o botão de emulação de dispositivo, com o desenho de um celular e um tablet, mostra a página na largura de um aparelho. A documentação da Microsoft avisa que é uma aproximação: a página não {{rodar|roda}} num celular de verdade."
+        "No Chrome ou no Edge, no computador, há três jeitos: a tecla F12, o atalho Ctrl+Shift+I, ou o botão direito em qualquer parte da página e Inspecionar. O painel abre ao lado ou embaixo, com abas no alto; as três que importam são Elementos, Console e Rede (em inglês, Elements, Console e Network). No celular não há F12."
       ],
       [
         "h3",
@@ -6787,11 +7246,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "A aba Elementos mostra o HTML da página como uma árvore, com triângulos para abrir e fechar cada parte. Passe o mouse por uma linha, e a peça correspondente fica destacada na página. O caminho contrário é ainda mais útil: o Inspecionar do botão direito, ou o botão de seta no canto do painel, deixa você clicar numa peça da página, e a árvore pula direto para o {{elemento-html|elemento}} dela."
+        "A aba Elementos mostra o HTML da página como uma árvore, com triângulos para abrir e fechar cada parte; passe o mouse por uma linha, e a peça fica destacada na página. O caminho contrário é ainda mais útil: o Inspecionar do botão direito leva a árvore direto ao {{elemento-html|elemento}} em que você clicou."
       ],
       [
         "p",
-        "Um exemplo inteiro, com a página de teste do laboratório, uma loja de um produto só. Clique com o botão direito na área da foto que não apareceu e escolha Inspecionar. A árvore mostra `<img src=\"foto.jpg\" alt=\"Foto do caderno\" width=\"200\">`. O `src` é o endereço da imagem: o navegador procurou um arquivo `foto.jpg` na mesma pasta da página. O `alt` é o texto que aparece no lugar da foto quando ela não carrega, e que os leitores de tela leem para quem não enxerga. Agora você sabe exatamente o que pedir: \"a página procura foto.jpg na pasta dela; confira se o arquivo existe com esse nome\"."
+        "Na página de teste do laboratório, uma loja de um produto só, clique com o botão direito na área da foto que não apareceu e escolha Inspecionar. A árvore mostra `<img src=\"foto.jpg\" alt=\"Foto do caderno\" width=\"200\">`. O `src` é o endereço da imagem: o navegador procurou um arquivo `foto.jpg` na mesma pasta da página. O `alt` é o texto que aparece no lugar da foto quando ela não carrega. Agora você sabe o que pedir: \"a página procura foto.jpg na pasta dela; confira se o arquivo existe com esse nome\"."
       ],
       [
         "imagem",
@@ -6805,7 +7264,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Um detalhe que confunde: a aba Elementos mostra a página como ela está agora, e não o arquivo original. Se o JavaScript mudou um texto depois de a página carregar, a árvore mostra o texto novo. O arquivo original, do jeito que veio do {{servidor}}, aparece com Ctrl+U, o \"ver código-fonte\", em outra aba. Essa versão viva da página, guardada na memória do navegador, tem nome: {{dom|DOM}}."
+        "Um detalhe: a aba Elementos mostra a página como ela está agora, e não o arquivo original; se o JavaScript mudou um texto, a árvore mostra o texto novo. Essa versão viva, guardada na memória do navegador, se chama {{dom|DOM}}."
       ],
       [
         "h3",
@@ -6813,15 +7272,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Dê dois cliques num texto dentro da árvore, apague, digite outro e aperte Enter: a página muda na hora. Dá para mudar o título, o preço, a cor; dá para apagar um elemento inteiro com a tecla Delete, como mostra a documentação da Microsoft. Serve para testar uma ideia antes de pedir ao Claude (\"como fica o título com duas palavras a menos?\") e para tirar um print de como você quer que fique."
+        "Dê dois cliques num texto dentro da árvore, digite outro e aperte Enter: a página muda na hora, o que serve para testar uma ideia antes de pedir ao Claude. Ao recarregar com F5, tudo volta, porque o navegador busca de novo o arquivo no {{servidor}} e monta a página do zero; nada foi salvo, nem no PC, nem no {{site}}. O conserto de verdade é no arquivo."
       ],
       [
         "p",
-        "E serve para entender por que um print não prova nada. Em dez segundos, qualquer pessoa troca o saldo de uma página de banco, o valor de um comprovante ou o resultado de uma consulta, tira um print e manda. A página parece verdadeira porque é a página verdadeira, editada só na tela de quem tirou o print. Quando alguém mandar um print como prova de pagamento, a prova é o extrato, não a imagem."
-      ],
-      [
-        "p",
-        "Ao recarregar com F5, tudo volta ao original, porque o navegador busca de novo o arquivo no servidor e monta a página do zero. Nada do que você editou foi salvo em lugar nenhum, nem no seu PC, nem no {{site}}. Quando não usar: para \"consertar\" uma página. A edição no F12 é um rascunho na sua tela; o conserto de verdade é no arquivo."
+        "É também por isso que um print não prova nada. Em dez segundos, qualquer pessoa troca o valor de um comprovante ou o saldo de uma página de banco, tira um print e manda. A página parece verdadeira porque é a verdadeira, editada só na tela de quem tirou o print. A prova de um pagamento é o extrato, não a imagem."
       ],
       [
         "h3",
@@ -6829,7 +7284,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O {{console-navegador|Console}} mostra as mensagens da página: avisos em amarelo e erros em vermelho, cada um com o arquivo e a linha num link à direita. Na página de teste, aberta numa versão recente do Chrome, ele registrou estes três erros reais:"
+        "O {{console-navegador|Console}} mostra as mensagens da página: avisos em amarelo e erros em vermelho, cada um com o arquivo e a linha num link à direita. Na página de teste, numa versão recente do Chrome, ele registrou estes três erros reais:"
       ],
       [
         "saida",
@@ -6837,11 +7292,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Leia como na aula 2.8, procurando o tipo e o lugar. O primeiro é um `ReferenceError`, \"erro de referência\": o JavaScript usou o nome `precoo`, com dois \"o\", que não existe, na linha 14, coluna 67, do arquivo `erro.html`. É o primo do `NameError` do {{python|Python}}, e o \"Uncaught\" na frente quer dizer \"ninguém tratou esse erro\". Por causa dele, o preço ficou em \"carregando\" para sempre. Os outros dois dizem \"falhou ao carregar um recurso: o servidor respondeu com 404\". Um é a foto; o outro é o `favicon.ico`, o iconezinho da aba, que o navegador procura sozinho em todo site. Esse segundo 404 é inofensivo: a página nem pediu ícone."
+        "Leia como na aula 2.8: o tipo e o lugar. O primeiro é um `ReferenceError`, \"erro de referência\": o JavaScript usou o nome `precoo`, com dois \"o\", que não existe, na linha 14 do `erro.html`. É o primo do `NameError` do {{python|Python}}, e por causa dele o preço ficou em \"carregando\" para sempre. Os outros dois dizem \"falhou ao carregar um recurso: o servidor respondeu com 404\". Um é a foto; o outro é o `favicon.ico`, o iconezinho da aba, que o navegador procura sozinho em todo site. Esse segundo 404 é inofensivo."
       ],
       [
         "p",
-        "O Console também aceita {{comando|comandos}} em JavaScript, digitados embaixo das mensagens. Você não precisa disso, e há um cuidado importante: nunca cole no Console um código que alguém mandou, mesmo que a mensagem prometa um desconto ou um prêmio. O código roda dentro da página aberta, com você já logado no site, e pode agir como se fosse você. Os navegadores podem até mostrar um aviso e pedir confirmação antes de deixar colar; se alguém pedir que você confirme, desconfie."
+        "O Console também aceita {{comando|comandos}} em JavaScript, e aqui mora um cuidado: nunca cole no Console um código que alguém mandou, nem com promessa de desconto ou prêmio. O código roda dentro da página aberta, com você já logado no site, e pode agir como se fosse você."
       ],
       [
         "h3",
@@ -6849,23 +7304,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "A aba Rede lista cada pedido que a página fez, um por linha, com o nome, o código de status, o tipo e o tempo. Ela só registra com o painel aberto: a documentação da Microsoft diz com todas as letras que a ferramenta só registra a atividade depois que você a abre. Por isso, abra a aba e recarregue a página com F5 para ver a lista desde o começo."
+        "A aba Rede lista cada pedido da página, um por linha, com o nome, o código de status, o tipo, quem pediu, na coluna Iniciador, e o tempo. Ela só registra com o painel aberto: abra a aba e recarregue a página com F5 para ver a lista desde o começo."
       ],
       [
         "p",
-        "Na página de teste, na primeira vez que ela abriu, os pedidos reais foram três: `erro.html`, com status 200, o documento; `foto.jpg`, com 404, que aparece em vermelho; e `favicon.ico`, também 404. Depois de um F5, o `erro.html` costuma voltar com 304, o \"não mudou\" da aula 2.9: o navegador perguntou se o arquivo tinha mudado e, como não tinha, usou a cópia que já guardava. O `favicon.ico` pode nem ser pedido de novo. Clique numa linha e aparecem os detalhes: em Cabeçalhos, o endereço completo, o método GET e o código de status, os mesmos da aula 2.9; em Resposta, o que o servidor devolveu; em Visualização, a resposta formatada, o lugar mais confortável para ler um {{json|JSON}}. Os botões de filtro no alto separam por tipo: Fetch/XHR mostra só os pedidos feitos pelo JavaScript, como as chamadas a uma {{api|API}}; Img, só as imagens."
-      ],
-      [
-        "p",
-        "O servidor também registra cada pedido do lado dele. No laboratório, a página é servida por um servidor de teste do próprio Python, e a janela dele mostrou, de verdade:"
-      ],
-      [
-        "saida",
-        "127.0.0.1 - - [02/Nov/2026 04:44:38] \"GET /erro.html HTTP/1.1\" 200 -\n127.0.0.1 - - [02/Nov/2026 04:44:38] code 404, message File not found\n127.0.0.1 - - [02/Nov/2026 04:44:38] \"GET /foto.jpg HTTP/1.1\" 404 -\n127.0.0.1 - - [02/Nov/2026 04:44:38] code 404, message File not found\n127.0.0.1 - - [02/Nov/2026 04:44:38] \"GET /favicon.ico HTTP/1.1\" 404 -"
-      ],
-      [
-        "p",
-        "É a mesma história contada pelos dois lados: o navegador pediu três coisas, e o servidor achou uma e não achou duas."
+        "Na página de teste, na primeira abertura, os pedidos reais foram três: `erro.html`, com 200, o documento; `foto.jpg`, com 404, em vermelho; e `favicon.ico`, também 404. Depois de um F5, o `erro.html` costuma voltar com 304, o \"não mudou\" da aula 2.9: como o arquivo não tinha mudado, o navegador usou a cópia que já guardava. Clique numa linha, e em Cabeçalhos aparecem o endereço completo, o método GET e o código de status."
       ],
       [
         "h3",
@@ -6873,7 +7316,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Junte tudo num caso que você ainda vai viver. O Claude publicou uma página nova e disse \"funcionou\". Você abre, e a foto do produto não aparece. Primeiro: F12, aba Console. Há uma linha vermelha, \"Failed to load resource\" com 404, e o nome da foto no link à direita. Segundo: aba Rede, F5. A linha da foto está em vermelho, com 404; em Cabeçalhos, o endereço pedido termina em `/imagens/foto.jpg`. Terceiro: Inspecionar na foto, e a aba Elementos mostra `<img src=\"imagens/foto.jpg\">`. Agora o recado ao Claude é preciso: \"a página pede imagens/foto.jpg e o servidor responde 404; confira se a pasta e o arquivo existem com esses nomes exatos, inclusive maiúsculas e minúsculas\". Quase sempre a causa é um nome que difere numa letra, como `Foto.JPG`, ou uma pasta que não foi publicada."
+        "O Claude publicou uma página e disse \"funcionou\", mas a foto não aparece. F12, Console: uma linha vermelha, \"Failed to load resource\", com 404. Rede, F5: a linha da foto em vermelho, e em Cabeçalhos o endereço termina em `/imagens/foto.jpg`. Inspecionar na foto: `<img src=\"imagens/foto.jpg\">`. Agora o recado é preciso: \"a página pede imagens/foto.jpg e o servidor responde 404; confira se a pasta e o arquivo existem com esses nomes exatos, inclusive maiúsculas\"."
       ],
       [
         "h3",
@@ -6882,32 +7325,9 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso instalar algo?** Não. O F12 vem no Chrome, no Edge e nos outros navegadores de computador.",
           "**Posso estragar um site mexendo no F12?** Não. Tudo o que você muda fica na sua tela e some ao recarregar. O site nem fica sabendo.",
-          "**E no celular?** Não há F12. No PC, a emulação de dispositivo mostra a página na largura de um celular, como aproximação.",
-          "**Por que tem erro vermelho em quase todo site grande?** Porque sites grandes carregam muita coisa de terceiros, como anúncios e medidores, e alguma sempre falha. Erro vermelho num site alheio não é problema seu; na sua página, vale ler cada um.",
-          "**O 404 do favicon.ico é problema?** Não. É o navegador procurando o ícone da aba. Se quiser, peça ao Claude para pôr um ícone, e o 404 some."
+          "**O 404 do favicon.ico é problema?** Não. É o navegador procurando o ícone da aba."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: Fontes, Lighthouse e a coluna Iniciador",
-          "blocos": [
-            [
-              "p",
-              "A aba Fontes mostra os arquivos que a página carregou, e clicar no link de um erro do Console abre o arquivo exatamente na linha do problema. É onde os programadores param o JavaScript no meio da execução para olhar por dentro; você não precisa disso para ler erros."
-            ],
-            [
-              "p",
-              "O Lighthouse, que fica no F12 do Chrome e do Edge, audita a página e dá notas de desempenho, acessibilidade e boas práticas, com uma lista do que melhorar. É um bom segundo par de olhos para as páginas que o Claude fizer."
-            ],
-            [
-              "p",
-              "Na aba Rede, a coluna Iniciador diz quem fez cada pedido: clicar nela leva à linha do código que pediu aquele arquivo. Quando um pedido estranho aparece, é ela que diz de onde ele veio."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -7159,6 +7579,106 @@ export const AULAS = {
             }
           ],
           "errado": "se a página não abrir no passo 5, confira se o servidor ainda está ligado na janela do PowerShell e se o endereço tem a {{porta}} 8000. Se a aba Rede estiver vazia, recarregue com F5 com ela aberta. Se você deixou outro servidor de teste ligado em outra janela, desligue-o com Ctrl+C antes: no Windows, dois servidores na mesma porta não dão erro (testado), e a página pode vir do servidor errado. Se o Windows perguntar se deve permitir o Python na rede, o comando ficou sem o `--bind 127.0.0.1`: escolha cancelar, desligue o servidor com Ctrl+C e rode o passo 4 de novo, inteiro."
+        }
+      ],
+      [
+        "aprofundamento",
+        {
+          "tempo": 4,
+          "blocos": [
+            [
+              "h3",
+              "Nomes das abas e o celular"
+            ],
+            [
+              "p",
+              "No Edge em português, as abas se chamam Elementos, Console e Rede, segundo a documentação da Microsoft; o Chrome usa os mesmos nomes quando está em português. Se uma aba não aparecer, ela está guardada no botão de mais ferramentas, ao lado das outras. O botão de seta, no canto do painel, faz o mesmo que o Inspecionar: você clica numa peça da página, e a árvore pula para ela."
+            ],
+            [
+              "p",
+              "Os navegadores de celular não trazem o painel. Existe um jeito de inspecionar um celular ligado ao PC por cabo, a depuração remota, mas é coisa para depois. O que dá para fazer no PC é imitar uma tela de celular: no painel, o botão de emulação de dispositivo, com o desenho de um celular e um tablet, mostra a página na largura de um aparelho. A documentação da Microsoft avisa que é uma aproximação: a página não {{rodar|roda}} num celular de verdade."
+            ],
+            [
+              "h3",
+              "A página viva e o arquivo original"
+            ],
+            [
+              "p",
+              "O arquivo original, do jeito que veio do servidor, aparece com Ctrl+U, o \"ver código-fonte\", numa aba nova. Compare os dois na página de teste: no Ctrl+U, o parágrafo do preço diz \"Preço: carregando\", como está escrito no arquivo; na aba Elementos, ele diz o mesmo só porque o JavaScript falhou. Se o JavaScript tivesse funcionado, a aba Elementos mostraria \"Preço: R$ 25\", e o Ctrl+U continuaria mostrando \"carregando\". O `alt` da imagem, aliás, também é o texto que os leitores de tela leem para quem não enxerga."
+            ],
+            [
+              "h3",
+              "Mais do que trocar texto"
+            ],
+            [
+              "p",
+              "Na aba Elementos, dá para mudar o título, o preço, a cor; dá para apagar um elemento inteiro com a tecla Delete, como mostra a documentação da Microsoft. Serve para responder perguntas como \"como fica o título com duas palavras a menos?\" e para tirar um print de como você quer que a página fique, para mandar ao Claude junto com o pedido. Só não serve para consertar: é um rascunho na sua tela."
+            ],
+            [
+              "h3",
+              "Por que o golpe do Console funciona"
+            ],
+            [
+              "p",
+              "Um código colado no Console roda com tudo o que a página aberta pode fazer, inclusive com a sua sessão, o login que você já fez naquele site. Por isso o golpe pede para colar, e não para clicar num link: quem cola faz o navegador agir em nome dele. Os navegadores podem até mostrar um aviso e pedir confirmação antes de deixar colar; se alguém pedir que você confirme, desconfie."
+            ],
+            [
+              "h3",
+              "Os detalhes de um pedido"
+            ],
+            [
+              "p",
+              "Ao clicar numa linha da aba Rede, além de Cabeçalhos, aparecem Resposta, com o que o servidor devolveu, e Visualização, com a resposta formatada, o lugar mais confortável para ler um {{json|JSON}}. Os botões de filtro no alto separam por tipo: Fetch/XHR mostra só os pedidos feitos pelo JavaScript, como as chamadas a uma {{api|API}}; Img, só as imagens. E depois de um F5 o `favicon.ico` pode nem ser pedido de novo."
+            ],
+            [
+              "p",
+              "Na aba Rede, a coluna Iniciador diz quem fez cada pedido: clicar nela leva à linha do código que pediu aquele arquivo. Quando um pedido estranho aparece, é ela que diz de onde ele veio."
+            ],
+            [
+              "h3",
+              "O mesmo pedido, contado pelo servidor"
+            ],
+            [
+              "p",
+              "O servidor também registra cada pedido do lado dele. No laboratório, a página é servida por um servidor de teste do próprio Python, e a janela dele mostrou, de verdade:"
+            ],
+            [
+              "saida",
+              "127.0.0.1 - - [02/Nov/2026 04:44:38] \"GET /erro.html HTTP/1.1\" 200 -\n127.0.0.1 - - [02/Nov/2026 04:44:38] code 404, message File not found\n127.0.0.1 - - [02/Nov/2026 04:44:38] \"GET /foto.jpg HTTP/1.1\" 404 -\n127.0.0.1 - - [02/Nov/2026 04:44:38] code 404, message File not found\n127.0.0.1 - - [02/Nov/2026 04:44:38] \"GET /favicon.ico HTTP/1.1\" 404 -"
+            ],
+            [
+              "p",
+              "É a mesma história contada pelos dois lados: o navegador pediu três coisas, e o servidor achou uma e não achou duas. Num site publicado, a hospedagem costuma guardar um registro parecido."
+            ],
+            [
+              "h3",
+              "Por que a foto some: nomes que diferem numa letra"
+            ],
+            [
+              "p",
+              "Quase sempre a causa de uma imagem com 404 é um nome que difere numa letra, como `Foto.JPG` no lugar de `foto.jpg`, ou uma pasta que não foi publicada. No Windows, o seu PC não diferencia maiúsculas de minúsculas no nome dos arquivos, e a página funciona na sua máquina; muitos servidores na internet diferenciam, e a mesma página, publicada, perde a foto. Por isso o recado ao Claude pede \"nomes exatos, inclusive maiúsculas e minúsculas\"."
+            ],
+            [
+              "h3",
+              "Erro vermelho em site alheio, e o ícone da aba"
+            ],
+            [
+              "p",
+              "Abra o F12 em quase qualquer site grande e vai haver erro vermelho: esses sites carregam muita coisa de terceiros, como anúncios e medidores, e alguma sempre falha. Erro vermelho num site alheio não é problema seu; na sua página, vale ler cada um. Já o 404 do `favicon.ico` some se a página tiver um ícone: é um pedido simples para fazer ao Claude."
+            ],
+            [
+              "h3",
+              "Fontes e Lighthouse"
+            ],
+            [
+              "p",
+              "A aba Fontes mostra os arquivos que a página carregou, e clicar no link de um erro do Console abre o arquivo exatamente na linha do problema. É onde os programadores param o JavaScript no meio da execução para olhar por dentro; você não precisa disso para ler erros."
+            ],
+            [
+              "p",
+              "O Lighthouse, que fica no F12 do Chrome e do Edge, audita a página e dá notas de desempenho, acessibilidade e boas práticas, com uma lista do que melhorar. É um bom segundo par de olhos para as páginas que o Claude fizer."
+            ]
+          ]
         }
       ],
       [

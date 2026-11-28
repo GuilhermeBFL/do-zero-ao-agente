@@ -279,7 +279,7 @@ export const GLOSSARIO = {
   "chat-anonimo": ["Conversa anônima", "Uma conversa do claude.ai aberta pelo ícone de fantasma, que não vai para o histórico nem para a memória. A mensagem ainda vai aos servidores para ser respondida."],
   "rag": ["RAG", "Sigla em inglês para geração aumentada por recuperação: em vez de mandar todos os arquivos ao modelo, um sistema de busca escolhe os trechos ligados à pergunta e manda só eles. Cabe mais material, mas a busca pode deixar o trecho certo de fora."],
   "uso-do-computador": ["Uso do computador", "Recurso em que o Claude vê a sua tela, clica e digita por você. No Cowork, é o último recurso, pede permissão para cada aplicativo e não tem isolamento entre o Claude e o que está na tela."],
-  "tarefa-agendada": ["Tarefa agendada", "Um pedido que o Claude repete sozinho em dia e hora marcados, sem você acompanhar. No Cowork, as novas rodam na nuvem, com o computador desligado."],
+  "tarefa-agendada": ["Tarefa agendada", "Um pedido que o Claude repete sozinho em dia e hora marcados, sem você acompanhar. Roda no seu PC ou na nuvem, conforme onde foi criada: no PC, só com ele ligado; na nuvem, até com o computador desligado. No Cowork, as novas rodam na nuvem."],
   "pasta-conectada": ["Pasta conectada", "Uma pasta do seu PC à qual você deu acesso ao Cowork pelo Claude Desktop. Ele só lê e grava nelas, e só com o app aberto; a lista fica nas Configurações, em Trusted folders."],
   "claude-docs": ["Claude Docs", "Documento de texto formatado do claude.ai, salvo na aba Artefatos, que você, os colegas e o Claude editam juntos, com comentários. Exporta para Word, PDF, Markdown ou Google Docs, e só abre para quem tem conta no Claude."],
   "claude-slides": ["Claude Slides", "Apresentação montada pelo Claude a partir de notas ou de um documento, editada no navegador do computador e exportada para PowerPoint ou PDF."],
@@ -413,4 +413,29 @@ export const GLOSSARIO = {
   "equipe-de-agentes": ["Equipe de agentes", "Recurso experimental do Claude Code em que várias sessões trabalham juntas: um líder distribui as tarefas e os colegas trocam mensagens entre si. Vem desligado e gasta bem mais tokens."],
   "segundo-plano": ["Segundo plano", "Quando um trabalho segue rodando enquanto você continua usando a sessão, sem travar a conversa. O resultado chega depois, como um aviso."],
   "worktree": ["Worktree", "Uma segunda pasta de trabalho do mesmo repositório Git, com outra branch aberta e o mesmo histórico. Serve para trabalhar em duas coisas ao mesmo tempo sem misturar os arquivos."],
+  // Acrescentados pelo juntar-aulas (módulo 2, 2026-11-13)
+  "algoritmo": ["Algoritmo", "A sequência de passos para resolver um problema, antes de virar código numa linguagem de programação."],
+  "bug": ["Bug", "Defeito num programa: quase sempre, uma instrução escrita diferente do que se queria."],
+  "typescript": ["TypeScript", "JavaScript com o tipo de cada valor escrito ao lado, como valor: number. Para ler, basta ignorar a parte depois dos dois-pontos."],
+  "tupla": ["Tupla", "Em Python, uma lista que não pode mudar depois de criada, escrita entre parênteses, como (1200, 1180)."],
+  "conjunto-python": ["Conjunto (Python)", "Em Python, uma coleção de valores sem repetição e sem ordem, escrita entre chaves e sem pares, como {\"ana\", \"bia\"}."],
+  "json-lines": ["JSON Lines", "Formato em que cada linha do arquivo é um JSON completo, com a extensão .jsonl. Comum em registros e em resultados de lotes."],
+  "aviso-python": ["Aviso (warning)", "Uma mensagem do Python que avisa de algo estranho ou que vai deixar de funcionar, sem parar o programa. O código de saída continua 0."],
+  "pilha-de-chamadas": ["Pilha de chamadas", "A lista das funções em andamento num programa, uma chamando a outra. O traceback é uma foto dela no instante do erro. Em inglês, call stack."],
+  "idempotente": ["Idempotente", "Diz-se do pedido que pode ser repetido sem mudar o resultado, como o GET, o PUT e o DELETE. O POST não é: repetido, pode criar a mesma coisa duas vezes."],
+  // Acrescentados pelo juntar-aulas (módulo 4, 2026-11-13)
+  "ferramenta-geral": ["Ferramenta (programa)", "Um programa que faz um trabalho específico, como montar um site ou baixar pacotes. Não é a ferramenta que a IA pede para usar, como ler um arquivo."],
+  "gib": ["GiB", "Unidade de tamanho de memória e de disco, quase igual a 1 gigabyte (GB): pouco mais de 1 bilhão de bytes."],
+  "memoria-ram": ["Memória (do computador)", "A área de trabalho rápida do computador, onde ficam os programas abertos; também chamada de RAM. Quando ela acaba, tudo fica lento."],
+  "processo": ["Processo", "Um programa em execução no computador. O Gerenciador de Tarefas do Windows mostra os processos abertos."],
+  "processador": ["Processador", "A peça do computador que executa os programas e faz as contas; também chamada de CPU."],
+  // Acrescentados pelo juntar-aulas (módulo 6B, 2026-11-13)
+  "navegador-do-claude": ["Navegador do Claude", "Um navegador que o próprio Claude abre e controla para visitar páginas, clicar e ler. No Cowork, por padrão, vem dentro do Claude Desktop, separado do navegador que você usa, e só funciona com o app aberto."],
+  "permissao-cowork": ["Permissão (no Cowork)", "A autorização para o Claude agir nos seus arquivos, conectores e aplicativos pelo Cowork. O modo escolhido na caixa de mensagem (Manual, Auto ou Pular) decide quando ele para e pergunta; excluir um arquivo de vez sempre pede."],
+  "plugin-cowork": ["Plugin (no Cowork)", "Um pacote que junta skills, conectores e subagentes do Claude, para instalar de uma vez. Age com as permissões que você deu, então trate como instalar um programa."],
+  // Acrescentados pelo juntar-aulas (módulo 7, 2026-11-28)
+  "cookie": ["Cookie", "Um pedacinho de dado que um site guarda no navegador para lembrar de você, como o login já feito. Quem copia o cookie pode entrar na conta sem a senha."],
+  "terraform": ["Terraform", "Ferramenta que cria, muda e apaga servidores e outros recursos na nuvem a partir de arquivos de texto. Um comando dela pode apagar tudo de uma vez."],
+  "producao": ["Produção", "A versão no ar de um sistema, a que os usuários de verdade usam. É o oposto de um ambiente de teste."],
+  "aws": ["AWS", "Amazon Web Services, a nuvem da Amazon: computadores e serviços alugados para manter sites e sistemas no ar."],
 };

@@ -2,7 +2,8 @@
 // Marcação no texto: {{termo}} ou {{termo|texto}} abre nota do glossário; `x` é código; **x** é destaque.
 export const AULAS = {
   "1-1": {
-    "tempo": 40,
+    "tempo": 34,
+    "peso": "tecnica",
     "video": "a1-1",
     "videoTipo": "conversa",
     "opcional": false,
@@ -14,19 +15,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Quase tudo o que você vai ler sobre IA mistura quatro palavras como se fossem uma só: modelo, {{app}}, {{api|API}} e {{agente}}. Um vídeo diz que \"o Claude criou um {{site}} sozinho\", outro diz que \"o Claude não mexe nos seus {{arquivo|arquivos}}\", e os dois estão certos, porque falam de peças diferentes. Sem separar as quatro, você não sabe o que esperar de cada lugar onde usa o Claude, nem de quem é a culpa quando algo dá errado."
+        "Quase tudo o que você vai ler sobre IA mistura quatro palavras como se fossem uma só: modelo, {{app}}, {{api|API}} e {{agente}}. Um vídeo diz que \"o Claude criou um {{site}} sozinho\", outro diz que \"o Claude não mexe nos seus {{arquivo|arquivos}}\", e os dois estão certos, porque falam de peças diferentes. Separar as quatro muda três coisas no seu dia."
       ],
       [
         "p",
-        "Separar muda três coisas no seu dia. A primeira é o diagnóstico. Quando a resposta vem com um fato errado, o problema costuma ser do modelo, ou do que faltou entregar a ele. Quando o Claude diz que não viu um arquivo, o problema é da peça que deveria ter lido o arquivo e não leu. Quando ele apagou algo que não devia, quem agiu foi o agente, com a {{permissao|permissão}} que você deu. Cada problema tem um conserto diferente, e o nome certo leva ao conserto certo."
-      ],
-      [
-        "p",
-        "A segunda é o custo. O app e o Claude Code entram pela sua assinatura, com {{limite-de-uso|limites de uso}}. A API é cobrada por uso, em dólar, pedido a pedido, e é o caminho para um programa seu falar com o Claude, como o {{bot}} do projeto final deste curso. Confundir as duas é o jeito mais comum de pagar duas vezes pela mesma coisa, ou de achar que algo é de graça quando não é."
-      ],
-      [
-        "p",
-        "A terceira é a segurança. Um modelo sozinho só escreve texto: ele não apaga nada, não manda e-mail, não {{instalar|instala}} programa. Quem faz essas coisas é um agente, e ele faz com as permissões que recebeu. No modo padrão de quem instala hoje, o {{modo-automatico|Auto}}, o Claude Code quase não pergunta: um revisor aprova sozinho o que parece seguro e bloqueia o que parece arriscado; se o seu estiver em {{bypass}}, quase nada é barrado. Saber que o risco mora no agente, e não no modelo, é o que faz você olhar para o lugar certo antes de pedir algo grande."
+        "A primeira é o diagnóstico: cada problema tem um conserto diferente, e o nome certo da peça leva ao conserto certo. A segunda é o custo: o app e o Claude Code entram pela assinatura, com {{limite-de-uso|limites de uso}}, e a API é cobrada por uso, em dólar; confundir as duas é o jeito clássico de pagar duas vezes. A terceira é a segurança: o modelo sozinho só escreve texto, e quem apaga arquivo, manda e-mail ou {{instalar|instala}} programa é o agente, com a {{permissao|permissão}} que você deu."
       ],
       [
         "h2",
@@ -34,15 +27,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Pense num escritório de consultoria com um especialista brilhante que trabalha numa sala fechada. Ele é o **modelo**: lê o que chega por escrito e devolve uma resposta por escrito, e só. Não sai da sala, não abre gaveta, não telefona e não lembra de você entre uma visita e outra. Para falar com ele, você vai ao balcão de atendimento e passa o pedido por uma janela de vidro: o balcão é o **app**. Empresas que mandam pedidos em lote não usam o balcão: entram pela porta de serviço, nos fundos, com um formulário padrão e um crachá que diz quem paga a conta. Essa porta é a **API**. E há um assistente que recebe uma tarefa inteira, como \"organize este arquivo morto\", pergunta ao especialista qual é o próximo passo, vai até o arquivo, abre a pasta, volta, pergunta de novo, e só para quando terminou. Esse assistente é o **agente**."
-      ],
-      [
-        "p",
-        "Repare que o especialista é o mesmo em todos os casos. O que muda é por onde o pedido entra e quem vai buscar as coisas. É exatamente o que acontece com o Claude: o app do celular, o Claude Code e um bot feito por você conversam com o mesmo especialista."
+        "Pense num escritório de consultoria. Numa sala fechada trabalha um especialista brilhante: ele é o **modelo**. Lê o que chega por escrito e devolve uma resposta por escrito, e só; não sai da sala, não abre gaveta, não telefona e não lembra de você entre uma visita e outra. Para falar com ele, você vai ao balcão de atendimento e passa o pedido por uma janela de vidro: o balcão é o **app**. Empresas que mandam pedidos em lote entram pela porta de serviço, com um formulário padrão e um crachá que diz quem paga a conta: é a **API**. E há um assistente que recebe uma tarefa inteira, como \"organize este arquivo morto\", pergunta ao especialista o próximo passo, vai ao arquivo, abre a pasta, volta, pergunta de novo e só para quando termina: é o **agente**. O especialista é sempre o mesmo; muda por onde o pedido entra e quem busca as coisas."
       ],
       [
         "quebra",
-        "O especialista de verdade pensa, lembra do cliente e se cansa. O modelo não lembra de nada entre um pedido e outro: cada pedido leva junto toda a conversa até ali, e a aula 1.2 mostra quanto isso custa. Ele também atende milhões de pedidos ao mesmo tempo, sem fila. E as fronteiras do escritório não são tão nítidas: um app moderno pode trazer um assistente dentro dele, como o {{cowork|Cowork}}, então \"app\" e \"agente\" às vezes moram no mesmo programa."
+        "O especialista de verdade lembra do cliente e se cansa. O modelo não lembra de nada entre um pedido e outro: cada pedido leva junto toda a conversa até ali. Ele também atende milhões de pedidos ao mesmo tempo, sem fila. E as paredes não são tão firmes: um app moderno pode trazer um assistente dentro dele, como o {{cowork|Cowork}}."
       ],
       [
         "h2",
@@ -54,19 +43,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O modelo é um programa treinado com uma quantidade enorme de texto para fazer uma coisa: receber texto e escrever a continuação mais útil. A Anthropic tem famílias de modelos, como Opus, Sonnet, Haiku e Fable, e cada família tem versões, como o Opus 5.5. Em 02/11/2026, o Opus 5.5 era o modelo padrão do Claude Code nos planos Pro, Max e Ultra, segundo a {{documentacao|documentação}} de configuração de modelos. O modelo {{rodar|roda}} nos {{servidor|servidores}} da Anthropic, computadores enormes ligados o tempo todo, e não no seu PC. Por isso nada do Claude funciona sem {{internet}}."
+        "O modelo é um programa treinado com uma quantidade enorme de texto para fazer uma coisa: receber texto e escrever a continuação mais útil. Há famílias, como Opus e Sonnet; em 02/11/2026, o Opus 5.5 era o padrão do Claude Code nos planos Pro, Max e Ultra. Ele {{rodar|roda}} nos {{servidor|servidores}} da Anthropic, e não no seu PC: por isso nada do Claude funciona sem {{internet}}."
       ],
       [
         "p",
-        "Um exemplo do começo ao fim. Você cola um parágrafo e pede \"resuma em uma frase\". O texto colado e o seu pedido chegam ao modelo, junto com instruções que o programa acrescenta. O modelo escreve a frase, pedaço por pedaço, e devolve. Agora peça \"abra a minha pasta Downloads\". O modelo, sozinho, não tem como: ele não enxerga o seu disco. O máximo que ele faz é escrever um texto dizendo o que faria. Se a pasta foi aberta de verdade, quem abriu foi outro programa, e você vai conhecê-lo daqui a pouco."
-      ],
-      [
-        "p",
-        "Por baixo, o modelo não lê letras nem palavras inteiras: lê pedacinhos de texto chamados {{token|tokens}}, e tudo o que ele enxerga num pedido se chama {{contexto}}. A aula 1.2 é inteira sobre isso. O que importa agora é a consequência: o modelo só sabe o que está no contexto daquele pedido, mais o que aprendeu no treino. Se um fato não está em nenhum dos dois, ele não sabe, mesmo que pareça saber."
-      ],
-      [
-        "p",
-        "Quando não pensar no modelo: se a sua dúvida é \"onde eu faço isso?\" ou \"por que ele não alcançou o meu arquivo?\", a resposta raramente é trocar de modelo. É trocar de lugar, ou de ferramenta."
+        "Sozinho, ele não enxerga o seu disco: pedir \"abra a minha pasta Downloads\" rende, no máximo, um texto dizendo o que faria. Ele lê pedacinhos de texto, os {{token|tokens}}, e tudo o que enxerga num pedido se chama {{contexto}}: só sabe o que está ali, mais o que aprendeu no treino, e fora disso não sabe, mesmo que pareça saber. Por isso, quando a dúvida é \"onde eu faço isso?\", a resposta raramente é trocar de modelo: é trocar de lugar, ou de {{ferramenta}}."
       ],
       [
         "h3",
@@ -74,23 +55,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O app é o programa que você abre para conversar: o claude.ai no navegador, o app do Claude no celular e o Claude Desktop no PC. Ele mostra a conversa, guarda o histórico, deixa você anexar arquivos e escolher o modelo. Dentro dele há três modos: **Chat**, a conversa; **Cowork**, a conversa que mexe em arquivos e aplicativos; e **Code**, que é o Claude Code. A central de ajuda da Anthropic avisa que o Chat e o Cowork estão virando uma conversa só, em implantação gradual, começando pelos planos Pro, Max e Ultra: o próprio Claude decide quando precisa das ferramentas."
+        "O app é o programa que você abre para conversar: o claude.ai no navegador, o app do celular e o Claude Desktop no PC. Ele guarda o histórico, deixa anexar arquivos e escolher o modelo, e tem três modos: **Chat**, a conversa; **Cowork**, a conversa que mexe em arquivos e aplicativos; e **Code**, que é o Claude Code. A ajuda da Anthropic avisa que Chat e Cowork estão virando uma conversa só, aos poucos. Ele também traz o que o modelo não tem, como o {{artifact}}, uma página publicada num endereço privado, e o {{conector}}, uma ligação pronta com a sua agenda."
       ],
       [
         "p",
-        "O app acrescenta coisas que o modelo não tem. Um exemplo é o {{artifact}}: uma página interativa que o Claude publica num endereço privado do claude.ai, para você ver e compartilhar. Outro é o {{conector}}: uma ligação pronta com um serviço, como a sua agenda, que você ativa nas configurações. O modelo é o mesmo; é o app que dá a ele esses recursos."
-      ],
-      [
-        "p",
-        "O glossário oficial do Claude Code tem uma palavra para cada lugar onde você acessa o Claude Code: {{superficie|superfície}}. O {{terminal}}, o {{vs-code|VS Code}}, o app Desktop e o claude.ai são superfícies, e a documentação diz que todas compartilham o mesmo mecanismo. Quando um tutorial fala em \"superfície web\", quer dizer o Claude Code aberto pelo navegador. A aula 3.8 compara as superfícies."
-      ],
-      [
-        "p",
-        "Um exemplo inteiro. No app do celular, você pergunta \"o que é a taxa Selic?\". O app junta a pergunta com as instruções dele, manda ao modelo nos servidores da Anthropic, recebe o texto e mostra na tela. Ninguém mexeu em arquivo nenhum. Depois você pede, no mesmo app, \"organize a pasta Downloads do meu PC\". O app do celular não tem uma {{ferramenta}} que alcance o seu PC, então você recebe uma lista de passos, e a pasta continua como estava."
-      ],
-      [
-        "p",
-        "Quando não usar o app: para trabalhar numa pasta de projeto no PC, com dezenas de arquivos. Dá para anexar arquivos um a um, mas o Claude Code trabalha direto na pasta, e é para isso que ele existe."
+        "Um exemplo. No app do celular, você pede \"organize a pasta Downloads do meu PC\" e recebe uma lista de passos; a pasta continua como estava, porque lá não há ferramenta que alcance o seu PC. Não é que o Claude do celular seja mais fraco: pode ser o mesmo modelo. Muda o que está em volta: as ferramentas, as instruções e o que entra no contexto. Para trabalhar numa pasta com dezenas de arquivos, o lugar é o Claude Code."
       ],
       [
         "h3",
@@ -98,23 +67,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "API é a porta de entrada que um programa usa para pedir algo a outro programa. A API do Claude recebe pedidos num formato combinado: qual modelo usar, o tamanho máximo da resposta e as mensagens da conversa. Devolve a resposta num formato de dados chamado {{json|JSON}}, com o texto e a contagem de tokens usados. Não há tela nem botão: é programa conversando com programa."
+        "API é a porta que um programa usa para pedir algo a outro programa, sem tela nem botão. O pedido diz qual modelo usar, o tamanho máximo da resposta e as mensagens; a resposta volta em {{json|JSON}}, texto organizado em campos, com o que o modelo escreveu e a contagem de tokens. Paga quem tem a {{chave-api|chave de API}}, a senha que vai em cada pedido, por token que entra e que sai: em 01/11/2026, o Opus 5.5 custava US$ 4 por milhão de {{entrada-saida|tokens de entrada}} e US$ 20 por milhão de saída. Uma pergunta de uma página, com resposta de uma página, fica na casa de 2 centavos de dólar: pouco, até um programa mal feito repetir isso mil vezes por hora."
       ],
       [
         "p",
-        "Quem usa a API paga por uso. Cada pedido é cobrado pela quantidade de tokens que entra e que sai, e quem paga é o dono da {{chave-api|chave de API}}, a senha que vai junto com cada pedido. Em 01/11/2026, a tabela oficial cobrava, no Opus 5.5, US$ 4 por milhão de {{entrada-saida|tokens de entrada}} e US$ 20 por milhão de saída. Em ordem de grandeza: uma pergunta de uma página, com uma resposta de uma página, fica na casa de 2 centavos de dólar nesse modelo. Parece pouco, e é, até um programa mal feito repetir isso mil vezes por hora. A chave se cria no {{console|Console}} da Anthropic, e o módulo 10 faz isso com calma."
-      ],
-      [
-        "p",
-        "Um exemplo do começo ao fim, que é o projeto final deste curso. Alguém manda uma mensagem para o seu bot no {{telegram|Telegram}}. O programa do bot, que é seu e roda num servidor, recebe a mensagem, monta um pedido e manda pela API, com a sua chave. O modelo responde. O programa pega o texto e posta no Telegram. Em nenhum momento alguém abriu o app do Claude."
-      ],
-      [
-        "p",
-        "Por baixo, o app e o Claude Code também conversam com o modelo nos servidores da Anthropic. A diferença é quem paga e como. Quando você entra no Claude Code com a assinatura, o uso sai dos limites do seu plano. Quando um programa usa uma chave de API, o uso vira cobrança na conta da chave. Os créditos mensais de API que vêm no plano Max (US$ 100) e no Ultra (US$ 200) cobrem a API, mas **não** cobrem o Claude Code, segundo a página oficial desses créditos, conferida em 02/11/2026."
-      ],
-      [
-        "p",
-        "Quando não usar a API: para as suas próprias conversas do dia a dia. O app e o Claude Code já fazem isso dentro da assinatura. A API é para quando um programa precisa falar com o Claude sem você estar ali."
+        "No projeto final deste curso, alguém manda mensagem ao seu {{bot}} no {{telegram|Telegram}}; o programa do bot monta o pedido, manda pela API com a sua chave e posta a resposta, sem ninguém abrir o app. Já o Claude Code não precisa de chave: você entra com a assinatura, e o uso sai dos limites do plano. E os créditos mensais de API do Max (US$ 100) e do Ultra (US$ 200) cobrem a API, mas **não** o Claude Code (página oficial, 02/11/2026)."
       ],
       [
         "h3",
@@ -122,23 +79,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "Um agente é um programa que recebe um objetivo e decide os passos até terminar, usando ferramentas: ler um arquivo, editar, rodar um {{comando}}, buscar na internet. A documentação do Claude Code descreve o trabalho em três fases que se repetem: reunir contexto, agir e verificar o resultado, até a tarefa acabar. É o {{ciclo-do-agente|ciclo do agente}}, e a aula 12.2 o acompanha passo a passo. O Claude Code é um agente."
+        "Um agente é um programa que recebe um objetivo e decide os passos até terminar, usando ferramentas: ler e editar arquivos, rodar um {{comando}}, buscar na internet. A {{documentacao|documentação}} descreve três fases que se repetem, reunir contexto, agir e verificar: é o {{ciclo-do-agente|ciclo do agente}}. O programa em volta do modelo se chama {{harness}}: o Claude Code é o harness, e o Claude é o modelo dentro dele. O harness dá acesso aos arquivos, roda os comandos, pede ou não a sua permissão, carrega o {{claude-md|CLAUDE.md}} e a memória e mantém o ciclo andando. O modelo decide; o harness executa."
       ],
       [
         "p",
-        "O glossário oficial chama o programa em volta do modelo de {{harness}}, e resume assim: o Claude Code é o harness, e o Claude é o modelo dentro dele. O harness é quem dá acesso aos arquivos, roda os comandos, pede ou não a sua permissão, carrega o {{claude-md|CLAUDE.md}} e a memória, e mantém o ciclo andando. O modelo decide; o harness executa."
+        "Um exemplo inteiro, no Claude Code aberto no {{terminal}}: \"crie resumo.md com os pontos principais de aula.txt\". O Claude Code manda o pedido, com as instruções, ao modelo, que responde que precisa ler `aula.txt`: é um pedido de ferramenta, não a resposta final. O Claude Code lê o arquivo no seu PC e manda o conteúdo de volta. O modelo escreve o resumo e pede para criar `resumo.md`. O Claude Code confere a permissão, cria o arquivo e conta ao modelo, que escreve \"pronto\". Do Enter ao \"pronto\" é um {{turno}}, com quantas idas ao modelo forem precisas. E, antes de editar um arquivo, o harness tira uma foto dele, o {{checkpoint}}, para você poder desfazer."
       ],
       [
         "p",
-        "Um exemplo inteiro, com o que acontece por baixo. Você digita no Claude Code: \"crie resumo.md com os pontos principais de aula.txt\". O Claude Code junta o pedido com as instruções dele e manda ao modelo. O modelo responde que precisa ler `aula.txt`: é um pedido de ferramenta, não a resposta final. O Claude Code lê o arquivo no seu PC e manda o conteúdo de volta ao modelo. O modelo escreve o resumo e pede para criar `resumo.md`. O Claude Code confere a permissão (criar um arquivo na pasta não é arriscado: no Auto e em bypass, passa sem pergunta; no modo Manual, ele perguntaria) e cria o arquivo. O modelo, então, escreve \"pronto\". Tudo isso, do seu Enter até o \"pronto\", é um {{turno}}: uma rodada da conversa, com quantas idas ao modelo forem precisas no meio."
-      ],
-      [
-        "p",
-        "Antes de editar um arquivo, o Claude Code tira uma foto dele, o {{checkpoint}}, para você poder desfazer com {{rewind|/rewind}}. Isso também é trabalho do harness, não do modelo. E é por isso que o mesmo modelo, no app do celular, não organizou a sua pasta: lá não havia um harness com ferramentas que alcançassem o seu PC."
-      ],
-      [
-        "p",
-        "Por que isso importa para você: o agente age no seu computador, com as suas permissões. O modelo pode errar a ideia; o agente transforma o erro em arquivo apagado. Quando não usar um agente: para perguntas que se respondem com texto, como \"o que é Selic?\". O app responde mais rápido, e nada no seu PC fica em jogo."
+        "Por que importa: o agente age no seu computador, com as suas permissões. O modelo pode errar a ideia; o agente transforma o erro em arquivo apagado. No {{modo-automatico|Auto}}, o padrão de quem instala hoje, um revisor aprova sozinho o que parece seguro e bloqueia o que parece arriscado; em {{bypass}}, quase nada é barrado. E, para pergunta que se responde com texto, use o app: nada no seu PC fica em jogo."
       ],
       [
         "h3",
@@ -149,71 +98,31 @@ export const AULAS = {
         {
           "colunas": [
             "Peça",
-            "O que é",
-            "Exemplo",
-            "Como se paga"
+            "O que é"
           ],
           "linhas": [
             [
               "Modelo",
-              "O cérebro: texto entra, texto sai",
-              "Opus 5.5, Sonnet 5.5",
-              "Não se paga direto: paga-se pelo app ou pela API"
+              "O cérebro: texto entra, texto sai"
             ],
             [
               "App",
-              "A janela por onde você conversa",
-              "claude.ai, app do celular, Claude Desktop",
-              "Assinatura"
+              "A janela por onde você conversa"
             ],
             [
               "API",
-              "A porta para programas",
-              "Um bot seu chamando o Claude",
-              "Por token, na conta da chave"
+              "A porta para programas, cobrada por token"
             ],
             [
               "Agente",
-              "O modelo com ferramentas, em ciclo, até terminar",
-              "Claude Code, Cowork",
-              "Assinatura (Claude Code) ou API (agente feito por você)"
+              "O modelo com ferramentas, em ciclo, até terminar"
             ]
           ]
         }
       ],
       [
         "p",
-        "Um jeito de guardar: o modelo pensa, o app mostra, a API liga programas e o agente age. Quando ouvir \"o Claude fez tal coisa\", pergunte qual das quatro peças fez. Quase sempre a frase fica mais clara, e mais fácil de conferir."
-      ],
-      [
-        "h3",
-        "As perguntas que você deve estar se fazendo"
-      ],
-      [
-        "lista",
-        [
-          "**O Claude do celular é mais fraco que o do Claude Code?** Não necessariamente. Os dois podem usar o mesmo modelo. O que muda é o harness: as ferramentas, as instruções e o que entra no contexto. Nos dois, você escolhe o modelo.",
-          "**Preciso pagar a API para usar o Claude Code?** Não. Você entra com a assinatura, e o uso sai dos limites do plano. A chave de API é para programas seus, e o módulo 10 mostra quando vale a pena.",
-          "**O modelo aprende comigo durante a conversa?** Não. O que parece memória vem de arquivos que o harness carrega no começo, como o CLAUDE.md e a {{memoria-automatica|memória automática}}. O que a Anthropic guarda das suas conversas é outro assunto, e a aula 11.10 trata dele.",
-          "**Onde cada parte roda?** O modelo, nos servidores da Anthropic. O Claude Code, no seu PC. Por isso ele mexe nos seus arquivos e, ao mesmo tempo, precisa de internet.",
-          "**E se eu trocar os nomes ao pedir?** O Claude costuma entender, mas a aula 1.6 mostra como o termo certo encurta o caminho e evita uma ação que você não queria."
-        ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: de onde vem a palavra harness, e o harness para quem programa",
-          "blocos": [
-            [
-              "p",
-              "Harness, em inglês, é o arreio: o conjunto de correias que liga a força de um cavalo a uma carroça. A imagem é boa: o modelo tem a força, mas sem o arreio ela não puxa nada. Cada harness tem ferramentas e regras próprias, e por isso o mesmo modelo se comporta de um jeito no app, de outro no Claude Code e de outro num agente feito por você."
-            ],
-            [
-              "p",
-              "A Anthropic também oferece o harness separado, para quem programa: o {{agent-sdk|Agent SDK}}, uma {{biblioteca}} em {{python|Python}} e TypeScript com as mesmas ferramentas e o mesmo ciclo do Claude Code. E há os {{managed-agents|Managed Agents}}, em que a própria Anthropic roda o agente para você. As aulas 1.3, 12.6 e 12.9 voltam a eles."
-            ]
-          ]
-        }
+        "Para guardar: o modelo pensa, o app mostra, a API liga programas e o agente age. Quando ouvir \"o Claude fez tal coisa\", pergunte qual das quatro peças fez."
       ],
       [
         "h2",
@@ -385,6 +294,115 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 6,
+          "blocos": [
+            [
+              "h3",
+              "O diagnóstico, peça por peça"
+            ],
+            [
+              "p",
+              "Saber qual peça falhou diz onde mexer. Resposta com um fato errado costuma ser coisa do modelo, ou do que faltou entregar a ele no contexto: o conserto é dar a fonte certa. Quando o Claude diz que não viu um arquivo, o problema é da peça que deveria ter lido o arquivo e não leu: talvez você estivesse no app, e não no Claude Code, ou na pasta errada. Quando um arquivo some sem você querer, quem agiu foi o agente, com a permissão que tinha: o conserto é desfazer e, depois, usar um modo de permissão mais cuidadoso."
+            ],
+            [
+              "p",
+              "Onde roda cada parte também ajuda. O modelo roda nos servidores da Anthropic; o Claude Code, no seu PC. Por isso ele mexe nos seus arquivos e, ao mesmo tempo, para quando a internet cai."
+            ],
+            [
+              "h3",
+              "Modelos, famílias e versões"
+            ],
+            [
+              "p",
+              "Além do Opus e do Sonnet, a Anthropic tem outras famílias, como o Haiku e o Fable. Cada família tem versões numeradas, como o Opus 5.5, e o modelo padrão muda de tempos em tempos: o que valia em 02/11/2026 está na página de configuração de modelos do Claude Code, nas fontes. Em todos eles, o pedido junta o seu texto com instruções que o programa acrescenta, e a resposta é escrita pedaço por pedaço, por isso você a vê aparecer aos poucos na tela."
+            ],
+            [
+              "p",
+              "Trocar de modelo muda a qualidade da resposta, a velocidade e o preço, mas não muda o que ele alcança. Um modelo mais caro continua sem enxergar o seu disco; o que dá a ele um arquivo, uma agenda ou um navegador é sempre o programa em volta."
+            ],
+            [
+              "h3",
+              "Superfície: o nome de cada lugar onde o Claude Code abre"
+            ],
+            [
+              "p",
+              "O glossário oficial do Claude Code chama cada lugar onde você o usa de {{superficie|superfície}}: o terminal, o {{vs-code|VS Code}}, o app Desktop e o claude.ai são superfícies, e a documentação diz que todas compartilham o mesmo mecanismo por baixo. Quando um tutorial fala em \"superfície web\", quer dizer o Claude Code aberto pelo navegador. A aula 3.8 compara as superfícies lado a lado."
+            ],
+            [
+              "h3",
+              "O Chat e o Cowork virando uma conversa só"
+            ],
+            [
+              "p",
+              "A central de ajuda da Anthropic descreve a mudança como uma implantação gradual, começando pelos planos Pro, Max e Ultra. Quando ela chega à sua conta, deixa de existir a escolha entre conversar e trabalhar com arquivos: o próprio Claude decide, a cada pedido, se precisa das ferramentas. É um bom exemplo da fronteira entre app e agente ficando borrada, como a analogia avisou."
+            ],
+            [
+              "h3",
+              "De onde sai a conta de 2 centavos, e quando ela assusta"
+            ],
+            [
+              "p",
+              "O preço da API é por milhão de tokens, separado em entrada (o que você manda, inclusive a conversa até ali) e saída (o que o modelo escreve). No Opus 5.5, a saída custa cinco vezes mais que a entrada, então respostas longas pesam mais que perguntas longas. A conta de \"uma página por uma página\" usa a ordem de grandeza que a aula 1.2 detalha, de mil tokens por página: mil tokens de entrada a US$ 4 por milhão, mais mil de saída a US$ 20 por milhão, dá US$ 0,024. O perigo não é o pedido isolado; é o programa que repete o pedido sem parar, ou que manda a conversa inteira a cada mensagem."
+            ],
+            [
+              "p",
+              "A chave de API se cria no {{console|Console}} da Anthropic, e o módulo 10 faz isso com calma, junto com o limite de gasto e a conta de quando a chave vale a pena. Quem tem a chave gasta em seu nome, por isso o módulo 11 ensina a guardá-la."
+            ],
+            [
+              "h3",
+              "Os créditos de API do plano, em detalhe"
+            ],
+            [
+              "p",
+              "Os créditos mensais que vêm no Max e no Ultra são um valor em dólar para gastar na API, e não acumulam de um mês para o outro. Quando acabam, os pedidos dos seus programas param até o ciclo seguinte, a menos que você compre mais créditos, coisa que este curso nunca faz por você. E eles não pagam o Claude Code: se você entrar no Claude Code usando uma chave que só tem esses créditos, ele para com uma mensagem de saldo insuficiente. A aula 1.3 mostra como isso acontece sem querer."
+            ],
+            [
+              "p",
+              "Quando não usar a API: para as suas conversas do dia a dia. O app e o Claude Code já fazem isso dentro da assinatura; a API é para quando um programa precisa falar com o Claude sem você estar ali."
+            ],
+            [
+              "h3",
+              "O turno, com as permissões e o desfazer"
+            ],
+            [
+              "p",
+              "A documentação de custos do Claude Code confirma o que o exemplo do resumo mostrou: cada vez que o Claude usa uma ferramenta, sai outro pedido ao modelo, com o resultado dela. Um turno simples pode ter duas idas ao modelo; um turno que lê dez arquivos e roda testes pode ter dezenas."
+            ],
+            [
+              "p",
+              "No meio do turno, o harness decide se pergunta antes de cada ação. Criar um arquivo novo dentro da pasta do projeto não é arriscado: no Auto e em bypass, passa sem pergunta; no modo Manual, ele perguntaria antes. O checkpoint que ele tira antes de editar é o que permite voltar atrás com o comando {{rewind|/rewind}}, e isso também é trabalho do harness, não do modelo."
+            ],
+            [
+              "h3",
+              "De onde vem a palavra harness, e o harness para quem programa"
+            ],
+            [
+              "p",
+              "Harness, em inglês, é o arreio: o conjunto de correias que liga a força de um cavalo a uma carroça. O modelo tem a força, mas sem o arreio ela não puxa nada. Cada harness tem ferramentas e regras próprias, e por isso o mesmo modelo se comporta de um jeito no app, de outro no Claude Code e de outro num agente feito por você."
+            ],
+            [
+              "p",
+              "A Anthropic também oferece o harness separado, para quem programa: o {{agent-sdk|Agent SDK}}, uma {{biblioteca}} em {{python|Python}} e TypeScript com as mesmas ferramentas e o mesmo ciclo do Claude Code. E há os {{managed-agents|Managed Agents}}, em que a própria Anthropic roda o agente para você. As aulas 1.3, 12.6 e 12.9 voltam a eles."
+            ],
+            [
+              "h3",
+              "Mais perguntas de quem está começando"
+            ],
+            [
+              "lista",
+              [
+                "**O modelo aprende comigo durante a conversa?** Não. O que parece memória vem de arquivos que o harness carrega no começo de cada sessão, como o CLAUDE.md e a {{memoria-automatica|memória automática}}. No Claude Code, sem esses arquivos, o mesmo modelo começa cada sessão sem saber nada de você.",
+                "**Quanto custa cada peça?** O modelo em si não se paga direto: paga-se pelo app e pelo Claude Code, na assinatura, ou pela API, por token, na conta da chave. Um agente feito por você, com o Agent SDK, também usa a API e a chave.",
+                "**O que a Anthropic guarda das minhas conversas?** É outro assunto, diferente da memória que o harness carrega; a aula 11.10 trata dele.",
+                "**E se eu trocar os nomes ao pedir?** O Claude costuma entender, mas a aula 1.6 mostra como o termo certo encurta o caminho e evita uma ação que você não queria."
+              ]
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -518,7 +536,8 @@ export const AULAS = {
     ]
   },
   "1-2": {
-    "tempo": 35,
+    "tempo": 27,
+    "peso": "simples",
     "video": "a1-2",
     "videoTipo": "relembrar",
     "opcional": false,
@@ -530,11 +549,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Toda conversa com o Claude tem um tamanho, e esse tamanho decide duas coisas que você sente sem ver: quanto cada mensagem custa e quão bem o Claude presta atenção no que importa agora. Até pouco tempo, o medo era outro: a conversa \"estourar\" e parar no meio. Esse medo ficou para trás. As boas práticas oficiais do {{claude-code|Claude Code}} puseram \"a {{janela-de-contexto|janela de contexto}} é sua principal restrição\" na lista de conselhos que não valem mais, porque a maioria dos {{modelo|modelos}} atuais aguenta 1 milhão de tokens e a conversa se resume sozinha quando chega perto do limite."
-      ],
-      [
-        "p",
-        "O que continua valendo, e é o assunto desta aula, é o custo e o foco. No plano, uma conversa gorda gasta o seu {{limite-de-uso|limite de 5 horas}} e o semanal mais depressa. Na {{api|API}}, ela vira dólar. E, quanto mais assuntos velhos ficam na conversa, mais o Claude se distrai com eles. Entender o mecanismo é o que faz você usar o {{clear|/clear}} na hora certa, colar só o trecho de que precisa em vez do PDF inteiro e desconfiar quando uma {{sessao|sessão}} de horas começa a errar coisas que acertava de manhã."
+        "Toda conversa com o Claude tem um tamanho, e ele decide quanto cada mensagem custa e quão bem o Claude presta atenção. O medo antigo, a conversa \"estourar\", ficou para trás: a maioria dos {{modelo|modelos}} atuais aguenta 1 milhão de tokens, e a conversa se resume sozinha perto do limite. O que continua valendo é custo e foco: uma conversa gorda gasta o seu {{limite-de-uso|limite de uso}} mais depressa, vira dólar na {{api|API}} e distrai o Claude com assunto velho. Entender isso é o que faz você usar o {{clear|/clear}} na hora certa."
       ],
       [
         "h2",
@@ -542,11 +557,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Volte ao especialista da aula 1.1, o que trabalha numa sala fechada e não lembra de nada entre um pedido e outro. Para ele responder à sua terceira pergunta, não basta passar a terceira pergunta pela janela: você precisa passar a pasta inteira da conversa, com a primeira pergunta, a primeira resposta, a segunda, a segunda resposta, e só então a nova. Ele lê tudo de novo antes de responder. A **mesa** dele, onde cabe a pasta, é a janela de contexto. Cada **folha** da pasta é cobrada. E, quando a pasta tem folhas de três assuntos diferentes, achar o que importa para a pergunta de agora fica mais difícil."
+        "Volte ao especialista da aula 1.1, o que não lembra de nada entre um pedido e outro. Para ele responder à sua terceira pergunta, não basta passar a terceira pergunta pela janela: você passa a pasta inteira da conversa, com as perguntas e respostas anteriores, e só então a nova. Ele relê tudo antes de responder. A **mesa** dele, onde cabe a pasta, é a {{janela-de-contexto|janela de contexto}}. Cada **folha** da pasta é cobrada. E, quando a pasta mistura três assuntos, achar o que importa fica mais difícil."
       ],
       [
         "quebra",
-        "Um especialista de carne e osso cobraria igual por folha relida. O modelo, não: quando o começo da pasta é igual ao do pedido anterior, ele é relido de um {{cache}}, com desconto grande, por algum tempo. As folhas também não são páginas: um token é um pedaço de palavra. E, quando a mesa está quase cheia, o próprio Claude Code troca a pilha por um resumo, sem você pedir, coisa que nenhum consultor faria com os seus papéis."
+        "Um consultor cobraria igual por folha relida; o modelo, não: o começo da pasta que se repete é relido de um {{cache}}, com desconto grande, por algum tempo. As folhas também não são páginas: um token é um pedaço de palavra. E, com a mesa quase cheia, o próprio {{claude-code|Claude Code}} troca a pilha por um resumo, sem você pedir."
       ],
       [
         "h2",
@@ -554,35 +569,15 @@ export const AULAS = {
       ],
       [
         "h3",
-        "Token: a unidade que a IA conta"
+        "Token e contexto"
       ],
       [
         "p",
-        "O modelo não lê letra por letra nem palavra por palavra. Ele quebra o texto em tokens: pedaços que podem ser uma palavra curta, parte de uma palavra, um sinal de pontuação ou um espaço. O glossário da plataforma da Anthropic diz que, nos modelos anteriores, um token valia cerca de 3,5 caracteres em inglês. A conta muda com o modelo e com o idioma, e por isso a {{documentacao|documentação}} manda usar a contagem oficial quando o número exato importa."
+        "O modelo não lê letra por letra nem palavra por palavra: quebra o texto em tokens, pedaços que podem ser uma palavra curta, parte de uma palavra ou um sinal. Para o dia a dia, basta uma ordem de grandeza: uma página de texto, umas 500 palavras, fica na casa de mil tokens. Tokens são o que se paga, os que entram e os que saem: na API, em dólar; no plano, em limite. O {{comando}} {{context|/context}} mostra quanto da janela está ocupado, e o {{usage|/usage}}, o uso do plano."
       ],
       [
         "p",
-        "Para o dia a dia, basta uma ordem de grandeza. Um tutorial da Academy da Anthropic compara 1 milhão de tokens a cerca de três cópias do livro Moby Dick. Daí sai uma conta aproximada: uma página de texto, umas 500 palavras, fica na casa de mil tokens. Um arquivo de {{codigo|código}} de tamanho médio, na casa de 2 mil. Um relatório de 200 páginas, na casa de 200 mil."
-      ],
-      [
-        "p",
-        "Tokens importam porque são o que se paga. Na API, os {{entrada-saida|tokens de entrada e de saída}} têm preços diferentes: em 01/11/2026, o Opus 5.5 cobrava US$ 4 por milhão de tokens de entrada e US$ 20 por milhão de saída. No plano, o mesmo uso não vira dólar, mas consome os seus limites. Você não precisa contar tokens à mão: o {{comando}} {{context|/context}} mostra quanto da janela está ocupado, dividido por partes, e o {{usage|/usage}} mostra o uso do plano."
-      ],
-      [
-        "h3",
-        "Contexto e janela de contexto"
-      ],
-      [
-        "p",
-        "O {{contexto}} é tudo o que o modelo enxerga num pedido. A janela de contexto é o máximo que cabe. Em 08/11/2026, a documentação da plataforma listava janela de 1 milhão de tokens para os modelos atuais, como Opus 5.5, Sonnet 5.5, Haiku 5.5 e Fable 5.1; modelos mais antigos, como o Haiku 4.5, ficam em 200 mil."
-      ],
-      [
-        "p",
-        "Uma parte do contexto já está lá antes de você digitar qualquer coisa. A simulação oficial da janela de contexto, na documentação do Claude Code, usa números representativos para uma sessão comum. A maior parte são as {{instrucoes-do-sistema|instruções do sistema}} do Claude Code, cerca de 4.200 tokens. Depois vêm pedaços menores: o {{claude-md|CLAUDE.md}} do projeto, a {{memoria-automatica|memória automática}}, as descrições das {{skill|skills}}, o seu CLAUDE.md pessoal, informações do ambiente e os nomes das {{ferramenta|ferramentas}} {{mcp|MCP}}. Somando, perto de 8 mil tokens, só para começar."
-      ],
-      [
-        "p",
-        "Depois, cada arquivo que o Claude lê entra inteiro. Na mesma simulação, um arquivo de código lido custa 2.400 tokens, e a saída de um teste, 1.200. Você vê na tela uma linha curta, como \"Read auth.ts\"; o modelo recebe os 2.400 tokens do arquivo. É por isso que o contexto cresce mais depressa do que a conversa que você enxerga."
+        "O {{contexto}} é tudo o que o modelo enxerga num pedido, e a janela é o máximo que cabe: 1 milhão de tokens nos modelos atuais, como o Opus 5.5, em 08/11/2026. Parte dele já está lá antes de você digitar: as {{instrucoes-do-sistema|instruções do sistema}}, o {{claude-md|CLAUDE.md}}, a memória e as descrições das {{skill|skills}}, perto de 8 mil tokens na simulação oficial. E cada arquivo que o Claude lê entra inteiro: você vê na tela \"Read auth.ts\", e o modelo recebe o arquivo todo."
       ],
       [
         "h3",
@@ -590,19 +585,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Aqui está o centro da aula. O modelo não guarda nada entre um pedido e outro. Para ele \"lembrar\" da conversa, o Claude Code manda a conversa inteira em cada pedido. A documentação de custos diz isso com todas as letras: a conversa completa vai em cada solicitação, e, cada vez que o Claude usa uma ferramenta, sai outra solicitação com o resultado."
+        "Este é o centro da aula. O modelo não guarda nada entre um pedido e outro; para ele \"lembrar\", o Claude Code manda a conversa inteira em cada pedido. Sua conversa tem 100 mil tokens depois de uma manhã, e você escreve \"obrigado!\": a palavra tem dois ou três tokens, mas o pedido leva os 100 mil junto."
       ],
       [
         "p",
-        "Um exemplo com números. Sua conversa está com 100 mil tokens, depois de uma manhã de trabalho. Você escreve \"obrigado!\". A palavra tem dois ou três tokens, mas o pedido leva os 100 mil junto. Agora imagine a mesma conversa com 300 mil tokens, porque você emendou três tarefas sem limpar: cada mensagem, por menor que seja, leva os 300 mil. A documentação dá o exemplo de uma pergunta de uma linha numa sessão aberta o dia todo: ela consome uso pela conversa inteira."
-      ],
-      [
-        "p",
-        "O que suaviza isso é o cache. Quando o começo do pedido é igual ao do pedido anterior, esse trecho é relido com desconto. No Opus 5.5, em 01/11/2026, a releitura do cache custava vinte vezes menos que o preço cheio de entrada. Mas o cache tem prazo. As boas práticas dizem que ele dura cerca de uma hora na assinatura e cinco minutos com uma {{chave-api|chave de API}}. Depois de uma pausa maior que isso, como o almoço, a primeira mensagem processa o contexto inteiro de novo, a preço cheio."
-      ],
-      [
-        "p",
-        "Em ordem de grandeza, pela API, no Opus 5.5: reler 100 mil tokens custa uns 2 centavos de dólar com o cache quente, e entre 40 e 80 centavos com o cache frio, porque o trecho é processado de novo e gravado outra vez no cache. Uma mensagem só não pesa. Cem mensagens numa conversa que nunca é limpa, sim. No plano, a mesma conta aparece como limite que acaba antes."
+        "O que suaviza é o cache: o trecho repetido do começo é relido com desconto grande. Mas ele vence: dura cerca de uma hora na assinatura e cinco minutos com uma {{chave-api|chave de API}}. Depois de uma pausa maior, como o almoço, a primeira mensagem relê tudo a preço cheio."
       ],
       [
         "h3",
@@ -610,31 +597,19 @@ export const AULAS = {
       ],
       [
         "p",
-        "Caber não é o mesmo que ajudar. A documentação da plataforma diz que, à medida que a contagem de tokens cresce, a precisão e a capacidade de recuperar informação caem, e dá nome ao fenômeno: {{context-rot|deterioração de contexto}}, em inglês *context rot*. Mais contexto não é automaticamente melhor: tudo o que está na janela disputa a atenção do modelo."
-      ],
-      [
-        "p",
-        "Na prática, isso aparece de três jeitos. O primeiro: assunto velho atrapalha o novo. Se a conversa tem um relatório de manhã e uma planilha à tarde, uma pergunta sobre a planilha pode puxar algo do relatório. O segundo: tentativas fracassadas ficam na pasta. As boas práticas dizem que, depois de corrigir a mesma coisa duas vezes sem sucesso, uma terceira correção só engorda uma conversa que já tem duas tentativas erradas, que o Claude continua relendo; o conselho é dar /clear e escrever um pedido melhor. O terceiro: regras dadas só na conversa podem se perder quando ela é resumida, como você vai ver logo abaixo."
-      ],
-      [
-        "p",
-        "Um exemplo inteiro. Às 9h, você pede \"responda sempre em tópicos curtos\". Às 15h, depois de três tarefas, as respostas voltam em parágrafos longos. A regra ainda pode estar lá no meio, mas disputa atenção com 300 mil tokens de outros assuntos, ou já foi resumida. O conserto não é repetir a regra mais alto: é pô-la no CLAUDE.md, que entra em toda conversa, e começar a tarefa nova numa conversa limpa."
+        "Caber não é o mesmo que ajudar. A {{documentacao|documentação}} diz que, quanto mais tokens, mais caem a precisão e a capacidade de achar a informação: é a {{context-rot|deterioração de contexto}}. Tudo o que está na janela disputa a atenção do modelo: o relatório da manhã atrapalha a planilha da tarde. Uma regra dada às 9h pode se perder no meio às 15h; regra que vale sempre vai no CLAUDE.md, que entra em toda conversa."
       ],
       [
         "h3",
-        "O que mudou: 1 milhão de tokens e compactação automática"
+        "Compactação, /compact e /clear"
       ],
       [
         "p",
-        "A {{compactacao|compactação}} é o Claude Code resumindo a conversa quando a janela chega perto do limite. Nos modelos com janela de 1 milhão, isso acontece por padrão perto de 967 mil tokens, segundo a documentação de configuração de modelos. O resumo substitui a conversa: guarda os seus pedidos, os arquivos mexidos e o que falta fazer, e deixa de fora as saídas completas e os passos intermediários. O CLAUDE.md da raiz do projeto e a memória automática são recarregados do disco; instruções que você deu só na conversa podem não sobreviver. Logo depois, o Claude Code relê até cinco dos arquivos mexidos mais recentemente."
+        "A {{compactacao|compactação}} é o Claude Code resumindo a conversa quando a janela chega perto do limite. O resumo substitui a conversa: guarda os seus pedidos, os arquivos mexidos e o que falta fazer. O CLAUDE.md e a memória são recarregados do disco, mas instruções dadas só na conversa podem se perder. Você também pode pedir: o {{compact|/compact}} resume na hora e aceita um foco, como \"/compact mantenha as decisões sobre a planilha\". Só que resumir uma conversa grande já é um pedido grande: o Claude precisa ler tudo para resumir."
       ],
       [
         "p",
-        "Você também pode pedir a compactação: o {{compact|/compact}} resume na hora, e aceita um foco, como \"/compact mantenha as decisões sobre a planilha\". Só saiba que resumir uma conversa grande é, em si, um pedido grande, porque o Claude precisa ler tudo para resumir. E há a compactação por inatividade: na assinatura, com o cache de uma hora, uma sessão com mais de uns 200 mil tokens que fica parada é resumida pouco antes de o cache vencer. Na volta do almoço, você continua a partir de um resumo."
-      ],
-      [
-        "p",
-        "Por isso o motivo do /clear mudou. Antes, era \"limpe antes que estoure\". Hoje, quase nunca estoura. O motivo é o que as boas práticas escrevem: contexto focado dá resposta melhor e custa menos. E o /clear não custa nada: começa uma sessão nova, a anterior fica guardada, e o comando {{resume|/resume}} volta a ela se você precisar. O simulador no fim desta aula mostra quatro casos, momento a momento."
+        "Por isso o motivo do /clear mudou: antes era \"limpe antes que estoure\"; hoje é custo e foco, porque contexto focado dá resposta melhor e custa menos. E o /clear não custa nada: começa uma {{sessao|sessão}} nova, a anterior fica guardada, e o {{resume|/resume}} volta a ela."
       ],
       [
         "h3",
@@ -643,51 +618,10 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Uma tarefa, uma conversa.** Terminou o relatório e vai para a planilha? /clear. Com um nome, como `/clear relatorio`, a conversa anterior fica fácil de achar no /resume.",
-          "**Duas correções erradas, recomeço.** Em vez da terceira correção, /clear e um pedido novo que já diga o que você aprendeu.",
-          "**Cole o trecho, não o livro.** Se a pergunta é sobre o capítulo 3, entregue o capítulo 3. O arquivo inteiro de 200 páginas vai junto em toda mensagem seguinte, até o /clear.",
-          "**Regra que vale sempre vai no CLAUDE.md.** O que está lá entra em toda conversa e é recarregado depois da compactação.",
-          "**Leitura grande pode ir para um ajudante.** Um {{subagente}} lê os arquivos na janela dele e devolve só um resumo. Na simulação oficial, ele leu 6.100 tokens de arquivos e devolveu 420. Mas ele gasta tokens a mais, e as boas práticas dizem que, com janelas de 1 milhão, poupar a janela raramente justifica chamá-lo; ele compensa mais para tirar da conversa uma saída longa, como uma busca grande. A aula 1.5 apresenta o subagente.",
-          "**Quando não dar /clear:** no meio de uma tarefa em que o histórico ainda importa. Aí, se a conversa engordou, use /compact com um foco."
+          "**Uma tarefa, uma conversa.** Mudou de assunto, /clear.",
+          "**Cole o trecho, não o livro.** O que você cola vai junto em toda mensagem seguinte.",
+          "**Tarefa no meio e conversa gorda?** Aí é /compact com um foco, e não /clear."
         ]
-      ],
-      [
-        "h3",
-        "As perguntas que você deve estar se fazendo"
-      ],
-      [
-        "lista",
-        [
-          "**Preciso contar tokens?** Não. O /context mostra a ocupação da janela, dividida por partes, e o /usage mostra o uso do plano.",
-          "**O /clear apaga o meu trabalho?** Não. Os arquivos continuam onde estão. A conversa anterior fica guardada no PC, e o /resume volta a ela.",
-          "**No {{app}} do celular vale o mesmo?** Vale a ideia: cada mensagem leva a conversa junto. A documentação da plataforma avisa que apps de chat, como o claude.ai, também podem ir descartando o começo das conversas longas. Assunto novo, conversa nova.",
-          "**Quanto custa uma conversa longa no meu plano?** Não aparece em dinheiro: aparece como limite que acaba mais cedo. O /usage mostra, e chega a apontar \"contexto longo\" quando isso passa de 10% do seu uso recente.",
-          "**Se a janela é de 1 milhão, por que não colar tudo?** Porque cabe, mas custa em toda mensagem seguinte e distrai o modelo. O tamanho da janela é um teto, não uma meta."
-        ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: tokens em cada modelo, o que conta na janela e a simulação oficial",
-          "blocos": [
-            [
-              "p",
-              "A conta de caracteres por token também muda de um modelo para outro. Segundo o mesmo glossário da plataforma, os modelos a partir do Claude 4.7 quebram o texto de um jeito novo, que gera cerca de 30% mais tokens para o mesmo texto. Por isso vale guardar a ordem de grandeza, e não um número exato."
-            ],
-            [
-              "p",
-              "Tudo o que vai no pedido conta: instruções do sistema, cada mensagem, resultados de ferramentas, imagens, documentos e as definições das ferramentas. A resposta que o modelo escreve também conta, inclusive o raciocínio dele, quando o modo de pensar está ligado. O cache muda o preço, não o espaço: o trecho relido do cache continua ocupando a janela."
-            ],
-            [
-              "p",
-              "Nos modelos de 1 milhão, um pedido pode levar até 600 imagens ou páginas de PDF. E, na API, um pedido de 900 mil tokens paga a mesma tarifa por token que um de 9 mil, exceto no Haiku 5.5, que cobra mais acima de 100 mil tokens de entrada."
-            ],
-            [
-              "p",
-              "A página \"Explore a janela de contexto\", nas fontes, tem a simulação oficial passo a passo, com o que entra antes de você digitar e o que sobrevive à compactação. Ela desenha a janela com 200 mil tokens, como era antes; os números de cada parte servem do mesmo jeito. A Academy da Anthropic tem um tutorial de 20 minutos, em inglês e sem login, sobre como o contexto afeta a qualidade e o custo."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -813,6 +747,112 @@ export const AULAS = {
         {
           "id": "contexto",
           "titulo": "A janela enchendo"
+        }
+      ],
+      [
+        "aprofundamento",
+        {
+          "tempo": 6,
+          "blocos": [
+            [
+              "h3",
+              "O conselho que deixou de valer"
+            ],
+            [
+              "p",
+              "As boas práticas oficiais do Claude Code têm uma lista de conselhos antigos que não valem mais, e \"a janela de contexto é sua principal restrição\" está nela. O motivo é a dupla que esta aula mostrou: janela de 1 milhão de tokens e compactação automática. O que ficou no lugar são hábitos de custo e foco, e um deles vale guardar como sinal de alerta: desconfie quando uma sessão de horas começa a errar coisas que acertava de manhã."
+            ],
+            [
+              "h3",
+              "Quantos caracteres cabem num token"
+            ],
+            [
+              "p",
+              "O glossário da plataforma da Anthropic diz que, nos modelos anteriores, um token valia cerca de 3,5 caracteres em inglês. A conta muda com o idioma e com o modelo: os modelos a partir do Claude 4.7 quebram o texto de um jeito novo, que gera cerca de 30% mais tokens para o mesmo texto. Por isso a documentação manda usar a contagem oficial quando o número exato importa, e vale guardar a ordem de grandeza, não um número fixo."
+            ],
+            [
+              "p",
+              "Para ter uma régua: um tutorial da Academy da Anthropic compara 1 milhão de tokens a cerca de três cópias do livro Moby Dick. Daí saem as contas aproximadas: uma página, na casa de mil tokens; um arquivo de {{codigo|código}} de tamanho médio, na casa de 2 mil; um relatório de 200 páginas, na casa de 200 mil."
+            ],
+            [
+              "h3",
+              "Preços: entrada, saída e cache"
+            ],
+            [
+              "p",
+              "Na API, os {{entrada-saida|tokens de entrada e de saída}} têm preços diferentes: em 01/11/2026, o Opus 5.5 cobrava US$ 4 por milhão de tokens de entrada e US$ 20 por milhão de saída. A releitura do cache custava vinte vezes menos que a entrada cheia. Em ordem de grandeza, reler 100 mil tokens custa uns 2 centavos de dólar com o cache quente, e entre 40 e 80 centavos com o cache frio, porque o trecho é processado de novo e gravado outra vez no cache. Uma mensagem só não pesa; cem mensagens numa conversa que nunca é limpa, sim."
+            ],
+            [
+              "p",
+              "A documentação de custos do Claude Code diz com todas as letras que a conversa completa vai em cada solicitação, e que cada uso de {{ferramenta}} gera outra solicitação, com o resultado. Ela dá o exemplo de uma pergunta de uma linha numa sessão aberta o dia todo: a pergunta consome uso pela conversa inteira. Na API, um pedido de 900 mil tokens paga a mesma tarifa por token que um de 9 mil, exceto no Haiku 5.5, que cobra mais acima de 100 mil tokens de entrada."
+            ],
+            [
+              "h3",
+              "O que ocupa a janela, por dentro"
+            ],
+            [
+              "p",
+              "A simulação oficial da janela de contexto, na documentação do Claude Code, usa números representativos para uma sessão comum. A maior parte do que já está carregado são as instruções do sistema do Claude Code, cerca de 4.200 tokens. Depois vêm pedaços menores: o CLAUDE.md do projeto, a {{memoria-automatica|memória automática}}, as descrições das skills, o seu CLAUDE.md pessoal, informações do ambiente e os nomes das ferramentas {{mcp|MCP}}. Na mesma simulação, um arquivo de código lido custa 2.400 tokens, e a saída de um teste, 1.200. É por isso que o contexto cresce mais depressa do que a conversa que você enxerga."
+            ],
+            [
+              "p",
+              "Tudo o que vai no pedido conta: instruções, mensagens, resultados de ferramentas, imagens, documentos e as definições das ferramentas. A resposta do modelo também conta, inclusive o raciocínio dele, quando o modo de pensar está ligado. O cache muda o preço, não o espaço: o trecho relido do cache continua ocupando a janela. Nos modelos de 1 milhão, um pedido pode levar até 600 imagens ou páginas de PDF; modelos mais antigos, como o Haiku 4.5, ficam em 200 mil tokens. Em 08/11/2026, a lista de modelos com 1 milhão incluía Opus 5.5, Sonnet 5.5, Haiku 5.5 e Fable 5.1."
+            ],
+            [
+              "p",
+              "A página \"Explore a janela de contexto\", nas fontes, mostra a simulação passo a passo, com o que entra antes de você digitar e o que sobrevive à compactação. Ela desenha a janela com 200 mil tokens, como era antes; os números de cada parte servem do mesmo jeito."
+            ],
+            [
+              "h3",
+              "Os três jeitos de a conversa longa atrapalhar"
+            ],
+            [
+              "p",
+              "O primeiro é o assunto velho puxando a resposta: se a conversa tem um relatório de manhã e uma planilha à tarde, uma pergunta sobre a planilha pode trazer algo do relatório. O segundo são as tentativas fracassadas: as boas práticas dizem que, depois de corrigir a mesma coisa duas vezes sem sucesso, uma terceira correção só engorda uma conversa que já tem duas tentativas erradas, que o Claude continua relendo; o conselho é dar /clear e escrever um pedido melhor, que já diga o que você aprendeu. O terceiro são as regras dadas só na conversa, que podem sumir quando ela é resumida."
+            ],
+            [
+              "p",
+              "O caso inteiro: às 9h, você pede \"responda sempre em tópicos curtos\". Às 15h, depois de três tarefas, as respostas voltam em parágrafos longos. A regra ainda pode estar lá no meio, mas disputa atenção com 300 mil tokens de outros assuntos, ou já foi resumida. Repetir a regra mais alto não resolve; pô-la no CLAUDE.md e começar a tarefa nova numa conversa limpa, sim."
+            ],
+            [
+              "h3",
+              "A compactação em detalhe"
+            ],
+            [
+              "p",
+              "Nos modelos com janela de 1 milhão, a compactação automática acontece por padrão perto de 967 mil tokens, segundo a documentação de configuração de modelos. O resumo deixa de fora as saídas completas e os passos intermediários; quem é recarregado do disco é o CLAUDE.md da raiz do projeto e a memória automática. Logo depois, o Claude Code relê até cinco dos arquivos mexidos mais recentemente."
+            ],
+            [
+              "p",
+              "Há também a compactação por inatividade: na assinatura, com o cache de uma hora, uma sessão com mais de uns 200 mil tokens que fica parada é resumida pouco antes de o cache vencer. Na volta do almoço, você continua a partir de um resumo. O simulador desta aula mostra quatro casos, momento a momento."
+            ],
+            [
+              "h3",
+              "Mais hábitos que economizam"
+            ],
+            [
+              "lista",
+              [
+                "**Dê nome à conversa ao limpar.** Com `/clear relatorio`, a conversa anterior fica fácil de achar no /resume.",
+                "**Leitura grande pode ir para um ajudante.** Um {{subagente}} lê os arquivos na janela dele e devolve só um resumo: na simulação oficial, ele leu 6.100 tokens e devolveu 420. Mas ele gasta tokens a mais, e as boas práticas dizem que, com janelas de 1 milhão, poupar a janela raramente justifica chamá-lo; ele compensa mais para tirar da conversa uma saída longa, como uma busca grande. A aula 1.5 apresenta o subagente.",
+                "**Deixe o Claude ler do disco.** Em vez de colar o arquivo inteiro, aponte o nome dele: o Claude lê quando precisar, e você não carrega o arquivo em toda mensagem desde o começo."
+              ]
+            ],
+            [
+              "h3",
+              "Perguntas que costumam aparecer"
+            ],
+            [
+              "lista",
+              [
+                "**O /clear apaga o meu trabalho?** Não: ele tira a conversa da janela, e não os arquivos do disco. O que o Claude criou ou editou continua onde está.",
+                "**No {{app}} do celular vale o mesmo?** Vale a ideia: cada mensagem leva a conversa junto. A documentação da plataforma avisa que apps de chat, como o claude.ai, também podem ir descartando o começo das conversas longas. Assunto novo, conversa nova.",
+                "**Quanto custa uma conversa longa no meu plano?** Não aparece em dinheiro: aparece como limite que acaba mais cedo, o de 5 horas e o semanal. O /usage chega a apontar \"contexto longo\" quando isso passa de 10% do seu uso recente.",
+                "**Se a janela é de 1 milhão, por que não colar tudo?** Porque cabe, mas custa em toda mensagem seguinte e distrai o modelo. O tamanho da janela é um teto, não uma meta.",
+                "**Onde aprender mais?** A Academy da Anthropic tem um tutorial de 20 minutos, em inglês e sem login, sobre como o contexto afeta a qualidade e o custo; o link está nas fontes."
+              ]
+            ]
+          ]
         }
       ],
       [
@@ -948,7 +988,8 @@ export const AULAS = {
     ]
   },
   "1-3": {
-    "tempo": 26,
+    "tempo": 20,
+    "peso": "simples",
     "video": "a1-3",
     "videoTipo": "curto",
     "opcional": false,
@@ -960,11 +1001,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Daqui a alguns módulos, você vai pedir ao Claude coisas como \"um {{programa}} que resume os meus PDFs toda noite\" ou \"um {{bot}} que responde no {{telegram|Telegram}}\". Para isso, um programa seu precisa falar com o Claude, e os tutoriais, e o próprio Claude, vão falar em API, SDK e CLI. Se você não separa os três, instala a coisa errada, segue um tutorial que não serve para o seu caso ou não entende o que o Claude está montando para você."
-      ],
-      [
-        "p",
-        "A diferença também pesa no bolso e na segurança. Usar a API custa por uso, e tudo o que fala com ela precisa de uma credencial, algo que prove quem paga: quase sempre uma {{chave-api|chave de API}}. O SDK e a CLI são gratuitos, mas são programas que você instala e que mudam de {{versao|versão}}; um tutorial de um ano atrás pode quebrar na versão de hoje. E o {{claude-code|Claude Code}}, que você já usa, também é uma CLI, só que de um tipo bem diferente das outras."
+        "Daqui a alguns módulos, você vai pedir coisas como \"um {{programa}} que resume os meus PDFs toda noite\" ou \"um {{bot}} que responde no {{telegram|Telegram}}\". Para isso, um programa seu precisa falar com o Claude, e os tutoriais, e o próprio Claude, vão falar em API, SDK e CLI. Sem separar os três, você instala a coisa errada ou segue um tutorial que não serve para o seu caso. Pesa também no bolso: usar a API custa por uso, e tudo o que fala com ela precisa de uma {{chave-api|chave de API}}, que diz quem paga."
       ],
       [
         "h2",
@@ -972,11 +1009,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Lembre da porta de serviço da aula 1.1, por onde programas mandam pedidos ao especialista. A **API** é essa porta, com as regras dela: bata assim, entregue o pedido neste formulário, mostre o crachá de quem paga. O **SDK** é um mordomo que você contrata para o seu programa: ele conhece as regras da porta, preenche o formulário certinho, mostra o crachá, tenta de novo se ninguém atender e traduz a resposta para o seu programa. A **CLI** é um interfone na sua mesa: você aperta o botão, fala uma frase curta e ouve a resposta, sem montar nada."
+        "Lembre da porta de serviço da aula 1.1, por onde programas mandam pedidos ao especialista. A **API** é essa porta, com as regras dela: bata assim, use este formulário, mostre o crachá de quem paga. O **SDK** é um mordomo que você contrata para o seu programa: conhece as regras, preenche o formulário certinho, mostra o crachá, tenta de novo se ninguém atender e traduz a resposta. A **CLI** é um interfone na sua mesa: você aperta o botão, fala uma frase curta e ouve a resposta, sem montar nada."
       ],
       [
         "quebra",
-        "O mordomo não é uma pessoa de fora: o SDK é {{codigo|código}} que {{rodar|roda}} dentro do seu programa, e ele muda de versão; um mordomo novo pode não aceitar as ordens que o antigo aceitava. E CLI não é só interfone para a porta do Claude: é qualquer programa que você usa digitando, como o {{git|Git}}. O Claude Code é uma CLI que vai muito além de um interfone, porque ele mesmo decide os passos e age, como um {{agente}}."
+        "O mordomo não é alguém de fora: o SDK é {{codigo|código}} que {{rodar|roda}} dentro do seu programa, e muda de {{versao|versão}}; um mordomo novo pode não aceitar as ordens que o antigo aceitava. E CLI não é só interfone para o Claude: é qualquer programa que você usa digitando. O {{claude-code|Claude Code}} é uma CLI que vai muito além de um interfone, porque decide os passos e age sozinho."
       ],
       [
         "h2",
@@ -988,7 +1025,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "A API do Claude é um endereço na {{internet}} que aceita pedidos num formato combinado. O pedido diz qual {{modelo}} usar, o tamanho máximo da resposta e as mensagens. Vão junto a chave de API, que identifica quem paga, e a versão da API que o pedido segue. A resposta volta em {{json|JSON}}, um jeito de escrever dados em texto, com nomes e valores. Esta é a resposta de exemplo que a {{documentacao|documentação}} oficial mostra para o pedido \"Hello, Claude\":"
+        "A API do Claude é um endereço na {{internet}} que aceita pedidos num formato combinado. O pedido diz qual {{modelo}} usar, o tamanho máximo da resposta e as mensagens; vão junto a chave, que é o crachá, e a versão das regras. A resposta volta em {{json|JSON}}, um jeito de escrever dados em texto, com nomes e valores. Esta é a resposta de exemplo da {{documentacao|documentação}} oficial para o pedido \"Hello, Claude\":"
       ],
       [
         "saida",
@@ -996,47 +1033,19 @@ export const AULAS = {
       ],
       [
         "p",
-        "Só o que interessa agora: `model` é o modelo que respondeu; `content` traz o texto da resposta; `stop_reason` diz por que ele parou (\"end_turn\" quer dizer que terminou de responder); e `usage` conta os {{token|tokens}}, 27 de entrada e 20 de saída. É essa contagem que vira cobrança."
-      ],
-      [
-        "p",
-        "A API tem versões, e cada versão é um conjunto de regras. Em 21/10/2026, saiu a versão 2026-10-21, com mudanças que quebram pedidos antigos. Um exemplo: a opção `temperature`, que muitos tutoriais mandavam junto com o pedido para controlar quanto as respostas variam, passou a dar erro em qualquer pedido que o mande, mesmo com o valor padrão. É por isso que um tutorial antigo às vezes falha sem você ter feito nada de errado."
-      ],
-      [
-        "p",
-        "Quando usar a API direto, sem SDK: quase nunca, no seu caso. Só quando o programa é feito numa linguagem que não tem SDK, ou numa ferramenta que só sabe mandar pedidos pela internet. Aí o pedido vai cru, e a aula 2.9 mostra como é um pedido pela internet por dentro."
+        "O `content` traz o texto da resposta, e o `usage` conta os {{token|tokens}}, 27 de entrada e 20 de saída: é essa contagem que vira cobrança. E as regras mudam. Na versão 2026-10-21 da API, a opção `temperature`, que muitos tutoriais mandavam junto, passou a dar erro. Por isso um tutorial antigo às vezes quebra sem você ter errado nada."
       ],
       [
         "h3",
-        "SDK: o kit para o seu programa usar a porta"
+        "SDK: o mordomo do seu programa"
       ],
       [
         "p",
-        "SDK quer dizer kit de desenvolvimento de software: uma {{biblioteca}} pronta, numa {{linguagem-de-programacao|linguagem de programação}}, para usar um serviço sem montar cada pedido à mão. A Anthropic publica SDKs oficiais em sete linguagens: {{python|Python}}, TypeScript, C#, Go, Java, PHP e Ruby. O de Python se instala com o {{pip}}, pelo {{comando}} `pip install anthropic`, pede Python 3.10 ou mais novo e está na série 2.x: em 08/11/2026, a mais nova era a 2.6.0."
+        "SDK é uma {{biblioteca}} pronta, numa {{linguagem-de-programacao|linguagem de programação}}, para usar a API sem montar cada pedido à mão. O de {{python|Python}} se instala com o {{pip}}, pelo {{comando}} `pip install anthropic`, e é gratuito: o que custa são os pedidos que ele manda. Ele monta o pedido no formato certo, põe a chave e a versão, tenta de novo quando a rede falha e traduz a resposta; o seu código chama uma função só. A chave, ele procura sozinho numa {{variavel|variável de ambiente}} chamada `ANTHROPIC_API_KEY`. Siga tutoriais do SDK 2.x: mordomo novo nem sempre aceita as ordens do antigo."
       ],
       [
         "p",
-        "Por baixo, o SDK faz o trabalho chato: monta o pedido no formato exato, põe a chave e a versão da API, tenta de novo, até duas vezes, quando a rede falha, quando a API pede calma ou quando a resposta passa de 10 minutos sem chegar, e transforma a resposta num {{objeto}} fácil de ler. O seu código só chama `client.messages.create` e põe entre parênteses o modelo, o tamanho máximo e as mensagens. A chave, ele procura sozinho numa {{variavel|variável de ambiente}} chamada `ANTHROPIC_API_KEY`. O \"Preveja antes de ver\" desta aula mostra o que acontece quando a chave falta."
-      ],
-      [
-        "p",
-        "Cuidado com o lugar onde essa variável fica. Muito tutorial manda gravá-la no Windows inteiro, com o comando {{setx}} ou na tela de variáveis de ambiente do sistema. Aí todo programa aberto depois passa a enxergar a chave, inclusive o Claude Code, que também lê `ANTHROPIC_API_KEY`. Ao abrir, ele pergunta se deve usar essa chave; se você aceitar, o gasto do Claude Code sai da conta da chave, e não do limite da sua assinatura. A caixa \"Para ir mais fundo\" desta aula conta os outros efeitos."
-      ],
-      [
-        "p",
-        "O caminho certo é um arquivo {{env|.env}} dentro da pasta do projeto, com a linha da chave, que o seu programa carrega ao começar. A própria documentação do SDK sugere a biblioteca python-dotenv para isso. Assim a chave vale só para aquele programa, enquanto ele roda, e o Claude Code continua na sua assinatura. A aula 10.3 monta esse arquivo passo a passo."
-      ],
-      [
-        "p",
-        "Cada versão principal do SDK manda uma versão da API. A 2.0.0 do SDK de Python foi a primeira a mandar a 2026-10-21. Por isso, a regra deste curso: siga tutoriais do SDK 2.x. A aula 10.4 roda o primeiro programa de verdade."
-      ],
-      [
-        "p",
-        "Não confunda com o {{agent-sdk|Agent SDK}}. O SDK comum, que a documentação chama de Client SDK, só leva e traz pedidos: se o modelo pedir uma {{ferramenta}}, o seu programa é que executa. O Agent SDK traz pronto o ciclo do Claude Code, com as mesmas ferramentas, para você montar um agente seu em Python ou TypeScript. A aula 12.6 é dele."
-      ],
-      [
-        "p",
-        "Quando não usar um SDK: para testar uma pergunta uma vez só. Escrever um programa para isso é exagero; a CLI ou o {{playground}} do {{console|Console}} resolvem."
+        "Cuidado com o lugar dessa variável. Muito tutorial manda gravá-la no Windows inteiro, com o comando {{setx}}. Aí todo programa aberto depois enxerga a chave, inclusive o Claude Code: ao abrir, ele pergunta se deve usá-la e, se você aceitar, o gasto dele sai da conta da chave, e não da sua assinatura. O certo é um arquivo {{env|.env}} na pasta do projeto, que o seu programa carrega ao começar: a chave vale só para ele. A aula 10.3 monta esse arquivo."
       ],
       [
         "h3",
@@ -1044,39 +1053,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "CLI quer dizer interface de {{linha-de-comando|linha de comando}}: um programa que você usa digitando comandos no {{terminal}}, em vez de clicar. Você já conhece duas: o Claude Code e o Git. Estas são as respostas reais de dois comandos no {{powershell|PowerShell}}, em 02/11/2026. Para `claude --version`:"
-      ],
-      [
-        "saida",
-        "2.1.314 (Claude Code)"
-      ],
-      [
-        "p",
-        "E para `git --version`:"
-      ],
-      [
-        "saida",
-        "git version 2.54.0.windows.1"
-      ],
-      [
-        "p",
-        "Para a API do Claude, a Anthropic tem uma CLI própria, chamada {{ant}}. Com ela, um pedido vira um comando só. O exemplo da documentação oficial é `ant messages create --model claude-opus-5-5 --max-tokens 1024` seguido da mensagem. O `ant` monta o pedido a partir dessas opções e mostra a resposta inteira, no mesmo formato JSON visto acima. Para entrar, `ant auth login` abre o {{navegador}} para você fazer login no Console, sem copiar chave nenhuma."
-      ],
-      [
-        "p",
-        "O `ant` não vem instalado. A página de início rápido mostra a instalação no Mac, no Linux, no WSL e pelo Go; a página de versões no {{github|GitHub}} também traz um arquivo para Windows. Se você digitar `ant --version` num PowerShell sem ele, a resposta real começa assim:"
-      ],
-      [
-        "saida",
-        "ant : The term 'ant' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the\nspelling of the name, or if a path was included, verify that the path is correct and try again."
-      ],
-      [
-        "p",
-        "Em português: \"o termo ant não é reconhecido como nome de comando\". Quase sempre quer dizer que o programa não está instalado, ou que o Windows não sabe onde ele está. A aula 2.2 volta a essa mensagem."
-      ],
-      [
-        "p",
-        "E o Claude Code? Ele também usa a API por baixo, mas você não monta pedido nenhum: escreve em português, e ele decide os passos, lê arquivos e roda comandos. O `ant` é um interfone: um pedido por comando, e você controla cada um. O Claude Code é um agente que fala pelo interfone por você, quantas vezes precisar."
+        "CLI quer dizer interface de {{linha-de-comando|linha de comando}}: um programa que você usa digitando comandos no {{terminal}} (no Windows, o {{powershell|PowerShell}}), em vez de clicar. Você já conhece duas, o Claude Code e o {{git|Git}}. Para a API, a Anthropic tem uma CLI própria, o {{ant}}: um comando, um pedido, e a resposta na tela, no mesmo JSON de cima. O Claude Code também usa a API por baixo, mas é uma CLI de outro tipo: você escreve em português, e ele decide os passos, lê arquivos e roda comandos, como um {{agente}}."
       ],
       [
         "h3",
@@ -1087,80 +1064,31 @@ export const AULAS = {
         {
           "colunas": [
             "Você quer",
-            "Use",
-            "Por quê"
+            "Use"
           ],
           "linhas": [
             [
               "Testar uma pergunta à API, uma vez",
-              "A CLI `ant` ou o playground do Console",
-              "Sem escrever programa nenhum"
+              "A CLI `ant` ou o {{playground}} do {{console|Console}}"
             ],
             [
               "Um {{script}} em Python que resume 20 arquivos toda noite",
-              "O SDK de Python, com chave de API",
-              "O SDK cuida do pedido, das novas tentativas e dos erros"
+              "O SDK de Python, com chave de API"
             ],
             [
               "Um bot que responde no Telegram",
-              "O SDK, com chave de API",
-              "Produto ou serviço usa chave, e não o login da assinatura"
+              "O SDK, com chave de API"
             ],
             [
-              "Que o Claude edite arquivos no seu PC enquanto você conversa",
-              "O Claude Code",
-              "É um agente, e entra pela assinatura"
-            ],
-            [
-              "Um agente seu, com as ferramentas do Claude Code, num {{servidor}}",
-              "O Agent SDK, com chave de API",
-              "Traz o {{ciclo-do-agente|ciclo do agente}} pronto"
-            ],
-            [
-              "Falar com o Claude numa linguagem sem SDK",
-              "A API direto, pela internet",
-              "É a regra da porta, sem mordomo"
+              "Que o Claude edite arquivos do seu PC enquanto você conversa",
+              "O Claude Code, pela assinatura"
             ]
           ]
         }
       ],
       [
         "p",
-        "A linha do bot tem uma regra por trás. A página de conformidade legal do Claude Code diz que quem constrói produtos ou serviços com o Claude, inclusive com o Agent SDK, deve usar chave de API, e não o login de uma assinatura. A assinatura é para o seu uso individual do Claude e do Claude Code."
-      ],
-      [
-        "h3",
-        "As perguntas que você deve estar se fazendo"
-      ],
-      [
-        "lista",
-        [
-          "**Preciso instalar os três agora?** Não. Nesta aula, nada se instala. A aula 10.4 instala o SDK de Python, e o `ant` é opcional.",
-          "**Custa alguma coisa?** O SDK e a CLI são gratuitos. O que custa é o uso da API, por token, na conta da chave. Os créditos mensais dos planos Max e Ultra pagam esse uso até o valor de cada plano.",
-          "**Qual a diferença entre API e chave de API?** A API é a porta; a chave é o crachá que diz quem paga. Quem tem a sua chave usa a porta em seu nome, e o módulo 11 ensina a protegê-la.",
-          "**O Claude Code usa a API?** Usa, por baixo. Com a assinatura, o uso sai do limite do plano, e não da conta de uma chave, desde que a variável `ANTHROPIC_API_KEY` não esteja gravada no Windows inteiro.",
-          "**E se o tutorial estiver desatualizado?** Confira as versões: SDK de Python 2.x e API 2026-10-21. Tutorial do SDK 0.x ou 1.x pode quebrar; o certo é procurar o exemplo atual na documentação."
-        ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: a chave no Windows inteiro, e o pedido cru, sem mordomo",
-          "blocos": [
-            [
-              "p",
-              "Com a `ANTHROPIC_API_KEY` gravada no Windows inteiro, há mais três efeitos no Claude Code. No modo não interativo, o `-p`, ele usa a chave sempre, sem perguntar. Os créditos de API do Max e do Ultra não cobrem o Claude Code, então uma chave que só tem esses créditos faz ele parar com a mensagem `Credit balance too low`. E o {{remote-control|Remote Control}}, que leva a {{sessao|sessão}} do PC ao celular, recusa sessões que usam chave."
-            ],
-            [
-              "p",
-              "Por baixo de tudo, o SDK e a CLI mandam um pedido pela internet a um endereço que termina em `/v1/messages`, com três {{cabecalho|cabeçalhos}}: a chave (`Authorization: Bearer` seguido da chave), a versão (`anthropic-version: 2026-10-21`) e o tipo do conteúdo. O corpo é o JSON com modelo, tamanho máximo e mensagens. É o mesmo pedido que a documentação mostra com o comando `curl`, com uma diferença: o `curl` manda a chave em outro cabeçalho, o `x-api-key`, e a API aceita os dois. A aula 2.9 explica pedido e resposta pela internet."
-            ],
-            [
-              "p",
-              "API e SDK não são coisa só da Anthropic. Quase todo serviço moderno tem uma API, e os maiores têm SDKs: o Telegram, o GitHub, o Google. A ideia desta aula vale para todos."
-            ]
-          ]
-        }
+        "A linha do bot tem uma regra por trás: a página de conformidade legal do Claude Code diz que produtos e serviços feitos com o Claude usam chave de API, e não o login de uma assinatura, que é para o seu uso individual."
       ],
       [
         "h2",
@@ -1247,7 +1175,7 @@ export const AULAS = {
           ],
           [
             "\"Vou escrever a chave direto no código, é mais simples.\"",
-            "Código vai para o GitHub, para o Claude e para outras pessoas. A chave fica fora do código, num .env do projeto, e o módulo 11 explica por quê."
+            "Código vai para o {{github|GitHub}}, para o Claude e para outras pessoas. A chave fica fora do código, num .env do projeto, e o módulo 11 explica por quê."
           ]
         ]
       ],
@@ -1274,6 +1202,120 @@ export const AULAS = {
             "Script em Python: o SDK, com chave de API.",
             "Teste rápido: a CLI ant ou o playground do Console.",
             "Editar arquivos do PC: o Claude Code."
+          ]
+        }
+      ],
+      [
+        "aprofundamento",
+        {
+          "tempo": 5,
+          "blocos": [
+            [
+              "h3",
+              "O resto da resposta da API"
+            ],
+            [
+              "p",
+              "Na resposta de exemplo, o campo `model` é o modelo que respondeu, e o `stop_reason` diz por que ele parou de escrever: \"end_turn\" quer dizer que terminou de responder, e não que bateu no tamanho máximo. O `id` identifica aquela mensagem, útil quando alguém precisa achar um pedido nos registros."
+            ],
+            [
+              "p",
+              "A versão 2026-10-21 saiu em 21/10/2026 com mudanças que quebram pedidos antigos. A `temperature` controlava quanto as respostas variam, e passou a dar erro em qualquer pedido que a mande, mesmo com o valor padrão. A página de migração, nas fontes, lista as outras mudanças."
+            ],
+            [
+              "h3",
+              "Quando usar a API direto, sem SDK"
+            ],
+            [
+              "p",
+              "Quase nunca, no seu caso. Só quando o programa é feito numa linguagem que não tem SDK, ou numa ferramenta que só sabe mandar pedidos pela internet. Aí o pedido vai cru, sem mordomo."
+            ],
+            [
+              "p",
+              "Por baixo de tudo, o SDK e a CLI mandam um pedido pela internet a um endereço que termina em `/v1/messages`, com três {{cabecalho|cabeçalhos}}: a chave (`Authorization: Bearer` seguido da chave), a versão (`anthropic-version: 2026-10-21`) e o tipo do conteúdo. O corpo é o JSON com modelo, tamanho máximo e mensagens. É o mesmo pedido que a documentação mostra com o comando `curl`, com uma diferença: o `curl` manda a chave em outro cabeçalho, o `x-api-key`, e a API aceita os dois. A aula 2.9 explica pedido e resposta pela internet."
+            ],
+            [
+              "h3",
+              "O SDK em detalhe"
+            ],
+            [
+              "p",
+              "SDK quer dizer kit de desenvolvimento de software. A Anthropic publica SDKs oficiais em sete linguagens: Python, TypeScript, C#, Go, Java, PHP e Ruby. O de Python pede Python 3.10 ou mais novo, é instalado pelo pip e estava, em 08/11/2026, na versão 2.6.0. Cada versão principal do SDK manda uma versão da API: a 2.0.0 do SDK de Python foi a primeira a mandar a 2026-10-21. A aula 10.4 roda o primeiro programa de verdade."
+            ],
+            [
+              "p",
+              "As novas tentativas têm regra: o SDK tenta de novo, até duas vezes, quando a rede falha, quando a API pede calma ou quando a resposta passa de 10 minutos sem chegar. A resposta vira um {{objeto}} fácil de ler. A função que o seu código chama é `client.messages.create`, com o modelo, o tamanho máximo e as mensagens entre parênteses. Para o arquivo .env, a própria documentação do SDK sugere a biblioteca python-dotenv, que lê o arquivo e põe a chave no lugar quando o programa começa."
+            ],
+            [
+              "h3",
+              "A chave gravada no Windows inteiro: os outros efeitos"
+            ],
+            [
+              "p",
+              "Com a `ANTHROPIC_API_KEY` gravada no Windows inteiro, com o setx ou na tela de variáveis de ambiente do sistema, há mais três efeitos no Claude Code. No modo não interativo, o `-p`, ele usa a chave sempre, sem perguntar. Os créditos de API do Max e do Ultra não cobrem o Claude Code, então uma chave que só tem esses créditos faz ele parar com a mensagem `Credit balance too low`. E o {{remote-control|Remote Control}}, que leva a {{sessao|sessão}} do PC ao celular, recusa sessões que usam chave."
+            ],
+            [
+              "h3",
+              "SDK e Agent SDK"
+            ],
+            [
+              "p",
+              "Não confunda o SDK com o {{agent-sdk|Agent SDK}}. O SDK comum, que a documentação chama de Client SDK, só leva e traz pedidos: se o modelo pedir uma {{ferramenta}}, o seu programa é que executa. O Agent SDK traz pronto o {{ciclo-do-agente|ciclo do agente}} do Claude Code, com as mesmas ferramentas, para você montar um agente seu em Python ou TypeScript, num {{servidor}}, com chave de API. A regra da conformidade vale para ele também: produto feito com o Agent SDK usa chave, e não assinatura. A aula 12.6 é dele."
+            ],
+            [
+              "h3",
+              "A CLI ant e as CLIs que você já tem"
+            ],
+            [
+              "p",
+              "Estas são as respostas reais de dois comandos no PowerShell, em 02/11/2026. Para `claude --version`:"
+            ],
+            [
+              "saida",
+              "2.1.314 (Claude Code)"
+            ],
+            [
+              "p",
+              "E para `git --version`:"
+            ],
+            [
+              "saida",
+              "git version 2.54.0.windows.1"
+            ],
+            [
+              "p",
+              "O exemplo de pedido da documentação oficial com o `ant` é `ant messages create --model claude-opus-5-5 --max-tokens 1024` seguido da mensagem: o `ant` monta o pedido a partir dessas opções e mostra a resposta inteira, em JSON. Para entrar, `ant auth login` abre o {{navegador}} para você fazer login no Console, sem copiar chave nenhuma."
+            ],
+            [
+              "p",
+              "O `ant` não vem instalado. A página de início rápido mostra a instalação no Mac, no Linux, no WSL e pelo Go; a página de versões no GitHub também traz um arquivo para Windows. Se você digitar `ant --version` num PowerShell sem ele, a resposta real começa assim:"
+            ],
+            [
+              "saida",
+              "ant : The term 'ant' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the\nspelling of the name, or if a path was included, verify that the path is correct and try again."
+            ],
+            [
+              "p",
+              "Em português: \"o termo ant não é reconhecido como nome de comando\". Quase sempre quer dizer que o programa não está instalado, ou que o Windows não sabe onde ele está. A aula 2.2 volta a essa mensagem."
+            ],
+            [
+              "p",
+              "A diferença com o Claude Code, vista de perto: o `ant` faz um pedido por comando, e você controla cada um. O Claude Code é um agente que fala pelo interfone por você, quantas vezes precisar, e entra pela assinatura."
+            ],
+            [
+              "h3",
+              "Perguntas que costumam aparecer"
+            ],
+            [
+              "lista",
+              [
+                "**Preciso instalar os três agora?** Não. Nesta aula, nada se instala. A aula 10.4 instala o SDK de Python, e o `ant` é opcional.",
+                "**Quanto custa?** O SDK e a CLI são gratuitos; o uso da API é cobrado por token, na conta da chave. Os créditos mensais dos planos Max e Ultra pagam esse uso até o valor de cada plano.",
+                "**Qual a diferença entre API e chave de API?** A API é a porta; a chave é o crachá que diz quem paga. Quem tem a sua chave usa a porta em seu nome, e o módulo 11 ensina a protegê-la.",
+                "**E se o tutorial estiver desatualizado?** Confira as versões: SDK de Python 2.x e API 2026-10-21. Tutorial do SDK 0.x ou 1.x pode quebrar; procure o exemplo atual na documentação.",
+                "**Isso é coisa só da Anthropic?** Não. Quase todo serviço moderno tem uma API, e os maiores têm SDKs: o Telegram, o GitHub, o Google. A ideia desta aula vale para todos."
+              ]
+            ]
           ]
         }
       ],
@@ -1424,7 +1466,8 @@ export const AULAS = {
     ]
   },
   "1-4": {
-    "tempo": 45,
+    "tempo": 41,
+    "peso": "simples",
     "video": "a1-4",
     "videoTipo": "curto",
     "opcional": false,
@@ -1436,11 +1479,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Toda vez que você pedir ao Claude um site, um painel ou um {{aplicativo|app}}, ele vai montar uma ou mais dessas três partes, e o que você pede decide quais. \"Uma página que mostre o meu currículo\" é só frontend. \"Um formulário em que os clientes deixem o e-mail\" precisa de backend e de banco de dados, porque alguém tem de receber e guardar esses e-mails. Saber disso antes evita pedir um site \"simples\" que, na verdade, precisa de servidor, banco e cuidado com dados pessoais."
-      ],
-      [
-        "p",
-        "Ajuda também a diagnosticar. Botão fora do lugar no celular é problema de frontend. Formulário que diz \"enviado\" e o dado some é problema de backend ou de banco. E ajuda na segurança: tudo o que está no frontend chega inteiro ao {{navegador}} de quem visita, então segredo, como uma {{chave-api|chave de API}}, nunca mora ali. Esse erro já expôs bancos de dados inteiros de apps feitos às pressas, e o módulo 15 conta um caso real."
+        "Toda vez que você pedir ao Claude um site, um painel ou um {{aplicativo|app}}, ele vai montar uma ou mais dessas três partes, e o que você pede decide quais. \"Uma página com o meu currículo\" é só frontend. \"Um formulário em que os clientes deixem o e-mail\" precisa de backend e de banco de dados, porque alguém tem de receber e guardar esses e-mails. Saber isso ajuda a pedir, a diagnosticar (botão fora do lugar é frontend; dado que some depois do \"enviado\" é backend ou banco) e a proteger: tudo o que está no frontend chega inteiro ao {{navegador}} de quem visita."
       ],
       [
         "h2",
@@ -1448,11 +1487,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Pense num restaurante. O **salão** é o frontend: as mesas, o cardápio, a decoração, tudo o que o cliente vê e toca. A **cozinha** é o backend: fica nos fundos, o cliente não entra, e é lá que os pedidos são conferidos (tem esse prato? a comanda está paga?) e preparados. A **despensa** é o banco de dados: onde os ingredientes ficam guardados, organizados em prateleiras, para a cozinha achar rápido. O **garçom** leva o pedido do salão à cozinha e traz o prato de volta, e esse vai e vem é o que a {{internet}} faz entre o seu navegador e o servidor."
+        "Pense num restaurante. O **salão** é o frontend: as mesas, o cardápio, tudo o que o cliente vê e toca. A **cozinha** é o backend: fica nos fundos, o cliente não entra, e é lá que os pedidos são conferidos (tem esse prato? a comanda está paga?) e preparados. A **despensa** é o banco de dados, onde os ingredientes ficam guardados para a cozinha achar rápido. E o **garçom**, que leva o pedido e traz o prato, é a {{internet}} entre o seu navegador e o servidor."
       ],
       [
         "quebra",
-        "Num site, o salão não fica no restaurante: o servidor manda uma cópia do salão para a sua casa, e quem arruma as mesas é o seu navegador. Por isso cada visitante tem o próprio salão, e o que você muda no seu não muda no dos outros. Há também restaurantes sem cozinha, que só entregam pratos prontos e sempre iguais: são os sites estáticos, e o site deste curso é um deles. E a despensa de um site não só guarda: ela responde a perguntas, como \"quais artigos começam com sel?\", em milésimos de segundo. Se você leu a aula 0.6, lá a cozinha era o servidor inteiro; aqui ela se divide: quem confere e prepara os pedidos é o backend, e a despensa, o banco de dados, muitas vezes fica em outro servidor."
+        "Num site, o salão não fica no restaurante: o servidor manda uma cópia do salão para a sua casa, e quem arruma as mesas é o seu navegador; cada visitante tem o próprio salão. Há também restaurantes sem cozinha, que só entregam pratos prontos e sempre iguais: os sites estáticos, como este curso. E a despensa de um site não só guarda: responde a perguntas, como \"quais artigos começam com sel?\"."
       ],
       [
         "h2",
@@ -1464,27 +1503,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O frontend é feito de três linguagens que você viu na aula 0.3: o {{html|HTML}} diz o que cada coisa é, o {{css|CSS}} diz como ela aparece, e o {{javascript|JavaScript}} diz como ela se comporta quando você toca. Esses arquivos ficam num servidor e são baixados pelo navegador quando você abre o site. A partir daí, tudo acontece no seu aparelho: o navegador lê os arquivos e desenha a página."
+        "O frontend é feito das três linguagens da aula 0.3: o {{html|HTML}} diz o que cada coisa é, o {{css|CSS}}, como aparece, e o {{javascript|JavaScript}}, como se comporta quando você toca. Esses arquivos ficam num servidor e são baixados pelo navegador quando você abre o site; daí em diante, é o navegador que desenha a página no seu aparelho. Cada visitante recebe uma cópia, e o que muda na sua não muda na dos outros."
       ],
       [
         "p",
-        "O site deste curso é um bom exemplo. O arquivo principal, o `index.html`, é curto. Estas são, de verdade, as linhas do meio dele:"
-      ],
-      [
-        "saida",
-        "<div id=\"app\"></div>\n<noscript>Este curso precisa de JavaScript para funcionar.</noscript>\n<script type=\"module\" src=\"app.js\"></script>"
-      ],
-      [
-        "p",
-        "Não há uma linha de aula ali. A primeira linha é uma caixa vazia chamada \"app\". A terceira manda o navegador baixar o `app.js`, o JavaScript do curso, que busca os outros arquivos, com o texto das aulas, e monta a página dentro da caixa. A do meio só aparece se o JavaScript estiver desligado. Você vai ver isso com os próprios olhos no laboratório."
-      ],
-      [
-        "p",
-        "E o seu progresso? O botão \"Marcar como concluída\" grava a marca no próprio navegador, num armazenamento que cada navegador tem para os sites. Ela não vai para servidor nenhum. Por isso, no celular, ou numa janela anônima do PC, a aula aparece sem a marca: é outro navegador, com outro armazenamento. A página \"Como funciona\", no menu do site, diz isso numa linha: o progresso fica salvo em cada aparelho. A aula 15.8 vai ligar o site a um banco de dados justamente para resolver isso."
-      ],
-      [
-        "p",
-        "Por que importa para você: o frontend é público. Qualquer pessoa vê os arquivos com um atalho, Ctrl+U, e as {{devtools|ferramentas do desenvolvedor}}, que abrem com F12, mostram ainda mais. Nada que precise ficar escondido pode estar ali."
+        "Um exemplo é este curso. O botão \"Marcar como concluída\" grava a marca no próprio navegador, num armazenamento que cada navegador tem para os sites, e ela não vai para servidor nenhum. Por isso, no celular, ou numa janela anônima do PC, a aula aparece sem a marca: é outro navegador. A aula 15.8 liga o site a um banco de dados para resolver isso. E o frontend é público: o atalho Ctrl+U mostra os arquivos, e as {{devtools|ferramentas do desenvolvedor}}, com F12, mostram ainda mais. Segredo, como uma {{chave-api|chave de API}}, nunca mora ali."
       ],
       [
         "h3",
@@ -1492,23 +1515,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "O backend é um {{programa}} que {{rodar|roda}} num servidor, longe do visitante. Ele recebe pedidos, aplica as regras, consulta o banco de dados e devolve uma resposta. O visitante nunca vê o {{codigo|código}} dele, e por isso é ali que moram os segredos: a chave de uma API, a senha do banco, a regra de quem pode ver o quê. Ele pode ser escrito em {{python|Python}}, em JavaScript ou em várias outras linguagens; para o navegador, tanto faz, porque só chega a resposta."
+        "O backend é um {{programa}} que {{rodar|roda}} num servidor, longe do visitante. Ele recebe o pedido, aplica as regras, consulta o banco de dados e devolve a resposta. O visitante nunca vê o {{codigo|código}} dele, e por isso é ali que moram os segredos: a chave de uma {{api|API}}, a senha do banco, a regra de quem pode ver o quê."
       ],
       [
         "p",
-        "Um exemplo do começo ao fim, que o laboratório desta aula refaz. Na Wikipédia em português, você digita \"selic\" na caixa de busca, devagar. A cada letra, o JavaScript da página manda um pedido ao servidor, que em português seria \"me dê até 10 títulos que combinem com sel\". O backend recebe, procura e devolve uma lista em {{json|JSON}}. O JavaScript pega a lista e desenha as sugestões embaixo da caixa. No nosso teste, em 02/11/2026, digitando uma letra por segundo, saíram cinco pedidos, um por letra, com nomes como `title?q=s&limit=10`, `title?q=se&limit=10` e assim por diante, até `title?q=selic&limit=10`. O começo da resposta ao último foi este:"
-      ],
-      [
-        "saida",
-        "{\"pages\":[{\"id\":163382,\"key\":\"Taxa_Selic\",\"title\":\"Taxa Selic\",\"excerpt\":\"Selic\",\"matched_title\":\"Selic\",\"anchor\":null,\"description\":\"Taxa de juros do Brasil\",\"thumbnail\":null},"
+        "Veja na Wikipédia em português: digite \"selic\" na busca, devagar. A cada letra, o JavaScript da página manda um pedido ao servidor, que em português seria \"me dê até 10 títulos que combinem com sel\". O backend procura e devolve uma lista em {{json|JSON}}, e a página só desenha as sugestões, a primeira delas \"Taxa Selic\". Quem achou foi o backend; o frontend só desenhou."
       ],
       [
         "p",
-        "Na tela, a primeira sugestão foi \"Taxa Selic (Redirecionado de Selic)\". O frontend só desenhou; quem achou foi o backend."
-      ],
-      [
-        "p",
-        "Nem todo site tem um backend programado. O site deste curso não tem: o servidor só entrega arquivos prontos, iguais para todo mundo. Isso é um {{site-estatico|site estático}}, e ele é barato, rápido e difícil de invadir. A exceção é o Tutor com código de convite: quando estiver ligado, cada pergunta vai a uma {{funcao-servidor|função no servidor}}, que guarda a chave da API longe do navegador. Sem o código, o Tutor usa respostas prontas, que já vieram com o frontend."
+        "Nem todo site tem backend programado. O deste curso não tem: o servidor só entrega arquivos prontos, iguais para todo mundo. É um {{site-estatico|site estático}}, barato, rápido e difícil de invadir."
       ],
       [
         "h3",
@@ -1516,15 +1531,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O banco de dados é um programa que guarda dados organizados e responde a buscas. A imagem mais próxima é uma planilha com várias abas: cada aba é uma tabela, cada linha é um registro e cada coluna é um campo. A diferença é que o banco aguenta milhares de pessoas lendo e gravando ao mesmo tempo, aplica regras (este campo é obrigatório, este usuário só vê as próprias linhas) e acha um registro entre milhões sem ler um por um."
-      ],
-      [
-        "p",
-        "Na Wikipédia, os artigos ficam em bancos de dados: a página técnica da Wikimedia diz que o MariaDB é o principal sistema de banco de dados dos sites dela. A busca enquanto você digita usa outro tipo de banco, um índice feito só para achar texto depressa. Num app seu, no módulo 15, o banco vai ser o do Supabase, e a aula 15.4 mostra como criar uma tabela sem deixá-la aberta para o mundo."
-      ],
-      [
-        "p",
-        "Quando não precisa de banco: site que só mostra conteúdo, igual para todos, como um currículo, um cardápio ou este curso. Quando precisa: sempre que algo digitado por alguém tem de ser guardado e visto depois, por essa pessoa ou por outra."
+        "O banco de dados é um programa que guarda dados organizados e responde a buscas. Parece uma planilha com várias abas, mas aguenta milhares de pessoas gravando ao mesmo tempo, aplica regras (este campo é obrigatório, este usuário só vê as próprias linhas) e acha um registro entre milhões num instante. Ele fica atrás do backend: o visitante não fala com ele direto. Precisa de banco sempre que algo digitado por alguém tem de ser guardado e visto depois, como um formulário de e-mails. Um currículo ou um cardápio, iguais para todos, nem precisam de cozinha."
       ],
       [
         "h3",
@@ -1536,26 +1543,22 @@ export const AULAS = {
           "colunas": [
             "Parte",
             "Onde roda",
-            "O que faz",
             "Quem vê"
           ],
           "linhas": [
             [
               "Frontend",
               "No navegador de quem visita",
-              "Desenha a página e reage aos toques",
               "Qualquer visitante, inteiro"
             ],
             [
               "Backend",
               "Num servidor",
-              "Recebe pedidos, aplica regras e guarda segredos",
               "Só quem cuida do site"
             ],
             [
               "Banco de dados",
               "Num servidor, em geral separado",
-              "Guarda os dados e responde a buscas",
               "Só o backend, se estiver bem configurado"
             ]
           ]
@@ -1563,37 +1566,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O caminho completo de um pedido, no restaurante e no site: você toca no salão (frontend), o garçom leva o pedido (a internet), a cozinha confere e prepara (backend), busca o que precisa na despensa (banco de dados), e o prato volta à sua mesa, onde o salão o arruma na tela."
-      ],
-      [
-        "h3",
-        "As perguntas que você deve estar se fazendo"
-      ],
-      [
-        "lista",
-        [
-          "**Todo site tem backend?** Não. Site estático, como este curso, só tem frontend e um servidor que entrega arquivos. Backend entra quando algo precisa ser recebido, conferido ou guardado.",
-          "**O F12 mostra o código do backend?** Não. Mostra o que chegou ao navegador: os arquivos do frontend, os pedidos que ele fez e as respostas. O código do backend fica no servidor.",
-          "**Se eu mudar o texto de um site pelo F12, ele muda para todo mundo?** Não. Muda só na sua cópia, e some quando você recarrega a página. A aula 2.12 brinca com isso.",
-          "**Planilha é banco de dados?** Parece na forma, mas não foi feita para muita gente gravando ao mesmo tempo, com regras de acesso. Para um controle só seu, a planilha basta.",
-          "**Preciso aprender a programar backend?** Não neste curso. Você vai pedir ao Claude e conferir o resultado; a aula 15.3b ensina a ler uma consulta ao banco, sem escrever."
-        ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: full stack, API e onde cada parte fica",
-          "blocos": [
-            [
-              "p",
-              "Quem faz as três partes é chamado de desenvolvedor full stack. A conversa entre o frontend e o backend costuma ser uma {{api|API}}, no mesmo sentido da aula 1.3: o `title?q=selic` da Wikipédia é um pedido à API de busca dela, com regras públicas, que qualquer programa pode usar."
-            ],
-            [
-              "p",
-              "Hospedar um frontend estático costuma ser de graça, em serviços como o {{github|GitHub}} Pages. Backend e banco pedem um servidor ligado o tempo todo; os planos grátis da Vercel e do Supabase, que o módulo 15 usa, têm limites, e a aula 15.6 mostra quais."
-            ]
-          ]
-        }
+        "O caminho completo de um pedido: você toca no salão (frontend), o garçom leva o pedido (a internet), a cozinha confere e prepara (backend), busca o que precisa na despensa (banco de dados), e o prato volta à sua mesa, onde o salão o arruma na tela."
       ],
       [
         "h2",
@@ -1659,7 +1632,7 @@ export const AULAS = {
           "o": [
             [
               "Está errada: o script.js também chega inteiro ao navegador, e qualquer um vê a chave",
-              "Isso. Todo arquivo do frontend chega inteiro a quem visita, o HTML e o JavaScript. A chave tem de ficar no backend, numa função no servidor."
+              "Isso. Todo arquivo do frontend chega inteiro a quem visita, o HTML e o JavaScript. A chave tem de ficar no backend, numa {{funcao-servidor|função no servidor}}."
             ],
             [
               "Está errada: o script.js roda no servidor, e não no navegador de quem visita",
@@ -1833,6 +1806,91 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 4,
+          "blocos": [
+            [
+              "h3",
+              "Por dentro da página deste curso"
+            ],
+            [
+              "p",
+              "O arquivo principal do curso, o `index.html`, é curto. Estas são, de verdade, as linhas do meio dele:"
+            ],
+            [
+              "saida",
+              "<div id=\"app\"></div>\n<noscript>Este curso precisa de JavaScript para funcionar.</noscript>\n<script type=\"module\" src=\"app.js\"></script>"
+            ],
+            [
+              "p",
+              "Não há uma linha de aula ali. A primeira linha é uma caixa vazia chamada \"app\". A terceira manda o navegador baixar o `app.js`, o JavaScript do curso, que busca os outros arquivos, com o texto das aulas, e monta a página dentro da caixa. A do meio só aparece se o JavaScript estiver desligado. É isso que o Ctrl+U mostra no laboratório."
+            ],
+            [
+              "p",
+              "A página \"Como funciona\", no menu do site, diz numa linha que o progresso fica salvo em cada aparelho. É uma escolha de projeto: sem backend nem banco, o site fica simples e barato de manter, mas não sincroniza nada entre o PC e o celular."
+            ],
+            [
+              "h3",
+              "A busca da Wikipédia, pedido por pedido"
+            ],
+            [
+              "p",
+              "No nosso teste, em 02/11/2026, digitando uma letra por segundo, saíram cinco pedidos, um por letra, com nomes como `title?q=s&limit=10`, `title?q=se&limit=10` e assim por diante, até `title?q=selic&limit=10`. O começo da resposta ao último foi este:"
+            ],
+            [
+              "saida",
+              "{\"pages\":[{\"id\":163382,\"key\":\"Taxa_Selic\",\"title\":\"Taxa Selic\",\"excerpt\":\"Selic\",\"matched_title\":\"Selic\",\"anchor\":null,\"description\":\"Taxa de juros do Brasil\",\"thumbnail\":null},"
+            ],
+            [
+              "p",
+              "Na tela, a primeira sugestão foi \"Taxa Selic (Redirecionado de Selic)\". Os artigos da Wikipédia ficam em bancos de dados: a página técnica da Wikimedia diz que o MariaDB é o principal sistema de banco de dados dos sites dela. A busca enquanto você digita usa outro tipo de banco, um índice feito só para achar texto depressa. Esse `title?q=selic` é um pedido à API de busca da Wikipédia, no mesmo sentido da aula 1.3: uma porta com regras públicas, que qualquer programa pode usar."
+            ],
+            [
+              "h3",
+              "Onde o segredo fica num site sem backend"
+            ],
+            [
+              "p",
+              "O Tutor deste curso é a exceção à regra do site estático. Com o código de convite ligado, cada pergunta vai a uma função no servidor: um pedaço pequeno de backend que roda só quando é chamado e guarda a chave da API longe do navegador. Sem o código, o Tutor usa respostas prontas, que já vieram com o frontend. É o caminho para qualquer site que precise de uma chave: ela mora na função, e o JavaScript da página só pede à função, nunca à API direto."
+            ],
+            [
+              "p",
+              "Esse cuidado não é teórico. Chave ou acesso ao banco deixados no frontend já expuseram bancos de dados inteiros de apps feitos às pressas, e o módulo 15 conta um caso real. Por isso, antes de pedir um site \"simples\", pergunte se ele recebe ou guarda algo de alguém: se sim, ele precisa de servidor, de banco e de cuidado com dados pessoais."
+            ],
+            [
+              "h3",
+              "Backend e banco no mundo real"
+            ],
+            [
+              "p",
+              "O backend pode ser escrito em {{python|Python}}, em JavaScript ou em várias outras linguagens; para o navegador, tanto faz, porque só chega a resposta. Num app seu, no módulo 15, o banco vai ser o do Supabase, e a aula 15.4 mostra como criar uma tabela sem deixá-la aberta para o mundo."
+            ],
+            [
+              "p",
+              "Quem faz as três partes é chamado de desenvolvedor full stack. Hospedar um frontend estático costuma ser de graça, em serviços como o {{github|GitHub}} Pages. Backend e banco pedem um servidor ligado o tempo todo; os planos grátis da Vercel e do Supabase, que o módulo 15 usa, têm limites, e a aula 15.6 mostra quais."
+            ],
+            [
+              "p",
+              "Se você leu a aula 0.6, lá a cozinha era o servidor inteiro. Aqui ela se divide: quem confere e prepara os pedidos é o backend, e a despensa, o banco de dados, muitas vezes fica em outro servidor."
+            ],
+            [
+              "h3",
+              "Perguntas que costumam aparecer"
+            ],
+            [
+              "lista",
+              [
+                "**O F12 mostra o código do backend?** Não. Mostra o que chegou ao navegador: os arquivos do frontend, os pedidos que ele fez e as respostas. O código do backend fica no servidor.",
+                "**Se eu mudar o texto de um site pelo F12, ele muda para todo mundo?** Não. Muda só na sua cópia, e some quando você recarrega a página. A aula 2.12 brinca com isso.",
+                "**Planilha é banco de dados?** Parece na forma, mas não foi feita para muita gente gravando ao mesmo tempo, com regras de acesso. Para um controle só seu, a planilha basta.",
+                "**Preciso aprender a programar backend?** Não neste curso. Você vai pedir ao Claude e conferir o resultado; a aula 15.3b ensina a ler uma consulta ao banco, sem escrever."
+              ]
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -1943,7 +2001,8 @@ export const AULAS = {
     ]
   },
   "1-5": {
-    "tempo": 25,
+    "tempo": 18,
+    "peso": "simples",
     "video": "a1-5",
     "videoTipo": "relembrar",
     "opcional": false,
@@ -1955,15 +2014,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Quase todo tutorial avançado de Claude Code fala em skill, {{mcp|MCP}}, {{hook}}, plugin e {{subagente}}, e muita gente instala os cinco sem saber o que cada um faz. O resultado é conhecido: uma skill que nunca dispara, um conector ligado sem motivo, um plugin que traz junto um {{programa}} que {{rodar|roda}} sozinho em toda conversa. Com o mapa das cinco peças, você sabe o que pedir, o que instalar e o que olhar antes de instalar."
-      ],
-      [
-        "p",
-        "A segunda razão é segurança. Das cinco peças, quatro podem fazer o seu computador rodar alguma coisa, e uma delas, o plugin, pode trazer as outras todas de uma vez. No {{modo-automatico|Auto}}, o modo padrão, um revisor bloqueia o que parece arriscado, mas o que ele deixa passar roda sem perguntar; em {{bypass}}, quase nada é barrado. Saber qual peça executa o quê, e com que {{privilegios|privilégios}}, é o que separa \"instalei uma coisa útil\" de \"deixei um programa desconhecido rodando no meu nome\"."
-      ],
-      [
-        "p",
-        "A terceira é economia. Cada peça ocupa {{contexto}} de um jeito diferente: umas carregam um pouco em toda conversa, outras só quando usadas, outras nada. A aula 1.2 mostrou que contexto é custo e foco; aqui você vê de onde vem uma parte dele."
+        "Quase todo tutorial avançado de Claude Code fala em skill, {{mcp|MCP}}, {{hook}}, plugin e {{subagente}}, e muita gente instala os cinco sem saber o que cada um faz. Com o mapa das cinco peças, você sabe o que pedir e o que olhar antes de instalar. E há a segurança: todas podem fazer o seu computador {{rodar}} alguma coisa, e o plugin traz as outras de uma vez. No {{modo-automatico|Auto}}, o modo padrão, o que o revisor deixa passar roda sem perguntar; em {{bypass}}, quase nada é barrado."
       ],
       [
         "h2",
@@ -1971,11 +2022,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Pense no Claude Code como o estagiário da aula 0.0: um funcionário novo no seu escritório, imagem que a aula 8.1 vai retomar. A **skill** é um manual de procedimento na estante: ele só abre quando a tarefa pede. O **MCP** é a tomada que liga o funcionário a sistemas de fora, como a agenda e o e-mail, e o **conector** é uma tomada que já vem instalada pela administração do prédio. O **hook** é um sensor automático: toda vez que alguém sai da sala, a luz apaga, sem ninguém decidir. O **plugin** é uma caixa entregue por um fornecedor, com manuais, tomadas e sensores dentro, instalados de uma vez. E o **subagente** é um colega mandado para outra sala fazer uma pesquisa: ele volta só com o resumo, e a mesa do funcionário fica limpa."
+        "Pense no Claude Code como o estagiário da aula 0.0. A **skill** é um manual na estante: ele só abre quando a tarefa pede. O **MCP** é a tomada que liga o estagiário a sistemas de fora, como a agenda e o e-mail, e o **conector** é uma tomada já instalada pela administração do prédio. O **hook** é um sensor: toda vez que alguém sai da sala, a luz apaga, sem ninguém decidir. O **plugin** é uma caixa de um fornecedor, com manuais, tomadas e sensores dentro, instalados de uma vez. E o **subagente** é um colega mandado a outra sala para pesquisar: volta só com o resumo, e a mesa do estagiário fica limpa."
       ],
       [
         "quebra",
-        "Um manual de papel não faz nada sozinho; uma skill pode trazer programas que o Claude roda, então ela também age. A caixa do fornecedor, ao ser aberta, já liga tudo o que tem dentro, com as suas {{permissao|permissões}}, e você não vê os fios. O sensor do prédio é fixo, mas um hook roda qualquer {{comando}} que estiver escrito nele. E o colega não é de graça: cada subagente gasta os próprios {{token|tokens}}."
+        "Um manual de papel não faz nada sozinho; uma skill pode trazer programas que o Claude roda. A caixa do fornecedor, ao ser aberta, já liga tudo o que tem dentro, com as suas {{permissao|permissões}}, e você não vê os fios. O sensor do prédio é fixo, mas um hook roda qualquer {{comando}} que estiver escrito nele. E o colega não é de graça: cada subagente gasta os próprios {{token|tokens}}."
       ],
       [
         "h2",
@@ -1983,43 +2034,19 @@ export const AULAS = {
       ],
       [
         "h3",
-        "Skill: o manual que o Claude abre quando a tarefa pede"
+        "Skill: o manual da estante"
       ],
       [
         "p",
-        "Uma skill é uma pasta com um arquivo chamado `SKILL.md`, com um nome, uma descrição e as instruções de um jeito de fazer. No começo de cada conversa, o Claude Code carrega só o nome e a descrição de cada skill instalada. Quando o seu pedido combina com uma descrição, ele abre o resto. Você também pode chamar pelo nome, com uma barra: `/resumo`, por exemplo."
-      ],
-      [
-        "p",
-        "Um exemplo inteiro. Você tem uma skill \"resumo\", cuja descrição diz \"escreve resumo de aula em {{html|HTML}}, com um exercício no meio; use quando pedirem resumo de aula\". Você pede \"faça o resumo da aula de ontem\". O Claude vê que o pedido combina, abre o `SKILL.md`, segue as instruções e entrega o HTML do seu jeito, como da última vez."
-      ],
-      [
-        "p",
-        "O ponto que muda tudo: **skill também executa**. A pasta pode trazer {{script|scripts}} que o Claude roda e pode liberar {{ferramenta|ferramentas}} sem pedir a sua confirmação enquanto a skill trabalha. Instalar uma skill de um estranho é instalar um programa. A aula 8.1 mostra casos reais, e a 8.6 ensina a avaliar uma antes de instalar."
-      ],
-      [
-        "p",
-        "Quando não usar: tarefa de uma vez só, que se resolve com um pedido direto; e regra que vale em toda conversa, como \"responda em português\", que vai no {{claude-md|CLAUDE.md}}, lido sempre."
+        "Uma skill é uma pasta com um arquivo `SKILL.md`: nome, descrição e as instruções de um jeito de fazer. No começo de cada conversa, o Claude Code carrega só o nome e a descrição; quando o seu pedido combina com a descrição, ele abre o resto. Você também pode chamá-la pelo nome, como `/resumo`. O ponto que muda tudo: **skill também executa**. A pasta pode trazer {{script|scripts}} que o Claude roda e liberar {{ferramenta|ferramentas}} sem pedir a sua confirmação. Instalar uma skill de um estranho é instalar um {{programa}}."
       ],
       [
         "h3",
-        "MCP e conector: a tomada para sistemas de fora"
+        "MCP e conector: a tomada"
       ],
       [
         "p",
-        "O MCP é um padrão aberto para ligar uma IA a ferramentas e dados de fora. Do outro lado da tomada fica um {{servidor}} MCP, um programa que oferece ações, como \"criar evento\" ou \"ler e-mail\", além de dados e pedidos prontos. Esse servidor pode rodar na {{internet}}, numa empresa ou no seu próprio PC; um servidor local é um programa que o Claude Code liga na sua máquina."
-      ],
-      [
-        "p",
-        "O conector é um servidor MCP que você liga pela sua conta do claude.ai, em Personalizar e depois Conectores, fazendo login no serviço. É um MCP gerido: você não instala nada, só autoriza. O glossário oficial do Claude Code diz que, quando você entra no Claude Code com essa conta, os seus conectores aparecem no {{mcp-comando|/mcp}} ao lado dos servidores que você adicionou no PC. A central de ajuda avisa que cada serviço conectado processa os dados na própria infraestrutura, sob os termos dele."
-      ],
-      [
-        "p",
-        "Um exemplo inteiro. Com o conector da agenda ligado, você pede \"marque reunião amanhã às 10h\". O Claude vê, entre as ferramentas do conector, uma que cria eventos, e a chama com data, hora e título. O serviço cria o evento e devolve a confirmação. Sem o conector, o Claude só conseguiria escrever \"abra a sua agenda e crie o evento\"."
-      ],
-      [
-        "p",
-        "Quando não usar: para ler uma pasta do seu PC, o Claude Code já alcança sozinho, sem MCP. E ligue só o que você usa: cada servidor é mais uma porta aberta para os seus dados. O módulo 9 ensina a configurar e a escolher."
+        "O MCP é um padrão aberto para ligar uma IA a sistemas de fora. Do outro lado da tomada fica um {{servidor}} MCP, um programa que oferece ações, como \"criar evento\", e que pode rodar na {{internet}} ou no seu próprio PC. O conector é um servidor MCP que você liga pela sua conta do claude.ai, só autorizando; no Claude Code, ele aparece no {{mcp-comando|/mcp}}, junto com os outros servidores. Com o conector da agenda, \"marque reunião amanhã às 10h\" vira um evento de verdade."
       ],
       [
         "h3",
@@ -2027,59 +2054,23 @@ export const AULAS = {
       ],
       [
         "p",
-        "Um hook é uma ação que o Claude Code roda sozinho num momento fixo: antes de uma ferramenta rodar, depois de um arquivo ser editado, no começo da {{sessao|sessão}}, quando o Claude termina de responder. A ação pode ser um comando, um pedido a um {{site}}, uma ferramenta MCP, um pedido ao próprio {{modelo}} ou um subagente. O que define o hook é que o disparo é fixo: ele dispara no evento, sem o modelo decidir se quer. O resultado é sempre igual quando a ação é um comando ou um pedido a um site; quando é um pedido a um modelo ou um subagente, quem decide o que fazer é esse outro modelo."
-      ],
-      [
-        "p",
-        "Um exemplo inteiro, o da {{documentacao|documentação}} oficial. Você quer que todo arquivo editado pelo Claude saia formatado do mesmo jeito. Põe no {{settings-json|arquivo de configurações}} do projeto um hook para o momento \"depois de usar uma ferramenta\", filtrado para as ferramentas de editar e de criar arquivos, que roda um formatador: um programa que arruma a aparência do texto do arquivo, como recuos, espaços e aspas, sem mudar o que ele faz. Daí em diante, cada edição dispara o formatador, sem você pedir e sem o Claude poder esquecer. O \"Preveja antes de ver\" desta aula mostra esse hook."
-      ],
-      [
-        "p",
-        "Por que importa: a página oficial sobre como estender o Claude Code diz que uma instrução como \"nunca edite o {{env|.env}}\", escrita no CLAUDE.md ou numa skill, é um pedido, e não uma garantia; um hook que roda um comando para bloquear a edição é garantia. O outro lado: um hook roda comandos com as suas permissões, e pode ter vindo dentro de um plugin que você instalou. O comando {{hooks-comando|/hooks}} mostra os que estão ligados. A aula 7.6 cria um."
-      ],
-      [
-        "p",
-        "Quando não usar: quando a ação precisa de julgamento, como revisar um texto. Isso é skill. Hook é para o que tem de acontecer sempre igual."
+        "Um hook é uma ação que o Claude Code roda sozinho num momento fixo, como antes de uma ferramenta rodar ou depois de um arquivo ser editado. Ele dispara no evento, sem o {{modelo}} decidir se quer, e mora no {{settings-json|arquivo de configurações}}. O exemplo da {{documentacao|documentação}}: um hook \"depois de editar ou criar um arquivo\" que roda um formatador, um programa que arruma a aparência do texto. Cada edição dispara o formatador, sem o Claude poder esquecer. Por isso \"nunca edite o {{env|.env}}\", escrito no {{claude-md|CLAUDE.md}}, é um pedido; um hook que bloqueia a edição é garantia. O outro lado: o hook roda comandos com as suas permissões."
       ],
       [
         "h3",
-        "Plugin: a caixa que traz várias peças de uma vez"
+        "Plugin: a caixa do fornecedor"
       ],
       [
         "p",
-        "Um plugin é um {{pacote}} que junta skills, hooks, subagentes e servidores MCP numa instalação só. Ele vem de um marketplace, um catálogo de plugins, e as skills dele ganham o nome do plugin na frente, como `meu-plugin:revisar`, para não brigar com as suas. É assim que se distribui uma configuração inteira para outra pessoa, ou para outro projeto."
-      ],
-      [
-        "p",
-        "A frase mais importante da página de segurança de plugins é a primeira: um plugin que você instala pode executar {{codigo|código}} arbitrário na sua máquina com os seus privilégios de usuário. Os hooks dele rodam como comandos, os servidores MCP dele rodam como programas no seu PC, e os programas que ele traz ficam ao alcance do Claude. O aviso que o próprio Claude Code mostra antes de instalar diz que a Anthropic não controla o que vem dentro dos plugins e não consegue garantir que funcionem como prometido, nem que não vão mudar."
-      ],
-      [
-        "p",
-        "Um exemplo do começo ao fim, do jeito seguro. Antes de instalar, você digita {{plugin-comando|/plugin}}, escolhe o plugin e lê a seção que lista o que ele vai instalar: comandos, skills, hooks e servidores. Ela diz que existe um hook, mas não o que ele roda; por isso você abre a página do plugin e lê o arquivo de hooks. Só então decide. A aula 7.7 faz isso com calma."
-      ],
-      [
-        "p",
-        "Quando não usar: para ter uma skill só, instale só a skill. E não instale um plugin \"para ver o que tem dentro\": ao ser instalado, em geral ele já fica ligado."
+        "Um plugin é um {{pacote}} que junta skills, hooks, subagentes e servidores MCP numa instalação só, vindo de um catálogo, o {{marketplace}}. A página de segurança de plugins abre com a frase mais importante: um plugin pode executar {{codigo|código}} arbitrário na sua máquina, com os seus {{privilegios|privilégios}}. Os hooks dele rodam como comandos, e os servidores, como programas no seu PC. Antes de instalar, leia o que ele traz, inclusive os hooks; a aula 7.7 mostra como."
       ],
       [
         "h3",
-        "Subagente: o ajudante que trabalha em outra sala"
+        "Subagente: o colega em outra sala"
       ],
       [
         "p",
-        "Um subagente é um assistente que o Claude chama para uma parte do trabalho. Ele roda na própria {{janela-de-contexto|janela de contexto}}, com instruções, ferramentas e permissões dele, faz a tarefa e devolve só um resumo para a conversa principal. O Claude Code já vem com vários. Os três principais são o Explore, que só lê e pesquisa; o Plan, que junta contexto antes de um plano; e um de uso geral. Os outros são auxiliares, que em geral ele chama sozinho em situações específicas; a caixa \"Para ir mais fundo\" desta aula dá os nomes. Uma variação, o {{fork}}, começa com uma cópia da conversa até ali, em vez de começar do zero."
-      ],
-      [
-        "p",
-        "Um exemplo com os números da simulação oficial da janela de contexto. Você pede para pesquisar como o seu projeto trata um assunto, em vários arquivos. O subagente lê 6.100 tokens de arquivos na janela dele e devolve um resultado de 420 tokens. A sua conversa recebe só os 420, e continua leve."
-      ],
-      [
-        "p",
-        "Por que importa: o subagente mantém a sua conversa focada e deixa o trabalho correr em paralelo. Mas as boas práticas avisam: cada subagente custa tokens a mais, e entregar a mesma tarefa a um subagente não deixa a resposta melhor. A aula 7.8 mostra quando vale."
-      ],
-      [
-        "p",
-        "Quando não usar: tarefa curta, que se resolve na própria conversa em um ou dois passos."
+        "Um subagente é um ajudante que o Claude chama para uma parte do trabalho. Ele roda na própria {{janela-de-contexto|janela de contexto}}, faz a tarefa e devolve só um resumo: na simulação oficial, lê 6.100 tokens de arquivos e devolve 420, e a sua conversa continua leve. Mas cada subagente gasta tokens a mais, quem decide chamá-lo é o Claude ou você, e delegar não deixa a resposta melhor."
       ],
       [
         "h3",
@@ -2090,84 +2081,34 @@ export const AULAS = {
         {
           "colunas": [
             "Peça",
-            "Em uma frase",
             "Quem dispara",
-            "Pode rodar algo no seu PC?",
-            "Aula que aprofunda"
+            "Pode rodar algo no seu PC?"
           ],
           "linhas": [
             [
               "Skill",
-              "Manual de um jeito de fazer",
               "O Claude, pela descrição, ou você, pelo nome",
-              "Sim: scripts e ferramentas liberadas",
-              "8.1 a 8.6"
+              "Sim: scripts e ferramentas"
             ],
             [
               "MCP e conector",
-              "Tomada para sistemas de fora",
-              "O Claude, ao usar uma ferramenta do servidor",
-              "Sim: um servidor local roda no PC; um remoto age no serviço",
-              "9.1 a 9.5"
+              "O Claude, ao usar o servidor",
+              "Sim: o servidor local roda no PC"
             ],
             [
               "Hook",
-              "Sensor que dispara sempre num momento",
-              "O próprio Claude Code, no evento",
-              "Sim: comandos com as suas permissões",
-              "7.6"
+              "O Claude Code, no evento",
+              "Sim: comandos"
             ],
             [
               "Plugin",
-              "Caixa com várias das peças acima",
-              "Você, ao instalar; depois, cada peça de dentro",
-              "Sim: tudo o que traz roda com os seus privilégios",
-              "7.7"
+              "Você, ao instalar",
+              "Sim: tudo o que ele traz"
             ],
             [
               "Subagente",
-              "Ajudante em outra sala, que volta com um resumo",
               "O Claude ou você",
-              "Sim: usa ferramentas, conforme as permissões",
-              "7.8"
-            ]
-          ]
-        }
-      ],
-      [
-        "p",
-        "Repare na quarta coluna: a resposta é \"sim\" em todas. Nenhuma das cinco é \"só texto\". E o custo de contexto varia: as descrições das skills e os nomes das ferramentas MCP entram em toda conversa; um hook não ocupa nada, a não ser que devolva texto; um subagente ocupa a janela dele, não a sua."
-      ],
-      [
-        "h3",
-        "As perguntas que você deve estar se fazendo"
-      ],
-      [
-        "lista",
-        [
-          "**Preciso de alguma dessas peças para usar o Claude Code?** Não. Ele funciona sem nenhuma. Cada peça entra quando aparece um motivo: um jeito de fazer que se repete, um sistema de fora, algo que tem de acontecer sempre.",
-          "**Custa dinheiro?** Não diretamente. Custa contexto e tokens: descrições em toda conversa, e subagentes gastando os deles.",
-          "**Como vejo o que tenho instalado?** No Claude Code: {{comando-skills|/skills}} lista as skills, /mcp os servidores e conectores, /hooks os hooks e /plugin os plugins.",
-          "**Conector e MCP são coisas diferentes?** Conector é um servidor MCP ligado pela sua conta do claude.ai. A tomada é a mesma; muda quem instalou.",
-          "**Qual é a mais arriscada?** A que traz mais coisas de uma vez sem você ver: o plugin. Depois, qualquer skill ou servidor de um estranho. Os hooks disparam sem perguntar em qualquer modo. O resto depende do modo: no Auto, o revisor só bloqueia o que parece perigoso; em bypass, quase nada é barrado."
-        ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: de onde vêm os nomes",
-          "blocos": [
-            [
-              "p",
-              "Hook, em inglês, é gancho: um ponto do programa onde dá para pendurar uma ação sua. Plugin vem de \"plug in\", plugar. MCP quer dizer Model Context Protocol, protocolo de contexto para modelos: um padrão aberto, publicado pela Anthropic em 2024 e adotado por outras empresas. E skill é habilidade."
-            ],
-            [
-              "p",
-              "Os subagentes auxiliares que vêm com o Claude Code eram três em 02/11/2026: o claude, para o que não cabe nos outros; o statusline-setup, que configura a linha de status do {{terminal}}; e o claude-code-guide, que responde perguntas sobre o próprio Claude Code."
-            ],
-            [
-              "p",
-              "Há também peças vizinhas que você vai encontrar: o estilo de saída, que muda o jeito de o Claude responder em toda a sessão; as equipes de {{agente|agentes}}, várias sessões coordenadas, ainda experimentais; e os workflows, scripts que rodam muitos subagentes de uma vez. Os módulos 7 e 12 tratam delas."
+              "Sim: usa ferramentas"
             ]
           ]
         }
@@ -2204,7 +2145,7 @@ export const AULAS = {
             ],
             [
               "Uma linha no CLAUDE.md dizendo para sempre formatar",
-              "O CLAUDE.md é lido em toda conversa, mas é um pedido, não uma garantia. Numa sessão longa, ele pode esquecer."
+              "O CLAUDE.md é lido em toda conversa, mas é um pedido, não uma garantia. Numa {{sessao|sessão}} longa, ele pode esquecer."
             ],
             [
               "Um subagente revisor, chamado no fim de cada tarefa",
@@ -2287,7 +2228,123 @@ export const AULAS = {
           "r": [
             "Plugin: um pacote com skills, hooks, subagentes e servidores, que roda com os seus privilégios.",
             "Cuidado com o plugin: ler o que ele instala, inclusive os hooks, antes de instalar.",
-            "Subagente: um ajudante com contexto próprio, que volta com um resumo e gasta tokens a mais."
+            "Subagente: um ajudante com {{contexto}} próprio, que volta com um resumo e gasta tokens a mais."
+          ]
+        }
+      ],
+      [
+        "aprofundamento",
+        {
+          "tempo": 6,
+          "blocos": [
+            [
+              "h3",
+              "Skill: o exemplo inteiro e quando não usar"
+            ],
+            [
+              "p",
+              "Imagine uma skill \"resumo\", cuja descrição diz \"escreve resumo de aula em {{html|HTML}}, com um exercício no meio; use quando pedirem resumo de aula\". Você pede \"faça o resumo da aula de ontem\". O Claude vê que o pedido combina com a descrição, abre o `SKILL.md`, segue as instruções e entrega o HTML do seu jeito, como da última vez. A descrição é o que faz a skill disparar: descrição vaga é a causa mais comum de skill que nunca abre."
+            ],
+            [
+              "p",
+              "Não vale skill para tarefa de uma vez só, que se resolve com um pedido direto, nem para regra que vale em toda conversa, como \"responda em português\": essa vai no CLAUDE.md, lido sempre. A aula 8.1 mostra casos reais de skills que executam coisas, e a 8.6 ensina a avaliar uma antes de instalar."
+            ],
+            [
+              "h3",
+              "MCP e conector: os detalhes"
+            ],
+            [
+              "p",
+              "Além de ações, um servidor MCP pode oferecer dados e pedidos prontos. Um servidor local é um programa que o Claude Code liga na sua máquina; um remoto roda na internet ou numa empresa, e age no serviço, não no seu PC. O conector se liga no claude.ai em Personalizar e depois Conectores, fazendo login no serviço: é um MCP gerido, que você só autoriza. O glossário oficial do Claude Code confirma que, quando você entra no Claude Code com essa conta, os conectores aparecem ao lado dos servidores que você adicionou no PC. A central de ajuda avisa que cada serviço conectado processa os dados na própria infraestrutura, sob os termos dele."
+            ],
+            [
+              "p",
+              "O caminho do pedido \"marque reunião amanhã às 10h\": o Claude vê, entre as ferramentas do conector, uma que cria eventos, e a chama com data, hora e título; o serviço cria o evento e devolve a confirmação. Sem o conector, o Claude só conseguiria escrever \"abra a sua agenda e crie o evento\". Mas, para ler uma pasta do seu PC, o Claude Code já alcança sozinho, sem MCP. Ligue só o que você usa: cada servidor é mais uma porta aberta para os seus dados. O módulo 9 ensina a configurar e a escolher."
+            ],
+            [
+              "h3",
+              "Hook: os tipos de ação e o exemplo em detalhe"
+            ],
+            [
+              "p",
+              "A ação de um hook pode ser um comando, um pedido a um {{site}}, uma ferramenta MCP, um pedido ao próprio modelo ou um subagente. O disparo é sempre fixo, mas o resultado só é sempre igual quando a ação é um comando ou um pedido a um site; quando é um pedido a um modelo ou um subagente, quem decide o que fazer é esse outro modelo. Há também mais momentos de disparo, como o começo da sessão e o fim de cada resposta do Claude."
+            ],
+            [
+              "p",
+              "No exemplo do formatador, o hook fica no arquivo de configurações do projeto, no momento \"depois de usar uma ferramenta\", filtrado para as ferramentas de editar e de criar arquivos. O formatador arruma recuos, espaços e aspas sem mudar o que o arquivo faz. A frase sobre o .env vem da página oficial sobre como estender o Claude Code: instrução no CLAUDE.md ou numa skill é pedido; hook que roda um comando para bloquear é garantia. O comando {{hooks-comando|/hooks}} mostra os hooks ligados, inclusive os que vieram dentro de um plugin. A aula 7.6 cria um. Hook não serve para o que precisa de julgamento, como revisar um texto: isso é skill."
+            ],
+            [
+              "h3",
+              "Plugin: nomes, avisos e o jeito seguro de instalar"
+            ],
+            [
+              "p",
+              "As skills de um plugin ganham o nome dele na frente, como `meu-plugin:revisar`, para não brigar com as suas. É assim que se distribui uma configuração inteira para outra pessoa, ou para outro projeto. Os programas que o plugin traz ficam ao alcance do Claude. O aviso que o próprio Claude Code mostra antes de instalar diz que a Anthropic não controla o que vem dentro dos plugins e não consegue garantir que funcionem como prometido, nem que não vão mudar."
+            ],
+            [
+              "p",
+              "O jeito seguro, do começo ao fim: digite {{plugin-comando|/plugin}}, escolha o plugin e leia a seção que lista o que ele vai instalar, comandos, skills, hooks e servidores. Ela diz que existe um hook, mas não o que ele roda; por isso abra a página do plugin e leia o arquivo de hooks. Só então decida. Para ter uma skill só, instale só a skill. E não instale um plugin \"para ver o que tem dentro\": ao ser instalado, em geral ele já fica ligado."
+            ],
+            [
+              "h3",
+              "Subagente: os que já vêm e o fork"
+            ],
+            [
+              "p",
+              "Cada subagente tem instruções, ferramentas e permissões próprias. O Claude Code já vem com vários. Os três principais são o Explore, que só lê e pesquisa; o Plan, que junta contexto antes de um plano; e um de uso geral. Os outros são auxiliares, que ele em geral chama sozinho em situações específicas; em 02/11/2026 eram três: o claude, para o que não cabe nos outros; o statusline-setup, que configura a linha de status do {{terminal}}; e o claude-code-guide, que responde perguntas sobre o próprio Claude Code. Uma variação, o {{fork}}, começa com uma cópia da conversa até ali, em vez de começar do zero."
+            ],
+            [
+              "p",
+              "O subagente mantém a conversa principal focada e deixa o trabalho correr em paralelo. As boas práticas avisam que entregar a mesma tarefa a um subagente não melhora a resposta. Para tarefa curta, que se resolve em um ou dois passos na própria conversa, não vale. A aula 7.8 mostra quando vale."
+            ],
+            [
+              "h3",
+              "Quanto cada peça ocupa de contexto"
+            ],
+            [
+              "p",
+              "Cada peça ocupa contexto de um jeito, e a aula 1.2 mostrou que contexto é custo e foco. As descrições das skills e os nomes das ferramentas MCP entram em toda conversa. Um hook não ocupa nada, a não ser que devolva texto. Um subagente ocupa a janela dele, não a sua. Por isso, instalar muita coisa \"por via das dúvidas\" pesa em toda conversa, mesmo quando você não usa nada."
+            ],
+            [
+              "h3",
+              "Onde cada peça é aprofundada no curso"
+            ],
+            [
+              "lista",
+              [
+                "**Skill:** aulas 8.1 a 8.6.",
+                "**MCP e conector:** aulas 9.1 a 9.5.",
+                "**Hook:** aula 7.6.",
+                "**Plugin:** aula 7.7.",
+                "**Subagente:** aula 7.8."
+              ]
+            ],
+            [
+              "h3",
+              "Perguntas que costumam aparecer"
+            ],
+            [
+              "lista",
+              [
+                "**O que dá errado quando se instala sem entender?** Os casos mais comuns: uma skill que nunca dispara, um conector ligado sem motivo, um plugin que traz junto um programa que roda sozinho em toda conversa.",
+                "**Preciso de alguma dessas peças para usar o Claude Code?** Não. Ele funciona sem nenhuma. Cada peça entra quando aparece um motivo: um jeito de fazer que se repete, um sistema de fora, algo que tem de acontecer sempre.",
+                "**Custa dinheiro?** Não diretamente. Custa contexto e tokens: descrições em toda conversa, e subagentes gastando os deles.",
+                "**Como vejo o que tenho instalado?** No Claude Code: {{comando-skills|/skills}} lista as skills, /mcp os servidores e conectores, /hooks os hooks e /plugin os plugins.",
+                "**Qual é a mais arriscada?** A que traz mais coisas de uma vez sem você ver: o plugin. Depois, qualquer skill ou servidor de um estranho. Os hooks disparam sem perguntar em qualquer modo; o resto depende do modo de permissão."
+              ]
+            ],
+            [
+              "h3",
+              "De onde vêm os nomes, e as peças vizinhas"
+            ],
+            [
+              "p",
+              "Hook, em inglês, é gancho: um ponto do programa onde dá para pendurar uma ação sua. Plugin vem de \"plug in\", plugar. MCP quer dizer Model Context Protocol, protocolo de contexto para modelos: um padrão aberto, publicado pela Anthropic em 2024 e adotado por outras empresas. E skill é habilidade."
+            ],
+            [
+              "p",
+              "Há também peças vizinhas que você vai encontrar: o {{estilo-de-saida|estilo de saída}}, que muda o jeito de o Claude responder em toda a sessão; as {{equipe-de-agentes|equipes de agentes}}, várias sessões coordenadas, ainda experimentais; e os {{workflow|workflows}}, scripts que rodam muitos subagentes de uma vez. Os módulos 7 e 12 tratam delas."
+            ]
           ]
         }
       ],
@@ -2425,7 +2482,8 @@ export const AULAS = {
     ]
   },
   "1-6": {
-    "tempo": 25,
+    "tempo": 20,
+    "peso": "simples",
     "video": "a1-6",
     "videoTipo": "relembrar",
     "opcional": false,
@@ -2437,11 +2495,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O Claude entende português do dia a dia, e isso engana. Como ele quase sempre entende alguma coisa, parece que a palavra exata não importa. Importa, por três motivos. O primeiro é precisão: um pedido vago cabe em várias ações, e o Claude escolhe uma, que pode não ser a sua. O segundo é segurança: no {{modo-automatico|Auto}}, o modo padrão, o {{claude-code|Claude Code}} quase não pergunta (um revisor só bloqueia o que parece arriscado), e em {{bypass}} quase nada é barrado; então a escolha dele costuma virar ação sem você ver. O terceiro é custo: cada ida e volta para corrigir um mal-entendido engorda a conversa, e a aula 1.2 mostrou que conversa longa custa mais e perde o foco."
-      ],
-      [
-        "p",
-        "O termo certo também muda o que você consegue conferir. Se você pediu \"faça o {{push}}\", sabe exatamente o que olhar: o {{commit}} apareceu no {{site}} do GitHub? Se pediu \"salve lá\", não sabe nem o que procurar. Este curso tem um glossário justamente para isso: cada palavra técnica vem explicada no ponto em que aparece, e todas ficam reunidas numa página para você consultar quando for pedir algo."
+        "O Claude entende português do dia a dia, e isso engana: como ele quase sempre entende alguma coisa, parece que a palavra exata não importa. Importa, por três motivos. Precisão: um pedido vago cabe em várias ações, e o Claude escolhe uma, que pode não ser a sua. Segurança: no {{modo-automatico|Auto}}, o modo padrão, o {{claude-code|Claude Code}} quase não pergunta, e em {{bypass}} quase nada é barrado, então a escolha dele vira ação sem você ver. Custo: cada ida e volta para corrigir um mal-entendido engorda a conversa. E o termo certo mostra o que conferir: quem pediu \"faça o {{push}}\" sabe que deve procurar o {{commit}} no {{site}} do GitHub."
       ],
       [
         "h2",
@@ -2453,7 +2507,7 @@ export const AULAS = {
       ],
       [
         "quebra",
-        "O vendedor, na dúvida, pergunta. O Claude, muitas vezes, não pergunta: escolhe a interpretação mais provável e age, e, no Auto ou em bypass, em geral age sem pedir confirmação. Então o pedido vago não é só mais lento; pode virar a ação errada. E o nome certo não basta sozinho: além de \"correia dentada\", o vendedor precisa do modelo do carro. No pedido ao Claude, isso é dizer onde (qual pasta, qual repositório) e como você vai conferir."
+        "O vendedor, na dúvida, pergunta. O Claude, muitas vezes, não pergunta: escolhe a interpretação mais provável e age, e, no Auto ou em bypass, em geral sem pedir confirmação. Então o pedido vago não é só mais lento; pode virar a ação errada. E o nome certo não basta sozinho: o vendedor também precisa do modelo do carro. No pedido ao Claude, isso é dizer onde (qual pasta, qual repositório) e como você vai conferir."
       ],
       [
         "h2",
@@ -2465,19 +2519,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Toda palavra técnica aparece sublinhada com pontinhos na primeira vez em que surge em cada aula, como {{modelo}} ou {{contexto}} nesta frase. Num PC com tela larga, a explicação fica na margem direita, ao lado do parágrafo, e você lê sem clicar em nada. Numa tela mais estreita, como a do celular ou uma janela de PC encolhida, a margem não cabe: a explicação fica escondida e abre quando você toca ou clica na palavra; outro toque fecha. Pelo teclado, chegue à palavra com Tab e aperte a barra de espaço."
-      ],
-      [
-        "p",
-        "Em geral, só a primeira vez é marcada; numa aula ou noutra, uma palavra importante volta marcada mais adiante. Quando a palavra volta três parágrafos depois sem marca, ela aparece como texto comum, para a aula não virar um mar de sublinhados. Se esqueceu o que era, role até a primeira aparição, ou use a página do glossário."
-      ],
-      [
-        "p",
-        "A página \"Glossário\" reúne todos os verbetes do curso em ordem alfabética, com uma caixa \"Filtrar palavras\" no alto: digite parte de uma palavra, e só ficam os verbetes que a contêm, no nome ou na definição. No PC, ela está no menu de cima. No celular, a barra de baixo não tem o Glossário: use \"Buscar\". A busca procura nos títulos das aulas, no texto das aulas prontas e no glossário, e os verbetes aparecem marcados com \"Glossário:\" antes da definição. Tocar num deles abre a página do glossário já no verbete, destacado. No PC, a busca também abre com Ctrl+K."
-      ],
-      [
-        "p",
-        "Cada verbete diz o sentido que a palavra tem neste curso. Isso importa porque várias palavras mudam de sentido conforme o assunto, como você vai ver logo abaixo."
+        "Toda palavra técnica aparece sublinhada com pontinhos na primeira vez em que surge em cada aula, como {{modelo}} ou {{contexto}} nesta frase. Num PC com tela larga, a explicação fica na margem direita, e você lê sem clicar. Numa tela estreita, como a do celular, a margem não cabe: a explicação abre quando você toca na palavra, e outro toque fecha. A página \"Glossário\" reúne todos os verbetes, com uma caixa para filtrar. No PC, ela está no menu de cima; no celular, a barra de baixo não tem o Glossário: use \"Buscar\", que também acha os verbetes."
       ],
       [
         "h3",
@@ -2485,64 +2527,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "O modelo só recebe texto, e um texto vago cabe em várias leituras. Diante disso, ele escolhe a leitura mais provável para o que está no contexto. Às vezes acerta. Quando erra, o erro não parece erro: parece uma resposta confiante para outra pergunta."
+        "O modelo só recebe texto, e um texto vago cabe em várias leituras; ele escolhe a mais provável. Quando erra, o erro não parece erro: parece uma resposta confiante para outra pergunta. Numa pasta que ainda não tem {{git|Git}}, \"salve no GitHub\" pode ser só gravar os arquivos no disco; criar um repositório Git no PC e fazer um commit, uma foto que fica só no seu computador; criar um repositório no site do GitHub, público ou privado, e mandar os arquivos para lá; ou mandar para um repositório que já existe. A terceira leitura tem um risco a mais: um repositório público fica aberto para qualquer pessoa ver."
       ],
       [
         "p",
-        "O exemplo inteiro, com \"salve no GitHub\". Numa pasta que ainda não tem {{git|Git}}, essa frase pode significar pelo menos quatro coisas. Primeiro, só gravar os arquivos no disco, que já estão gravados. Segundo, criar um repositório Git no PC e fazer um commit, uma foto que fica só no seu computador. Terceiro, criar um repositório no site do GitHub, que pode ser público ou privado, e mandar os arquivos para lá. Quarto, mandar para um repositório que já existe, mas que o Claude não sabe qual é. Cada leitura dá um resultado diferente, e a terceira tem um risco a mais: a página de ajuda do GitHub diz que, ao criar um repositório, você escolhe a visibilidade, e um repositório público fica aberto para qualquer pessoa ver."
+        "Agora com os termos: \"crie um repositório privado no GitHub chamado estudo, faça o primeiro commit com os arquivos desta pasta e o push\". Não sobra o que adivinhar: o quê, onde e a condição que importa. E você sabe o que conferir: o repositório \"estudo\" no GitHub, com o cadeado de privado e os arquivos dentro. A aula 3.3 faz isso no seu PC."
       ],
       [
         "p",
-        "Agora o pedido com os termos: \"crie um repositório privado no GitHub chamado estudo, faça o primeiro commit com os arquivos desta pasta e o push\". Não sobra o que adivinhar: o quê (repositório, commit, push), onde (no GitHub, com esta pasta), e a condição que importa (privado). E você sabe o que conferir: abrir o GitHub e ver o repositório \"estudo\", com o cadeado de privado e os arquivos dentro. A aula 3.3 faz isso no seu PC."
-      ],
-      [
-        "p",
-        "O mesmo vale fora do Git. \"Arruma o site\" pode ser qualquer coisa; \"o botão Comprar não aparece no celular: confira o {{css|CSS}} do {{frontend}}\" já diz em que parte procurar, com os termos da aula 1.4. \"O Claude está esquecendo as coisas\" vira \"a conversa passou de 300 mil {{token|tokens}} de contexto: vou dar {{clear|/clear}}\", com os da aula 1.2. \"{{instalar|Instala}} aquela coisa do Gmail\" vira \"ligue o {{conector}} do Gmail no claude.ai\", com os da aula 1.5."
-      ],
-      [
-        "h3",
-        "Um jeito de montar o pedido com os termos"
-      ],
-      [
-        "p",
-        "Um pedido preciso costuma ter quatro partes. A **ação**, com o verbo certo: criar, fazer o commit, fazer o push, publicar, instalar. O **objeto**, com o nome certo: repositório, {{branch}}, arquivo .md, conector, {{skill}}. O **lugar**: nesta pasta, no GitHub, no PC, no claude.ai. E a **conferência**: como você vai saber que deu certo, como \"me mostre a saída exata do git status\". Nem todo pedido precisa das quatro; os que mexem em coisa importante, sim."
-      ],
-      [
-        "tabela",
-        {
-          "colunas": [
-            "Pedido vago",
-            "Pedido com os termos",
-            "O que mudou"
-          ],
-          "linhas": [
-            [
-              "Salve no GitHub",
-              "Faça o commit das mudanças e o push para o GitHub",
-              "Diz as duas ações e para onde vai"
-            ],
-            [
-              "Coloca o site no ar",
-              "Publique a pasta site no GitHub Pages e me dê o link",
-              "Diz o que publicar, onde e o que devolver"
-            ],
-            [
-              "Deixa o Claude lembrar disso",
-              "Acrescente esta regra ao {{claude-md|CLAUDE.md}} do projeto",
-              "Diz o arquivo certo, lido em toda conversa"
-            ],
-            [
-              "Liga o Claude na minha agenda",
-              "Ligue o conector da Agenda no claude.ai, só para leitura",
-              "Diz a peça e o limite de acesso"
-            ],
-            [
-              "O Claude está perdido",
-              "Dê /clear e recomece com este pedido",
-              "Diz a ação e por quê: contexto poluído"
-            ]
-          ]
-        }
+        "Um pedido preciso costuma ter quatro partes: a **ação**, com o verbo certo (criar, fazer o commit, publicar); o **objeto**, com o nome certo (repositório, arquivo, {{conector}}); o **lugar** (nesta pasta, no GitHub); e a **conferência**, como você vai saber que deu certo."
       ],
       [
         "h3",
@@ -2550,11 +2543,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Não saber o nome é normal, e há três saídas. A primeira: descreva o resultado que você quer, não o caminho. \"Quero que o meu trabalho fique guardado na {{internet}}, num lugar que só eu veja\" é melhor do que um termo usado errado. A segunda: pergunte antes de pedir. \"Qual é o nome certo do que eu quero fazer, e o que você faria?\" faz o Claude explicar antes de agir. A terceira: procure no glossário pela parte que você lembra; o filtro acha palavras dentro das definições também."
-      ],
-      [
-        "p",
-        "O que não fazer: usar um termo técnico errado com confiança. Pedir \"faça o {{merge}}\" quando você queria o push leva o Claude a juntar dois caminhos de trabalho, uma ação diferente, e ele vai obedecer. Na dúvida, descreva."
+        "Não saber o nome é normal, e há três saídas: descrever o resultado que você quer, e não o caminho; perguntar antes de pedir (\"qual é o nome certo do que eu quero fazer, e o que você faria?\"); ou procurar no glossário pela parte que você lembra. O que não fazer é usar um termo técnico errado com confiança. Pedir \"faça o {{merge}}\" quando você queria o push leva o Claude a juntar dois caminhos de trabalho, uma ação diferente, e ele obedece. Na dúvida, descreva."
       ],
       [
         "h3",
@@ -2562,47 +2551,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Algumas palavras do curso querem dizer uma coisa num assunto e outra em outro. As mais traiçoeiras:"
-      ],
-      [
-        "lista",
-        [
-          "**Token.** Na IA, é um pedaço de texto, a unidade que o modelo lê e que se paga. Em segurança, um {{token-de-acesso|token de acesso}} é uma senha longa que um {{programa}} usa para provar quem é. Confundir os dois é pedir \"conte os tokens\" e receber uma conversa sobre senhas, ou o contrário.",
-          "**Servidor.** Pode ser o computador ligado o tempo todo que entrega um site, ou um programa, como um servidor {{mcp|MCP}}, que pode {{rodar}} no seu próprio PC.",
-          "**Cliente.** No dia a dia, quem compra de você. No MCP, o programa que pede, como o Claude Code.",
-          "**API e chave de API.** A API é a porta; a chave é o crachá de quem paga. \"Me passa a API\" e \"me passa a chave\" são pedidos muito diferentes, e o segundo nunca se manda por mensagem.",
-          "**Agente.** No curso, um programa que age com {{ferramenta|ferramentas}}, em ciclo, até terminar. Não é qualquer chatbot."
-        ]
-      ],
-      [
-        "h3",
-        "As perguntas que você deve estar se fazendo"
-      ],
-      [
-        "lista",
-        [
-          "**Preciso decorar o glossário?** Não. Ele existe para ser consultado na hora de pedir. Com o uso, os termos que você mais usa ficam.",
-          "**E se a palavra não estiver no glossário?** Use a busca, que procura também no texto das aulas, pergunte ao Tutor da aula ou peça ao Claude \"explique este termo e me dê um exemplo\".",
-          "**Posso misturar português e inglês no pedido?** Pode. Commit, push e branch são nomes de coisas, e o Claude entende. O importante é a palavra apontar para a coisa certa.",
-          "**Se eu usar o termo errado, o Claude corrige?** Às vezes. Muitas vezes ele segue o termo, porque não tem como saber que você queria outra coisa. Peça para ele dizer o que vai fazer antes de fazer, quando a ação mexe em algo importante.",
-          "**O glossário funciona sem internet?** As explicações vêm junto com a aula: se a aula abriu, as notas abrem."
-        ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: os glossários oficiais e os nomes antigos",
-          "blocos": [
-            [
-              "p",
-              "A Anthropic mantém dois glossários, os dois em português: o do Claude Code, com termos como {{harness}}, {{turno}}, {{compactacao|compactação}} e conector, e o da plataforma, com termos de modelo, como token e {{janela-de-contexto|janela de contexto}}. Os links estão nas fontes."
-            ],
-            [
-              "p",
-              "O glossário do Claude Code tem também uma tabela de termos que mudaram de nome, útil quando você lê um tutorial antigo: o que se chamava \"modo headless\" hoje é \"modo não interativo\", com o mesmo `-p`; os \"{{comando|comandos}} personalizados\" viraram skills, e os arquivos antigos continuam funcionando; e \"slash commands\" virou só \"comandos\". Se um tutorial usa o nome antigo, procure pelo novo."
-            ]
-          ]
-        }
+        "Algumas palavras querem dizer uma coisa num assunto e outra em outro. A mais traiçoeira é **{{token}}**: na IA, é um pedaço de texto, a unidade que o modelo lê e que se paga; em segurança, um {{token-de-acesso|token de acesso}} é uma senha longa que um {{programa}} usa para provar quem é, e se guarda como senha. Confundir os dois é pedir \"conte os tokens\" e receber uma conversa sobre senhas."
       ],
       [
         "h2",
@@ -2716,6 +2665,130 @@ export const AULAS = {
             "A frase vaga cabe em várias ações, e o Claude escolhe uma sozinho.",
             "No Auto, o padrão, ou em bypass, ele costuma agir sem perguntar.",
             "O termo certo diz o que fazer, onde, e mostra o que conferir depois."
+          ]
+        }
+      ],
+      [
+        "aprofundamento",
+        {
+          "tempo": 5,
+          "blocos": [
+            [
+              "h3",
+              "O glossário em detalhe"
+            ],
+            [
+              "p",
+              "Pelo teclado, chegue à palavra sublinhada com Tab e aperte a barra de espaço. Em geral, só a primeira vez é marcada; numa aula ou noutra, uma palavra importante volta marcada mais adiante. Quando a palavra volta três parágrafos depois sem marca, ela aparece como texto comum, para a aula não virar um mar de sublinhados: se você esqueceu o que era, role até a primeira aparição, ou use a página do glossário. Uma janela de PC encolhida também conta como tela estreita, e aí as notas abrem ao clique."
+            ],
+            [
+              "p",
+              "Na página \"Glossário\", os verbetes estão em ordem alfabética, e a caixa \"Filtrar palavras\" deixa só os verbetes que contêm o que você digitou, no nome ou na definição. A busca procura nos títulos das aulas, no texto das aulas prontas e no glossário; os verbetes aparecem marcados com \"Glossário:\" antes da definição, e tocar num deles abre a página do glossário já no verbete, destacado. No PC, a busca também abre com Ctrl+K. Cada verbete diz o sentido que a palavra tem neste curso, o que importa porque várias palavras mudam de sentido conforme o assunto."
+            ],
+            [
+              "h3",
+              "A quarta leitura, e o que diz o GitHub"
+            ],
+            [
+              "p",
+              "Das leituras de \"salve no GitHub\", a última é a mais escorregadia: mandar para um repositório que já existe, mas que o Claude não sabe qual é. Ele pode perguntar, pode escolher um parecido ou pode criar outro. A página de ajuda do GitHub sobre criar repositórios diz que, ao criar um, você escolhe a visibilidade, pública ou privada; quem não diz nada deixa essa escolha para o Claude."
+            ],
+            [
+              "h3",
+              "O mesmo vale fora do Git"
+            ],
+            [
+              "p",
+              "\"Arruma o site\" pode ser qualquer coisa; \"o botão Comprar não aparece no celular: confira o {{css|CSS}} do {{frontend}}\" já diz em que parte procurar, com os termos da aula 1.4. \"O Claude está esquecendo as coisas\" vira \"a conversa passou de 300 mil tokens de contexto: vou dar {{clear|/clear}}\", com os da aula 1.2. \"{{instalar|Instala}} aquela coisa do Gmail\" vira \"ligue o conector do Gmail no claude.ai\", com os da aula 1.5."
+            ],
+            [
+              "p",
+              "Nem todo pedido precisa das quatro partes (ação, objeto, lugar e conferência); os que mexem em coisa importante, sim. A conferência pode ser bem concreta, como \"me mostre a saída exata do git status\". Mais exemplos, lado a lado:"
+            ],
+            [
+              "tabela",
+              {
+                "colunas": [
+                  "Pedido vago",
+                  "Pedido com os termos",
+                  "O que mudou"
+                ],
+                "linhas": [
+                  [
+                    "Salve no GitHub",
+                    "Faça o commit das mudanças e o push para o GitHub",
+                    "Diz as duas ações e para onde vai"
+                  ],
+                  [
+                    "Coloca o site no ar",
+                    "Publique a pasta site no GitHub Pages e me dê o link",
+                    "Diz o que publicar, onde e o que devolver"
+                  ],
+                  [
+                    "Deixa o Claude lembrar disso",
+                    "Acrescente esta regra ao {{claude-md|CLAUDE.md}} do projeto",
+                    "Diz o arquivo certo, lido em toda conversa"
+                  ],
+                  [
+                    "Liga o Claude na minha agenda",
+                    "Ligue o conector da Agenda no claude.ai, só para leitura",
+                    "Diz a peça e o limite de acesso"
+                  ],
+                  [
+                    "O Claude está perdido",
+                    "Dê /clear e recomece com este pedido",
+                    "Diz a ação e por quê: contexto poluído"
+                  ]
+                ]
+              }
+            ],
+            [
+              "h3",
+              "Sem saber o termo, na prática"
+            ],
+            [
+              "p",
+              "Descrever o resultado funciona melhor do que parece: \"quero que o meu trabalho fique guardado na {{internet}}, num lugar que só eu veja\" diz o resultado e a condição que importa, só você ver, e deixa o Claude propor o caminho, como um repositório privado; um termo usado errado leva direto à ação errada. E, como o filtro do glossário procura também dentro das definições, dá para achar o nome a partir de uma palavra comum, como \"guardar\" ou \"publicar\"."
+            ],
+            [
+              "h3",
+              "Mais palavras com dois sentidos"
+            ],
+            [
+              "lista",
+              [
+                "**Servidor.** Pode ser o computador ligado o tempo todo que entrega um site, ou um programa, como um servidor {{mcp|MCP}}, que pode {{rodar}} no seu próprio PC.",
+                "**Cliente.** No dia a dia, quem compra de você. No MCP, o programa que pede, como o Claude Code.",
+                "**API e chave de API.** A API é a porta; a chave é o crachá de quem paga. \"Me passa a API\" e \"me passa a chave\" são pedidos muito diferentes, e o segundo nunca se manda por mensagem.",
+                "**Agente.** No curso, um programa que age com {{ferramenta|ferramentas}}, em ciclo, até terminar. Não é qualquer chatbot."
+              ]
+            ],
+            [
+              "h3",
+              "Perguntas que costumam aparecer"
+            ],
+            [
+              "lista",
+              [
+                "**Preciso decorar o glossário?** Não. Ele existe para ser consultado na hora de pedir. Com o uso, os termos que você mais usa ficam.",
+                "**E se a palavra não estiver no glossário?** Use a busca, que procura também no texto das aulas, pergunte ao Tutor da aula ou peça ao Claude \"explique este termo e me dê um exemplo\".",
+                "**Posso misturar português e inglês no pedido?** Pode. Commit, push e {{branch}} são nomes de coisas, e o Claude entende. O importante é a palavra apontar para a coisa certa.",
+                "**Se eu usar o termo errado, o Claude corrige?** Às vezes. Muitas vezes ele segue o termo, porque não tem como saber que você queria outra coisa. Quando a ação mexe em algo importante, peça para ele dizer o que vai fazer antes de fazer.",
+                "**O glossário funciona sem internet?** As explicações vêm junto com a aula: se a aula abriu, as notas abrem."
+              ]
+            ],
+            [
+              "h3",
+              "Os glossários oficiais e os nomes antigos"
+            ],
+            [
+              "p",
+              "A Anthropic mantém dois glossários, os dois em português: o do Claude Code, com termos como {{harness}}, {{turno}}, {{compactacao|compactação}} e conector, e o da plataforma, com termos de modelo, como token e {{janela-de-contexto|janela de contexto}}. Os links estão nas fontes."
+            ],
+            [
+              "p",
+              "O glossário do Claude Code tem também uma tabela de termos que mudaram de nome, útil quando você lê um tutorial antigo: o que se chamava \"modo headless\" hoje é \"modo não interativo\", com o mesmo `-p`; os \"{{comando|comandos}} personalizados\" viraram {{skill|skills}}, e os arquivos antigos continuam funcionando; e \"slash commands\" virou só \"comandos\". Se um tutorial usa o nome antigo, procure pelo novo."
+            ]
           ]
         }
       ],

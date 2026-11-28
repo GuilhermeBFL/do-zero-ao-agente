@@ -2,7 +2,8 @@
 // Marcação no texto: {{termo}} ou {{termo|texto}} abre nota do glossário; `x` é código; **x** é destaque.
 export const AULAS = {
   "0-0": {
-    "tempo": 48,
+    "tempo": 37,
+    "peso": "tecnica",
     "video": "a0-0",
     "videoTipo": "curto",
     "opcional": false,
@@ -14,15 +15,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O Claude Code é o {{programa}} que vai fazer quase todos os laboratórios deste curso com você. Do módulo 0 ao 6, cada laboratório começa do mesmo jeito: abrir o Claude Code numa {{pasta}}, colar um pedido, conferir o resultado e fechar. Esta aula ensina esse mínimo uma vez, com calma, para os outros laboratórios poderem dizer só \"abra o Claude Code na pasta tal\" e você saber exatamente o que fazer."
+        "O Claude Code é o {{programa}} que vai fazer quase todos os laboratórios deste curso com você, sempre do mesmo jeito: abrir numa {{pasta}}, colar um pedido, conferir o resultado e fechar. Esta aula ensina esse mínimo uma vez."
       ],
       [
         "p",
-        "Ele é diferente do chat do Claude no {{site}} ou no {{aplicativo|app}}. No chat, o Claude escreve texto e você copia o que quiser. No Claude Code, ele age no seu computador: cria e muda arquivos, {{rodar|roda}} {{comando|comandos}}, {{instalar|instala}} programas. É isso que o torna útil, e é isso que pede cuidado. Por isso, boa parte desta aula é sobre o que ele pode fazer sem perguntar: a resposta depende de uma configuração que você escolhe, e que pode estar desligando quase todas as perguntas no seu PC."
-      ],
-      [
-        "p",
-        "O resto é prática: quanto ele gasta do seu plano, como ler um laboratório deste curso e como o site funciona. Você vai usar isso em todas as aulas."
+        "Ele é diferente do chat do Claude no {{site}} ou no {{aplicativo|app}}. No chat, o Claude escreve e você copia. No Claude Code, ele age no seu computador: cria e muda arquivos, {{rodar|roda}} {{comando|comandos}}, {{instalar|instala}} programas. Isso o torna útil, e é isso que pede cuidado."
       ],
       [
         "h2",
@@ -30,11 +27,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Pense num estagiário muito rápido, que trabalha numa sala do seu escritório. Você escolhe a sala em que ele vai trabalhar (a pasta), dá a tarefa em português (o pedido) e combina antes quando ele precisa bater na sua porta para perguntar (o modo de permissão). Num combinado, ele pergunta antes de mexer em qualquer papel. Em outro, ele mexe à vontade nos papéis da sala, e um supervisor confere o resto do que ele vai fazer: barra o que parece arriscado e deixa um aviso para você decidir se libera. No combinado mais solto, ele não pergunta nada: faz e depois conta."
+        "Pense num estagiário muito rápido, que trabalha numa sala do seu escritório. Você escolhe a sala em que ele vai trabalhar (a pasta), dá a tarefa em português (o pedido) e combina antes quando ele precisa bater na sua porta para perguntar (o modo de permissão). Num combinado, ele pergunta antes de mexer em qualquer papel. Em outro, ele mexe à vontade nos papéis da sala, e um supervisor confere o resto do que ele vai fazer e barra o que parece arriscado. No combinado mais solto, ele não pergunta nada: faz e depois conta."
       ],
       [
         "quebra",
-        "Um estagiário de verdade conhece a empresa e estranha quando algo parece errado; o Claude Code só sabe o que está na conversa e nos arquivos que leu, e pode errar com toda a confiança. A sala também não tem paredes de verdade: a pasta é onde ele começa, mas, conforme o modo, ele consegue ler e mexer em arquivos fora dela. E o supervisor do modo automático é outro programa de IA: diminui o risco, mas a própria documentação avisa que não garante segurança."
+        "Um estagiário de verdade estranha quando algo parece errado; o Claude Code só sabe o que está na conversa e nos arquivos que leu, e pode errar com toda a confiança. A sala também não tem paredes: conforme o modo, ele mexe fora da pasta. E o supervisor do modo automático é outra IA: diminui o risco, mas não garante segurança."
       ],
       [
         "h2",
@@ -46,19 +43,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O Claude Code é um {{agente}}: um programa em que a IA recebe um objetivo e decide os passos até terminar. Você escreve \"crie um arquivo ola.txt com uma frase\", e ele não só responde: escolhe uma {{ferramenta}} (a de criar arquivo), usa, confere e conta o que fez. Uma tarefa maior vira vários passos assim: ler arquivos, criar outros, rodar um comando, ler o resultado, corrigir."
+        "O Claude Code é um {{agente}}: um programa em que a IA recebe um objetivo e decide os passos até terminar. Para um pedido como \"crie ola.txt com uma frase\", ele escolhe uma {{ferramenta}}, a de criar arquivo, usa e conta o que fez. O programa roda no seu PC e mexe nos arquivos; o {{modelo}}, a IA que decide, roda nos {{servidor|servidores}} da Anthropic. Por isso ele precisa de {{internet}}, e o conteúdo dos arquivos que ele lê viaja até lá: pense nisso antes de abrir dados de outras pessoas."
       ],
       [
         "p",
-        "Por baixo, há duas partes. O programa que você abre roda no seu PC e é ele quem mexe nos arquivos. O {{modelo}}, a IA que decide o que fazer, roda nos {{servidor|servidores}} da Anthropic. Por isso o Claude Code precisa de {{internet}}, e por isso o texto da conversa e o conteúdo dos arquivos que ele lê viajam até a Anthropic. Vale lembrar disso antes de pedir que ele abra um arquivo com dados de outras pessoas."
-      ],
-      [
-        "p",
-        "Um exemplo do começo ao fim: você abre o Claude Code na pasta `C:\\Projetos\\estudo` e pede um resumo sobre juros. Ele escreve o texto, cria o arquivo `resumo.md` nessa pasta e responde algo como \"Criei C:\\Projetos\\estudo\\resumo.md\". O arquivo existe de verdade no seu {{disco}}: você o acha no {{explorador}}, abre no Bloco de Notas, manda para alguém. Se você fechar o Claude Code, o arquivo fica; a conversa é que termina."
-      ],
-      [
-        "p",
-        "Quando não usar: para uma pergunta que não envolve arquivo nenhum, como \"o que é amortização?\", o chat do Claude resolve igual e é mais simples. E, para pastas com documentos sensíveis de terceiros, pense antes: o que ele lê sai do seu PC."
+        "O resultado é real: peça um resumo, e ele cria `resumo.md` na pasta e diz o caminho. O arquivo fica no seu {{disco}}, e você o acha no {{explorador}} mesmo depois de fechar o Claude Code; só a conversa termina."
       ],
       [
         "h3",
@@ -66,39 +55,27 @@ export const AULAS = {
       ],
       [
         "p",
-        "No PC há dois jeitos principais. O primeiro é o {{terminal}}, a janela em que você conversa com o computador por texto. No Windows 11, aperte as teclas Windows e X juntas e escolha Terminal. Abre uma janela do {{powershell|PowerShell}} com uma linha como `PS C:\\Users\\SeuNome>`: o PS diz que é o PowerShell, e o resto é a pasta em que o terminal está. Você entra na pasta do projeto com o comando `cd` e digita `claude`. Na primeira vez no PC, ele abre o {{navegador}} para você fazer login com a sua conta. Depois, mostra acima da caixa de texto a {{versao|versão}}, o modelo e a pasta em que está trabalhando, e espera o seu pedido."
+        "O jeito dos laboratórios é o {{terminal}}, a janela em que você conversa com o computador por texto. Aperte as teclas Windows e X juntas e escolha Terminal: abre o {{powershell|PowerShell}}, com uma linha como `PS C:\\Users\\SeuNome>`, que mostra a pasta em que o terminal está. Entre na pasta do projeto com `cd` e digite `claude`; na primeira vez, ele pede login pelo {{navegador}}. Esc interrompe o que ele está fazendo; `/exit` fecha."
       ],
       [
         "p",
-        "A pasta importa muito. O Claude Code trabalha a partir da pasta em que foi aberto: é ali que ele cria arquivos quando você não diz outro lugar. Se você esquecer o `cd` e abrir direto, ele começa na sua {{pasta-pessoal|pasta pessoal}}, `C:\\Users\\SeuNome`, misturado com tudo o que você tem. Além disso, na primeira vez em cada pasta, ele mostra uma pergunta de confiança, para você confirmar que conhece os arquivos dela; na pasta pessoal, essa confirmação não fica gravada e volta toda vez. Para sair, digite `/exit`. Para interromper o que ele está fazendo, aperte Esc."
+        "A pasta importa: é ali que ele cria arquivos quando você não diz outro lugar. Se você esquecer o `cd`, ele começa na sua {{pasta-pessoal|pasta pessoal}}, `C:\\Users\\SeuNome`, no meio de tudo o que você tem."
       ],
       [
         "p",
-        "O segundo jeito é o {{app-desktop|app desktop}} do Claude, o mesmo app do chat, na aba Code. Ali você escolhe o ambiente Local, clica para abrir uma pasta (Open folder), escolhe a pasta do projeto e escreve o pedido, sem terminal nenhum. O app já traz o Claude Code dentro. Os laboratórios deste curso são escritos para o terminal, e quase todos dizem também o caminho \"Pelo app\" quando ele existe."
-      ],
-      [
-        "p",
-        "No celular, o app do Claude também tem a aba Code, mas ela faz duas coisas diferentes, e confundir as duas é o erro mais comum. A primeira são as {{sessao|sessões}} na {{nuvem}}: o trabalho roda num computador da Anthropic, num projeto guardado no {{github|GitHub}}, e não enxerga as pastas do seu PC. A segunda é o {{remote-control|Remote Control}}: você continua, pelo celular, uma sessão que está aberta no seu PC, e aí sim os arquivos são os do PC. Para isso, o PC precisa estar ligado com o Claude Code aberto, e a sessão começa com `/remote-control` digitado lá dentro."
-      ],
-      [
-        "p",
-        "Quando não usar cada um: o terminal pede que você saiba em que pasta está, e o app evita isso; o celular serve para acompanhar e dar ordens curtas, não para os laboratórios com Explorador e Excel."
+        "Sem terminal, há o {{app-desktop|app desktop}} do Claude, na aba Code: escolha o ambiente Local, clique em Open folder e escolha a pasta. No celular, a aba Code faz duas coisas diferentes. As {{sessao|sessões}} na {{nuvem}} rodam num computador da Anthropic e não enxergam o seu PC. Já o {{remote-control|Remote Control}} continua, pelo celular, uma sessão aberta no PC, que precisa estar ligado com o Claude Code aberto."
       ],
       [
         "h3",
-        "Quando ele pede permissão"
+        "Quando ele pede permissão, e os modos"
       ],
       [
         "p",
-        "Antes de certas ações, o Claude Code pode parar e perguntar. No terminal, aparece uma caixa dizendo o que ele quer fazer (criar tal arquivo, rodar tal comando) e opções numeradas: sim; sim e não perguntar de novo para esse tipo de ação; ou não. Você escolhe com as setas e Enter. Se escolher não, pode dizer o que prefere, e ele muda o plano."
+        "Antes de certas ações, ele pode parar e mostrar uma caixa com o que quer fazer. Leia o arquivo ou o comando: se bate com o seu pedido, aceite; se aparece algo que você não pediu, como apagar uma pasta, recuse e pergunte por quê."
       ],
       [
         "p",
-        "O que fazer, na prática: leia o nome do arquivo ou o comando. Se bate com o que você pediu, aceite. Se aparece algo que você não pediu (apagar uma pasta, instalar um programa de nome estranho, mexer fora da pasta do projeto), recuse e pergunte por quê. Nos laboratórios deste curso, os passos dizem \"se ele pedir permissão, aceite\", porque o pedido foi pensado para isso e roda numa pasta de teste. Fora do curso, a leitura vem antes do Enter."
-      ],
-      [
-        "p",
-        "Quanto ele pergunta depende do modo de permissão. A tabela mostra os principais, com o nome que aparece na tela. A linha de baixo da tela do terminal mostra o modo atual, como `⏸ manual mode on`, `⏵⏵ auto mode on` ou `⏵⏵ bypass permissions on`."
+        "Quanto ele pergunta depende do modo de permissão, que a linha de baixo do terminal mostra, como `⏸ manual mode on`, `⏵⏵ auto mode on` ou `⏵⏵ bypass permissions on`. Os três que mais importam:"
       ],
       [
         "tabela",
@@ -113,27 +90,19 @@ export const AULAS = {
               "Só lê arquivos; para editar ou rodar comandos, pergunta"
             ],
             [
-              "Accept edits (editar automaticamente)",
-              "Lê, edita arquivos e roda comandos simples de pasta, como criar, mover e apagar dentro da pasta"
-            ],
-            [
-              "Plan",
-              "Lê e monta um plano, sem editar nada"
-            ],
-            [
               "Auto",
-              "Quase tudo: lê e edita na pasta direto; no resto, outro modelo confere e bloqueia o arriscado"
+              "Lê e edita na pasta direto; no resto, outro modelo confere e bloqueia o arriscado"
             ],
             [
               "Bypass permissions",
-              "Tudo, sem perguntar, salvo uma lista curta, vista abaixo"
+              "Quase tudo, sem revisor nenhum"
             ]
           ]
         }
       ],
       [
         "p",
-        "Quem instala o Claude Code hoje começa no {{modo-automatico|Auto}}, o modo inicial no terminal. Nele, ler e editar arquivos dentro da pasta de trabalho passa direto. As outras ações vão para um revisor, que é outro modelo de IA: o que parece seguro segue, e o que parece arriscado é bloqueado, com um aviso na tela. Dá para liberar depois uma ação bloqueada; a caixa \"Para ir mais fundo\", no fim desta parte, mostra onde. A documentação deixa claro que esse modo reduz as perguntas, mas não garante segurança. Resumindo os dois casos mais comuns: no padrão Auto, quase nada pergunta, e o revisor barra o arriscado; se o seu Claude Code estiver no modo {{bypass}}, quase nada pergunta, e não há revisor."
+        "Quem instala hoje começa no {{modo-automatico|Auto}}. O revisor dele é outro modelo de IA: o que parece seguro segue, e o arriscado é bloqueado, com um aviso na tela. A documentação deixa claro que esse modo reduz as perguntas, mas não garante segurança."
       ],
       [
         "h3",
@@ -141,23 +110,19 @@ export const AULAS = {
       ],
       [
         "p",
-        "Muita gente, para não ser interrompida, configura o Claude Code para começar sempre em Bypass permissions. Se é o seu caso, a linha de baixo do terminal mostra `bypass permissions on` em toda sessão, e ele quase nunca pergunta nada. Ele cria, muda e apaga arquivos comuns, instala {{biblioteca|bibliotecas}}, roda {{script|scripts}}, sem parar. A documentação oficial recomenda esse modo só em {{ambiente-isolado-seguranca|ambientes isolados}}: um computador à parte, em que um erro não alcança os seus arquivos, como uma máquina virtual (um computador simulado, que roda como um programa dentro do seu) ou um contêiner (uma caixa fechada em que um programa roda separado do resto do sistema), de preferência sem acesso à internet. A pasta do projeto não é um ambiente isolado. A documentação também avisa que ele não protege contra {{prompt-injection|ordens escondidas}} em páginas ou arquivos que o Claude lê. Se o seu está no Auto, esta seção vale como aviso: é o que muda se um dia você ligar o bypass."
-      ],
-      [
-        "p",
-        "Mesmo em bypass, as principais coisas que continuam parando são três:"
+        "Muita gente configura o Claude Code para começar sempre em {{bypass|Bypass permissions}}, para não ser interrompida. A documentação oficial recomenda esse modo só em {{ambiente-isolado-seguranca|ambientes isolados}}, um computador à parte em que um erro não alcança os seus arquivos; a pasta do projeto não é um. Mesmo em bypass, três coisas continuam parando:"
       ],
       [
         "lista",
         [
-          "**Regras que você mesmo escreveu.** No arquivo de configurações, dá para escrever regras como \"nunca faça isto\" (uma regra de negação) ou \"sempre me pergunte antes disto\" (uma regra de perguntar). A de negação bloqueia a ação em todos os modos, e a de perguntar continua perguntando. A aula 11.9 volta a essas regras.",
-          "**As perguntas do próprio Claude.** Quando ele precisa que você escolha entre opções, ele para e espera.",
-          "**Apagar um caminho crítico, com uma diferença no Windows.** Os caminhos críticos são a raiz do disco (`C:\\`), a sua pasta pessoal (`C:\\Users\\SeuNome`) e a pasta em que ele está trabalhando. O que acontece depende do comando de apagar que ele usa. No Windows, o normal é ele rodar comandos pelo PowerShell, em que o comando de apagar é o `Remove-Item`: na raiz e na pasta pessoal, ele é negado na hora, em qualquer modo; mas apagar a pasta de trabalho inteira passa sem pergunta em bypass. Já o `rm` (de *remove*, remover), o comando de apagar do {{bash|Bash}}, outro terminal que ele também usa em alguns PCs, para nos três caminhos: no terminal, aparece uma pergunta com dois minutos para responder, e, se ninguém responder, ele nega; no app desktop, ele nega na hora."
+          "**Regras que você mesmo escreveu**, como \"nunca faça isto\", no arquivo de configurações.",
+          "**As perguntas do próprio Claude**, quando ele precisa que você escolha entre opções.",
+          "**Apagar um caminho crítico.** A raiz do disco (`C:\\`) e a sua pasta pessoal ficam sempre protegidas, seja qual for o comando de apagar. A pasta de trabalho depende do comando: pelo `Remove-Item` do PowerShell, o normal no Windows, ela é apagada sem pergunta; pelo `rm` do {{bash|Bash}}, outro terminal que ele usa em alguns PCs, ele para."
         ]
       ],
       [
         "p",
-        "Repare no que essa lista não cobre: um arquivo comum dentro da pasta, uma subpasta inteira do projeto, um programa instalado da internet e, pelo PowerShell, a própria pasta de trabalho. Tudo isso acontece sem pergunta em bypass. Por isso, em bypass, o cuidado vem antes: pedido claro e pasta certa. A aula 7.3 aprofunda os modos, e a 11.9 trata de permissões com segurança."
+        "Repare no que a lista não cobre: apagar um arquivo comum ou uma subpasta do projeto, instalar um programa da internet. Tudo isso acontece sem pergunta. Em bypass, o cuidado vem antes: pedido claro e pasta de teste."
       ],
       [
         "h3",
@@ -165,18 +130,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Quem decide o modo é você. O curso mostra os caminhos, mas não troca a configuração por você, e nenhum laboratório depende de um modo específico. São dois jeitos, um passageiro e um duradouro."
-      ],
-      [
-        "lista",
-        [
-          "**Só nesta sessão:** no terminal, aperte Shift e Tab juntos. A cada toque, o modo gira: Manual, Accept edits, Plan e assim por diante, até voltar ao começo. Vale até você fechar o Claude Code. No app desktop, o seletor de modo fica logo abaixo da caixa de texto.",
-          "**Para todas as próximas sessões:** o modo inicial fica guardado num arquivo de configurações do seu usuário, o {{settings-json|settings.json}}, numa linha chamada `defaultMode`. Mudar essa linha muda o começo das próximas sessões, não da que está aberta. A caixa \"Para ir mais fundo\", no fim desta parte, mostra onde fica o arquivo e os valores."
-        ]
-      ],
-      [
-        "p",
-        "Dois detalhes. O Bypass só aparece no Shift e Tab se a sessão começou com ele liberado. E, do app do celular, não dá para escolher o Bypass."
+        "Quem decide o modo é você. **Só nesta sessão:** no terminal, Shift e Tab juntos giram entre os modos, até você fechar o Claude Code; no app desktop, o seletor fica abaixo da caixa de texto. **Para as próximas sessões:** o modo inicial fica num arquivo de configurações do seu usuário, o {{settings-json|settings.json}}, numa linha chamada `defaultMode`; mudar essa linha muda o começo das próximas sessões, não o da que está aberta."
       ],
       [
         "h3",
@@ -184,70 +138,23 @@ export const AULAS = {
       ],
       [
         "p",
-        "No plano Max, que custa US$ 100 por mês na página de preços da Anthropic conferida em 02/11/2026, o Claude Code está incluído: não há cobrança por pedido. O que existe são {{limite-de-uso|limites de uso}}. São dois, e os dois valem juntos para o chat do Claude, para o Claude Code e para o app desktop: o que você gasta num sai do mesmo saldo do outro."
-      ],
-      [
-        "lista",
-        [
-          "**A janela de 5 horas.** Começa quando você manda a primeira mensagem e se renova por inteiro cinco horas depois. No Max, a página de preços promete 5 vezes o uso do plano Pro a cada janela.",
-          "**O limite semanal.** Vale para todos os modelos e se renova num horário fixo da semana, ligado à sua conta."
-        ]
+        "No plano Max, que custa US$ 100 por mês na página de preços da Anthropic conferida em 02/11/2026, o Claude Code está incluído, sem cobrança por pedido. O que existe são dois {{limite-de-uso|limites de uso}}, divididos com o chat e o app desktop: a janela de 5 horas, que começa na primeira mensagem e se renova cinco horas depois, e o limite semanal, que se renova num horário fixo ligado à sua conta."
       ],
       [
         "p",
-        "O que pesa no uso é o tamanho e a complexidade da conversa, o modelo escolhido, o nível de esforço e as ferramentas usadas. Em ordem de grandeza: um laboratório deste curso é uma conversa curta, com poucos arquivos pequenos, e gasta uma fatia pequena da janela de 5 horas; o que esgota a janela é uma sessão de horas com muitos arquivos grandes, ou vários agentes trabalhando ao mesmo tempo. Para ver quanto já usou, digite {{usage|/usage}} dentro do Claude Code, que mostra as barras do plano, ou abra Configurações e depois Uso no site do Claude."
-      ],
-      [
-        "p",
-        "Quando um limite acaba, aparece uma mensagem com a hora em que ele volta; nas versões recentes, ela chama a janela de \"5-hour limit\", e algumas páginas ainda usam o nome antigo, \"session limit\". As saídas são esperar, mudar de plano ou ligar os {{uso-extra|créditos de uso}}, que são cobrados à parte. Ligar ou não é decisão sua; o curso nunca liga. E atenção: os US$ 100 mensais em créditos de {{api|API}} que vêm com o Max não pagam o Claude Code; servem para programas que você mesmo constrói, como no módulo 10."
+        "Um laboratório deste curso gasta uma fatia pequena da janela; o que esgota é uma sessão de horas com muitos arquivos grandes. Para ver quanto já usou, digite {{usage|/usage}} no Claude Code, ou abra Configurações e depois Uso no site do Claude. Quando um limite acaba, a mensagem diz a hora em que ele volta."
       ],
       [
         "h3",
-        "Como seguir um laboratório deste curso"
+        "Como seguir um laboratório e aprender com ele"
       ],
       [
         "p",
-        "Todo laboratório tem o mesmo formato. No alto, o título, onde fazer (no PC com o Claude Code, no navegador ou no celular) e quanto tempo leva. Depois, um parágrafo de abertura diz o que vai acontecer, o que você precisa ter e se há um caminho pelo app. Então vêm os passos, numerados, cada um com uma ação só e uma caixinha para marcar; o site guarda as marcas no aparelho."
+        "Nos laboratórios, cada passo tem uma ação só. O texto com botão Copiar é o que você cola, e \"O que deve acontecer\" é o resultado esperado: compare o sentido, não as palavras, porque as frases do Claude vão variar. Use uma pasta só para o laboratório, fora do OneDrive, como `C:\\Projetos\\estudo`."
       ],
       [
         "p",
-        "Dentro de um passo, três coisas podem aparecer. O texto com o botão Copiar é o que você cola: um comando no terminal ou um pedido no Claude Code. O bloco \"O que aparece\" é uma saída real, copiada de um teste feito para a aula, e não tem botão de copiar, porque é para comparar, não para colar. E \"O que deve acontecer\" diz o resultado esperado. No fim, \"Se der errado\" traz as falhas mais comuns e o que fazer em cada uma."
-      ],
-      [
-        "p",
-        "Duas regras ajudam muito. A primeira: compare o sentido, não as palavras. O Claude conversa, e a resposta dele no seu PC vai ter outras frases; o que importa é o arquivo certo, no lugar certo. As saídas de comandos, como as do PowerShell, essas sim saem quase iguais. A segunda: trabalhe numa pasta só para o laboratório, fora do OneDrive, como `C:\\Projetos\\estudo`. Pasta {{sincronizar|sincronizada}} com a nuvem e pasta com arquivos importantes não são lugar de teste."
-      ],
-      [
-        "p",
-        "Quando algo não pôde ser testado antes de publicar, porque exigia login, uma conta ou a conversa ao vivo com o Claude Code, o laboratório diz \"não testado\" e explica o motivo. E há os {{quebrado|laboratórios quebrados}}, que já vêm com um erro: a ideia é você achar a causa, com a dica, antes de tocar em \"Ver a causa\"."
-      ],
-      [
-        "h3",
-        "Um minuto sobre aprender, e não só fazer"
-      ],
-      [
-        "p",
-        "O Claude Code faz o laboratório inteiro se você deixar, e aí o arquivo fica pronto e você não aprendeu nada. A aula 6.7 trata disso a fundo; o hábito começa aqui. Depois de cada laboratório, peça para entender: \"explique em três frases o que você fez e por quê, e depois me faça uma pergunta de múltipla escolha para ver se entendi\". E peça também que ele não aceite um simples \"entendi\" seu como resposta: dizer \"entendi\" é fácil; acertar a pergunta é que mostra se ficou."
-      ],
-      [
-        "p",
-        "Existe até um jeito de deixar isso ligado. O Claude Code tem {{estilo-de-saida|estilos de saída}}, que mudam o jeito de ele responder durante a sessão inteira, e um deles se chama Learning (aprendizado). Nele, o Claude explica as escolhas em blocos curtos marcados como Insight e, quando chega a uma parte com uma decisão de verdade, deixa um pedaço pequeno para você fazer e espera. Para ligar, digite `/output-style learning` dentro do Claude Code; para voltar ao normal, `/output-style default`. A escolha fica guardada para aquela pasta. Esse estilo foi pensado para quem escreve {{codigo|código}}; nos primeiros módulos, o pedido de explicar e perguntar já basta."
-      ],
-      [
-        "h3",
-        "Como o site funciona"
-      ],
-      [
-        "p",
-        "Cada aula tem vídeo e texto. O vídeo ajuda a pegar a ideia; o texto tem a matéria inteira, e quem só lê aprende tudo. Nas aulas com vídeo curto ou conversa, o vídeo fica no topo; nas aulas de texto, um vídeo de um minuto, \"Relembre em 1 minuto\", aparece no fim. Os termos técnicos têm uma nota: na margem, no PC, e ao toque, no celular. Todos estão também no Glossário: no PC, ele fica na barra de cima; no celular, ache o termo pelo botão Buscar, na barra de baixo."
-      ],
-      [
-        "p",
-        "Os exercícios são só de tocar: assinalar, ordenar ou revelar a resposta. As perguntas de \"Pare e responda\" e de \"Tente lembrar\" voltam depois, na Revisão de hoje, em intervalos que crescem conforme você acerta: 1, 3, 7, 14 e 30 dias. Lembrar sem olhar fixa mais do que reler. Se você já sabe o assunto de uma aula, o botão \"Já sei, pular\" faz duas perguntas, com uma tentativa só em cada; acertando as duas, a aula conta como concluída."
-      ],
-      [
-        "p",
-        "O mapa não tranca nada: qualquer fase e qualquer aula abrem quando você quiser, e as opcionais ficam em ilhas à parte. O Tutor, no painel lateral, responde com base na aula aberta; sem código de convite, ele usa respostas prontas. O progresso fica salvo em cada aparelho, separadamente: o que você marca no celular não aparece no PC."
+        "O Claude Code faz o laboratório inteiro se você deixar, e aí você não aprende nada. Depois de cada um, peça: \"explique em três frases o que você fez e por quê, e depois me faça uma pergunta de múltipla escolha para ver se entendi\". Dizer \"entendi\" é fácil; acertar a pergunta é que mostra se ficou."
       ],
       [
         "h3",
@@ -256,50 +163,8 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso instalar?** Sim, uma vez, e o laboratório desta aula faz isso passo a passo, só se o seu PC ainda não tiver o Claude Code. O comando oficial, `irm https://claude.ai/install.ps1 | iex`, tem duas partes: o `irm` baixa o instalador do endereço oficial da Anthropic, o `claude.ai`, e o `iex` roda o que foi baixado. Rodar um comando assim só é seguro porque o endereço é o oficial; a aula 0.2 mostra por que desconfiar de programa que chega por um site qualquer. Quem prefere não usar terminal instala o app desktop do Claude e usa a aba Code.",
-          "**Qual plano eu preciso?** Um plano pago: o Claude Code vem no Pro, no Max e no Ultra, e também nas contas de empresa e do Console, que cobra por uso. O plano gratuito do Claude não inclui o Claude Code.",
-          "**Custa a mais?** Não, dentro do plano. Só há cobrança extra se você ligar os créditos de uso.",
-          "**E se eu errar o pedido?** Aperte Esc para interromper e explique de novo. O Claude Code guarda {{checkpoint|checkpoints}} dos arquivos que ele mesmo edita, e o {{rewind|/rewind}} volta a um deles; isso não substitui uma cópia de verdade, e a aula 3.1 mostra o {{git|Git}}.",
-          "**Funciona sem internet?** Não. O modelo roda nos servidores da Anthropic.",
-          "**Ele pode apagar meus arquivos?** Pode, se o pedido levar a isso, principalmente em bypass. Por isso os laboratórios usam uma pasta de teste.",
-          "**Posso usar só o celular?** Para acompanhar e conversar, sim; para os laboratórios com arquivos do PC, só com o Remote Control e o PC ligado."
+          "**Qual plano eu preciso?** Um pago: Pro, Max ou Ultra. O gratuito não inclui o Claude Code."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: os detalhes dos modos, das versões e dos limites",
-          "blocos": [
-            [
-              "p",
-              "**O arquivo de configurações.** O modo inicial fica em `C:\\Users\\SeuNome\\.claude\\settings.json`, numa linha como `\"defaultMode\": \"bypassPermissions\"`, dentro de `\"permissions\"`. Os valores de cada modo são: `default` (Manual), `acceptEdits` (Accept edits), `plan`, `auto` e `bypassPermissions`. O Auto e o Bypass só valem nesse arquivo do usuário: colocados no arquivo de configurações de um projeto, não entram em vigor no terminal. Para mudar só a próxima abertura, sem mexer no arquivo, digite `claude --permission-mode auto` (ou `default`) em vez de `claude`."
-            ],
-            [
-              "p",
-              "**As versões.** O Auto é o modo inicial no terminal e no {{vs-code|VS Code}} desde a versão 2.1.283, segundo a página de modos de permissão. As duas fontes oficiais não batem aqui: no changelog, a 2.1.283 só muda o começo para quem usa outro provedor ou desligou a telemetria, e a mudança para todos os planos e provedores aparece na 2.1.284. A recusa imediata do `rm` em caminho crítico vale no app desktop e no painel do VS Code desde a 2.1.309, de 22/10/2026; a lista de caminhos críticos inclui também as pastas acima da pasta de trabalho. E a mensagem \"5-hour limit\" substituiu \"session limit\" na 2.1.312, de 27/10/2026."
-            ],
-            [
-              "p",
-              "**O `Remove-Item` em detalhe, e uma exceção.** No PowerShell, o `rm` digitado é só outro nome do `Remove-Item`, que tem regras próprias, separadas das do `rm` do Bash. Além da raiz de um disco e da sua pasta pessoal, ele é negado em qualquer modo, sem nem perguntar, com um curinga que esvazia uma pasta inteira (um `*` sozinho, ou um caminho terminado em `\\*`). Um curinga que só pega parte dos arquivos, como `*.tmp`, não entra nessa regra. Apagar a pasta de trabalho inteira, com a opção `-Recurse` (que apaga também tudo o que está dentro), pergunta nos modos que perguntam, passa pelo revisor no Auto e é negado no Don't ask, visto abaixo; o bypass pula essa verificação. Já o modo Plan, no terminal e com o bypass disponível, não trava edições: vira só uma instrução para planejar, e uma edição tentada no meio do plano acontece sem perguntar."
-            ],
-            [
-              "p",
-              "**O que o Auto faz quando bloqueia.** O Claude recebe o motivo do bloqueio e tenta outro caminho, e a ação bloqueada fica listada em `/permissions`, na aba Recently blocked (bloqueadas há pouco), onde você pode aprová-la para ele tentar de novo. Se o revisor bloquear 3 vezes seguidas, ou 20 na sessão, o Auto pausa e o Claude Code volta a perguntar; aprovar o que ele pediu retoma o Auto. E não é só o revisor: no Auto, a primeira leitura de um arquivo fora da pasta de trabalho também pede a sua confirmação."
-            ],
-            [
-              "p",
-              "**Caminhos protegidos** são pastas e arquivos que controlam o próprio ambiente, como `.git`, `.vscode`, `.claude`, `.gitconfig` e `.mcp.json`. Nos modos Manual e Accept edits, gravar neles sempre pergunta; no Auto, passa pelo revisor; no Bypass, é permitido. É uma das razões de a documentação reservar o Bypass para ambientes isolados."
-            ],
-            [
-              "p",
-              "**O sexto modo**, Don't ask (`dontAsk`), só faz o que você já liberou com regras e nega todo o resto, sem perguntar. Não aparece no Shift e Tab; só abre com `claude --permission-mode dontAsk`. Serve para tarefas automáticas, em que ninguém está olhando a tela. E há uma {{variavel|variável de ambiente}} que tira até a pergunta do `rm` em caminho crítico no bypass; o próprio nome dela diz \"ainda mais perigosamente\", e este curso não a usa."
-            ],
-            [
-              "p",
-              "**Os limites.** No Max, o Fable, o modelo mais caro, pode usar no máximo metade do limite semanal. E um artigo da central de ajuda cita o comando `/status` para ver o uso, enquanto a documentação do Claude Code cita o `/usage`, que é o que este curso usa."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -513,6 +378,173 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 11,
+          "blocos": [
+            [
+              "h3",
+              "O agente por dentro"
+            ],
+            [
+              "p",
+              "Uma tarefa maior vira vários passos do mesmo tipo: ler arquivos, criar outros, rodar um comando, ler o resultado, corrigir. A cada passo, o programa no seu PC executa a ferramenta e manda o resultado ao modelo, que decide o próximo. É por isso que o texto da conversa e o conteúdo de tudo o que ele lê viajam até a Anthropic, e por isso ele não funciona sem internet."
+            ],
+            [
+              "p",
+              "Quando não usar: para uma pergunta que não envolve arquivo nenhum, como \"o que é amortização?\", o chat do Claude resolve igual e é mais simples. E, para pastas com documentos sensíveis de terceiros, pense antes: o que ele lê sai do seu PC."
+            ],
+            [
+              "h3",
+              "O terminal e o app, em detalhe"
+            ],
+            [
+              "p",
+              "Na linha `PS C:\\Users\\SeuNome>`, o PS diz que é o PowerShell, e o resto é a pasta. Depois do login, o Claude Code mostra acima da caixa de texto a {{versao|versão}}, o modelo e a pasta. A pergunta de confiança aparece na primeira vez em cada pasta, para você confirmar que conhece os arquivos dela; na pasta pessoal, essa confirmação não fica gravada e volta toda vez."
+            ],
+            [
+              "p",
+              "As sessões na nuvem, pelo celular, trabalham num projeto guardado no {{github|GitHub}}, e não nas pastas do PC. O app desktop já traz o Claude Code dentro. Os laboratórios deste curso são escritos para o terminal, e quase todos dizem também o caminho \"Pelo app\" quando ele existe. O Remote Control começa com `/remote-control`, digitado dentro do Claude Code no PC. Quando não usar cada um: o terminal pede que você saiba em que pasta está, e o app evita isso; o celular serve para acompanhar e dar ordens curtas, não para os laboratórios com Explorador e Excel."
+            ],
+            [
+              "h3",
+              "A caixa de permissão e os outros modos"
+            ],
+            [
+              "p",
+              "Na caixa de permissão, você escolhe com as setas e Enter. Se escolher não, pode dizer o que prefere, e ele muda o plano. Fora do curso, a leitura vem antes do Enter."
+            ],
+            [
+              "p",
+              "Além do Manual, do Auto e do Bypass, o Shift e Tab passa por mais dois modos. O **Accept edits** (editar automaticamente) lê, edita arquivos e roda comandos simples de pasta, como criar, mover e apagar dentro da pasta, sem perguntar. O **Plan** lê e monta um plano, sem editar nada. E há um sexto, o **Don't ask** (`dontAsk`), que só faz o que você já liberou com regras e nega todo o resto, sem perguntar. Ele não aparece no Shift e Tab; só abre com `claude --permission-mode dontAsk`, e serve para tarefas automáticas, em que ninguém está olhando a tela."
+            ],
+            [
+              "h3",
+              "O arquivo de configurações"
+            ],
+            [
+              "p",
+              "O modo inicial fica em `C:\\Users\\SeuNome\\.claude\\settings.json`, numa linha como `\"defaultMode\": \"bypassPermissions\"`, dentro de `\"permissions\"`. Os valores de cada modo são: `default` (Manual), `acceptEdits` (Accept edits), `plan`, `auto` e `bypassPermissions`. O Auto e o Bypass só valem nesse arquivo do usuário: colocados no arquivo de configurações de um projeto, não entram em vigor no terminal. Para mudar só a próxima abertura, sem mexer no arquivo, digite `claude --permission-mode auto` (ou `default`) em vez de `claude`."
+            ],
+            [
+              "p",
+              "Dois detalhes do Shift e Tab: o Bypass só aparece no giro se a sessão começou com ele liberado, e, do app do celular, não dá para escolher o Bypass. As regras de negação e de perguntar que continuam valendo em bypass também ficam no arquivo de configurações: a de negação bloqueia a ação em todos os modos, e a de perguntar continua perguntando."
+            ],
+            [
+              "h3",
+              "O que o Auto faz quando bloqueia"
+            ],
+            [
+              "p",
+              "O Claude recebe o motivo do bloqueio e tenta outro caminho, e a ação bloqueada fica listada em `/permissions`, na aba Recently blocked (bloqueadas há pouco), onde você pode aprová-la para ele tentar de novo. Se o revisor bloquear 3 vezes seguidas, ou 20 na sessão, o Auto pausa e o Claude Code volta a perguntar; aprovar o que ele pediu retoma o Auto. E não é só o revisor: no Auto, a primeira leitura de um arquivo fora da pasta de trabalho também pede a sua confirmação."
+            ],
+            [
+              "h3",
+              "Por que o bypass pede um ambiente isolado"
+            ],
+            [
+              "p",
+              "Em bypass, o Claude Code cria, muda e apaga arquivos comuns, instala {{biblioteca|bibliotecas}} e roda {{script|scripts}} sem parar. Um ambiente isolado é um computador à parte, como uma máquina virtual (um computador simulado, que roda como um programa dentro do seu) ou um contêiner (uma caixa fechada em que um programa roda separado do resto do sistema), de preferência sem acesso à internet. A documentação também avisa que o bypass não protege contra {{prompt-injection|ordens escondidas}} em páginas ou arquivos que o Claude lê."
+            ],
+            [
+              "p",
+              "Há ainda os **caminhos protegidos**, pastas e arquivos que controlam o próprio ambiente, como `.git`, `.vscode`, `.claude`, `.gitconfig` e `.mcp.json`. Nos modos Manual e Accept edits, gravar neles sempre pergunta; no Auto, passa pelo revisor; no Bypass, é permitido. É mais uma razão de a documentação reservar o Bypass para ambientes isolados. A aula 7.3 aprofunda os modos, e a 11.9 trata de permissões com segurança."
+            ],
+            [
+              "h3",
+              "Apagar em detalhe: o Remove-Item e o rm"
+            ],
+            [
+              "p",
+              "No Windows, o normal é o Claude Code rodar comandos pelo PowerShell, e lá o `rm` digitado é só outro nome do `Remove-Item` (o `rm` vem de *remove*, remover). O `Remove-Item` tem regras próprias: além da raiz de um disco e da pasta pessoal, ele é negado em qualquer modo, sem nem perguntar, com um curinga que esvazia uma pasta inteira (um `*` sozinho, ou um caminho terminado em `\\*`). Um curinga que só pega parte dos arquivos, como `*.tmp`, não entra nessa regra. Apagar a pasta de trabalho inteira, com a opção `-Recurse` (que apaga também tudo o que está dentro), pergunta nos modos que perguntam, passa pelo revisor no Auto e é negado no Don't ask; o bypass pula essa verificação."
+            ],
+            [
+              "p",
+              "Já o `rm` do Bash para nos três caminhos críticos (a raiz, a pasta pessoal e a pasta de trabalho): no terminal, aparece uma pergunta com dois minutos para responder, e, se ninguém responder, ele nega; no app desktop, ele nega na hora. A lista de caminhos críticos inclui também as pastas acima da pasta de trabalho. Existe uma {{variavel|variável de ambiente}} que tira até essa pergunta no bypass; o próprio nome dela diz \"ainda mais perigosamente\", e este curso não a usa. E um cuidado a mais: no terminal, com o bypass disponível, o modo Plan não trava edições; vira só uma instrução para planejar, e uma edição tentada no meio do plano acontece sem perguntar."
+            ],
+            [
+              "h3",
+              "Versões e nomes que mudaram"
+            ],
+            [
+              "p",
+              "O Auto é o modo inicial no terminal e no {{vs-code|VS Code}} desde a versão 2.1.283, segundo a página de modos de permissão. As duas fontes oficiais não batem aqui: no changelog, a 2.1.283 só muda o começo para quem usa outro provedor ou desligou a telemetria, e a mudança para todos os planos e provedores aparece na 2.1.284. A recusa imediata do `rm` em caminho crítico vale no app desktop e no painel do VS Code desde a 2.1.309, de 22/10/2026. E a mensagem \"5-hour limit\" substituiu \"session limit\" na 2.1.312, de 27/10/2026; algumas páginas ainda usam o nome antigo."
+            ],
+            [
+              "h3",
+              "Quando o limite acaba"
+            ],
+            [
+              "p",
+              "A mensagem de limite traz a hora em que ele volta, e as saídas são três: esperar, mudar de plano ou ligar os {{uso-extra|créditos de uso}}, que são cobrados à parte. Ligar ou não é decisão sua; o curso nunca liga."
+            ],
+            [
+              "h3",
+              "Limites: o que pesa e o que não paga"
+            ],
+            [
+              "p",
+              "O que pesa no uso é o tamanho e a complexidade da conversa, o modelo escolhido, o nível de esforço e as ferramentas usadas. Vários agentes trabalhando ao mesmo tempo também esgotam a janela depressa. No Max, a página de preços promete 5 vezes o uso do plano Pro a cada janela de 5 horas, e o Fable, o modelo mais caro, pode usar no máximo metade do limite semanal. Um artigo da central de ajuda cita o comando `/status` para ver o uso, enquanto a documentação do Claude Code cita o `/usage`, que é o que este curso usa."
+            ],
+            [
+              "p",
+              "E atenção: os US$ 100 mensais em créditos de {{api|API}} que vêm com o Max não pagam o Claude Code; servem para programas que você mesmo constrói, como no módulo 10."
+            ],
+            [
+              "h3",
+              "O estilo Learning"
+            ],
+            [
+              "p",
+              "Existe um jeito de deixar o hábito de aprender ligado. O Claude Code tem {{estilo-de-saida|estilos de saída}}, que mudam o jeito de ele responder durante a sessão inteira, e um deles se chama Learning (aprendizado). Nele, o Claude explica as escolhas em blocos curtos marcados como Insight e, quando chega a uma parte com uma decisão de verdade, deixa um pedaço pequeno para você fazer e espera. Para ligar, digite `/output-style learning`; para voltar, `/output-style default`. A escolha fica guardada para aquela pasta. Esse estilo foi pensado para quem escreve {{codigo|código}}; nos primeiros módulos, o pedido de explicar e perguntar basta. A aula 6.7 trata do assunto a fundo."
+            ],
+            [
+              "h3",
+              "Mais sobre os laboratórios"
+            ],
+            [
+              "p",
+              "Todo laboratório tem o mesmo formato: no alto, o título, onde fazer (no PC com o Claude Code, no navegador ou no celular) e quanto tempo leva; depois, um parágrafo diz o que vai acontecer, o que você precisa ter e se há um caminho pelo app; então vêm os passos, cada um com uma caixinha para marcar, que o site guarda no aparelho. Os passos dizem \"se ele pedir permissão, aceite\" porque o pedido foi pensado para isso e roda numa pasta de teste."
+            ],
+            [
+              "p",
+              "Dentro de um passo, o bloco \"O que aparece\" é uma saída real, copiada de um teste feito para a aula, e não tem botão de copiar de propósito: é para comparar, não para colar. No fim, \"Se der errado\" traz as falhas mais comuns e o que fazer em cada uma. As saídas de comandos, como as do PowerShell, saem quase iguais no seu PC; as do Claude, não. Pasta {{sincronizar|sincronizada}} com a nuvem e pasta com arquivos importantes não são lugar de teste. Quando algo não pôde ser testado antes de publicar, porque exigia login, uma conta ou a conversa ao vivo com o Claude Code, o laboratório diz \"não testado\" e explica o motivo. E há os {{quebrado|laboratórios quebrados}}, que já vêm com um erro: a ideia é você achar a causa, com a dica, antes de tocar em \"Ver a causa\"."
+            ],
+            [
+              "h3",
+              "Como o site funciona"
+            ],
+            [
+              "p",
+              "Cada aula tem vídeo e texto. O vídeo ajuda a pegar a ideia; o texto tem a matéria, e quem só lê aprende tudo. Nas aulas com vídeo curto ou conversa, o vídeo fica no topo; nas aulas de texto, um vídeo de um minuto, \"Relembre em 1 minuto\", aparece no fim. Os termos técnicos têm uma nota: na margem, no PC, e ao toque, no celular. Todos estão também no Glossário: no PC, ele fica na barra de cima; no celular, ache o termo pelo botão Buscar, na barra de baixo."
+            ],
+            [
+              "p",
+              "Os exercícios são só de tocar: assinalar, ordenar ou revelar a resposta. As perguntas de \"Pare e responda\" e de \"Tente lembrar\" voltam depois, na Revisão de hoje, em intervalos que crescem conforme você acerta: 1, 3, 7, 14 e 30 dias. Lembrar sem olhar fixa mais do que reler. Se você já sabe o assunto de uma aula, o botão \"Já sei, pular\" faz duas perguntas, com uma tentativa só em cada; acertando as duas, a aula conta como concluída."
+            ],
+            [
+              "p",
+              "O mapa não tranca nada: qualquer fase e qualquer aula abrem quando você quiser, e as opcionais ficam em ilhas à parte. O Tutor, no painel lateral, responde com base na aula aberta; sem código de convite, ele usa respostas prontas. O progresso fica salvo em cada aparelho, separadamente: o que você marca no celular não aparece no PC."
+            ],
+            [
+              "h3",
+              "Mais perguntas de quem está começando"
+            ],
+            [
+              "lista",
+              [
+                "**Preciso instalar?** Uma vez, e o laboratório desta aula faz isso, só se o seu PC ainda não tiver o Claude Code. O comando oficial, `irm https://claude.ai/install.ps1 | iex`, tem duas partes: o `irm` baixa o instalador do endereço oficial da Anthropic, e o `iex` roda o que foi baixado. Rodar um comando assim só é seguro porque o endereço é o oficial; a aula 0.2 mostra por que desconfiar de programa que chega por um site qualquer. Quem prefere não usar terminal instala o app desktop e usa a aba Code.",
+                "**E as contas de empresa e do Console?** Também incluem o Claude Code; o Console cobra por uso, e por isso o laboratório pede a conta com assinatura no login.",
+                "**Custa a mais?** Não, dentro do plano. Só há cobrança extra se você ligar os créditos de uso.",
+                "**E se eu errar o pedido?** Aperte Esc para interromper e explique de novo. O Claude Code guarda {{checkpoint|checkpoints}} dos arquivos que ele mesmo edita, e o {{rewind|/rewind}} volta a um deles; isso não substitui uma cópia de verdade, e a aula 3.1 mostra o {{git|Git}}.",
+                "**Ele pode apagar meus arquivos?** Pode, se o pedido levar a isso, principalmente em bypass. Por isso os laboratórios usam uma pasta de teste.",
+                "**Posso usar só o celular?** Para acompanhar e conversar, sim; para os laboratórios com arquivos do PC, só com o Remote Control e o PC ligado."
+              ]
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -693,7 +725,8 @@ export const AULAS = {
     ]
   },
   "0-1": {
-    "tempo": 38,
+    "tempo": 32,
+    "peso": "simples",
     "video": "a0-1",
     "videoTipo": "curto",
     "opcional": false,
@@ -705,15 +738,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Quase toda resposta do Claude Code que mexe em arquivo termina com um caminho: \"criei C:\\Projetos\\estudo\\resumo.md\". Os laboratórios deste curso também falam em caminhos: \"abra o Claude Code em C:\\Projetos\\estudo\". E as {{mensagem-de-erro|mensagens de erro}}, quando um {{programa}} não acha um arquivo, mostram o caminho em que ele procurou. Quem lê caminhos acha qualquer arquivo em segundos e percebe na hora quando o Claude salvou no lugar errado."
+        "Quase toda resposta do Claude Code que mexe em arquivo termina com um caminho: \"criei C:\\Projetos\\estudo\\resumo.md\". As {{mensagem-de-erro|mensagens de erro}} também mostram o caminho em que um {{programa}} procurou um arquivo. Quem lê caminhos acha qualquer arquivo em segundos e percebe na hora quando o Claude salvou no lugar errado."
       ],
       [
         "p",
-        "Saber onde um arquivo está também diz coisas sobre ele. Um caminho com OneDrive no meio é de uma pasta {{sincronizar|sincronizada}} com a {{nuvem}}; um caminho em `C:\\Windows` é do sistema, e não se mexe; um caminho dentro de Downloads é de algo que veio da {{internet}}. E o nome do arquivo, a última parte do caminho, decide se ele vai funcionar num {{site}}: espaço e acento, que no PC não atrapalham, numa página publicada viram problema."
-      ],
-      [
-        "p",
-        "Esta aula também liga uma opção do Windows que vem desligada de fábrica: mostrar a {{extensao}} dos arquivos. Você vai precisar dela na próxima aula, e ela é, de quebra, uma proteção contra arquivos disfarçados."
+        "E o nome, a última parte do caminho, decide se o arquivo funciona num {{site}}. De quebra, esta aula liga uma opção que o Windows deixa desligada: mostrar a {{extensao}} dos arquivos."
       ],
       [
         "h2",
@@ -725,7 +754,7 @@ export const AULAS = {
       ],
       [
         "quebra",
-        "Uma casa costuma ter um endereço só e ficar no mesmo lugar. No computador, o mesmo nome de arquivo pode existir em mil pastas, e só o caminho inteiro diz qual é qual. E uma pasta pode mudar de lugar com tudo dentro num segundo: basta arrastá-la. O endereço muda, e quem guardou o antigo (um atalho, um link, um programa, uma conversa com o Claude) deixa de achar o arquivo."
+        "Uma casa costuma ter um endereço só e ficar no mesmo lugar. No computador, o mesmo nome de arquivo pode existir em mil pastas, e só o caminho inteiro diz qual é qual. E arrastar uma pasta muda, num segundo, o endereço de tudo o que está nela: quem guardou o antigo, como um atalho ou um programa, deixa de achar o arquivo."
       ],
       [
         "h2",
@@ -733,64 +762,15 @@ export const AULAS = {
       ],
       [
         "h3",
-        "Arquivo: um conteúdo com nome"
+        "Arquivo e pasta"
       ],
       [
         "p",
-        "Um arquivo é um conteúdo guardado no disco com um nome. O conteúdo pode ser um texto, uma foto, uma planilha, um programa; para o computador, é sempre uma sequência de {{byte|bytes}}, os números com que ele guarda tudo. O nome tem duas partes separadas pelo último ponto: `lista.txt` é o nome `lista` com a extensão `txt`, que diz que tipo de conteúdo esperar. A aula 0.2 é inteira sobre a extensão."
+        "Um arquivo é um conteúdo guardado no disco com um nome, como `lista.txt`: o nome `lista` e, depois do último ponto, a extensão `txt`, que diz o tipo de conteúdo e é o assunto da aula 0.2. Uma pasta guarda arquivos e outras pastas, que guardam outras: olhando de cima, é uma árvore de cabeça para baixo, com a raiz do disco, `C:\\`, no alto. A sua fica em `C:\\Users\\SeuNome`, a {{pasta-pessoal|pasta pessoal}}; `C:\\Windows` e `C:\\Program Files` são do sistema e dos programas, e não se mexe nelas."
       ],
       [
         "p",
-        "Um exemplo do começo ao fim: um arquivo `lista.txt` com a frase \"Comprar pão\", numa pasta de teste. O {{powershell|PowerShell}} lista o que há na pasta com o comando `Get-ChildItem | Format-Table Mode, Name, Extension, Length`, que pede só essas quatro colunas. Saída real:"
-      ],
-      [
-        "saida",
-        "Mode   Name      Extension Length\n----   ----      --------- ------\n-a---- lista.txt .txt          17"
-      ],
-      [
-        "p",
-        "Name é o nome inteiro, Extension é a extensão e Length é o tamanho em bytes: 17. É mais do que os 11 caracteres de \"Comprar pão\". Dez desses caracteres (as letras sem acento e o espaço) ocupam um byte cada, e o \"ã\" ocupa dois; a quebra de linha no fim ocupa mais dois; e o arquivo começa com três bytes invisíveis, uma marca chamada {{bom|BOM}}. A conta fecha: 10 + 2 + 2 + 3 = 17. A aula 0.4b explica por que o \"ã\" ocupa dois bytes e para que serve essa marca. O que importa aqui é ver que o arquivo é feito de bytes, e que o tamanho conta todos eles."
-      ],
-      [
-        "p",
-        "O que acontece por baixo: o disco guarda os bytes, e o Windows guarda, à parte, uma ficha com o nome do arquivo, a pasta em que ele está e onde os bytes ficam. Por isso renomear ou mover um arquivo dentro do mesmo disco é instantâneo: muda a ficha, não os bytes. E por isso, enquanto você não salva, o que está na tela de um programa ainda não está no arquivo: está só na memória, e some se o programa fechar."
-      ],
-      [
-        "h3",
-        "Pasta: uma caixa que guarda arquivos e outras pastas"
-      ],
-      [
-        "p",
-        "Uma pasta guarda arquivos e outras pastas, que guardam outras, e assim por diante. Olhando de cima, parece uma árvore de cabeça para baixo: no alto, a raiz do disco, `C:\\`; embaixo dela, as pastas principais do Windows; e, lá dentro, as suas. O {{comando}} `tree` do Windows desenha essa árvore. Sozinho, ele só mostra as pastas; com `/F`, mostra também os arquivos, e com `/A` desenha os galhos com sinais simples. Esta é a saída real de `tree C:\\Projetos /F /A` numa pasta de teste com a subpasta `estudo` e, dentro dela, o arquivo `lista.txt`:"
-      ],
-      [
-        "saida",
-        "Folder PATH listing for volume OS\nVolume serial number is D690-526F\nC:\\PROJETOS\n\\---estudo\n        lista.txt"
-      ],
-      [
-        "p",
-        "As duas primeiras linhas falam do disco e mudam de PC para PC. Depois vem a pasta de cima, `C:\\PROJETOS` (o `tree` escreve a pasta de partida em maiúsculas; as de dentro saem com o nome como é), o galho `\\---estudo`, que é a subpasta, e, mais para a direita, o arquivo que está dentro dela. Sem o `/F`, a linha do `lista.txt` não apareceria."
-      ],
-      [
-        "p",
-        "No disco C de quase todo Windows há algumas pastas que vale conhecer:"
-      ],
-      [
-        "lista",
-        [
-          "`C:\\Users`: uma pasta para cada pessoa que usa o computador. A sua é `C:\\Users\\SeuNome`, a {{pasta-pessoal|pasta pessoal}}.",
-          "`C:\\Users\\SeuNome\\Downloads`, `Documents` e `Desktop`: os downloads, os documentos e a Área de Trabalho.",
-          "`C:\\Program Files`: os programas instalados. Não mexa.",
-          "`C:\\Windows`: o próprio sistema. Não mexa de jeito nenhum."
-        ]
-      ],
-      [
-        "p",
-        "Um detalhe que engana: no {{explorador}} em português, a pasta `Users` aparece como Usuários, e `Documents` como Documentos. É só o nome mostrado na tela; o nome de verdade, o que vai no caminho, continua em inglês. Se o Claude disser `C:\\Users\\SeuNome\\Documents`, é a mesma pasta que você vê como Documentos. A exceção é o OneDrive: com o backup dele ligado, a pasta passa a morar dentro de `C:\\Users\\SeuNome\\OneDrive`, e ali o nome pode estar em português, como `OneDrive\\Documentos`. Na dúvida, clique na barra de endereço do Explorador: ela mostra o caminho de verdade."
-      ],
-      [
-        "p",
-        "Outro detalhe: em muitos PCs com Windows 11, o OneDrive faz cópia da Área de Trabalho e dos Documentos. Aí o caminho real fica `C:\\Users\\SeuNome\\OneDrive\\Desktop`, e tudo o que você põe ali sobe para a nuvem. Para o curso isso importa porque os laboratórios pedem uma pasta fora do OneDrive: dois programas mexendo nos mesmos arquivos ao mesmo tempo, como a sincronização e o Claude Code, podem se atrapalhar."
+        "Um detalhe que engana: no {{explorador}} em português, `Users` aparece como Usuários, e `Documents` como Documentos. É só o nome mostrado na tela; no caminho, vale o inglês. E, em muitos PCs com Windows 11, o OneDrive faz cópia da Área de Trabalho e dos Documentos: aí o caminho real ganha OneDrive no meio, como `C:\\Users\\SeuNome\\OneDrive\\Desktop`, a pasta fica {{sincronizar|sincronizada}}, e tudo o que você salva ali sobe para a {{nuvem}} sozinho. Por isso os laboratórios usam uma pasta fora do OneDrive."
       ],
       [
         "h3",
@@ -798,19 +778,19 @@ export const AULAS = {
       ],
       [
         "p",
-        "Um caminho completo começa pela letra do disco seguida de dois-pontos (`C:`) e vai descendo, pasta por pasta, separadas por barra invertida, até o arquivo. Leia da direita para a esquerda quando quiser saber o essencial: `C:\\Projetos\\estudo\\relatorio.html` é o arquivo `relatorio.html`, na pasta `estudo`, dentro de `Projetos`, no disco C. Pendrives e discos externos ganham outra letra, como `D:` ou `E:`."
+        "Um caminho completo começa pela letra do disco (`C:`) e desce, pasta por pasta, até o arquivo. Para o essencial, leia da direita para a esquerda: `C:\\Projetos\\estudo\\relatorio.html` é o arquivo `relatorio.html`, na pasta `estudo`, dentro de `Projetos`, no disco C."
       ],
       [
         "p",
-        "Há também o caminho relativo, que parte da pasta em que você está. Se o {{terminal}} está em `C:\\Projetos\\estudo`, escrever só `lista.txt` quer dizer `C:\\Projetos\\estudo\\lista.txt`. Dois pontos seguidos, `..`, querem dizer \"a pasta de cima\": de `C:\\Projetos\\estudo`, o caminho `..\\outro` leva a `C:\\Projetos\\outro`. É por isso que o Claude Code cria os arquivos na pasta em que foi aberto: sem caminho completo no pedido, ele usa essa pasta como ponto de partida."
+        "Há também o caminho relativo, que parte da pasta em que você está. Se o {{terminal}} está em `C:\\Projetos\\estudo`, escrever só `lista.txt` quer dizer `C:\\Projetos\\estudo\\lista.txt`. É por isso que o Claude Code cria os arquivos na pasta em que foi aberto: sem caminho completo no pedido, o ponto de partida é essa pasta."
       ],
       [
         "p",
-        "Três coisas acontecem por baixo e evitam sustos. Primeira: o Windows não diferencia maiúsculas de minúsculas em nomes. Num teste real, perguntar ao PowerShell se existia `Estudo\\LISTA.TXT`, quando o arquivo era `estudo\\lista.txt`, deu `True`. Segunda: a barra normal, `/`, é a dos endereços da internet, do Mac e do Linux; o PowerShell aceita as duas (o mesmo teste com barras normais também deu `True`), mas nem todo programa do Windows aceita, então use a invertida. Terceira: a sua pasta pessoal tem atalho: no PowerShell, `~` quer dizer `C:\\Users\\SeuNome`."
+        "Duas regras do Windows evitam sustos: ele não diferencia maiúsculas de minúsculas (`LISTA.TXT` e `lista.txt` são o mesmo arquivo), e a barra dele é a invertida; a normal, `/`, é a dos endereços da {{internet}}. O {{powershell|PowerShell}} aceita as duas, mas nem todo programa aceita."
       ],
       [
         "p",
-        "E o espaço no nome? No PC funciona, mas no terminal o espaço separa uma informação da outra. Se você digitar `cd C:\\Meus Projetos` sem aspas, o PowerShell entende `C:\\Meus` como a pasta e `Projetos` como uma informação a mais, que ele não sabe usar. A saída real:"
+        "E o espaço no nome? No PC funciona, mas no terminal o espaço separa uma informação da outra. Sem aspas, `cd C:\\Meus Projetos` falha: o PowerShell entende `C:\\Meus` como a pasta e reclama que não achou onde encaixar a informação `Projetos`. Saída real:"
       ],
       [
         "saida",
@@ -818,7 +798,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Em português, a primeira linha diz: \"não achei onde encaixar a informação Projetos\". Com aspas, `cd \"C:\\Meus Projetos\"`, funciona. A aula 2.2 volta a esse tropeço, que é dos mais comuns."
+        "Com aspas, `cd \"C:\\Meus Projetos\"`, funciona."
       ],
       [
         "h3",
@@ -826,35 +806,19 @@ export const AULAS = {
       ],
       [
         "p",
-        "O Explorador é o programa do Windows que mostra pastas e arquivos; abre com as teclas Windows e E. No alto fica a barra de endereço. Ela mostra o caminho em pedaços clicáveis (Este Computador, o disco, cada pasta), mas, se você clicar num espaço vazio dela, vira texto: o caminho completo, pronto para copiar. O contrário também vale: cole um caminho de pasta ali, aperte Enter, e o Explorador vai direto para ela. É o jeito mais rápido de abrir a pasta que o Claude citou."
+        "O Explorador abre com as teclas Windows e E. Clique num espaço vazio da barra de endereço, no alto, e ela mostra o caminho completo; cole ali o caminho de uma pasta, aperte Enter, e ele vai direto para ela. Para levar o caminho de um arquivo ao Claude, clique nele com o botão direito e escolha Copiar como caminho: o Claude recebe o endereço exato, em vez de \"aquele PDF que baixei ontem\"."
       ],
       [
         "p",
-        "Para levar o caminho de um arquivo até o Claude, clique com o botão direito no arquivo e escolha Copiar como caminho (em inglês, Copy as path). O caminho completo vai para a área de transferência, entre aspas, e você cola no pedido. Assim o Claude recebe o endereço exato, em vez de uma descrição como \"aquele PDF que baixei ontem\"."
-      ],
-      [
-        "p",
-        "De fábrica, o Windows esconde a extensão dos arquivos: `lista.txt` aparece só como `lista`. Para ligar, no alto do Explorador, clique em Exibir, depois em Mostrar, e marque Extensões de nome de arquivo. Num Windows em inglês, os nomes são View, Show e File name extensions. A opção vale para todas as pastas e fica ligada até você desligar. No mesmo menu, Itens ocultos (Hidden items) mostra pastas e arquivos que o Windows esconde, como a pasta `AppData`."
-      ],
-      [
-        "p",
-        "Quando não usar o Explorador: para centenas de arquivos de uma vez, como renomear todos os PDFs de uma pasta, o Claude Code faz em segundos o que levaria uma tarde de cliques."
+        "De fábrica, o Windows esconde a extensão: `lista.txt` aparece só como `lista`. Para ligar, clique em Exibir, depois em Mostrar, e marque Extensões de nome de arquivo (em inglês, View, Show, File name extensions)."
       ],
       [
         "h3",
-        "Nomes de arquivo que dão problema"
+        "Nomes que dão problema num site"
       ],
       [
         "p",
-        "O Windows não aceita alguns caracteres em nomes, porque eles têm outro papel nos caminhos: `\\ / : * ? \" < > |`. Se você tentar, ele recusa e explica. Espaço e acento ele aceita, e no seu PC funcionam. O problema aparece quando o arquivo sai do PC."
-      ],
-      [
-        "p",
-        "Num site, cada arquivo vira parte de um {{url|endereço}} na internet, e endereços não aceitam espaço nem acento direto: eles viram códigos. Pedindo ao PowerShell para converter os nomes como um endereço faz, a saída real foi esta: `Relatório Final.pdf` virou `Relat%C3%B3rio%20Final.pdf`, enquanto `relatorio-final.pdf` ficou igual. O `%20` é o espaço; o `%C3%B3` é o \"ó\". Um link escrito à mão com o nome original pode não achar o arquivo, e uma imagem com o endereço montado errado some da página."
-      ],
-      [
-        "p",
-        "Há ainda as maiúsculas: muitos {{servidor|servidores}} de sites diferenciam `Foto.JPG` de `foto.jpg`. No seu PC a página abre, porque o Windows não diferencia; publicada, a imagem some. A regra prática para tudo o que pode ir para a internet: letras minúsculas, sem acento, com hífen no lugar do espaço. `foto-reuniao.jpg` funciona em qualquer lugar."
+        "Num site, cada arquivo vira parte de um {{url|endereço}}, e endereços não aceitam espaço nem acento direto: `Relatório Final.pdf` vira `Relat%C3%B3rio%20Final.pdf`, em que `%20` é o espaço e `%C3%B3` é o ó. E muitos {{servidor|servidores}} diferenciam `Foto.JPG` de `foto.jpg`: no seu PC a página abre, porque o Windows não diferencia; publicada, a imagem some. A regra para tudo o que pode ir para a internet: minúsculas, sem acento, com hífen no lugar do espaço, como `foto-reuniao.jpg`."
       ],
       [
         "h3",
@@ -863,29 +827,8 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso decorar caminhos?** Não. Precisa saber ler. Para copiar, use a barra de endereço ou Copiar como caminho.",
-          "**Por que Users, e não Usuários?** O nome real das pastas do sistema é em inglês; o Explorador em português só mostra a tradução.",
-          "**E se eu mover uma pasta?** Os arquivos vão junto, mas o caminho muda. Atalhos e programas que guardavam o caminho antigo param de achar.",
-          "**O que é o C:?** A letra do disco principal. Outros discos e pendrives ganham D:, E: e assim por diante.",
-          "**Ligar as extensões muda algum arquivo?** Não. Só muda o que o Explorador mostra.",
-          "**Custa ou preciso instalar algo?** Nada. O Explorador e o PowerShell já vêm no Windows."
+          "**E se eu mover ou renomear uma pasta?** Os arquivos vão junto, mas o caminho muda, e atalhos e programas que guardavam o antigo param de achar."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: caminhos longos e outros formatos",
-          "blocos": [
-            [
-              "p",
-              "Programas antigos do Windows não aceitam caminhos com mais de 260 caracteres. Pastas dentro de pastas com nomes longos chegam lá mais rápido do que parece, e o erro costuma dizer que o arquivo não existe, quando ele existe. Nomes curtos e poucas pastas evitam isso."
-            ],
-            [
-              "p",
-              "Há outros jeitos de escrever um caminho que você vai encontrar: `\\\\servidor\\pasta` é uma pasta compartilhada numa rede; `file:///C:/Projetos/estudo/` é o mesmo caminho escrito como endereço de {{navegador}}, com barras normais e espaços trocados por `%20`. É o que aparece na barra do navegador quando você abre uma página que está no seu PC."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -1077,6 +1020,129 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 6,
+          "blocos": [
+            [
+              "h3",
+              "Por dentro de um arquivo: bytes e uma ficha"
+            ],
+            [
+              "p",
+              "Para o computador, o conteúdo de qualquer arquivo, seja texto, foto, planilha ou programa, é uma sequência de {{byte|bytes}}, os números com que ele guarda tudo. Um exemplo: um arquivo `lista.txt` com a frase \"Comprar pão\", numa pasta de teste. O PowerShell lista o que há na pasta com `Get-ChildItem | Format-Table Mode, Name, Extension, Length`, que pede só essas quatro colunas. Saída real:"
+            ],
+            [
+              "saida",
+              "Mode   Name      Extension Length\n----   ----      --------- ------\n-a---- lista.txt .txt          17"
+            ],
+            [
+              "p",
+              "Name é o nome inteiro, Extension é a extensão e Length é o tamanho em bytes: 17. É mais do que os 11 caracteres de \"Comprar pão\". Dez deles (as letras sem acento e o espaço) ocupam um byte cada, e o \"ã\" ocupa dois; a quebra de linha no fim ocupa mais dois; e o arquivo começa com três bytes invisíveis, uma marca chamada {{bom|BOM}}. A conta fecha: 10 + 2 + 2 + 3 = 17. A aula 0.4b explica por que o \"ã\" ocupa dois bytes e para que serve essa marca."
+            ],
+            [
+              "p",
+              "Por baixo, o disco guarda os bytes, e o Windows guarda, à parte, uma ficha com o nome do arquivo, a pasta em que ele está e onde os bytes ficam. Por isso renomear ou mover um arquivo dentro do mesmo disco é instantâneo: muda a ficha, não os bytes. E por isso, enquanto você não salva, o que está na tela de um programa ainda não está no arquivo: está só na memória, e some se o programa fechar."
+            ],
+            [
+              "h3",
+              "A árvore de pastas, desenhada pelo terminal"
+            ],
+            [
+              "p",
+              "O {{comando}} `tree` do Windows desenha a árvore de pastas. Sozinho, ele só mostra as pastas; com `/F`, mostra também os arquivos, e com `/A` desenha os galhos com sinais simples. Esta é a saída real de `tree C:\\Projetos /F /A` numa pasta de teste com a subpasta `estudo` e, dentro dela, o arquivo `lista.txt`:"
+            ],
+            [
+              "saida",
+              "Folder PATH listing for volume OS\nVolume serial number is D690-526F\nC:\\PROJETOS\n\\---estudo\n        lista.txt"
+            ],
+            [
+              "p",
+              "As duas primeiras linhas falam do disco e mudam de PC para PC. Depois vem a pasta de cima, `C:\\PROJETOS` (o `tree` escreve a pasta de partida em maiúsculas; as de dentro saem com o nome como é), o galho `\\---estudo`, que é a subpasta, e, mais para a direita, o arquivo que está dentro dela. Sem o `/F`, a linha do `lista.txt` não apareceria."
+            ],
+            [
+              "h3",
+              "As pastas do sistema, uma a uma"
+            ],
+            [
+              "lista",
+              [
+                "`C:\\Users`: uma pasta para cada pessoa que usa o computador. A sua é `C:\\Users\\SeuNome`.",
+                "`C:\\Users\\SeuNome\\Downloads`, `Documents` e `Desktop`: os downloads, os documentos e a Área de Trabalho.",
+                "`C:\\Program Files`: os programas instalados. Não mexa.",
+                "`C:\\Windows`: o próprio sistema. Não mexa de jeito nenhum."
+              ]
+            ],
+            [
+              "p",
+              "O nome em português tem uma exceção: com o backup do OneDrive ligado, a pasta passa a morar dentro de `C:\\Users\\SeuNome\\OneDrive`, e ali o nome pode estar em português, como `OneDrive\\Documentos`. Na dúvida, clique na barra de endereço do Explorador: ela mostra o caminho de verdade. E pendrives e discos externos ganham outras letras, como `D:` ou `E:`."
+            ],
+            [
+              "p",
+              "O motivo de deixar os laboratórios fora do OneDrive é prático: dois programas mexendo nos mesmos arquivos ao mesmo tempo, como a sincronização e o Claude Code, podem se atrapalhar, e cada teste sobe para a nuvem sem necessidade."
+            ],
+            [
+              "h3",
+              "Atalhos do caminho relativo, e os testes das regras"
+            ],
+            [
+              "p",
+              "Dois pontos seguidos, `..`, querem dizer \"a pasta de cima\": de `C:\\Projetos\\estudo`, o caminho `..\\outro` leva a `C:\\Projetos\\outro`. E a sua pasta pessoal tem atalho: no PowerShell, `~` quer dizer `C:\\Users\\SeuNome`."
+            ],
+            [
+              "p",
+              "As duas regras do Windows foram conferidas num teste real. Perguntar ao PowerShell se existia `Estudo\\LISTA.TXT`, quando o arquivo era `estudo\\lista.txt`, deu `True`; o mesmo teste escrito com barras normais também deu `True`. A barra normal é a do Mac, do Linux e dos endereços da internet, e programas antigos do Windows podem não aceitá-la. A aula 2.2 volta ao tropeço do espaço sem aspas, que é dos mais comuns."
+            ],
+            [
+              "h3",
+              "Mais do Explorador"
+            ],
+            [
+              "p",
+              "No mesmo menu das extensões, Itens ocultos (Hidden items) mostra pastas e arquivos que o Windows esconde, como a pasta `AppData`. A barra de endereço, sem clicar, mostra o caminho em pedaços clicáveis (Este Computador, o disco, cada pasta); o clique num espaço vazio é que a transforma em texto. O Copiar como caminho põe o caminho entre aspas, justamente para o caso de haver espaço no nome."
+            ],
+            [
+              "p",
+              "Quando não usar o Explorador: para centenas de arquivos de uma vez, como renomear todos os PDFs de uma pasta, o Claude Code faz em segundos o que levaria uma tarde de cliques."
+            ],
+            [
+              "h3",
+              "Os caracteres que o Windows recusa"
+            ],
+            [
+              "p",
+              "O Windows não aceita alguns caracteres em nomes, porque eles têm outro papel nos caminhos: `\\ / : * ? \" < > |`. Se você tentar, ele recusa e explica. Espaço e acento ele aceita, e no seu PC funcionam: o problema só aparece quando o arquivo sai do PC, no terminal sem aspas ou num site. No exemplo do endereço, `relatorio-final.pdf` passou pela conversão sem mudar nada, e um link escrito à mão com o nome original pode não achar o arquivo, enquanto uma imagem com o endereço montado errado some da página."
+            ],
+            [
+              "h3",
+              "Caminhos longos e outros formatos"
+            ],
+            [
+              "p",
+              "Programas antigos do Windows não aceitam caminhos com mais de 260 caracteres. Pastas dentro de pastas com nomes longos chegam lá mais rápido do que parece, e o erro costuma dizer que o arquivo não existe, quando ele existe. Nomes curtos e poucas pastas evitam isso."
+            ],
+            [
+              "p",
+              "Há outros jeitos de escrever um caminho que você vai encontrar: `\\\\servidor\\pasta` é uma pasta compartilhada numa rede; `file:///C:/Projetos/estudo/` é o mesmo caminho escrito como endereço de {{navegador}}, com barras normais e espaços trocados por `%20`. É o que aparece na barra do navegador quando você abre uma página que está no seu PC."
+            ],
+            [
+              "h3",
+              "Mais perguntas de quem está começando"
+            ],
+            [
+              "lista",
+              [
+                "**Por que Users, e não Usuários?** O nome real das pastas do sistema é em inglês; o Explorador em português só mostra a tradução.",
+                "**O que é o C:?** A letra do disco principal, sempre seguida de dois-pontos no caminho. Outros discos e pendrives ganham D:, E: e assim por diante.",
+                "**Ligar as extensões muda algum arquivo?** Não. Só muda o que o Explorador mostra, e a opção vale para todas as pastas até você desligar.",
+                "**Preciso decorar caminhos?** Não. Precisa saber ler; para copiar, use a barra de endereço ou Copiar como caminho.",
+                "**Custa ou preciso instalar algo?** Nada. O Explorador e o PowerShell já vêm no Windows."
+              ]
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -1182,7 +1248,8 @@ export const AULAS = {
     ]
   },
   "0-2": {
-    "tempo": 26,
+    "tempo": 21,
+    "peso": "simples",
     "video": "a0-2",
     "videoTipo": "relembrar",
     "opcional": false,
@@ -1194,11 +1261,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Todo arquivo que o {{claude-code}} cria tem uma extensão: `resumo.md`, `clientes.csv`, `guia.html`. Quando você pede \"salve como PDF\" ou \"me dê um {{csv|CSV}}\", está escolhendo a extensão, e com ela o programa que vai abrir o arquivo no seu PC. Saber ler esse final de nome evita três tipos de susto: o arquivo que abre no programa errado, o arquivo \"convertido\" que não abre em lugar nenhum e o anexo disfarçado de documento que, na verdade, é um programa."
+        "Todo arquivo que o {{claude-code}} cria tem uma extensão: `resumo.md`, `clientes.csv`, `guia.html`. Quando você pede \"salve como PDF\" ou \"me dê um {{csv|CSV}}\", está escolhendo a extensão, e com ela o programa que vai abrir o arquivo. Saber ler esse final de nome evita três sustos: o arquivo que abre no programa errado, o arquivo \"convertido\" que não abre em lugar nenhum e o anexo disfarçado de documento que, na verdade, é um programa."
       ],
       [
         "p",
-        "O terceiro susto é o mais sério. Golpes por e-mail e por mensagem usam nomes como `boleto.pdf.exe`, contando com o Windows esconder o final. Por isso a aula anterior mandou ligar as extensões no {{explorador}}: com elas à mostra, o disfarce cai na hora. Esta aula explica o que a extensão faz, o que ela não faz e como ler um nome de arquivo inteiro."
+        "O terceiro é o mais sério: golpes usam nomes como `boleto.pdf.exe`, contando com o Windows esconder o final. Por isso a aula anterior mandou ligar as extensões no {{explorador}}."
       ],
       [
         "h2",
@@ -1210,7 +1277,7 @@ export const AULAS = {
       ],
       [
         "quebra",
-        "Sobrenome de gente vem de família de verdade; o do arquivo é só uma etiqueta, que qualquer um troca em um segundo, sem mudar nada do que está dentro. E a recepção não confere documento: o Windows confia na etiqueta e chama o programa da família escrita, mesmo que o conteúdo seja de outra. É daí que vêm tanto o arquivo que não abre quanto o golpe da extensão dupla."
+        "Sobrenome de gente vem de família de verdade; o do arquivo é só uma etiqueta, que qualquer um troca em um segundo, sem mudar nada do que está dentro. E a recepção não confere documento: o Windows confia na etiqueta, mesmo que o conteúdo seja de outra família. É daí que vêm tanto o arquivo que não abre quanto o golpe da extensão dupla."
       ],
       [
         "h2",
@@ -1222,7 +1289,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "A extensão é o que vem depois do último ponto do nome. Em `FOTO.JPG`, é `JPG`; em `fatura.pdf.exe`, é `exe`, porque só o último ponto conta, e o `.pdf` do meio é parte do nome; em `notas`, não há extensão nenhuma. No Windows, maiúscula e minúscula não fazem diferença: `.JPG` e `.jpg` são a mesma família. O {{powershell|PowerShell}} mostra isso sem rodeio, com o comando `Get-ChildItem | Format-Table Name, Extension, Length`, que pede só essas três colunas. Este é um trecho da saída real numa {{pasta}} de teste com esses arquivos:"
+        "A extensão é o que vem depois do último ponto do nome. Em `FOTO.JPG`, é `JPG`; em `fatura.pdf.exe`, é `exe`, porque só o último ponto conta, e o `.pdf` do meio é parte do nome; em `notas`, não há extensão. No Windows, maiúscula e minúscula não fazem diferença. O {{powershell|PowerShell}} mostra a extensão numa coluna própria; saída real numa {{pasta}} de teste:"
       ],
       [
         "saida",
@@ -1230,27 +1297,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "A coluna Extension diz a família de cada um. Repare em `fatura.pdf.exe`: para o Windows, ele é `.exe`, um programa, por mais que o nome tenha \"pdf\". E `notas` tem a coluna vazia: o arquivo existe, tem 21 {{byte|bytes}} de texto, mas não tem sobrenome."
+        "Para o Windows, `fatura.pdf.exe` é um programa, por mais que o nome tenha \"pdf\". E `notas` existe, com 21 {{byte|bytes}} de texto, mas não tem sobrenome."
       ],
       [
         "h3",
-        "O Windows olha a extensão para escolher o programa"
+        "O Windows escolhe o programa pela extensão"
       ],
       [
         "p",
-        "Quando você dá dois cliques num arquivo, o Windows não abre o arquivo para ver o que tem dentro. Ele lê a extensão, procura numa tabela interna qual programa cuida dela e manda esse programa abrir. O {{comando}} `assoc` mostra uma linha dessa tabela. Ele é do Prompt de Comando, o terminal antigo do Windows, e não do PowerShell: digitado sozinho no PowerShell, ele dá um erro dizendo que o termo 'assoc' não é reconhecido. No PowerShell, ponha `cmd /c` na frente, que manda o Prompt de Comando rodar o resto da linha: `cmd /c assoc .jpg`. Num PC com Excel, a saída real para três extensões, com `cmd /c assoc .jpg`, `cmd /c assoc .csv` e `cmd /c assoc .exe`, foi esta:"
-      ],
-      [
-        "saida",
-        ".jpg=jpegfile\n.csv=Excel.CSV\n.exe=exefile"
-      ],
-      [
-        "p",
-        "Lê-se assim: `.jpg` é do tipo \"arquivo JPEG\", `.csv` é do tipo \"CSV do Excel\", e `.exe` é do tipo \"arquivo {{executavel|executável}}\", que o Windows {{rodar|roda}} direto. Um exemplo do começo ao fim: o Claude cria `dados.csv` e você dá dois cliques; o Windows lê `.csv`, acha `Excel.CSV` na tabela e abre o Excel. Num PC sem Excel, o mesmo arquivo abriria em outro programa, ou o Windows perguntaria com qual abrir. O arquivo é igual nos dois casos; o que muda é a tabela de cada PC."
-      ],
-      [
-        "p",
-        "Para abrir com outro programa só uma vez, clique com o botão direito e escolha Abrir com (Open with). É assim que você abre um `.csv` no Bloco de Notas para ver o {{texto-puro|texto puro}}, como na aula 0.4. Quando não usar: não mude o programa padrão de uma extensão sem motivo; trocar o leitor de PDF de todos os arquivos para resolver um caso só costuma criar outros problemas."
+        "Quando você dá dois cliques num arquivo, o Windows não olha o conteúdo: lê a extensão, procura numa tabela interna qual programa cuida dela e manda esse programa abrir. O Claude cria `dados.csv`, você dá dois cliques, o Windows lê `.csv`, acha o Excel na tabela e abre o Excel. Num PC sem Excel, o mesmo arquivo abriria em outro programa: o arquivo é igual, a tabela de cada PC é que muda. Para abrir com outro programa só uma vez, use o botão direito e Abrir com, como para ver um `.csv` em {{texto-puro|texto puro}} no Bloco de Notas."
       ],
       [
         "h3",
@@ -1258,27 +1313,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O conteúdo de um arquivo são bytes, e os primeiros bytes costumam dizer o tipo real, como uma {{assinatura-arquivo|assinatura}}. Toda foto JPEG começa com os bytes `FF D8 FF`; todo PDF começa com as letras `%PDF`. O comando `Format-Hex` mostra esses bytes. Saída real, primeira linha de uma foto e de um PDF de teste:"
-      ],
-      [
-        "saida",
-        "FOTO.JPG\n00000000   FF D8 FF E0 00 10 4A 46 49 46 00 01 01 01 00 60  .Ø.à..JFIF.....`\n\nfatura.pdf\n00000000   25 50 44 46 2D 31 2E 37 0D 0A 25 B5 B5 B5 B5 0D  %PDF-1.7..%µµµµ."
+        "Os primeiros bytes de um arquivo costumam dizer o tipo real, como uma {{assinatura-arquivo|assinatura}}: toda foto JPEG começa com `FF D8 FF`, e todo PDF começa com as letras `%PDF`. Renomear troca a etiqueta e não toca nesses bytes: uma foto renomeada para `foto.pdf` continua começando com `FF D8 FF`. Ao abrir, o Windows chama o leitor de PDF, por causa da etiqueta; o leitor procura o `%PDF`, não acha, e diz que o arquivo está danificado. A foto continua inteira lá dentro: voltar o nome para `.jpg` resolve."
       ],
       [
         "p",
-        "O primeiro número, `00000000`, é só a posição no arquivo (o começo). Depois dele, cada par de letras e números é um byte, escrito em hexadecimal, um jeito compacto de escrever números. A coluna da direita mostra os mesmos bytes como letras, e um ponto onde o byte não é letra. Na linha do PDF, ela começa com `%PDF-1.7`. Na da foto, ela é quase toda de pontos e símbolos soltos, mas no meio aparece `JFIF`, o nome do formato em que as fotos JPEG costumam ser gravadas: também faz parte da assinatura."
-      ],
-      [
-        "p",
-        "Agora o experimento que explica tudo: uma cópia da foto foi renomeada para `foto-renomeada.pdf`. A primeira linha dela ficou exatamente igual à da `FOTO.JPG`, byte por byte: `FF D8 FF E0`. Renomear trocou a etiqueta e não tocou no conteúdo. Ao abrir, o Windows chama o leitor de PDF (por causa da etiqueta), o leitor procura o `%PDF` do começo, não acha, e diz que o arquivo está danificado ou não abre. A foto continua inteira lá dentro: voltar o nome para `.jpg` faz tudo funcionar de novo. A própria Microsoft avisa que mudar a extensão não muda o tipo do arquivo."
-      ],
-      [
-        "p",
-        "Para converter de verdade, outro programa precisa ler o conteúdo num formato e escrever em outro: \"Salvar como\" no programa que abre o arquivo (o Excel salva um CSV como `.xlsx`, o Word salva um `.docx` como PDF), ou um pedido ao Claude, como \"converta FOTO.JPG para PDF\", e ele usa uma {{biblioteca}} que faz isso. Quando o Windows pergunta, ao renomear, se você tem certeza de que quer mudar a extensão porque o arquivo pode ficar inutilizável, é esse o motivo."
-      ],
-      [
-        "p",
-        "Um detalhe que pega muita gente: com as extensões escondidas, renomear `FOTO` para `FOTO.pdf` no Explorador não troca a extensão. O Windows mantém o `.JPG` escondido e cria `FOTO.pdf.JPG`, uma extensão dupla sem querer. Com as extensões à mostra, você vê o nome inteiro e sabe o que está mudando."
+        "Converter de verdade exige um programa que leia num formato e grave em outro: Salvar como, no programa que abre o arquivo, ou um pedido ao Claude, como \"converta FOTO.JPG para PDF\". E cuidado com as extensões escondidas: renomear `FOTO` para `FOTO.pdf` no Explorador cria `FOTO.pdf.JPG`, porque o `.JPG` continua ali, só que escondido."
       ],
       [
         "h3",
@@ -1286,100 +1325,19 @@ export const AULAS = {
       ],
       [
         "p",
-        "A maioria das extensões chama um programa para mostrar o conteúdo: um texto, uma foto, uma planilha. Algumas, não: o arquivo é o próprio programa, e abrir é rodar o que ele faz. São os executáveis e os {{script|scripts}}: `.exe`, `.msi` (instaladores), `.bat` e `.cmd`, `.scr`, `.vbs` e `.js`. No mesmo PC do teste, `cmd /c assoc .js` respondeu `.js=JSFile`. E o `ftype`, primo do `assoc` que mostra o programa de cada tipo, revela que a tabela do Windows manda `.js` direto para o programa que roda scripts. Saída real de `cmd /c ftype JSFile`:"
-      ],
-      [
-        "saida",
-        "JSFile=C:\\Windows\\System32\\WScript.exe \"%1\" %*"
+        "A maioria das extensões chama um programa para mostrar o conteúdo. Algumas, não: o arquivo é o próprio programa, e abrir é {{rodar}} o que ele faz. São os {{executavel|executáveis}} e os {{script|scripts}}: `.exe`, `.msi`, `.bat`, `.cmd`, `.scr`, `.vbs` e `.js`. Documentos com {{macro}}, como `.xlsm` e `.docm`, também podem rodar {{codigo|código}}, se você ativar as macros."
       ],
       [
         "p",
-        "Em português: \"dois cliques num .js? Rode-o com o WScript\". Documentos com {{macro|macro}}, como `.xlsm` e `.docm`, também podem rodar {{codigo|código}}, se você ativar as macros. Uma macro é uma sequência de comandos gravada dentro da planilha ou do documento, que o Excel ou o Word executam quando você permite: serve para automatizar tarefas, e serve também para esconder um programa malicioso."
-      ],
-      [
-        "p",
-        "Agora junte as peças. Com as extensões escondidas, `fatura.pdf.exe` aparece no Explorador como `fatura.pdf`. E um executável pode carregar qualquer ícone, inclusive o de um PDF. O nome parece de documento, o ícone parece de documento, e dois cliques rodam um programa com as suas permissões, que pode copiar senhas, criptografar arquivos ou instalar outros programas. Esse é o golpe da extensão dupla."
-      ],
-      [
-        "p",
-        "As defesas são simples. Deixe as extensões à mostra, como na aula 0.1. Leia o nome até o fim: vale o que vem depois do último ponto. No modo de exibição Detalhes, olhe a coluna Tipo: um executável aparece como Aplicativo (em inglês, Application), seja qual for o ícone. E não abra executável que chegou por e-mail ou mensagem; se for de alguém conhecido, pergunte por outro canal antes. O mesmo vale para um `.exe` que um {{site}} oferece para \"abrir\" um documento."
+        "Agora junte as peças. Com as extensões escondidas, `fatura.pdf.exe` aparece como `fatura.pdf`, e um executável pode carregar qualquer ícone, inclusive o de um PDF. Dois cliques rodam um programa com as suas permissões, que pode copiar senhas ou criptografar arquivos. As defesas: deixe as extensões à mostra, leia o nome até o último ponto e, no modo Detalhes do Explorador, olhe a coluna Tipo, onde um executável aparece como Aplicativo. E não abra executável que chegou por e-mail ou mensagem."
       ],
       [
         "h3",
-        "Arquivo sem extensão e arquivo que começa com ponto"
+        "Arquivo sem extensão"
       ],
       [
         "p",
-        "Um arquivo como `notas` não tem sobrenome, e o Windows não sabe quem chamar: dois cliques fazem ele perguntar com qual aplicativo abrir. Não é defeito. Em programação, vários arquivos de texto importantes não têm extensão, como o {{readme|README}} e o `LICENSE`, e abrem bem no Bloco de Notas ou no {{vs-code|VS Code}}."
-      ],
-      [
-        "p",
-        "O contrário também existe: arquivos cujo nome começa com ponto, como `.gitignore` e `.env`, que você vai ver nos módulos 3 e 11. Para o Windows, o nome inteiro conta como extensão (o PowerShell responde que a extensão de `.gitignore` é `.gitignore`). Na prática, o que importa é o nome exato: um `.env` salvo pelo Bloco de Notas pode acabar como `.env.txt`, e, com as extensões escondidas, você nem percebe."
-      ],
-      [
-        "h3",
-        "As extensões que você vai ver neste curso"
-      ],
-      [
-        "tabela",
-        {
-          "colunas": [
-            "Extensão",
-            "O que é",
-            "Quem abre",
-            "Executa?"
-          ],
-          "linhas": [
-            [
-              ".txt, .md",
-              "Texto puro; Markdown",
-              "Bloco de Notas, Obsidian, VS Code",
-              "Não"
-            ],
-            [
-              ".csv",
-              "Tabela em texto",
-              "Excel, Bloco de Notas",
-              "Não"
-            ],
-            [
-              ".xlsx, .docx",
-              "Planilha e documento do Office",
-              "Excel, Word",
-              "Não; .xlsm e .docm podem ter macro"
-            ],
-            [
-              ".pdf",
-              "Página pronta",
-              "{{navegador|Navegador}}, leitor de PDF",
-              "Não"
-            ],
-            [
-              ".html",
-              "Página da internet",
-              "Navegador",
-              "Só dentro do navegador"
-            ],
-            [
-              ".py, .js, .json",
-              "Código Python, JavaScript e dados",
-              "VS Code; .js roda com dois cliques no Windows",
-              ".py e .js sim, se você rodar"
-            ],
-            [
-              ".zip",
-              "Pacote de arquivos comprimidos",
-              "Explorador",
-              "Não, mas pode trazer executáveis dentro"
-            ],
-            [
-              ".exe, .msi, .bat",
-              "Programa, instalador, lista de comandos",
-              "O próprio Windows",
-              "Sim: abrir é rodar"
-            ]
-          ]
-        }
+        "Um arquivo como `notas` não está estragado: o Windows só não sabe quem chamar e pergunta com qual aplicativo abrir. Vários arquivos de texto importantes são assim, como o {{readme|README}}, e abrem bem no Bloco de Notas."
       ],
       [
         "h3",
@@ -1388,28 +1346,8 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Maiúscula importa?** No Windows, não: `.JPG` e `.jpg` são iguais. Num site publicado, pode importar no nome inteiro, como a aula 0.1 mostrou.",
-          "**Posso ter vários pontos no nome?** Pode. Só o último ponto separa a extensão; o resto é nome.",
-          "**Por que o Windows esconde as extensões?** É uma escolha de fábrica, para a lista parecer mais limpa. O preço é esconder justamente a parte que diz o que o arquivo é.",
-          "**O Claude escolhe a extensão certa?** Quase sempre, se você disser o formato. Confira o nome na resposta dele antes de abrir.",
-          "**E no celular?** O celular também escolhe o app pelo tipo do arquivo e esconde ainda mais coisa. A regra é a mesma: desconfie de arquivo que diz ser documento e pede para instalar algo."
+          "**O Claude escolhe a extensão certa?** Quase sempre, se você disser o formato. Confira o nome na resposta dele antes de abrir."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: na internet, quem decide é o tipo MIME",
-          "blocos": [
-            [
-              "p",
-              "Quando um site manda um arquivo para o navegador, ele envia junto uma etiqueta chamada tipo MIME, como `text/html` ou `application/pdf`. O navegador decide o que fazer por essa etiqueta, e não pela extensão do endereço. É por isso que um link terminado em `.pdf` às vezes abre como página, e um link sem extensão nenhuma pode baixar uma planilha."
-            ],
-            [
-              "p",
-              "Os `.xlsx` e `.docx` começam com os bytes `50 4B`, as letras PK: a assinatura do formato {{zip|ZIP}}. Por dentro, eles são pacotes de arquivos de texto, como a aula 0.3 vai mostrar. É por isso que alguns antivírus e programas de e-mail abrem esses arquivos para olhar dentro antes de deixar passar."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -1536,6 +1474,172 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 6,
+          "blocos": [
+            [
+              "h3",
+              "A tabela do Windows, vista pelo assoc"
+            ],
+            [
+              "p",
+              "A tabela que liga cada extensão a um programa pode ser consultada. O {{comando}} `assoc` mostra uma linha dela. Ele é do Prompt de Comando, o terminal antigo do Windows, e não do PowerShell: digitado sozinho no PowerShell, dá um erro dizendo que o termo 'assoc' não é reconhecido. No PowerShell, ponha `cmd /c` na frente, que manda o Prompt de Comando rodar o resto da linha. Num PC com Excel, a saída real de `cmd /c assoc .jpg`, `cmd /c assoc .csv` e `cmd /c assoc .exe` foi esta:"
+            ],
+            [
+              "saida",
+              ".jpg=jpegfile\n.csv=Excel.CSV\n.exe=exefile"
+            ],
+            [
+              "p",
+              "Lê-se assim: `.jpg` é do tipo \"arquivo JPEG\", `.csv` é do tipo \"CSV do Excel\", e `.exe` é do tipo \"arquivo executável\", que o Windows roda direto. No mesmo PC, `cmd /c assoc .js` respondeu `.js=JSFile`. E o `ftype`, primo do `assoc` que mostra o programa de cada tipo, revela que a tabela manda `.js` direto para o programa que roda scripts. Saída real de `cmd /c ftype JSFile`:"
+            ],
+            [
+              "saida",
+              "JSFile=C:\\Windows\\System32\\WScript.exe \"%1\" %*"
+            ],
+            [
+              "p",
+              "Em português: \"dois cliques num .js? Rode-o com o WScript\". Uma regra de bom senso: não mude o programa padrão de uma extensão sem motivo. Trocar o leitor de PDF de todos os arquivos para resolver um caso só costuma criar outros problemas; para um caso só, existe o Abrir com."
+            ],
+            [
+              "h3",
+              "Lendo os bytes de um arquivo"
+            ],
+            [
+              "p",
+              "O comando `Format-Hex` do PowerShell mostra os bytes do começo de um arquivo. Saída real da primeira linha de uma foto e de um PDF de teste:"
+            ],
+            [
+              "saida",
+              "FOTO.JPG\n00000000   FF D8 FF E0 00 10 4A 46 49 46 00 01 01 01 00 60  .Ø.à..JFIF.....`\n\nfatura.pdf\n00000000   25 50 44 46 2D 31 2E 37 0D 0A 25 B5 B5 B5 B5 0D  %PDF-1.7..%µµµµ."
+            ],
+            [
+              "p",
+              "O primeiro número, `00000000`, é só a posição no arquivo (o começo). Depois dele, cada par de letras e números é um byte, escrito em hexadecimal, um jeito compacto de escrever números. A coluna da direita mostra os mesmos bytes como letras, e um ponto onde o byte não é letra. Na linha do PDF, ela começa com `%PDF-1.7`. Na da foto, é quase toda de pontos e símbolos soltos, mas no meio aparece `JFIF`, o nome do formato em que as fotos JPEG costumam ser gravadas: também faz parte da assinatura. A primeira linha da cópia renomeada para `.pdf` saiu idêntica à da `FOTO.JPG`, byte por byte."
+            ],
+            [
+              "p",
+              "A própria Microsoft avisa que mudar a extensão não muda o tipo do arquivo. É por isso que o Windows pergunta, ao renomear, se você tem certeza, porque o arquivo pode ficar inutilizável. Quando o Claude converte, ele usa uma {{biblioteca}} que lê um formato e grava o outro; o Excel salva um CSV como `.xlsx`, e o Word salva um `.docx` como PDF."
+            ],
+            [
+              "h3",
+              "Macros e o resto do golpe"
+            ],
+            [
+              "p",
+              "Uma macro é uma sequência de comandos gravada dentro da planilha ou do documento, que o Excel ou o Word executam quando você permite. Serve para automatizar tarefas, e serve também para esconder um programa malicioso. Por isso o Office desliga as macros de arquivos vindos da internet e pede que você ative."
+            ],
+            [
+              "p",
+              "No golpe da extensão dupla, o nome parece de documento, o ícone parece de documento, e o programa roda com as suas permissões: pode copiar senhas, criptografar arquivos ou instalar outros programas. Se o arquivo veio de alguém conhecido, pergunte por outro canal antes de abrir. O mesmo vale para um `.exe` que um {{site}} oferece para \"abrir\" um documento: documento de verdade não precisa de programa novo."
+            ],
+            [
+              "h3",
+              "Arquivos que começam com ponto"
+            ],
+            [
+              "p",
+              "O contrário do arquivo sem extensão também existe: arquivos cujo nome começa com ponto, como `.gitignore` e `.env`, que você vai ver nos módulos 3 e 11. Para o Windows, o nome inteiro conta como extensão (o PowerShell responde que a extensão de `.gitignore` é `.gitignore`). Na prática, o que importa é o nome exato: um `.env` salvo pelo Bloco de Notas pode acabar como `.env.txt`, e, com as extensões escondidas, você nem percebe. Já os arquivos sem extensão, como o `README` e o `LICENSE`, abrem também no {{vs-code|VS Code}}."
+            ],
+            [
+              "h3",
+              "As extensões que você vai ver neste curso"
+            ],
+            [
+              "tabela",
+              {
+                "colunas": [
+                  "Extensão",
+                  "O que é",
+                  "Quem abre",
+                  "Executa?"
+                ],
+                "linhas": [
+                  [
+                    ".txt, .md",
+                    "Texto puro; Markdown",
+                    "Bloco de Notas, Obsidian, VS Code",
+                    "Não"
+                  ],
+                  [
+                    ".csv",
+                    "Tabela em texto",
+                    "Excel, Bloco de Notas",
+                    "Não"
+                  ],
+                  [
+                    ".xlsx, .docx",
+                    "Planilha e documento do Office",
+                    "Excel, Word",
+                    "Não; .xlsm e .docm podem ter macro"
+                  ],
+                  [
+                    ".pdf",
+                    "Página pronta",
+                    "{{navegador|Navegador}}, leitor de PDF",
+                    "Não"
+                  ],
+                  [
+                    ".html",
+                    "Página da internet",
+                    "Navegador",
+                    "Só dentro do navegador"
+                  ],
+                  [
+                    ".py, .js, .json",
+                    "Código Python, JavaScript e dados",
+                    "VS Code; .js roda com dois cliques no Windows",
+                    ".py e .js sim, se você rodar"
+                  ],
+                  [
+                    ".zip",
+                    "Pacote de arquivos comprimidos",
+                    "Explorador",
+                    "Não, mas pode trazer executáveis dentro"
+                  ],
+                  [
+                    ".exe, .msi, .bat",
+                    "Programa, instalador, lista de comandos",
+                    "O próprio Windows",
+                    "Sim: abrir é rodar"
+                  ]
+                ]
+              }
+            ],
+            [
+              "h3",
+              "Na internet, quem decide é o tipo MIME"
+            ],
+            [
+              "p",
+              "Quando um site manda um arquivo para o navegador, ele envia junto uma etiqueta chamada tipo MIME, como `text/html` ou `application/pdf`. O navegador decide o que fazer por essa etiqueta, e não pela extensão do endereço. É por isso que um link terminado em `.pdf` às vezes abre como página, e um link sem extensão nenhuma pode baixar uma planilha."
+            ],
+            [
+              "h3",
+              "Por dentro do .xlsx e do .docx"
+            ],
+            [
+              "p",
+              "Os `.xlsx` e `.docx` começam com os bytes `50 4B`, as letras PK: a assinatura do formato {{zip|ZIP}}. Por dentro, eles são pacotes de arquivos de texto, como a aula 0.3 mostra. É por isso que alguns antivírus e programas de e-mail abrem esses arquivos para olhar dentro antes de deixar passar, e é também por isso que um `.xlsx` renomeado para `.csv` mostra símbolos sem sentido no Bloco de Notas."
+            ],
+            [
+              "h3",
+              "Mais perguntas de quem está começando"
+            ],
+            [
+              "lista",
+              [
+                "**Maiúscula importa?** No Windows, não: `.JPG` e `.jpg` são iguais. Num site publicado, pode importar no nome inteiro, como a aula 0.1 mostrou.",
+                "**Posso ter vários pontos no nome?** Pode. Só o último ponto separa a extensão; o resto é nome.",
+                "**Por que o Windows esconde as extensões?** É uma escolha de fábrica, para a lista parecer mais limpa. O preço é esconder justamente a parte que diz o que o arquivo é.",
+                "**E no celular?** O celular também escolhe o app pelo tipo do arquivo e esconde ainda mais coisa. A regra é a mesma: desconfie de arquivo que diz ser documento e pede para instalar algo."
+              ]
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -1640,7 +1744,8 @@ export const AULAS = {
     ]
   },
   "0-3": {
-    "tempo": 30,
+    "tempo": 25,
+    "peso": "simples",
     "video": "s1-html-word-pdf",
     "videoTipo": "curto",
     "abertura": "Você já recebeu um arquivo que não conseguiu alterar, ou abriu um Word no computador de um colega e a página desandou. Não é defeito: cada {{formato}} foi feito para um trabalho, e esta aula mostra qual pedir em cada situação.",
@@ -1651,19 +1756,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Daqui para a frente, quase tudo o que você pedir ao Claude vai virar um arquivo: uma proposta, uma folha de estudos, um relatório, uma página para mandar por link. E toda vez você vai precisar dizer em que formato quer o resultado. Se não disser, o Claude escolhe por você, e nem sempre escolhe o que você precisava."
+        "Daqui para a frente, quase tudo o que você pedir ao Claude vira um arquivo, e toda vez você precisa dizer o formato: se não disser, ele escolhe por você, e nem sempre escolhe o que você precisava."
       ],
       [
         "p",
-        "Escolher errado custa caro de três jeitos. Uma proposta com valores mandada em Word pode ser alterada pelo cliente sem ninguém perceber. Um guia de estudos em PDF é ruim de ler no celular, porque a página não cabe na tela. E uma página que você queria publicar com um link só funciona de verdade se for {{html|HTML}}, porque é o único dos três que o {{navegador}} reorganiza para a tela."
-      ],
-      [
-        "p",
-        "Saber a diferença também serve para conferir o trabalho do Claude. Quando ele disser \"salvei como PDF\" e o arquivo abrir desandado no celular, você vai saber que não é erro dele, é a natureza do formato. E quando ele disser que um Word \"vai abrir igual em qualquer lugar\", você vai saber que isso não é verdade, e pedir outra coisa."
-      ],
-      [
-        "p",
-        "Boa notícia: nada disso exige pagar. O PDF e o HTML abrem no navegador, no PC e no celular. O Word abre no Word online ou no Google Docs, sem instalar nada; no celular, o jeito mais confortável é o app do Word, que precisa ser instalado."
+        "Escolher errado custa caro: uma proposta em Word pode ser alterada pelo cliente sem ninguém perceber, um guia em PDF é ruim de ler no celular, e uma página para abrir por link precisa ser {{html|HTML}}. Saber a diferença também serve para conferir o Claude quando ele disser que um arquivo \"vai abrir igual em qualquer lugar\"."
       ],
       [
         "h2",
@@ -1675,7 +1772,7 @@ export const AULAS = {
       ],
       [
         "quebra",
-        "O PDF não é uma foto de verdade. O texto dentro dele pode ser selecionado e copiado, pode ter links que funcionam e até formulários para preencher. A comparação com a foto vale para a aparência, que fica congelada. E o Word não é um caderno que só você escreve: qualquer pessoa com o arquivo escreve também, e é justamente isso que torna o Word uma má escolha para entregar um valor fechado."
+        "O PDF não é uma foto de verdade: o texto dentro dele pode ser selecionado e copiado, e pode ter links que funcionam. A comparação vale para a aparência, que fica congelada. E o caderno do Word não é só seu: qualquer pessoa com o arquivo escreve nele também."
       ],
       [
         "h2",
@@ -1687,19 +1784,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Um arquivo `.docx` não guarda a página pronta. Ele guarda o texto e um conjunto de instruções de aparência: este trecho é título, este parágrafo tem 1,5 de espaçamento, esta tabela tem três colunas, a {{fonte-tipografica|fonte}} é a padrão, tamanho 11. Quem transforma essas instruções em uma página é o programa que abre o arquivo, no momento em que abre."
+        "Um arquivo `.docx` não guarda a página pronta: guarda o texto e instruções de aparência (este trecho é título, a {{fonte-tipografica|fonte}} é tal). Quem monta a página é o programa que abre o arquivo, na hora de abrir. Por isso o mesmo arquivo muda de um computador para outro: se falta a fonte, ou se a versão do programa é outra, as letras ficam mais largas e a tabela quebra no meio."
       ],
       [
         "p",
-        "Por isso o mesmo arquivo pode ficar diferente em dois computadores. Se o outro computador não tem a fonte que o arquivo pede, o programa troca por outra parecida, e as letras ficam um pouco mais largas. Um parágrafo que terminava no fim da página passa para a página seguinte, a tabela quebra no meio, a figura que estava ao lado do texto cai lá embaixo. O arquivo não mudou; o resultado da montagem mudou."
-      ],
-      [
-        "p",
-        "Um exemplo inteiro, do começo ao fim: você pede ao Claude \"crie proposta.docx com uma tabela de preços\". Ele cria o arquivo, você abre no seu Word, está perfeito, e manda por e-mail. O cliente abre no Google Docs, no celular. A tabela aparece cortada e um valor passou para outra linha. Nada foi alterado, mas a proposta parece mal feita. Pior: o cliente pode editar um valor, salvar e devolver, e você não tem como saber o que mudou olhando o arquivo."
-      ],
-      [
-        "p",
-        "Quando usar: enquanto o texto está sendo escrito, revisado e comentado, principalmente em grupo. Quando não usar: na entrega final de algo que não pode mudar, ou quando a aparência exata importa."
+        "Exemplo: você manda uma proposta.docx que estava perfeita no seu Word; o cliente abre no celular, e a tabela aparece cortada. Pior: ele pode trocar um valor e devolver, e você não vê o que mudou. Use Word enquanto o texto está sendo escrito e revisado, principalmente em grupo; evite na entrega final."
       ],
       [
         "h3",
@@ -1707,23 +1796,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O `.pdf` faz o contrário. Ele guarda a posição exata de cada letra, de cada linha e de cada figura na página, e costuma carregar as fontes junto. Por isso abre igual no seu PC, no celular do cliente e na impressora: não há montagem na hora de abrir, a página já vem montada."
+        "O `.pdf` guarda a posição exata de cada letra e figura, e costuma levar as fontes junto. Não há montagem na hora de abrir, então ele abre igual no seu PC, no celular do cliente e na impressora, inclusive direto no {{navegador}}. O preço é a página de tamanho fixo, em geral A4: no celular, ela encolhe inteira, e você dá zoom e arrasta para ler."
       ],
       [
         "p",
-        "Essa é a força e a fraqueza do PDF. A página tem tamanho fixo, em geral A4. Em uma tela de celular, que é bem mais estreita que uma folha A4, o leitor encolhe a página inteira para caber, e as letras ficam minúsculas. Você dá zoom, arrasta para a direita, arrasta de volta, e lê assim o documento inteiro. Dá para ler, mas cansa."
-      ],
-      [
-        "p",
-        "Editar PDF é mais difícil, mas não é impossível: existem programas que fazem isso. O que protege uma proposta de verdade é a {{assinatura-digital}}: um registro preso ao arquivo que diz quem assinou e acusa qualquer mudança feita depois. Ela não impede a edição; ela denuncia. No mercado, proposta e contrato vão em PDF assinado."
-      ],
-      [
-        "p",
-        "Um exemplo inteiro, do começo ao fim: você pede ao Claude \"crie proposta.pdf com a mesma tabela de preços\". Ele gera o arquivo, você abre e confere. Manda por e-mail; o cliente abre no celular e vê exatamente a página que você viu, com a tabela inteira e os valores no lugar, só que pequena: ele dá zoom para ler cada linha. Se ele quiser mudar um valor, precisa de um programa de edição de PDF, e, se a proposta estiver assinada digitalmente, a mudança aparece como alteração feita depois da assinatura. A proposta chegou intacta; a leitura é que deu mais trabalho."
-      ],
-      [
-        "p",
-        "Quando usar: contrato, proposta fechada, entrega final, qualquer coisa que vai ser impressa. Quando não usar: leitura longa no celular, e texto que ainda vai mudar."
+        "Editar um PDF é difícil, mas possível. O que protege uma proposta é a {{assinatura-digital}}: um registro preso ao arquivo que diz quem assinou e acusa qualquer mudança feita depois. Ela não impede a edição; denuncia. Use PDF para contrato, proposta fechada e impressão; evite para leitura longa no celular."
       ],
       [
         "h3",
@@ -1731,23 +1808,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O `.html` é texto comum com marcações. Uma marcação diz \"isto é o título principal\", outra diz \"isto é um parágrafo\", outra diz \"isto é um botão\". Quem lê essas marcações e desenha a tela é o {{navegador}}, como o Chrome, o Edge ou o Safari. Esse texto com marcações é o {{codigo}} da página, e você vai ver um pedaço dele daqui a pouco."
+        "O `.html` é texto comum com marcações: uma diz \"isto é o título\", outra \"isto é um parágrafo\", outra \"isto é um botão\". Esse texto é o {{codigo}} da página, e quem lê as marcações e desenha a tela é o navegador. Como o navegador sabe o tamanho da tela, uma página bem feita se reorganiza: três colunas no PC viram uma no celular, com a letra do mesmo tamanho, e você rola em vez de dar zoom. E ainda ganha botão, busca e simulador: este curso é HTML."
       ],
       [
         "p",
-        "Como quem desenha é o navegador, e o navegador sabe o tamanho da tela, uma página bem feita se reorganiza: três colunas no PC viram uma coluna no celular, a letra continua do mesmo tamanho, e você rola para baixo em vez de dar zoom. É por isso que este curso é um site, e não um PDF. Além disso, HTML pode ter botão, caixa de busca, pergunta que responde na hora, animação, simulador. Os exercícios desta aula são HTML."
-      ],
-      [
-        "p",
-        "Um exemplo inteiro, do começo ao fim: você pede \"crie guia.html com o resumo da matéria e uma pergunta de assinalar no fim\". O Claude cria o arquivo; você dá dois cliques e o navegador abre a página, com a pergunta funcionando: você toca numa alternativa e a explicação aparece. No PC, o texto ocupa uma coluna larga; quando você estreita a janela, ele se empilha. Para ler no celular, você copia o arquivo para a nuvem e abre pelo navegador do celular, e a página cabe na tela sem zoom."
-      ],
-      [
-        "p",
-        "Duas coisas que confundem todo mundo. Primeira: um arquivo HTML **não precisa de internet** para abrir. Dois cliques nele, e o navegador abre a página do seu próprio disco. O texto escrito direto no arquivo aparece; o que a página busca de fora, como uma fonte, um vídeo ou o {{javascript|JavaScript}} que monta o conteúdo, deixa de carregar, e uma página montada desse jeito pode abrir vazia. Por isso, para abrir sem internet, peça um HTML **autocontido**, com tudo dentro do próprio arquivo. Segunda: para **outras pessoas** abrirem a página por um link, aí sim é preciso publicar em um {{servidor}}, e a aula 0.8 mostra a diferença entre a página no seu PC e a página publicada."
-      ],
-      [
-        "p",
-        "Quando usar: guia interativo, simulador, site, qualquer coisa que vai ser lida em telas de tamanhos diferentes. Quando não usar: documento formal por e-mail, porque alguns serviços de e-mail bloqueiam anexos `.html` por segurança, e porque quem recebe não fica com uma versão fixa."
+        "Duas coisas confundem todo mundo. Um arquivo HTML **não precisa de internet**: com dois cliques, o navegador abre a página do seu disco; só o que ela busca de fora, como o {{javascript|JavaScript}}, deixa de carregar, e por isso vale pedir um HTML **autocontido**. Já para **outras pessoas** abrirem por um link, é preciso publicar num {{servidor}}, como mostra a aula 0.8. E evite HTML para documento formal por e-mail: alguns serviços bloqueiam anexos `.html`."
       ],
       [
         "h3",
@@ -1755,11 +1820,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Dois outros formatos aparecem o tempo todo no seu dia, e a próxima aula aprofunda os dois. O Excel (`.xlsx`) é para contas e tabelas: cada célula guarda um valor ou uma fórmula, e o programa recalcula tudo quando algo muda. O {{markdown|Markdown}} (`.md`) é texto simples com marcações leves, como `#` para título e `**` para negrito. É o formato que o Obsidian usa e um formato que a IA lê com facilidade, porque não tem nada escondido: o que você vê no arquivo é tudo o que existe nele."
-      ],
-      [
-        "p",
-        "Um exemplo de cada: uma tabela de parcelas de um empréstimo, em que mudar a taxa recalcula todas as linhas sozinha, é trabalho de Excel; a lista de regras que você quer que o Claude siga em todo projeto é trabalho de Markdown. E o contrário dá errado: não use Markdown para um layout caprichado, porque ele não guarda cor, coluna nem posição; e não use Excel para texto corrido, porque célula não é página."
+        "Dois outros formatos aparecem o tempo todo, e a próxima aula trata dos dois: o Excel (`.xlsx`) e o {{markdown|Markdown}} (`.md`). A tabela resume os cinco."
       ],
       [
         "tabela",
@@ -1805,32 +1866,8 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso instalar alguma coisa?** Quase nada. No celular, o app do Word precisa ser instalado; o Word online e o Google Docs, não. No PC, o Word também abre no LibreOffice. PDF abre dentro do próprio navegador. HTML abre em qualquer navegador.",
-          "**Custa?** Nada. Os três formatos são abertos. O Word é um programa pago, mas o formato `.docx` abre em programas gratuitos.",
-          "**E se eu pedir o formato errado?** Peça para o Claude converter: \"converta estudo.docx para PDF\". Só saiba que conversão perde coisas. De PDF para Word, o layout costuma desandar. De HTML para PDF, botões e buscas deixam de funcionar, porque viram uma foto.",
-          "**Como sei em que formato um arquivo está?** Pelo final do nome, a {{extensao|extensão}}, que a aula 0.2 explica. O Windows esconde as extensões por padrão, e a aula 0.1 mostra como ligar.",
-          "**O Claude consegue criar os três?** Consegue, e também converte entre eles. Se ele disser que falta alguma coisa, peça para explicar o que falta e como resolver."
+          "**Preciso pagar ou instalar algo?** Não. PDF e HTML abrem no navegador; o Word abre no Word online ou no Google Docs e, no celular, no app do Word."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: o que tem dentro de um .docx",
-          "blocos": [
-            [
-              "p",
-              "Um arquivo `.docx` é, na verdade, um {{zip|ZIP}} disfarçado. Se você renomear `proposta.docx` para `proposta.zip` e abrir, vai ver pastas dentro, e um arquivo chamado `word/document.xml` com o texto todo cercado de marcações. O Excel `.xlsx` é igual. É por isso que o Claude consegue ler e escrever esses arquivos: por baixo, é texto."
-            ],
-            [
-              "p",
-              "O PDF tem um primo chamado PDF/A, feito para arquivar documentos por décadas: ele obriga as fontes a irem dentro do arquivo e proíbe conteúdo que dependa de programa externo. Órgãos públicos costumam exigir."
-            ],
-            [
-              "p",
-              "Uma página de verdade usa três linguagens juntas: o HTML diz o que cada coisa é, o {{css|CSS}} diz como ela aparece, e o {{javascript|JavaScript}} diz como ela se comporta quando você toca. Neste curso você só vai ler as duas últimas, até o módulo 15."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -2026,6 +2063,99 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 5,
+          "blocos": [
+            [
+              "h3",
+              "Por que o Word desanda de um computador para outro"
+            ],
+            [
+              "p",
+              "A troca de fonte é a causa mais comum, e o efeito se espalha. Quando o computador do outro lado não tem a fonte que o arquivo pede, o programa escolhe uma parecida, e as letras ficam um pouco mais largas ou mais estreitas. Um parágrafo que terminava no fim da página passa para a seguinte, a tabela quebra no meio, a figura que estava ao lado do texto cai lá embaixo. O arquivo não mudou em nada; o resultado da montagem é que mudou. O mesmo acontece entre versões diferentes do Word, e entre o Word e o Google Docs, que montam a página cada um do seu jeito."
+            ],
+            [
+              "p",
+              "Há também o risco de edição. Um `.docx` editado e devolvido não mostra o que mudou, a menos que o controle de alterações esteja ligado, e quem edita pode simplesmente desligá-lo. Para um valor fechado, é o pior dos três formatos."
+            ],
+            [
+              "h3",
+              "Uma proposta em PDF, do começo ao fim"
+            ],
+            [
+              "p",
+              "Você pede ao Claude \"crie proposta.pdf com a mesma tabela de preços\". Ele gera o arquivo, você abre e confere. Manda por e-mail; o cliente abre no celular e vê exatamente a página que você viu, com a tabela inteira e os valores no lugar, só que pequena: ele dá zoom para ler cada linha. Se quiser mudar um valor, precisa de um programa de edição de PDF, e, se a proposta estiver assinada digitalmente, a mudança aparece como alteração feita depois da assinatura. A proposta chegou intacta; a leitura é que deu mais trabalho. No mercado, proposta e contrato vão em PDF assinado por esse motivo."
+            ],
+            [
+              "h3",
+              "Um guia em HTML, do começo ao fim"
+            ],
+            [
+              "p",
+              "Você pede \"crie guia.html com o resumo da matéria e uma pergunta de assinalar no fim\". O Claude cria o arquivo; você dá dois cliques, e o navegador abre a página com a pergunta funcionando: você toca numa alternativa, e a explicação aparece. No PC, o texto ocupa uma coluna larga; quando você estreita a janela, ele se empilha. Para ler no celular, você copia o arquivo para a {{nuvem}} e abre pelo navegador do celular, e a página cabe na tela sem zoom."
+            ],
+            [
+              "p",
+              "O detalhe do autocontido pesa aqui. Uma página que busca de fora uma fonte, um vídeo ou o JavaScript que monta o conteúdo depende da internet para essas partes, e uma página montada inteira por JavaScript buscado de fora pode abrir vazia sem conexão. O texto escrito direto no arquivo sempre aparece. Pedir \"autocontido\" faz o Claude pôr tudo dentro do próprio `.html`."
+            ],
+            [
+              "p",
+              "No celular, abrir um `.html` direto do app da nuvem nem sempre funciona: no Android, ele pode aparecer como texto cheio de marcações, e o caminho é tocar em \"Abrir com\" e escolher o Chrome; no iPhone, a pré-visualização mostra a página sem o que depende de JavaScript, como botões e exercícios."
+            ],
+            [
+              "h3",
+              "O que tem dentro de um .docx"
+            ],
+            [
+              "p",
+              "Um arquivo `.docx` é, na verdade, um {{zip|ZIP}} disfarçado. Se você renomear uma cópia de `proposta.docx` para `proposta.zip` e abrir, vai ver pastas dentro, e um arquivo chamado `word/document.xml` com o texto todo cercado de marcações. O Excel `.xlsx` é igual. É por isso que o Claude consegue ler e escrever esses arquivos: por baixo, é texto, embora ele precise de uma {{biblioteca}} para desempacotar e montar o resultado."
+            ],
+            [
+              "h3",
+              "PDF/A, o PDF para arquivar"
+            ],
+            [
+              "p",
+              "O PDF tem um primo chamado PDF/A, feito para guardar documentos por décadas: ele obriga as fontes a irem dentro do arquivo e proíbe conteúdo que dependa de programa externo. Órgãos públicos costumam exigir esse formato. O PDF comum também pode ter formulários para preencher e links que funcionam, mais um ponto em que ele se afasta da ideia de foto."
+            ],
+            [
+              "h3",
+              "As três linguagens de uma página"
+            ],
+            [
+              "p",
+              "Uma página de verdade usa três linguagens juntas: o HTML diz o que cada coisa é, o {{css|CSS}} diz como ela aparece (cor, tamanho, colunas) e o JavaScript diz como ela se comporta quando você toca. É o CSS que faz as três colunas do PC virarem uma no celular. Neste curso, você só vai ler as duas últimas, até o módulo 15."
+            ],
+            [
+              "h3",
+              "Excel e Markdown, com um exemplo de cada"
+            ],
+            [
+              "p",
+              "No Excel, cada célula guarda um valor ou uma fórmula, e o programa recalcula tudo quando algo muda: numa tabela de parcelas de um empréstimo, mudar a taxa refaz todas as linhas sozinha. O Markdown usa `#` para título e `**` para negrito; é o formato que o Obsidian usa, e a IA lê bem porque não tem nada escondido: o que você vê no arquivo é tudo o que existe nele. A lista de regras que você quer que o Claude siga em todo projeto é trabalho de Markdown."
+            ],
+            [
+              "p",
+              "O contrário dá errado. Markdown não guarda cor, coluna nem posição, então não serve para um layout caprichado. E célula não é página: texto corrido no Excel fica cortado e difícil de ler."
+            ],
+            [
+              "h3",
+              "Mais perguntas de quem está começando"
+            ],
+            [
+              "lista",
+              [
+                "**Custa?** Os três formatos são abertos. O Word é um programa pago, mas o `.docx` abre em programas gratuitos, como o Google Docs e o LibreOffice, no PC.",
+                "**O que se perde numa conversão?** O pedido é simples, como \"converta estudo.docx para PDF\", mas cada direção perde algo: de PDF para Word, o layout costuma desandar; de HTML para PDF, botões e buscas deixam de funcionar, porque a página vira uma foto.",
+                "**Como sei em que formato um arquivo está?** Pelo final do nome, a {{extensao|extensão}}, que a aula 0.2 explica. O Windows esconde as extensões de fábrica, e a aula 0.1 mostra como ligar.",
+                "**O Claude consegue criar os três?** Consegue, e também converte entre eles. Se ele disser que falta alguma coisa, peça para explicar o que falta e como resolver."
+              ]
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -2130,7 +2260,8 @@ export const AULAS = {
     ]
   },
   "0-4": {
-    "tempo": 40,
+    "tempo": 36,
+    "peso": "simples",
     "video": "a0-4",
     "videoTipo": "relembrar",
     "opcional": false,
@@ -2142,11 +2273,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Boa parte do que você vai pedir ao {{claude-code}} envolve dados em tabela: uma lista de clientes, as parcelas de um empréstimo, as notas de uma matéria, o resultado de uma pesquisa. E a mesma tabela pode ser guardada em formatos muito diferentes. Se você pedir o formato errado, o {{arquivo}} até abre, mas dá trabalho: as contas não recalculam, os acentos quebram, as colunas se misturam, ou a IA gasta muito mais para ler o que precisava."
+        "Boa parte do que você vai pedir ao {{claude-code}} envolve dados em tabela: clientes, parcelas de um empréstimo, notas de uma matéria. Se você pedir o formato errado, o {{arquivo}} até abre, mas dá trabalho: as contas não recalculam, os acentos quebram, as colunas se misturam, ou a IA gasta muito mais para ler."
       ],
       [
         "p",
-        "Os três formatos desta aula cobrem quase tudo. O Excel (`.xlsx`) é para quem vai fazer contas e olhar a planilha. O CSV (`.csv`) é para levar dados de um {{programa}} a outro, inclusive até a IA. O Markdown (`.md`) é para texto com estrutura, como notas, regras e tabelas curtas, e é o formato que o Claude lê e escreve com mais naturalidade. Saber a diferença deixa você pedir o certo e conferir o que recebeu."
+        "Os três formatos desta aula cobrem quase tudo: o Excel, para contas; o CSV, para levar dados de um {{programa}} a outro, inclusive até a IA; e o Markdown, para texto com estrutura, o formato que o Claude lê e escreve com mais naturalidade."
       ],
       [
         "h2",
@@ -2158,7 +2289,7 @@ export const AULAS = {
       ],
       [
         "quebra",
-        "Um papel com a lista não muda sozinho; um CSV, quando o Excel abre e salva de volta, pode mudar: zeros à esquerda somem, números longos viram notação científica, acentos quebram. E o caderno só fica bonito num programa que entende as marcações do Markdown; no Bloco de Notas, você vê os símbolos crus, como os riscos que o cozinheiro fez para organizar a página."
+        "Um papel com a lista não muda sozinho; um CSV, quando o Excel abre e salva de volta, pode mudar: zeros à esquerda somem, números longos viram notação científica, acentos quebram. E o caderno só fica bonito num programa que entende as marcações do Markdown; no Bloco de Notas, você vê os símbolos crus."
       ],
       [
         "h2",
@@ -2170,19 +2301,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Uma planilha do Excel é feita de células, organizadas em linhas (1, 2, 3) e colunas (A, B, C). Cada célula guarda um valor, como um nome ou um número, ou uma fórmula, como `=B2*1,1`, que o Excel recalcula toda vez que algo muda. Um arquivo pode ter várias abas, com cores, formatos de número, gráficos e filtros. É o lugar certo para uma tabela de parcelas em que mudar a taxa refaz todas as linhas sozinha."
+        "Uma planilha do Excel é feita de células, em linhas (1, 2, 3) e colunas (A, B, C). Cada célula guarda um valor ou uma fórmula, como `=B2*1,1`, que o Excel recalcula toda vez que algo muda. Um arquivo pode ter várias abas, cores e gráficos. É o lugar certo para uma tabela de parcelas em que mudar a taxa refaz todas as linhas."
       ],
       [
         "p",
-        "O que acontece por baixo surpreende: o `.xlsx` não é uma tabela, é um pacote {{zip|ZIP}} com vários arquivos de texto dentro. Num teste, uma planilha com só três linhas (o cabeçalho e dois clientes) foi salva pelo Excel e aberta como ZIP: dentro havia dez arquivos, entre eles `xl/worksheets/sheet1.xml` (as células), `xl/sharedStrings.xml` (os textos) e `xl/styles.xml` (a formatação). O arquivo inteiro ficou com 10.149 {{byte|bytes}}. As mesmas três linhas em CSV ocupam 107 bytes, quase cem vezes menos."
-      ],
-      [
-        "p",
-        "Por isso o `.xlsx` não é texto que se leia. Aberto no Bloco de Notas, o arquivo do teste apareceu como uma sopa de símbolos e letras de outros alfabetos, começando por `䭐Ѓ !條Ş`, e a barra de baixo do Bloco de Notas disse UTF-16 LE: ele tentou adivinhar o tipo de texto e errou, porque não era texto. A IA também não lê o `.xlsx` direto: o Claude precisa de uma {{biblioteca}} que abra o pacote e monte a tabela, e nesse caminho fórmulas e formatação podem se perder."
-      ],
-      [
-        "p",
-        "Quando usar: contas que recalculam, várias abas, gráficos, e quando a pessoa que vai receber trabalha no Excel. Quando não usar: para mandar dados a outro programa ou à IA, para guardar dados num projeto com {{git|Git}} (ele só diz que o arquivo mudou, sem mostrar o quê), e para tabelas que só precisam ser lidas."
+        "Por baixo, o `.xlsx` não é uma tabela: é um pacote {{zip|ZIP}} com vários arquivos dentro. Por isso, aberto no Bloco de Notas, ele vira uma sopa de símbolos, e a IA não o lê direto: o Claude precisa de uma {{biblioteca}} que abra o pacote, e nesse caminho fórmulas e formatação podem se perder. Num teste, três linhas de dados ocuparam 10.149 {{byte|bytes}} em `.xlsx` e 107 em CSV."
       ],
       [
         "h3",
@@ -2190,7 +2313,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O CSV é uma tabela escrita como {{texto-puro|texto puro}}. Cada linha do arquivo é uma linha da tabela, e um {{separador}} divide as colunas. A primeira linha costuma trazer os nomes das colunas. Não há fórmula, cor, aba nem largura de coluna: só os valores. Este é o arquivo de teste da aula, mostrado pelo {{comando}} `Get-Content` do {{powershell|PowerShell}}, numa saída real:"
+        "O CSV é uma tabela escrita como {{texto-puro|texto puro}}: cada linha do arquivo é uma linha da tabela, e um {{separador}} divide as colunas. Não há fórmula, cor nem aba: só os valores. Este é o arquivo de teste da aula, lido pelo {{comando}} `Get-Content` do {{powershell|PowerShell}}, numa saída real; aberto no Excel, ele virou quatro colunas, de A a D:"
       ],
       [
         "saida",
@@ -2198,54 +2321,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Aberto no Excel, o mesmo arquivo virou esta tabela, conferida célula por célula no teste:"
-      ],
-      [
-        "tabela",
-        {
-          "colunas": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "linhas": [
-            [
-              "Cliente",
-              "Cidade",
-              "Ação",
-              "Valor"
-            ],
-            [
-              "João Araújo",
-              "São Paulo",
-              "Compra",
-              "1500"
-            ],
-            [
-              "Inês Conceição",
-              "Maceió",
-              "Venda",
-              "980"
-            ]
-          ]
-        }
+        "O nome vem do inglês \"valores separados por vírgula\", mas no Brasil o separador mais comum é o ponto e vírgula, porque a vírgula já separa os decimais. O Excel não lê o separador do arquivo: usa o das configurações de região do Windows. Se o arquivo usa um e o Excel espera o outro, tudo cai na coluna A. O conserto é importar pela guia Dados, opção Texto/CSV, e escolher o separador."
       ],
       [
         "p",
-        "O nome vem do inglês \"valores separados por vírgula\", mas no Brasil o separador mais comum é o ponto e vírgula, porque a vírgula já é o separador decimal (1500,50). O Excel não lê o separador do arquivo: ele usa o que está nas configurações de região do Windows, ou no próprio Excel, quando a opção de usar os separadores do sistema está desligada. Em português do Brasil, costuma ser ponto e vírgula; num Windows com a região dos Estados Unidos, vírgula. Se o arquivo usa um e o Excel espera o outro, tudo cai na coluna A. Aconteceu no teste: o mesmo arquivo, gravado com vírgulas, abriu no Excel com cada linha inteira numa célula só, porque aquele Excel esperava ponto e vírgula."
-      ],
-      [
-        "p",
-        "Há outra armadilha, a dos acentos. O arquivo de teste foi gravado em {{utf8|UTF-8}} com {{bom|BOM}}, uma marca invisível de três bytes no começo que avisa \"este texto está em UTF-8\". Com a marca, o Excel e o PowerShell 5.1 mostram os acentos certos, como acima. Sem ela, os dois mostram \"AÃ§Ã£o\" no lugar de \"Ação\". A causa, e o pedido certo ao Claude, ficam para a aula 0.4b; por ora, guarde a frase: CSV para o Excel, em UTF-8 com BOM."
-      ],
-      [
-        "p",
-        "E o Excel \"ajuda\" demais. Ao abrir um CSV, ele tenta adivinhar o tipo de cada coluna: tira zeros à esquerda (um CEP 01310 vira 1310), transforma números longos em notação científica (um código de 16 dígitos vira algo como 1,23E+15) e pode trocar textos por datas. Se depois você salvar o CSV por cima, essas mudanças ficam gravadas. A Microsoft documenta esse comportamento. A regra é: abrir para olhar à vontade, salvar por cima só sabendo o que mudou."
-      ],
-      [
-        "p",
-        "Quando usar: exportar e importar dados entre sistemas, mandar uma tabela para a IA analisar, guardar dados num projeto com Git. Quando não usar: quando precisa de fórmula, várias abas ou formatação, e quando o destino é uma pessoa que vai trabalhar na planilha."
+        "Duas armadilhas mais. Os acentos: o arquivo do teste foi gravado em {{utf8|UTF-8}} com {{bom|BOM}}, uma marca invisível no começo que avisa o Excel de como ler o texto; sem ela, \"Ação\" vira \"AÃ§Ã£o\", e a aula 0.4b explica por quê. E o Excel \"ajuda\" demais: ao abrir um CSV, tira zeros à esquerda (o CEP 01310 vira 1310), transforma números longos em notação científica e pode trocar textos por datas. Abrir para olhar é seguro; salvar por cima grava essas mudanças."
       ],
       [
         "h3",
@@ -2253,15 +2333,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O Markdown é texto puro com algumas marcações combinadas: `#` no começo da linha faz um título, `**palavra**` faz negrito, um hífen no começo faz um item de lista, e barras verticais com uma linha de hífens fazem uma tabela. Num programa que entende essas marcações, como o Obsidian, o {{github|GitHub}}, o {{vs-code|VS Code}} ou o próprio chat do Claude, elas viram formatação. No Bloco de Notas, aparecem cruas, e o texto continua legível."
+        "O Markdown é texto puro com algumas marcações combinadas: `#` no começo da linha faz um título, `**palavra**` faz negrito, um hífen faz um item de lista, e barras verticais com uma linha de hífens fazem uma tabela. Num programa que entende essas marcações, como o Obsidian, o {{github|GitHub}} ou o chat do Claude, elas viram formatação; no Bloco de Notas, aparecem cruas, e o texto continua legível."
       ],
       [
         "p",
-        "A IA prefere Markdown por motivos concretos. Primeiro, é texto puro: o que está no arquivo é tudo o que existe nele, sem pacote, sem formatação escondida. Segundo, a estrutura fica visível com poucos símbolos: títulos e listas organizam o conteúdo sem gastar muitos {{token|tokens}}, a unidade em que a IA lê e cobra. No teste, os mesmos dados em tabela Markdown ocuparam 149 bytes, perto dos 107 do CSV e longe dos 10.149 do `.xlsx`. Terceiro, é o formato da casa: o {{claude-md|CLAUDE.md}}, as {{skill|skills}} e as notas do Obsidian são Markdown, e o Claude responde em Markdown no chat."
-      ],
-      [
-        "p",
-        "Quando usar: notas, resumos, regras para o Claude, documentação e tabelas curtas dentro de um texto. Quando não usar: para contas (Markdown não calcula), para tabelas com milhares de linhas (o CSV é mais enxuto e mais fácil de importar) e para um layout caprichado, com cores e colunas lado a lado."
+        "A IA prefere Markdown porque é texto puro, sem nada escondido, e a estrutura fica visível com poucos símbolos, que gastam poucos {{token|tokens}}, a unidade em que a IA lê e cobra: no teste, os mesmos dados ocuparam 149 bytes. E é o formato da casa: o {{claude-md|CLAUDE.md}} e as notas do Obsidian são Markdown. Só não serve para contas, nem para tabelas com milhares de linhas, em que o CSV é mais enxuto."
       ],
       [
         "h3",
@@ -2272,69 +2348,24 @@ export const AULAS = {
         {
           "colunas": [
             "Situação",
-            "Peça",
-            "Por quê"
+            "Peça"
           ],
           "linhas": [
             [
               "Parcelas que recalculam quando a taxa muda",
-              "Excel (.xlsx)",
-              "Fórmulas e recálculo automático"
+              "Excel (.xlsx)"
             ],
             [
-              "Lista de clientes para importar em outro sistema",
-              "CSV",
-              "Texto puro que qualquer sistema lê"
-            ],
-            [
-              "Dados para o Claude analisar",
-              "CSV, ou Markdown se for pequeno",
-              "A IA lê texto puro direto, sem biblioteca"
+              "Lista para importar em outro sistema ou para o Claude analisar",
+              "CSV"
             ],
             [
               "Regras que o Claude deve seguir num projeto",
-              "Markdown (.md)",
-              "Estrutura visível e pouca marcação"
+              "Markdown (.md)"
             ],
             [
               "Tabela para alguém abrir no Excel, com acentos",
-              "CSV em UTF-8 com BOM, ou .xlsx",
-              "Sem a marca BOM, os acentos quebram"
-            ],
-            [
-              "Resumo de estudo com uma tabela curta",
-              "Markdown",
-              "Lê bem no Obsidian, no GitHub e no Bloco de Notas"
-            ]
-          ]
-        }
-      ],
-      [
-        "h3",
-        "As perguntas que você deve estar se fazendo"
-      ],
-      [
-        "lista",
-        [
-          "**O Excel abre CSV?** Abre, com dois cliques, se o separador e a marca BOM combinarem com ele. Para escolher o separador na hora, use a guia Dados e a opção de obter dados de Texto/CSV.",
-          "**Se eu salvar o CSV no Excel, ele vira .xlsx?** Não. Ele continua CSV, sem fórmulas nem cores. Para virar planilha, use Salvar como e escolha Pasta de Trabalho do Excel.",
-          "**Preciso instalar algo para Markdown?** Não. O Bloco de Notas abre; o Obsidian e o VS Code, que são gratuitos, mostram formatado.",
-          "**E o Google Planilhas?** Abre CSV e .xlsx pelo {{navegador}}. Na hora de importar um CSV, ele pergunta o separador.",
-          "**E o {{json|JSON}}?** É outro formato de texto, mais usado entre programas. Ele aparece no módulo 2."
-        ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: por dentro do .xlsx e o CSV com aspas",
-          "blocos": [
-            [
-              "p",
-              "No teste, o `xl/sharedStrings.xml` de dentro do `.xlsx` guardava os dez textos da planilha numa lista, e o `sheet1.xml` guardava, em cada célula, só o número do texto nessa lista: a célula A2 dizia \"texto número 4\", e o 4 era João Araújo. É por isso que um programa precisa montar a tabela antes de alguém ler."
-            ],
-            [
-              "p",
-              "Quando um valor do CSV contém o próprio separador, ele vai entre aspas: `\"Silva; Filho\";São Paulo`. Sem as aspas, o ponto e vírgula do nome abriria uma coluna a mais. Existe ainda o TSV, que usa a tecla Tab como separador e evita essa confusão."
+              "CSV em UTF-8 com BOM, ou .xlsx"
             ]
           ]
         }
@@ -2555,6 +2586,122 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 5,
+          "blocos": [
+            [
+              "h3",
+              "O .xlsx por dentro, no teste da aula"
+            ],
+            [
+              "p",
+              "Uma planilha com só três linhas (o cabeçalho e dois clientes) foi salva pelo Excel e aberta como ZIP. Dentro havia dez arquivos, entre eles `xl/worksheets/sheet1.xml` (as células), `xl/sharedStrings.xml` (os textos) e `xl/styles.xml` (a formatação). O `sharedStrings.xml` guardava os dez textos da planilha numa lista, e o `sheet1.xml` guardava, em cada célula, só o número do texto nessa lista: a célula A2 dizia \"texto número 4\", e o 4 era João Araújo. É por isso que um programa precisa montar a tabela antes de alguém ler."
+            ],
+            [
+              "p",
+              "Aberto no Bloco de Notas, o arquivo do teste apareceu começando por `䭐Ѓ !條Ş`, com letras de outros alfabetos, e a barra de baixo disse UTF-16 LE: o Bloco de Notas tentou adivinhar o tipo de texto e errou, porque aquilo não era texto. Outra consequência: num projeto com {{git|Git}}, que guarda o histórico das mudanças, um `.xlsx` alterado só aparece como \"o arquivo mudou\", sem mostrar o quê. Um CSV mostra linha por linha."
+            ],
+            [
+              "h3",
+              "O CSV do teste, célula por célula"
+            ],
+            [
+              "p",
+              "Aberto no Excel com dois cliques, o arquivo da aula virou esta tabela, conferida célula por célula:"
+            ],
+            [
+              "tabela",
+              {
+                "colunas": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ],
+                "linhas": [
+                  [
+                    "Cliente",
+                    "Cidade",
+                    "Ação",
+                    "Valor"
+                  ],
+                  [
+                    "João Araújo",
+                    "São Paulo",
+                    "Compra",
+                    "1500"
+                  ],
+                  [
+                    "Inês Conceição",
+                    "Maceió",
+                    "Venda",
+                    "980"
+                  ]
+                ]
+              }
+            ],
+            [
+              "p",
+              "A primeira linha costuma trazer os nomes das colunas, como aqui. Não há largura de coluna, negrito nem número formatado: tudo isso o Excel acrescenta na tela, e some quando o arquivo é salvo de volta como CSV."
+            ],
+            [
+              "h3",
+              "De onde vem o separador"
+            ],
+            [
+              "p",
+              "O Excel usa o separador das configurações de região do Windows, ou o do próprio Excel, quando a opção de usar os separadores do sistema está desligada. Em português do Brasil, costuma ser ponto e vírgula, porque o número 1500,50 já usa a vírgula; num Windows com a região dos Estados Unidos, vírgula. No teste da aula, o mesmo arquivo gravado com vírgulas abriu com cada linha inteira numa célula só, porque aquele Excel esperava ponto e vírgula. O caminho completo da importação é guia Dados, Obter Dados, Do Arquivo, Do Texto/CSV: ela mostra como os dados vão ficar antes de carregar e deixa escolher o delimitador. O Google Planilhas, pelo {{navegador}}, pergunta o separador na hora de importar."
+            ],
+            [
+              "p",
+              "Quando um valor contém o próprio separador, ele vai entre aspas: `\"Silva; Filho\";São Paulo`. Sem as aspas, o ponto e vírgula do nome abriria uma coluna a mais. Existe ainda o TSV, que usa a tecla Tab como separador e evita essa confusão."
+            ],
+            [
+              "h3",
+              "O que o Excel muda num CSV"
+            ],
+            [
+              "p",
+              "Ao abrir um CSV, o Excel tenta adivinhar o tipo de cada coluna, e a Microsoft documenta esse comportamento. Um código de 16 dígitos vira algo como 1,23E+15, em notação científica, e os dígitos do fim se perdem; um CEP perde o zero da frente; um texto como 1-2 pode virar uma data. Na tela, é só aparência. O problema é salvar o CSV por cima: aí as mudanças ficam gravadas, e o original some. Se isso já aconteceu, recupere uma cópia anterior ou peça o arquivo de novo."
+            ],
+            [
+              "h3",
+              "Markdown: onde mais ele aparece"
+            ],
+            [
+              "p",
+              "Além do Obsidian e do GitHub, o {{vs-code|VS Code}} mostra Markdown formatado, as {{skill|skills}} do Claude Code são escritas em Markdown, e o próprio Claude responde em Markdown no chat: os títulos e listas que você vê ali são essas marcações já desenhadas. No teste, a tabela em Markdown ocupou 149 bytes, perto dos 107 do CSV e longe dos 10.149 do `.xlsx`. O que o Markdown não faz é layout caprichado, com cores e colunas lado a lado: para isso existe o HTML, da aula 0.3."
+            ],
+            [
+              "h3",
+              "Quando usar e quando não usar cada um"
+            ],
+            [
+              "lista",
+              [
+                "**Excel:** use para contas que recalculam, várias abas, gráficos e quando quem recebe trabalha no Excel. Evite para mandar dados a outro programa ou à IA, para guardar dados num projeto com Git e para tabelas que só precisam ser lidas.",
+                "**CSV:** use para exportar e importar dados entre sistemas, mandar uma tabela para a IA analisar e guardar dados num projeto com Git. Evite quando precisa de fórmula, várias abas ou formatação, e quando o destino é uma pessoa que vai trabalhar na planilha.",
+                "**Markdown:** use para notas, resumos, regras para o Claude, documentação e tabelas curtas dentro de um texto. Para dados pequenos, também serve para mandar ao Claude analisar. Evite para contas, tabelas com milhares de linhas e layout caprichado."
+              ]
+            ],
+            [
+              "h3",
+              "Mais perguntas de quem está começando"
+            ],
+            [
+              "lista",
+              [
+                "**Se eu salvar o CSV no Excel, ele vira .xlsx?** Não. Ele continua CSV, sem fórmulas nem cores; o Excel até avisa que alguns recursos podem se perder. Para virar planilha, use Salvar como e escolha Pasta de Trabalho do Excel.",
+                "**Preciso instalar algo para Markdown?** Não. O Bloco de Notas abre; o Obsidian e o VS Code, que são gratuitos, mostram formatado.",
+                "**E o Google Planilhas?** Abre CSV e .xlsx pelo navegador, e pergunta o separador ao importar.",
+                "**E o {{json|JSON}}?** É outro formato de texto, mais usado entre programas. Ele aparece no módulo 2."
+              ]
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -2672,7 +2819,8 @@ export const AULAS = {
     ]
   },
   "0-4b": {
-    "tempo": 30,
+    "tempo": 27,
+    "peso": "tecnica",
     "video": "a0-4b",
     "videoTipo": "curto",
     "opcional": false,
@@ -2684,11 +2832,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Português tem acento, e o Windows ainda convive com {{programa|programas}} que leem texto do jeito antigo. Juntando as duas coisas, o acento quebra nos lugares em que você mais trabalha: um {{csv|CSV}} aberto no Excel, um arquivo lido no {{powershell|PowerShell}}, uma lista exportada de um sistema antigo. E o Claude Code entra nessa história: no teste feito para esta aula, a {{ferramenta}} com que ele cria arquivos gravou um CSV em {{utf8|UTF-8}} sem a marca {{bom|BOM}}, que é o padrão moderno, e o PowerShell 5.1 mostrou \"AÃ§Ã£o\" ao ler o arquivo."
+        "Português tem acento, e o Windows ainda convive com {{programa|programas}} que leem texto do jeito antigo. Juntando as duas coisas, o acento quebra onde você mais trabalha: um {{csv|CSV}} aberto no Excel, um arquivo lido no {{powershell|PowerShell}}, uma lista exportada de um sistema antigo. E o Claude Code entra nessa história: no teste feito para esta aula, a {{ferramenta}} com que ele cria arquivos gravou um CSV em {{utf8|UTF-8}} sem a marca {{bom|BOM}}, e o PowerShell 5.1 mostrou \"AÃ§Ã£o\" ao ler o arquivo."
       ],
       [
         "p",
-        "Quem entende a causa resolve em uma frase, em vez de pedir \"conserta os acentos\" e torcer. Você vai aprender a ler o sintoma (as letras com Ã no meio querem dizer uma coisa; o losango com interrogação, outra), a saber se o arquivo está estragado ou só foi lido do jeito errado, e a fazer o pedido certo ao Claude para cada destino: Excel, PowerShell ou {{site}}."
+        "Quem entende a causa lê o sintoma, sabe se o arquivo está estragado ou só foi lido do jeito errado, e resolve com um pedido de uma frase, em vez de \"conserta os acentos\"."
       ],
       [
         "h2",
@@ -2700,7 +2848,7 @@ export const AULAS = {
       ],
       [
         "quebra",
-        "Numa cifra de verdade, quem não tem a tabela não entende nada. Aqui, as letras sem acento têm o mesmo número em quase todas as tabelas, então o texto sai quase certo e só os acentos estragam, o que engana: parece defeito do arquivo, e não é. E o bilhete às vezes atrapalha: alguns programas não o reconhecem e mostram três símbolos estranhos no começo, ou tratam o bilhete como parte do primeiro valor."
+        "Numa cifra de verdade, quem não tem a tabela não entende nada. Aqui, as letras sem acento têm o mesmo número em quase todas as tabelas, então o texto sai quase certo e só os acentos estragam, o que engana: parece defeito do arquivo, e não é. E o bilhete às vezes atrapalha: alguns programas não o reconhecem e mostram três símbolos estranhos no começo."
       ],
       [
         "h2",
@@ -2712,7 +2860,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Um arquivo de texto é uma sequência de {{byte|bytes}}, números de 0 a 255. Para as letras sem acento, quase todas as tabelas concordam: \"A\" é 41, \"C\" é 43, \"o\" é 6F (os números aparecem em hexadecimal, o jeito compacto que o Windows usa para mostrar bytes). O {{comando}} `Format-Hex` do PowerShell mostra os bytes de um arquivo e, na coluna da direita, tenta ler cada byte como uma letra. Esta é a saída real das duas primeiras linhas de um CSV gravado em UTF-8 sem BOM:"
+        "Um arquivo de texto é uma sequência de {{byte|bytes}}, números de 0 a 255. Para as letras sem acento, quase todas as tabelas concordam: \"A\" é 41, \"o\" é 6F (os números aparecem em hexadecimal, o jeito compacto que o Windows usa para mostrar bytes). O {{comando}} `Format-Hex` do PowerShell mostra os bytes de um arquivo e, à direita, tenta ler cada byte como uma letra. Saída real das duas primeiras linhas de um CSV gravado em UTF-8 sem BOM:"
       ],
       [
         "saida",
@@ -2720,7 +2868,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Olhe a segunda linha. \"Ação\" no arquivo são os bytes `41 C3 A7 C3 A3 6F`: o A ocupa um byte, o ç ocupa dois (`C3 A7`), o ã ocupa dois (`C3 A3`) e o o ocupa um. E a coluna da direita, que lê um byte por letra, já mostra o defeito que você conhece: `AÃ§Ã£o`. O arquivo está certo; quem leu um byte por vez é que errou."
+        "\"Ação\" no arquivo são os bytes `41 C3 A7 C3 A3 6F`: o ç ocupa dois (`C3 A7`), e o ã, outros dois (`C3 A3`). E a coluna da direita, que lê um byte por letra, já mostra o defeito que você conhece: `AÃ§Ã£o`. O arquivo está certo; quem leu um byte por vez é que errou."
       ],
       [
         "h3",
@@ -2728,19 +2876,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O UTF-8 é a codificação que o mundo usa hoje: a web, o {{vs-code|VS Code}} e o PowerShell 7 gravam em UTF-8. O {{python|Python}} 3.12, a versão deste curso, ainda não: no Windows, se o programa não disser `encoding='utf-8'`, ele grava e lê com a tabela antiga do Windows, vista logo abaixo. Letras sem acento ocupam um byte; letras acentuadas do português, dois; outros alfabetos, de dois a três (o grego e o árabe, dois; o chinês e o japonês, três); e os emojis, quatro. É por isso que ele cabe qualquer idioma num arquivo só."
+        "O UTF-8 é a codificação que o mundo usa hoje: a web, o {{vs-code|VS Code}} e o PowerShell 7 gravam nele. Letras sem acento ocupam um byte; as acentuadas do português, dois; os emojis, quatro."
       ],
       [
         "p",
-        "A outra é a {{ansi|ANSI}}, o nome que o Windows dá à tabela antiga do sistema, no Brasil e nos Estados Unidos a Windows-1252: um byte por letra, com os acentos do português no fim da tabela. Nela, ç é `E7` e ã é `E3`. Saída real de um arquivo gravado em ANSI com a palavra Ação:"
-      ],
-      [
-        "saida",
-        "00000000   41 E7 E3 6F 0D 0A                                Ação.."
-      ],
-      [
-        "p",
-        "Quatro bytes para quatro letras (e dois para a quebra de linha). Programas antigos e o Windows PowerShell 5.1, o PowerShell que já vem com o Windows (no Windows 11, é o que o Terminal abre, numa janela de fundo preto, se ninguém mudou a configuração), usam essa tabela sempre que não têm outra pista."
+        "A {{ansi|ANSI}} é o nome que o Windows dá à tabela antiga do sistema, no Brasil a Windows-1252: um byte por letra, com o ç em `E7` e o ã em `E3`. O Windows PowerShell 5.1, o que já vem com o Windows, usa essa tabela sempre que não tem outra pista."
       ],
       [
         "h3",
@@ -2748,19 +2888,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Agora as peças se encaixam. Um arquivo gravado em UTF-8 e lido como ANSI troca cada letra acentuada por duas: o primeiro byte, `C3`, vira Ã; o segundo vira outra letra (`A7` é §, `A3` é £, `BA` é º). Então \"São\" vira \"SÃ£o\", \"Araújo\" vira \"AraÃºjo\" e \"Ação\" vira \"AÃ§Ã£o\". Regra prática: **Ã seguido de um símbolo quer dizer UTF-8 lido como ANSI.**"
+        "Um arquivo gravado em UTF-8 e lido como ANSI troca cada letra acentuada por duas: o primeiro byte, `C3`, vira Ã, e o segundo vira um símbolo. \"São\" vira \"SÃ£o\"; \"Araújo\" vira \"AraÃºjo\". Regra prática: **Ã seguido de um símbolo quer dizer UTF-8 lido como ANSI.**"
       ],
       [
         "p",
-        "O caminho contrário dá outro sintoma. Um arquivo gravado em ANSI e lido como UTF-8 tem bytes, como `E7` e `E3`, que não formam nada válido em UTF-8, e o programa põe no lugar o caractere de substituição, o losango com interrogação. Saída real, lendo o arquivo ANSI acima como UTF-8:"
-      ],
-      [
-        "saida",
-        "A��o"
-      ],
-      [
-        "p",
-        "Regra prática: **losango com interrogação quer dizer ANSI lido como UTF-8.** Nos dois casos, o arquivo está inteiro; a leitura é que usou a tabela errada."
+        "O caminho contrário dá outro sintoma. Os bytes `E7` e `E3` do ANSI não formam nada válido em UTF-8, e o programa põe no lugar um losango com interrogação: \"Ação\" vira `A��o`. Regra prática: **losango com interrogação quer dizer ANSI lido como UTF-8.** Nos dois casos, o arquivo está inteiro; a leitura é que usou a tabela errada."
       ],
       [
         "h3",
@@ -2768,15 +2900,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O BOM são três bytes, `EF BB BF`, gravados antes do texto para avisar \"este arquivo está em UTF-8\". Programas que entendem não mostram nada; quem lê como ANSI mostra `ï»¿`. Saída real do começo de um CSV com BOM:"
-      ],
-      [
-        "saida",
-        "00000000   EF BB BF 43 6C 69 65 6E 74 65 3B 43 69 64 61 64  ï»¿Cliente;Cidad"
+        "O BOM são três bytes, `EF BB BF`, gravados antes do texto para avisar \"este arquivo está em UTF-8\". Programas que entendem não mostram nada; quem lê como ANSI mostra `ï»¿` no começo."
       ],
       [
         "p",
-        "Quem precisa do bilhete, no Windows: o Excel, ao abrir um CSV com dois cliques, e o PowerShell 5.1, ao ler um arquivo sem que você diga a codificação. Quem não gosta dele: programas e {{servidor|servidores}} do mundo Linux, e alguns programas que tratam os três bytes como parte do nome da primeira coluna. A própria Microsoft recomenda UTF-8 sem BOM para compatibilidade em geral, e com BOM nos {{script|scripts}} com acento que o Windows PowerShell vai {{rodar}}. A regra que resolve quase tudo: **com BOM para o Excel e para o PowerShell 5.1; sem BOM para site, {{codigo|código}} e {{git|Git}}.**"
+        "Quem precisa do bilhete, no Windows: o Excel, ao abrir um CSV com dois cliques, e o PowerShell 5.1, ao ler um arquivo sem que você diga a codificação. Quem não gosta dele: {{site|sites}}, {{codigo|código}}, o {{git|Git}} e programas do mundo Linux, para os quais os três bytes podem virar lixo no começo do arquivo. A regra: **com BOM para o Excel e para o PowerShell 5.1; sem BOM para site, código e Git.**"
       ],
       [
         "h3",
@@ -2784,23 +2912,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "**No PowerShell 5.1.** O comando `Get-Content` (e os apelidos dele, `cat` e `type`) lê como ANSI quando o arquivo não tem BOM. Para saber qual PowerShell você usa, o comando `$PSVersionTable.PSVersion` mostra o número; esta é a saída real, e 5.1 é o Windows PowerShell:"
-      ],
-      [
-        "saida",
-        "Major  Minor  Build  Revision\n-----  -----  -----  --------\n5      1      26100  9711"
+        "**No PowerShell 5.1.** O comando `Get-Content` lê como ANSI quando o arquivo não tem BOM. O conserto é dizer a codificação: `Get-Content .\\clientes.csv -Encoding UTF8`. O PowerShell 7, que não vem instalado no Windows, já lê UTF-8 sem precisar dessa opção."
       ],
       [
         "p",
-        "O conserto é dizer a codificação: `Get-Content .\\clientes.csv -Encoding UTF8`. No teste, o mesmo arquivo que saiu com \"AÃ§Ã£o\" saiu certo assim. O PowerShell 7, que não vem instalado no Windows, já lê UTF-8 sem precisar dessa opção."
+        "**No Excel.** Dois cliques num CSV em UTF-8 sem BOM produziram, no teste, \"JoÃ£o AraÃºjo\"; o mesmo conteúdo com BOM abriu certo. Os consertos: pedir o arquivo com BOM, ou importar pela guia Dados, opção Texto/CSV, escolhendo UTF-8 como origem antes de carregar."
       ],
       [
         "p",
-        "**No Excel.** Dois cliques num CSV em UTF-8 sem BOM, no teste, produziram células como \"JoÃ£o AraÃºjo\", \"SÃ£o Paulo\" e \"InÃªs ConceiÃ§Ã£o\". O mesmo conteúdo com BOM abriu certo. Há dois consertos: pedir o arquivo com BOM, ou abrir pelo Excel com a guia Dados e a opção de obter dados de Texto/CSV, que mostra como os dados vão ficar e deixa escolher a origem do arquivo, como UTF-8, antes de carregar."
-      ],
-      [
-        "p",
-        "**No Bloco de Notas.** O Bloco de Notas do Windows 11 reconhece UTF-8 mesmo sem BOM. No teste, o arquivo sem BOM apareceu com os acentos certos, e a barra de baixo, no canto direito, disse UTF-8; o arquivo com BOM disse UTF-8 with BOM. Isso faz dele o seu detector: se o Bloco de Notas mostra certo, o arquivo está bom, e o problema é de quem leu. E o Salvar como dele tem uma caixa de codificação, onde dá para escolher UTF-8 com BOM e regravar."
+        "**No Bloco de Notas.** O do Windows 11 reconhece UTF-8 mesmo sem BOM, e a barra de baixo, no canto direito, diz com que codificação leu: UTF-8, ou UTF-8 with BOM. Isso faz dele o seu detector: se o Bloco de Notas mostra certo, o arquivo está bom, e o problema é de quem leu."
       ],
       [
         "h3",
@@ -2808,11 +2928,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Com o diagnóstico feito, o pedido sai em uma frase. Para um arquivo que vai para o Excel: \"grave clientes.csv em UTF-8 com BOM, porque vou abrir no Excel\". Para ler um arquivo no PowerShell 5.1: \"use Get-Content com -Encoding UTF8\". Para um arquivo que veio de um sistema antigo e aparece com losangos: \"este arquivo parece estar em Windows-1252; converta para UTF-8\". Para páginas, código e arquivos que vão para o Git: \"UTF-8 sem BOM\". Se você usa o mesmo destino toda semana, vale pôr a regra no {{claude-md|CLAUDE.md}} do projeto, para não repetir."
+        "Com o diagnóstico feito, o pedido sai em uma frase. Para um arquivo que vai para o Excel: \"grave clientes.csv em UTF-8 com BOM, porque vou abrir no Excel\". Para ler no PowerShell 5.1: \"use Get-Content com -Encoding UTF8\". Para um arquivo de sistema antigo que aparece com losangos: \"este arquivo parece estar em Windows-1252; converta para UTF-8\". Para páginas, código e arquivos que vão para o Git: \"UTF-8 sem BOM\"."
       ],
       [
         "p",
-        "Quando não pedir BOM: para arquivos que vão para um site ou para um servidor Linux. Nesses casos, o bilhete pode virar lixo no começo do primeiro valor. No Python, diga sempre a codificação ao abrir: `encoding='utf-8'` para arquivo sem BOM, ou `encoding='utf-8-sig'`, que lê os dois e descarta a marca. E nunca \"conserte\" os acentos trocando à mão `Ã§` por `ç`: se você salvar a versão quebrada, o erro deixa de ser de leitura e passa a estar gravado no arquivo."
+        "E nunca \"conserte\" os acentos trocando à mão `Ã§` por `ç`: se você salvar a versão quebrada, o erro deixa de ser de leitura e passa a estar gravado no arquivo."
       ],
       [
         "h3",
@@ -2821,28 +2941,9 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Perdi meus dados?** Não, enquanto você não salvar por cima a versão quebrada. Feche sem salvar e abra do jeito certo.",
-          "**Por que o Windows não usa UTF-8 em tudo?** Por compatibilidade com programas antigos. O PowerShell 7, os programas novos e a web já usam UTF-8 por padrão.",
-          "**Preciso instalar algo?** Não. O conserto está no pedido ao Claude ou numa opção do programa.",
-          "**A extensão muda a codificação?** Não. Renomear .csv para .txt não muda nenhum byte, como a aula 0.2 mostrou.",
-          "**E no celular ou no Mac?** Quase tudo já é UTF-8. O problema é típico do Windows com o Excel e o PowerShell 5.1."
+          "**Perdi meus dados?** Não, enquanto você não salvar por cima a versão quebrada.",
+          "**A extensão muda a codificação?** Não. Renomear .csv para .txt não muda nenhum byte."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: outros sintomas e o redirecionamento do PowerShell",
-          "blocos": [
-            [
-              "p",
-              "O mesmo defeito aparece com outros sinais. O apóstrofo curvo (’), comum em textos copiados da {{internet}}, ocupa três bytes em UTF-8; lido como ANSI, vira `â€™`. Num teste, a palavra inglesa it’s virou `itâ€™s`. Esse defeito tem até nome, mojibake, uma palavra japonesa para \"caracteres transformados\"."
-            ],
-            [
-              "p",
-              "No PowerShell 5.1, o sinal `>`, que manda a saída de um comando para um arquivo, grava em UTF-16, outra codificação, com dois bytes por letra. Um arquivo feito assim abre certo no Bloco de Notas, mas pode confundir outros programas. A documentação da Microsoft lista o comportamento de cada comando; ele não é o mesmo em todos (o `Import-Csv`, por exemplo, supõe UTF-8 quando não há BOM, ao contrário do `Get-Content`)."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -3001,6 +3102,114 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 4,
+          "blocos": [
+            [
+              "h3",
+              "A tabela antiga, vista nos bytes"
+            ],
+            [
+              "p",
+              "Saída real do `Format-Hex` num arquivo gravado em ANSI com a palavra Ação:"
+            ],
+            [
+              "saida",
+              "00000000   41 E7 E3 6F 0D 0A                                Ação.."
+            ],
+            [
+              "p",
+              "Quatro bytes para quatro letras, e dois para a quebra de linha. Compare com os seis bytes da mesma palavra em UTF-8. O Windows PowerShell 5.1 é o que o Terminal do Windows 11 abre, se ninguém mudou a configuração, e ele e os programas antigos usam essa tabela sempre que não têm outra pista."
+            ],
+            [
+              "p",
+              "No UTF-8, os outros alfabetos ocupam de dois a três bytes por letra: o grego e o árabe, dois; o chinês e o japonês, três. Os emojis ocupam quatro. É por isso que ele cabe qualquer idioma num arquivo só, e é também por isso que, quanto mais longe do alfabeto sem acento, maior o estrago quando a leitura usa a tabela errada."
+            ],
+            [
+              "h3",
+              "Os outros símbolos da troca"
+            ],
+            [
+              "p",
+              "O losango com interrogação tem nome: é o caractere de substituição, que o programa usa no lugar de bytes que não formam uma letra válida na tabela que ele está usando. Na leitura de UTF-8 como ANSI, o segundo byte de cada letra acentuada vira um símbolo que depende da letra: `A7` é §, `A3` é £, `BA` é º, e é por isso que o ç vira Ã§, o ã vira Ã£ e o ú vira Ãº. O apóstrofo curvo (’), comum em textos copiados da {{internet}}, ocupa três bytes em UTF-8; lido como ANSI, vira `â€™`. Num teste, a palavra inglesa it’s virou `itâ€™s`. Esse defeito tem até nome, mojibake, uma palavra japonesa para \"caracteres transformados\"."
+            ],
+            [
+              "h3",
+              "O BOM nos bytes, e a posição da Microsoft"
+            ],
+            [
+              "p",
+              "Saída real do começo de um CSV com BOM:"
+            ],
+            [
+              "saida",
+              "00000000   EF BB BF 43 6C 69 65 6E 74 65 3B 43 69 64 61 64  ï»¿Cliente;Cidad"
+            ],
+            [
+              "p",
+              "Os três primeiros bytes são o bilhete, e a coluna da direita mostra o que um leitor ANSI exibiria: `ï»¿` antes de \"Cliente\". Alguns programas que não reconhecem o BOM tratam esses bytes como parte do primeiro valor, e o nome da primeira coluna deixa de bater. A própria Microsoft recomenda UTF-8 sem BOM para compatibilidade em geral, e com BOM nos {{script|scripts}} com acento que o Windows PowerShell vai {{rodar}}."
+            ],
+            [
+              "h3",
+              "O conserto no PowerShell, testado"
+            ],
+            [
+              "p",
+              "No teste da aula, o mesmo arquivo que saiu com \"AÃ§Ã£o\" no `Get-Content` comum saiu certo com `-Encoding UTF8`: \"Ação\", \"João Araújo\" e \"São Paulo\". No Excel, com dois cliques no arquivo sem BOM, apareceram também \"SÃ£o Paulo\" e \"InÃªs ConceiÃ§Ã£o\"; a versão com BOM abriu com todos os acentos certos."
+            ],
+            [
+              "h3",
+              "Qual PowerShell você usa"
+            ],
+            [
+              "p",
+              "O comando `$PSVersionTable.PSVersion` mostra o número. Saída real; 5.1 é o Windows PowerShell:"
+            ],
+            [
+              "saida",
+              "Major  Minor  Build  Revision\n-----  -----  -----  --------\n5      1      26100  9711"
+            ],
+            [
+              "p",
+              "O `Get-Content` tem apelidos, `cat` e `type`, e todos leem como ANSI quando falta o BOM. Mas o comportamento não é o mesmo em todos os comandos do 5.1: o `Import-Csv`, por exemplo, supõe UTF-8 quando não há BOM, ao contrário do `Get-Content`. E o sinal `>`, que manda a saída de um comando para um arquivo, grava em UTF-16, outra codificação, com dois bytes por letra: o arquivo abre certo no Bloco de Notas, mas pode confundir outros programas. A documentação da Microsoft lista o comportamento de cada comando."
+            ],
+            [
+              "h3",
+              "Python e a codificação"
+            ],
+            [
+              "p",
+              "O {{python|Python}} 3.12, a versão deste curso, também usa a tabela antiga no Windows: se o programa não disser a codificação, ele grava e lê em ANSI, e o mesmo programa que funciona no Mac de um colega quebra os acentos no seu PC. Por isso, diga sempre a codificação ao abrir um arquivo: `encoding='utf-8'` para arquivo sem BOM, ou `encoding='utf-8-sig'`, que lê os dois tipos e descarta a marca."
+            ],
+            [
+              "h3",
+              "Mais consertos"
+            ],
+            [
+              "p",
+              "O Salvar como do Bloco de Notas tem uma caixa de codificação, onde dá para escolher UTF-8 com BOM e regravar o arquivo sem passar pelo Claude. A importação de Texto/CSV do Excel mostra uma amostra de como os dados vão ficar, e dá para trocar a origem do arquivo até os acentos aparecerem certos. E, se você usa o mesmo destino toda semana, vale pôr a regra no {{claude-md|CLAUDE.md}} do projeto, como \"CSV sempre em UTF-8 com BOM\", para não repetir o pedido."
+            ],
+            [
+              "p",
+              "Quando não pedir BOM: para arquivos que vão para um site ou para um {{servidor}} Linux. Nesses casos, o bilhete pode virar lixo no começo do primeiro valor."
+            ],
+            [
+              "h3",
+              "Mais perguntas de quem está começando"
+            ],
+            [
+              "lista",
+              [
+                "**Por que o Windows não usa UTF-8 em tudo?** Por compatibilidade com programas antigos. O PowerShell 7, os programas novos e a web já usam UTF-8 por padrão.",
+                "**Preciso instalar algo?** Não. O conserto está no pedido ao Claude ou numa opção do programa.",
+                "**E no celular ou no Mac?** Quase tudo já é UTF-8. O problema é típico do Windows com o Excel e o PowerShell 5.1."
+              ]
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -3125,7 +3334,8 @@ export const AULAS = {
     ]
   },
   "0-5": {
-    "tempo": 25,
+    "tempo": 17,
+    "peso": "simples",
     "video": "a0-5",
     "videoTipo": "curto",
     "opcional": false,
@@ -3137,15 +3347,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Daqui a alguns módulos você vai pedir ao Claude coisas como \"faça uma página para os meus clientes\" ou \"transforme este guia num app\". Cada uma dessas palavras leva a um caminho diferente, com custo e tempo diferentes. Um site pode ficar pronto numa tarde, e qualquer pessoa abre por um link. Um app de loja exige conta de desenvolvedor paga, revisão da loja e uma atualização a cada mudança. E existe um meio-termo, o {{pwa|PWA}}, que é um site que se instala como app. Se você não disser qual dos três quer, o Claude escolhe por você, e às vezes escolhe o caminho mais longo."
-      ],
-      [
-        "p",
-        "Separar as três coisas também ajuda quando algo não abre. \"Não funciona\" pode ser problema do navegador (uma extensão, uma versão velha, um dado guardado errado), do site (o computador onde ele mora saiu do ar) ou do app (versão antiga no celular). Cada caso tem um conserto diferente, e saber onde olhar economiza meia hora de tentativa e erro."
-      ],
-      [
-        "p",
-        "E tem um motivo bem perto de você: este curso é um PWA. Quando ele oferecer \"Instalar\", você vai saber o que está aceitando, o que muda e o que continua exatamente igual."
+        "Logo você vai pedir ao Claude \"faça uma página para os meus clientes\" ou \"transforme este guia num app\". Cada palavra leva a um caminho: um site fica pronto numa tarde e abre por um link; um app de loja exige conta paga e revisão a cada mudança; e o {{pwa|PWA}}, no meio, é um site que se instala como app. Se você não disser qual quer, o Claude escolhe. E separar os três ajuda quando algo não abre, porque cada um tem um conserto."
       ],
       [
         "h2",
@@ -3153,11 +3355,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Pense numa televisão. O navegador é o **aparelho de TV**: sozinho, ele não tem conteúdo nenhum; serve para mostrar o que você sintonizar. O site é o **canal**: a programação vem de fora, da emissora, muda sem você fazer nada, e qualquer TV pega o mesmo canal pelo mesmo número, que aqui é o endereço. O app instalado é um **videogame com o jogo dentro**: um aparelho feito para uma coisa só, com as peças guardadas nele, que precisa ser instalado e atualizado. E o PWA é o **canal com botão próprio no controle remoto**: continua sendo o mesmo canal, mas abre direto, em tela cheia, e guarda alguns episódios gravados para ver sem sinal."
+        "Pense numa televisão. O navegador é o **aparelho de TV**: sozinho, não tem conteúdo. O site é o **canal**: a programação vem de fora, muda sem você fazer nada, e qualquer TV pega o mesmo canal pelo mesmo número, que aqui é o endereço. O app instalado é um **videogame com o jogo dentro**: feito para uma coisa só, que precisa ser instalado e atualizado. E o PWA é o **canal com botão próprio no controle remoto**: continua sendo o mesmo canal, mas abre direto, em tela cheia, e guarda alguns episódios gravados para ver sem sinal."
       ],
       [
         "quebra",
-        "Um canal de TV transmite a mesma coisa para todo mundo ao mesmo tempo, e você só assiste. Um site é diferente nas duas pontas: ele só manda a página para quem pede, na hora em que pede (a próxima aula mostra esse pedido), e você conversa com ele: preenche, compra, envia. E o videogame da analogia joga sozinho, enquanto quase todo app de verdade busca dados num {{servidor}}: o app do Instagram tem o programa no celular, mas as fotos vêm da {{internet}}."
+        "O canal transmite a mesma coisa para todo mundo, e você só assiste. O site só manda a página para quem pede, na hora em que pede, e você conversa com ele: preenche, compra, envia. E o videogame joga sozinho, enquanto quase todo app de verdade busca dados num {{servidor}}: o app do Instagram está no celular, mas as fotos vêm da {{internet}}."
       ],
       [
         "h2",
@@ -3169,23 +3371,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O navegador é um programa como outro qualquer, instalado no PC ou no celular. Os mais comuns são o Chrome, o Edge (que já vem no Windows), o Safari (que já vem no iPhone) e o Firefox. O trabalho dele é sempre o mesmo: receber um endereço, buscar a página correspondente, ler o {{html|HTML}} que chegou e desenhar a tela. Na aula 0.3 você viu que quem desenha o HTML é o navegador; aqui você vê de onde vem o que ele desenha."
+        "O navegador é um programa instalado no PC ou no celular: Chrome, Edge, Safari ou Firefox. Ele recebe um endereço, busca a página, lê o {{html|HTML}} e desenha a tela. Você digita `wikipedia.org` no Chrome, e a página chega; no Edge, o mesmo endereço traz a mesma página, porque o conteúdo não mora no navegador. O que muda são os logins guardados em cada um."
       ],
       [
         "p",
-        "Um exemplo do começo ao fim: você abre o Chrome, digita `wikipedia.org` na barra de cima e aperta Enter. O Chrome busca a página nos computadores da Wikipédia, recebe o texto com as marcações, monta o layout e mostra. Se você abrir o Edge e digitar o mesmo endereço, chega a mesma página, porque o conteúdo não mora no navegador: mora no site. O que muda de um navegador para o outro é o que fica guardado em cada um: histórico, favoritos, senhas salvas e as contas em que você está logado. Por isso você pode aparecer deslogado no Edge num site em que está logado no Chrome."
-      ],
-      [
-        "p",
-        "Por baixo, o navegador também guarda cópias de partes das páginas que você já abriu, o {{cache}}, para abrir mais rápido na próxima vez. É por isso que, às vezes, uma página mudou e você continua vendo a versão velha: recarregar (F5 no PC, ou puxar a tela para baixo no celular) costuma resolver."
-      ],
-      [
-        "p",
-        "Uma confusão comum: o navegador não é a internet. O ícone do Chrome não é \"a internet\"; é um programa que usa a internet. Se o Chrome der problema, os sites continuam lá, e outro navegador abre todos eles. Esse é o primeiro teste quando uma página não funciona: abrir no outro navegador. Se lá funcionar, o problema está no primeiro (uma extensão, o cache, uma configuração); se não funcionar em nenhum, o problema está no site ou na sua conexão."
-      ],
-      [
-        "p",
-        "Ainda tem um caso que engana: quando você toca num link dentro de outro app, como Instagram ou WhatsApp, muitas vezes a página abre num {{navegador-embutido}}, uma janela de navegador dentro do próprio app. É o mesmo site, mas essa janela nem sempre tem os seus logins nem o seu histórico. Se a página pedir login de novo ou travar ali, procure no menu a opção de abrir no navegador (o nome exato varia de app para app)."
+        "Por isso, o primeiro teste quando uma página não funciona é abrir no outro navegador. Funcionou lá? O problema está no primeiro. Em nenhum? Está no site ou na conexão. E o link tocado dentro do Instagram ou do WhatsApp costuma abrir num {{navegador-embutido}}, uma janela de navegador dentro do app, sem os seus logins: se travar, use a opção de abrir no navegador."
       ],
       [
         "h3",
@@ -3193,19 +3383,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Um site é um conjunto de páginas sob o mesmo endereço. Cada página é um {{arquivo}} HTML, ou é montada na hora a partir de um, acompanhada de imagens, estilo e, às vezes, {{javascript|JavaScript}}. Esses arquivos ficam num servidor: um computador de outra pessoa ou empresa, ligado o tempo todo, que entrega as páginas para quem pede. O endereço completo de uma página é a {{url|URL}}, como `https://pt.wikipedia.org/wiki/Economia`."
-      ],
-      [
-        "p",
-        "Um exemplo do começo ao fim, do lado de quem faz: a dona de uma confeitaria tem um site com o cardápio. Ela muda o preço do bolo de cenoura e publica. Na mesma hora, todo mundo que abre o site vê o preço novo, no PC, no Android e no iPhone, sem instalar nem atualizar nada. Ninguém precisa baixar \"a versão nova do cardápio\". Essa é a maior vantagem do site: um endereço só, em qualquer aparelho com navegador, sempre na última versão."
-      ],
-      [
-        "p",
-        "O que acontece por baixo: o site não \"está\" no seu celular. A cada visita, o navegador pede as páginas ao servidor e recebe uma cópia, que pode ficar no cache por um tempo. Se o servidor sair do ar, o site sai do ar para todo mundo ao mesmo tempo. A aula 0.6 conta esse caminho passo a passo, do endereço digitado até a tela."
-      ],
-      [
-        "p",
-        "Por que importa para você: publicar um site é colocar esses arquivos num servidor com endereço, e mandar o link resolve a distribuição. Quando o Claude disser que fez \"uma página\", pergunte onde ela está: se está só no seu PC, ainda não é um site que os outros abrem, e a aula 0.8 é inteira sobre isso. Quando um site só não basta: quando você precisa de algo que o navegador não deixa uma página fazer, como ficar trabalhando o tempo todo em segundo plano ou usar partes do aparelho que ficam fechadas para páginas."
+        "Um site é um conjunto de páginas sob o mesmo endereço, a {{url|URL}}. Os {{arquivo|arquivos}} das páginas ficam num servidor: um computador de outra empresa, ligado o tempo todo, que entrega uma cópia a quem pede. A dona de uma confeitaria muda o preço do bolo de cenoura no site e publica: na mesma hora, todo mundo vê o preço novo, sem instalar nada. Por isso, quando o Claude disser que fez \"uma página\", pergunte onde ela está: só no seu PC, ninguém mais abre (a aula 0.8 trata disso)."
       ],
       [
         "h3",
@@ -3213,19 +3391,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Um app é um programa que você baixa e instala. No celular, ele vem de uma loja: a Play Store no Android, a App Store no iPhone. No PC, vem da Microsoft Store ou de um instalador. Depois de instalado, o programa mora no aparelho, e não no servidor: abrir o app não baixa o programa de novo."
-      ],
-      [
-        "p",
-        "Um exemplo do começo ao fim: o YouTube. Você pode abrir `youtube.com` no navegador ou tocar no ícone do app. Os vídeos são os mesmos, porque os dois buscam nos mesmos servidores do YouTube. O que muda é o programa que mostra: no navegador, é a página do site; no app, é um programa feito só para isso, que já está no celular, guarda a sua conta e manda notificações. Quando o YouTube muda o app, você recebe uma atualização pela loja; quando muda o site, você vê a mudança na próxima vez que abrir, sem fazer nada."
-      ],
-      [
-        "p",
-        "Por baixo, o app instalado tem mais acesso ao aparelho do que uma página: tarefas em segundo plano, acesso mais amplo a arquivos e ao aparelho (notificação e câmera também existem no navegador e no PWA, com permissão), sempre dentro das permissões que você der. Em troca, ele passa pela loja. Para publicar, a Apple cobra US$ 99 por ano no programa de desenvolvedor, e o Google cobra uma taxa única de US$ 25 para abrir a conta no Play Console (valores das páginas oficiais, conferidos em 02/11/2026). E cada atualização passa por uma revisão da loja antes de chegar às pessoas."
-      ],
-      [
-        "p",
-        "Por que importa para você: \"faça um app para os meus clientes\", no sentido de loja, é um projeto longo, com conta paga, revisão e, em geral, duas versões, uma para Android e outra para iPhone. Quando não usar: quando um link resolve. Para mostrar um cardápio, um simulador ou um guia, o site chega a todo mundo no mesmo dia, sem loja."
+        "O app é um programa que você instala, em geral de uma loja (Play Store, App Store), e que mora no aparelho. Tem mais acesso ao aparelho que uma página, como trabalhar em segundo plano. Em troca, passa pela loja: a Apple cobra US$ 99 por ano de quem publica, o Google, US$ 25 uma vez (páginas oficiais, conferidas em 02/11/2026), e cada atualização passa por revisão. App de loja é projeto longo; para um cardápio ou um guia, o site chega a todos no mesmo dia."
       ],
       [
         "h3",
@@ -3233,23 +3399,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O PWA (sigla em inglês para \"aplicativo web progressivo\") é um site com dois acréscimos. O primeiro é um arquivo chamado manifesto, que diz ao navegador o nome do app, o ícone e como abrir. O segundo, quase sempre, é um {{service-worker}}, um pequeno programa que o site deixa no navegador para guardar cópias das páginas. Com isso, o navegador oferece \"Instalar\", o site ganha um ícone na tela inicial, abre numa janela própria, sem a barra de endereço, e consegue mostrar parte do conteúdo sem internet."
+        "O PWA (\"aplicativo web progressivo\", em inglês) é um site com dois acréscimos: um {{manifesto}}, que diz ao navegador o nome, o ícone e como abrir, e, quase sempre, um {{service-worker}}, programa que o site deixa no navegador para guardar cópias das páginas. Com isso, o navegador oferece \"Instalar\", sem loja: o site ganha um ícone, abre numa janela própria, sem barra de endereço, e mostra parte do conteúdo sem internet."
       ],
       [
         "p",
-        "Este curso é um PWA, e dá para ver as duas peças. O manifesto dele tem a linha `\"display\": \"standalone\"`, que significa \"abrir sozinho, sem as barras do navegador\". E o service worker segue a regra \"rede primeiro, cache como reserva\": com internet, você recebe sempre a versão mais nova; sem internet, as aulas que você já abriu continuam abrindo, a partir da cópia guardada. Os vídeos ficam fora dessa cópia, porque são grandes demais."
-      ],
-      [
-        "p",
-        "Um exemplo do começo ao fim: no Android, você abre o curso no Chrome, toca no menu de três pontos, depois em \"Instalar e criar atalho\" e em \"Instalar\". Aparece um ícone na tela inicial. Tocando nele, o curso abre em tela cheia, como um app. No iPhone, o caminho é pelo Safari, no botão Compartilhar, com a opção de adicionar à Tela de Início. No PC, o Chrome mostra a opção de instalar no menu, e alguns sites mostram um ícone de instalar na própria barra de endereço. Por baixo, nada foi baixado de loja nenhuma: é o mesmo endereço, com o mesmo conteúdo, num atalho mais confortável."
-      ],
-      [
-        "p",
-        "Duas coisas que pouca gente sabe. Primeira: o seu progresso no curso fica guardado no navegador do aparelho, ligado ao endereço do site; se você apagar os dados de navegação desse site, o progresso guardado ali vai junto. Segunda: no iPhone, o Safari apaga o que um site guardou depois de 7 dias de uso do Safari sem você visitar aquele site; o app adicionado à Tela de Início não faz parte do Safari e tem a própria contagem de dias. Por isso, para estudar no iPhone, vale abrir sempre pelo ícone instalado."
-      ],
-      [
-        "p",
-        "Por que importa para você: quando quiser um guia de estudos que abra no celular sem internet, o nome do que você quer é PWA (a aula 15.10, opcional, mostra como pedir). Quando não usar: quando você precisa estar na loja, para ser achado lá, ou quando precisa de recursos do aparelho que só um app instalado alcança."
+        "Este curso é um PWA. Com internet, você recebe sempre a versão mais nova; sem internet, as aulas que você já abriu continuam abrindo, pela cópia guardada. Os vídeos ficam de fora, porque são grandes demais."
       ],
       [
         "tabela",
@@ -3295,32 +3449,9 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso instalar alguma coisa?** Não. Você já tem um navegador no PC e no celular. Instalar o curso como PWA é opcional: ele funciona igual no navegador.",
-          "**Custa?** Navegar e instalar um PWA não custam nada. Publicar app em loja custa: US$ 99 por ano na Apple e US$ 25 uma vez no Google, fora o trabalho de manter as duas versões.",
-          "**Qual navegador é melhor?** Para este curso, qualquer navegador atualizado serve. O que importa é saber que o problema pode estar no navegador, e testar no outro.",
-          "**Se eu desinstalar o curso instalado, perco o progresso?** O ícone some, mas o site continua no mesmo endereço, e o progresso fica nos dados do navegador. Alguns navegadores perguntam, na hora de desinstalar, se você quer apagar também os dados do site: se marcar, o progresso guardado vai junto.",
-          "**O app do Instagram é um site?** Não: é um programa instalado. Mas ele busca fotos e mensagens nos servidores do Instagram, como um site faria. Quase todo app de hoje é um programa no aparelho conversando com um servidor."
+          "**Preciso instalar algo?** Não: instalar o curso é opcional, e ele funciona igual no navegador.",
+          "**Custa?** Navegar e instalar um PWA, nada. Publicar em loja custa as taxas acima."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: o motor por baixo dos navegadores",
-          "blocos": [
-            [
-              "p",
-              "Cada navegador tem um motor que transforma HTML em tela. O Chrome e o Edge usam o mesmo motor, chamado Blink, e por isso uma página costuma ficar igual nos dois. O Safari usa o WebKit, e o Firefox, o Gecko. Quando um site fica certo no Chrome e torto no Safari, quase sempre é diferença de motor."
-            ],
-            [
-              "p",
-              "Muitos programas são, por dentro, um site embrulhado: uma janela de navegador sem barras, que carrega as próprias páginas. O {{vs-code|VS Code}}, que aparece no módulo 3, é feito assim. Por fora, você não percebe; por isso a linha entre site e app é mais fina do que parece."
-            ],
-            [
-              "p",
-              "O service worker só funciona em sites com {{https}}, ou no endereço local do seu próprio PC, que a aula 0.8 explica. E ele não guarda o seu progresso: guarda cópias das páginas. O progresso fica em outro canto do navegador."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -3434,6 +3565,118 @@ export const AULAS = {
             "Um manifesto, que dá nome, ícone e janela própria quando instalado.",
             "Um service worker, que guarda cópias para abrir parte do conteúdo sem internet.",
             "Instalação pelo navegador, sem loja."
+          ]
+        }
+      ],
+      [
+        "aprofundamento",
+        {
+          "tempo": 6,
+          "blocos": [
+            [
+              "h3",
+              "O que cada navegador guarda"
+            ],
+            [
+              "p",
+              "Além dos logins e do histórico, o navegador guarda cópias de partes das páginas que você já abriu, o {{cache}}, para abrir mais rápido na próxima vez. É por isso que, às vezes, uma página mudou e você continua vendo a versão velha: recarregar (F5 no PC, ou puxar a tela para baixo no celular) costuma resolver. E como cada navegador tem o seu próprio canto de dados, você pode estar logado num site pelo Chrome e aparecer deslogado no mesmo site pelo Edge."
+            ],
+            [
+              "p",
+              "Uma confusão comum: o navegador não é a internet. O ícone do Chrome é um programa que usa a internet. Se ele der problema, os sites continuam lá, e outro navegador abre todos eles. Quando a página funciona no outro navegador, as suspeitas no primeiro são uma extensão, o cache ou uma configuração."
+            ],
+            [
+              "p",
+              "Sobre o navegador embutido dos apps: é o mesmo site, mas numa janela que nem sempre tem os seus logins nem o seu histórico. O nome da opção que leva ao navegador de verdade varia de app para app; costuma estar no menu de três pontos, no canto da tela."
+            ],
+            [
+              "h3",
+              "O motor por baixo dos navegadores"
+            ],
+            [
+              "p",
+              "Cada navegador tem um motor que transforma HTML em tela. O Chrome e o Edge usam o mesmo motor, chamado Blink, e por isso uma página costuma ficar igual nos dois. O Safari usa o WebKit, e o Firefox, o Gecko. Quando um site fica certo no Chrome e torto no Safari, quase sempre é diferença de motor."
+            ],
+            [
+              "p",
+              "Muitos programas são, por dentro, um site embrulhado: uma janela de navegador sem barras, que carrega as próprias páginas. O {{vs-code|VS Code}}, que aparece no módulo 3, é feito assim. Por fora, você não percebe; por isso a linha entre site e app é mais fina do que parece."
+            ],
+            [
+              "h3",
+              "O que vem junto com uma página"
+            ],
+            [
+              "p",
+              "Cada página de um site é um arquivo HTML, ou é montada na hora a partir de um, e chega acompanhada de imagens, do arquivo de estilo e, às vezes, de {{javascript|JavaScript}}. Um endereço completo, como `https://pt.wikipedia.org/wiki/Economia`, aponta para uma página específica. O site não \"está\" no seu celular: a cada visita, o navegador pede as páginas ao servidor e recebe uma cópia, que pode ficar no cache por um tempo. A aula 0.6 conta esse caminho passo a passo, do endereço digitado até a tela."
+            ],
+            [
+              "p",
+              "Quando um site só não basta: quando você precisa de algo que o navegador não deixa uma página fazer, como ficar trabalhando o tempo todo em segundo plano ou usar partes do aparelho que ficam fechadas para páginas."
+            ],
+            [
+              "h3",
+              "App e site do mesmo serviço"
+            ],
+            [
+              "p",
+              "O YouTube é um bom exemplo. Você pode abrir `youtube.com` no navegador ou tocar no ícone do app. Os vídeos são os mesmos, porque os dois buscam nos mesmos servidores. O que muda é o programa que mostra: no navegador, é a página do site; no app, é um programa feito só para isso, que já está no celular, guarda a sua conta e manda notificações. Quando o YouTube muda o app, você recebe uma atualização pela loja; quando muda o site, você vê a mudança na próxima visita, sem fazer nada."
+            ],
+            [
+              "p",
+              "O app do Instagram também não é um site: é um programa instalado. Mas ele busca fotos e mensagens nos servidores do Instagram, como um site faria. Quase todo app de hoje é um programa no aparelho conversando com um servidor."
+            ],
+            [
+              "p",
+              "Sobre o acesso ao aparelho: notificação e câmera também existem no navegador e no PWA, com a sua permissão. O que o app instalado alcança a mais são as tarefas em segundo plano e um acesso mais amplo a arquivos e a partes do aparelho. E \"faça um app para os meus clientes\", no sentido de loja, quase sempre quer dizer duas versões, uma para Android e outra para iPhone, cada uma com a sua revisão e as suas atualizações."
+            ],
+            [
+              "h3",
+              "As duas peças do PWA deste curso"
+            ],
+            [
+              "p",
+              "O manifesto deste curso tem a linha `\"display\": \"standalone\"`, que significa \"abrir sozinho, sem as barras do navegador\". E o service worker segue a regra \"rede primeiro, cache como reserva\": tenta buscar a versão nova; se não houver internet, entrega a cópia guardada."
+            ],
+            [
+              "p",
+              "Dois limites do service worker: ele só funciona em sites com {{https}}, ou no endereço local do seu próprio PC, que a aula 0.8 explica; e ele não guarda o seu progresso, só cópias das páginas. O progresso fica em outro canto do navegador."
+            ],
+            [
+              "h3",
+              "Instalar no Android, no iPhone e no PC"
+            ],
+            [
+              "lista",
+              [
+                "**Android:** abra o curso no Chrome, toque no menu de três pontos, depois em \"Instalar e criar atalho\" e em \"Instalar\". Aparece um ícone na tela inicial, e o curso abre em tela cheia.",
+                "**iPhone:** abra no Safari, toque no botão Compartilhar e escolha a opção de adicionar à Tela de Início.",
+                "**PC:** o Chrome mostra a opção de instalar no menu, e alguns sites mostram um ícone de instalar na própria barra de endereço."
+              ]
+            ],
+            [
+              "p",
+              "Em nenhum dos três casos algo veio de loja: é o mesmo endereço, com o mesmo conteúdo, num atalho mais confortável."
+            ],
+            [
+              "h3",
+              "Onde fica o seu progresso, e o que pode apagá-lo"
+            ],
+            [
+              "p",
+              "O seu progresso no curso fica guardado no navegador do aparelho, ligado ao endereço do site. Se você apagar os dados de navegação desse site, o progresso guardado ali vai junto. Desinstalar o curso tira só o ícone: o site continua no mesmo endereço e o progresso continua nos dados do navegador; mas alguns navegadores perguntam, na hora de desinstalar, se você quer apagar também os dados do site, e, se você marcar, o progresso vai embora."
+            ],
+            [
+              "p",
+              "No iPhone há uma regra a mais. O Safari apaga o que um site guardou depois de 7 dias de uso do Safari sem você visitar aquele site. O app adicionado à Tela de Início não faz parte do Safari e tem a própria contagem de dias. Por isso, para estudar no iPhone, vale abrir sempre pelo ícone instalado. Pelo mesmo motivo, no iPhone o que você fez no Safari pode não aparecer no ícone, e vice-versa; no Android e no PC, os dois jeitos de abrir usam os mesmos dados."
+            ],
+            [
+              "h3",
+              "Quando escolher cada caminho"
+            ],
+            [
+              "p",
+              "Quando quiser um guia de estudos que abra no celular sem internet, o nome do que você quer é PWA (a aula 15.10, opcional, mostra como pedir). O PWA não serve quando você precisa estar na loja, para ser achado lá, ou quando precisa de recursos do aparelho que só um app instalado alcança. E qual navegador usar? Para este curso, qualquer um atualizado serve; o que importa é saber que o problema pode estar no navegador, e testar no outro."
+            ]
           ]
         }
       ],
@@ -3570,7 +3813,8 @@ export const AULAS = {
     ]
   },
   "0-6": {
-    "tempo": 32,
+    "tempo": 25,
+    "peso": "tecnica",
     "video": "a0-6",
     "videoTipo": "conversa",
     "opcional": false,
@@ -3582,15 +3826,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Até aqui, abrir um site foi uma caixa-preta: entra um endereço, sai uma página. A partir do módulo 15 você vai publicar sites seus, e cada peça dessa caixa vira uma decisão: alugar um domínio, escolher onde hospedar, ligar um no outro, conferir o cadeado. Quem não conhece o caminho fica refém das telas de configuração, clicando no que parece certo e torcendo."
+        "Até aqui, abrir um site foi uma caixa-preta: entra um endereço, sai uma página. A partir do módulo 15 você vai publicar sites seus, e cada peça vira uma decisão: alugar um domínio, escolher a hospedagem, ligar os dois, conferir o cadeado."
       ],
       [
         "p",
-        "Saber o caminho também serve para diagnosticar. \"O site não abre\" tem pelo menos quatro causas bem diferentes: o endereço não acha o computador do site (problema de DNS), esse computador está fora do ar, a página não existe mais (o famoso erro 404) ou a sua própria internet caiu. Cada causa deixa uma pista diferente na tela, e esta aula mostra as pistas reais, do jeito que o Chrome mostra."
-      ],
-      [
-        "p",
-        "E serve para conversar com o Claude e com quem vende serviço. Quando alguém disser \"o domínio já está apontado, só falta propagar o DNS\", ou o Claude disser \"crie um registro na zona de DNS do seu domínio\", você vai saber de que peça ele está falando, mesmo que ainda não saiba configurar."
+        "Saber o caminho também serve para diagnosticar: \"o site não abre\" tem pelo menos quatro causas, e cada uma deixa uma pista diferente na tela. E serve para conversar: quando alguém disser \"falta propagar o DNS\", você vai saber de que peça se trata."
       ],
       [
         "h2",
@@ -3610,19 +3850,11 @@ export const AULAS = {
       ],
       [
         "h3",
-        "A internet: uma rede de redes"
+        "A internet e o endereço IP"
       ],
       [
         "p",
-        "A Internet é uma rede que liga outras redes. O Wi-Fi da sua casa é uma rede pequena; ela se liga à rede da sua operadora, que se liga às de outras operadoras, por cabos que atravessam cidades, países e até oceanos, no fundo do mar. Cada aparelho ligado recebe um endereço IP, um número que identifica para onde mandar as coisas, como `185.15.58.224`."
-      ],
-      [
-        "p",
-        "Tudo o que viaja pela internet vai picado em pedaços pequenos, os {{pacote-de-rede|pacotes}}. Um exemplo do começo ao fim: você manda uma foto pelo WhatsApp. O celular divide a foto em milhares de pacotes, cada um com o endereço de destino escrito. Eles saem pelo Wi-Fi, passam pela operadora e por vários equipamentos no caminho, às vezes por rotas diferentes, e chegam ao destino, onde são remontados na ordem. Se um pacote se perde, ele é pedido de novo. Você só vê a foto chegando inteira."
-      ],
-      [
-        "p",
-        "Uma confusão que vale desfazer agora: internet e web não são a mesma coisa. A web, as páginas que o navegador abre, é um dos usos da internet. O e-mail, o WhatsApp, os jogos online e o próprio {{claude-code|Claude Code}} conversando com os servidores da Anthropic também usam a internet, sem página nenhuma."
+        "A internet liga redes: o Wi-Fi da sua casa à operadora, a operadora às outras, por cabos. Cada aparelho ligado tem um endereço IP, um número como `185.15.58.224`, e tudo viaja picado em {{pacote-de-rede|pacotes}}. A web, as páginas, é só um dos usos da internet: o WhatsApp e o {{claude-code|Claude Code}} também a usam, sem página nenhuma."
       ],
       [
         "h3",
@@ -3630,23 +3862,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Um endereço completo, a {{url|URL}}, como `https://pt.wikipedia.org/wiki/Economia`, tem três partes. O `https://` diz como conversar (o protocolo). O `pt.wikipedia.org` diz com quem conversar: é o domínio. E o `/wiki/Economia` diz qual página pedir: é o {{caminho}}, parecido com o caminho de um {{arquivo}} numa {{pasta}}, que você viu na aula 0.1."
+        "Um endereço completo, a {{url|URL}}, como `https://pt.wikipedia.org/wiki/Economia`, tem três partes. O `https://` diz como conversar. O `pt.wikipedia.org` diz com quem conversar: é o domínio. E o `/wiki/Economia` diz qual página pedir: é o {{caminho}}, como o caminho de um {{arquivo}} numa {{pasta}}, da aula 0.1."
       ],
       [
         "p",
-        "O domínio se lê da direita para a esquerda. O `.org` é o final, chamado de domínio de topo. O do Brasil é o `.br`, e o endereço brasileiro mais comum termina em `.com.br`: o `.com` ali é uma divisão dentro do `.br`. O `wikipedia` é o nome que alguém registrou. E o `pt` da frente é um subdomínio, que o dono do nome cria à vontade, sem pagar nada a mais. Por isso `pt.wikipedia.org` e `en.wikipedia.org` são do mesmo dono."
-      ],
-      [
-        "p",
-        "Um detalhe que surpreende: você não compra um domínio; você aluga. Paga pelo direito de usar o nome por um ano ou mais e precisa renovar; se não renovar, depois de um prazo o nome volta a ficar livre para qualquer pessoa registrar. Os domínios `.br` são administrados pelo Registro.br, que cobra R$ 40,00 por ano por um `.com.br` (valor da página do Registro.br em 02/11/2026). Empresas revendedoras cobram o preço delas, às vezes com o primeiro ano mais barato e a renovação mais cara."
-      ],
-      [
-        "p",
-        "Um exemplo do começo ao fim: a dona da confeitaria procura `docepontoconfeitaria.com.br` no Registro.br, vê que está livre, paga os R$ 40 (o preço de 02/11/2026) e passa a controlar esse nome por um ano. Só que, se alguém digitar o endereço no dia seguinte, aparece um erro: ela tem o nome, mas ainda não tem site nenhum ligado a ele. Ter domínio não é ter site, e as próximas seções mostram o que falta."
-      ],
-      [
-        "p",
-        "Quando não usar um domínio próprio: para testar, ou para um projeto só seu. As hospedagens dão um endereço grátis, como `seu-projeto.vercel.app` ou `seunome.github.io`, que funciona igual. O domínio próprio é para quando o nome importa: marca, clientes, cartão de visita."
+        "Você não compra um domínio: aluga. Paga por um ano ou mais e precisa renovar; se não renovar, o nome acaba ficando livre de novo. No Registro.br, um `.com.br` custa R$ 40,00 por ano (página do Registro.br em 02/11/2026). A dona da confeitaria aluga `docepontoconfeitaria.com.br`, e quem digita o endereço vê um erro: o nome ainda não leva a computador nenhum. Ter domínio não é ter site. E, para testar, a hospedagem dá um endereço grátis, como `seu-projeto.vercel.app`; o nome próprio é para marca e clientes."
       ],
       [
         "h3",
@@ -3654,15 +3874,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Os computadores se acham pelo número, o IP, e não pelo nome. Quem faz a tradução é o DNS, sigla em inglês para \"sistema de nomes de domínio\". Quando você aperta Enter, o navegador pergunta ao sistema do PC: \"qual é o IP de `pt.wikipedia.org`?\". O PC repassa a pergunta a um resolvedor, um servidor de DNS que em geral é o da sua operadora (ou um público, como o `1.1.1.1` da Cloudflare). Se o resolvedor não souber a resposta de cabeça, ele pergunta em corrente: primeiro aos servidores raiz, que dizem quem cuida do `.org`; depois aos servidores do `.org`, que dizem quem cuida de `wikipedia.org`; e, por fim, aos servidores da própria Wikipédia, que dão o número."
+        "Os computadores se acham pelo IP, e não pelo nome. Quem traduz é o DNS, o \"sistema de nomes de domínio\". Quando você aperta Enter, a pergunta \"qual é o IP de `pt.wikipedia.org`?\" vai a um resolvedor, em geral o da sua operadora. Se ele não souber, pergunta em corrente: aos servidores raiz, que dizem quem cuida do `.org`; aos do `.org`; e aos da própria Wikipédia, que dão o número."
       ],
       [
         "p",
-        "Tudo isso leva milissegundos, e o resolvedor guarda a resposta por um tempo definido pelo dono do domínio. Na próxima vez, de qualquer pessoa da mesma operadora, a resposta sai da memória, sem percorrer a corrente. É essa memória que explica a expressão \"esperar o DNS propagar\": quando você muda o número ligado a um nome, as respostas antigas continuam guardadas pelo mundo até o prazo vencer, o que pode levar de minutos a algumas horas."
-      ],
-      [
-        "p",
-        "Quando o DNS não acha o nome, o Chrome mostra esta tela, aqui no teste feito para esta aula com um endereço inventado:"
+        "Leva milissegundos, e o resolvedor guarda a resposta por um tempo que o dono do domínio define. Daí o \"esperar o DNS propagar\": mudou o número ligado a um nome, as respostas antigas continuam guardadas até o prazo vencer, de minutos a algumas horas. Não mexa de novo antes disso. Quando o DNS não acha o nome, o Chrome mostra esta tela (teste real, com um endereço inventado):"
       ],
       [
         "saida",
@@ -3670,7 +3886,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O código da última linha é a pista: `NXDOMAIN` quer dizer \"domínio que não existe\". Ou o nome foi digitado errado, ou ninguém registrou, ou o registro existe mas ainda não aponta para nenhum computador. Por que isso importa para você: um site novo que \"não abre\" no primeiro dia quase sempre é DNS ainda não configurado ou ainda propagando, e não site quebrado. E uma falha de DNS pode derrubar até gigante: a aula 0.7 conta o caso da Amazon, em outubro de 2025."
+        "`NXDOMAIN` quer dizer \"domínio que não existe\": nome digitado errado, que ninguém registrou ou que ainda não aponta para computador nenhum. Site novo que não abre no primeiro dia quase sempre é DNS ainda não configurado ou propagando, e não site quebrado."
       ],
       [
         "h3",
@@ -3678,7 +3894,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Com o IP na mão, o navegador abre uma conexão com aquele computador, numa {{porta}} combinada: a 443 para https, a 80 para {{http}} (a aula 0.8 explica as portas). E manda um pedido no idioma da web, o HTTP: \"me dê `/wiki/Economia`\", com alguns detalhes juntos, como o idioma que você prefere. O Servidor responde com um {{codigo-de-status|código de status}}, que diz como foi, e com o conteúdo. Veja as cinco primeiras linhas de uma resposta real, pedida em 08/11/2026 com o {{comando}} `curl.exe -I https://example.com/`, que mostra só o cabeçalho da resposta (as outras linhas trazem detalhes técnicos que não importam aqui):"
+        "Com o IP na mão, o navegador liga para aquele computador na {{porta}} 443, a entrada do https, e manda um pedido no idioma da web, o {{http|HTTP}}: \"me dê `/wiki/Economia`\". O servidor responde com um {{codigo-de-status|código de status}}, que diz como foi, e com o conteúdo. Uma resposta real, pedida em 08/11/2026 com o {{comando}} `curl.exe -I https://example.com/`, que mostra só o {{cabecalho|cabeçalho}}:"
       ],
       [
         "saida",
@@ -3686,7 +3902,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Linha por linha: `200 OK` quer dizer \"deu certo, aqui está\". `Date` é a data e a hora da resposta, no horário de Greenwich. `Content-Type: text/html` avisa que o que vem é uma página {{html|HTML}}, com acentos no padrão {{utf8|UTF-8}} (a aula 0.4b falou dele). `Connection: keep-alive` pede para manter a ligação aberta, porque logo vêm os outros pedidos da mesma página. E `Server: cloudflare` mostra quem respondeu de fato: o site `example.com` é entregue pelos computadores de outra empresa, a Cloudflare. Pedindo uma página que não existe no mesmo site, a primeira linha muda:"
+        "`200 OK` é \"deu certo, aqui está\". `Content-Type: text/html` avisa que vem uma página {{html|HTML}}. E `Server: cloudflare` mostra quem respondeu de fato: outra empresa, a Cloudflare. Pedindo uma página que não existe no mesmo site:"
       ],
       [
         "saida",
@@ -3694,48 +3910,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Repare: 404 não é site fora do ar. É o servidor funcionando e respondendo \"essa página não existe aqui\". Os códigos que você mais vai ver são poucos:"
-      ],
-      [
-        "tabela",
-        {
-          "colunas": [
-            "Código",
-            "Quer dizer",
-            "Exemplo"
-          ],
-          "linhas": [
-            [
-              "200",
-              "Deu certo",
-              "A página chegou"
-            ],
-            [
-              "301",
-              "Mudou de endereço, para sempre",
-              "http://wikipedia.org manda para https://wikipedia.org"
-            ],
-            [
-              "404",
-              "Essa página não existe",
-              "Link antigo ou digitado errado"
-            ],
-            [
-              "500",
-              "Erro dentro do servidor",
-              "O programa do site quebrou"
-            ],
-            [
-              "503",
-              "Servidor indisponível no momento",
-              "Manutenção ou sobrecarga"
-            ]
-          ]
-        }
+        "404 não é site fora do ar: é o servidor funcionando e dizendo \"essa página não existe aqui\", em geral por link antigo ou digitado errado. Site fora do ar costuma dar 500 ou 503, ou nem responder."
       ],
       [
         "p",
-        "A página não chega sozinha. O navegador lê o HTML e descobre que precisa também do arquivo de estilo, das imagens, das fontes e do {{javascript|JavaScript}}: cada um é um pedido novo, com a sua própria resposta. Uma página comum faz dezenas de pedidos, às vezes centenas, e só então o navegador desenha a tela inteira. A aula 2.9 aprofunda os pedidos, e a 2.12 mostra como ver cada um deles no próprio navegador, com a tecla {{devtools|F12}}."
+        "E a página não chega sozinha: o navegador lê o HTML e pede o estilo, as imagens, as fontes e o {{javascript|JavaScript}}, cada um num pedido novo. São dezenas de pedidos, às vezes centenas, até a tela ficar completa."
       ],
       [
         "h3",
@@ -3743,15 +3922,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "O servidor é um {{programa}} que fica esperando pedidos e respondendo, e, por extensão, o computador onde ele {{rodar|roda}}, ligado o tempo todo e conectado à internet com um endereço fixo. A Hospedagem é o serviço de alugar esse computador, ou um pedaço dele, de uma empresa que cuida da energia, da conexão e da manutenção. Existem dois tipos principais. A hospedagem de site estático só entrega arquivos prontos, como os HTML que o Claude faz para você: o {{github|GitHub}} Pages e o plano grátis da Vercel servem para isso. A hospedagem com programa no servidor também roda código e guarda dados, para um site com login, formulário que grava ou pagamento."
+        "O servidor é um {{programa}} que fica esperando pedidos e respondendo, e também o computador onde ele {{rodar|roda}}, ligado o tempo todo. A hospedagem é alugar esse computador de uma empresa que cuida da energia, da conexão e da manutenção. Site estático, só com arquivos prontos, cabe no {{github|GitHub}} Pages ou no plano grátis da Vercel. Site com login, formulário que grava ou pagamento precisa de hospedagem que roda programa e guarda dados."
       ],
       [
         "p",
-        "Domínio e hospedagem são dois contratos separados, muitas vezes com empresas diferentes: o nome fica numa registradora, como o Registro.br, e os arquivos ficam na hospedagem. Quem liga um ao outro é o DNS. Um exemplo do começo ao fim: o site da confeitaria é publicado na Vercel e ganha o endereço `confeitaria.vercel.app`, que já funciona. Ela entra no painel de DNS do domínio que alugou e cria o registro que a Vercel indica, que diz \"`docepontoconfeitaria.com.br` fica naquele computador\". Depois da propagação, os dois endereços abrem o mesmo site, e o erro do primeiro dia some."
+        "Domínio e hospedagem são dois contratos, muitas vezes com empresas diferentes, e quem liga um ao outro é o DNS. O site da confeitaria é publicado na Vercel e já abre em `confeitaria.vercel.app`. Ela entra no painel de DNS do domínio e cria o registro que a Vercel indica: \"este nome fica naquele computador\". Depois da propagação, os dois endereços abrem o mesmo site. Mudou de hospedagem? Basta trocar o registro."
       ],
       [
         "p",
-        "Por que isso importa para você: quando uma empresa oferecer \"domínio grátis no primeiro ano\", confira o preço da renovação; e, quando o site mudar de hospedagem, o domínio vai junto, bastando trocar o registro no DNS. Quando não usar o seu próprio PC como servidor: ele teria de ficar ligado o tempo todo, com o endereço exposto na internet, o que dá trabalho e abre uma porta de ataque no seu computador. A aula 0.8 mostra o servidor que roda no seu PC e por que ele só serve para você."
+        "Por que não usar o seu PC como servidor? Ele teria de ficar ligado o tempo todo, com o endereço exposto na internet: dá trabalho e abre uma porta de ataque no seu computador."
       ],
       [
         "h3",
@@ -3759,7 +3938,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "No `http` simples, o pedido e a resposta viajam abertos: qualquer equipamento no caminho, como o roteador de um Wi-Fi público, consegue ler e até alterar o conteúdo. O HTTPS cifra a conversa inteira, e só as duas pontas conseguem ler. Além disso, o servidor apresenta um {{certificado}}, um documento digital emitido por uma autoridade certificadora, que prova que aquele computador controla aquele domínio. O navegador confere o certificado antes de mostrar o cadeado. Quando a conferência falha, o Chrome para tudo e mostra um aviso como este, do teste feito para esta aula:"
+        "No `http` simples, pedido e resposta viajam abertos: o roteador de um Wi-Fi público consegue ler e até alterar. O https cifra a conversa inteira. E o servidor apresenta um {{certificado}}, emitido por uma autoridade certificadora, que prova que aquele computador controla aquele domínio; o navegador confere antes de mostrar o cadeado. Quando a conferência falha, o Chrome para tudo (teste real desta aula):"
       ],
       [
         "saida",
@@ -3767,19 +3946,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "O certificado não custa nada há anos: a Let’s Encrypt é uma autoridade certificadora gratuita e automatizada, e as hospedagens como o GitHub Pages e a Vercel emitem e renovam o certificado sozinhas. Hoje, o Chrome marca as páginas sem https como \"Não seguro\". E o Google anunciou que, a partir da versão 154 (outubro de 2026), o Chrome passa a avisar antes do primeiro acesso a um site público sem https; dá para continuar mesmo assim."
+        "O certificado é grátis: a Let’s Encrypt não cobra, e hospedagens como a Vercel emitem e renovam sozinhas. Um site sem https ainda abre, marcado pelo Chrome como \"Não seguro\"."
       ],
       [
         "p",
-        "O ponto mais importante desta seção: o cadeado garante que a conversa é privada e que o outro lado controla aquele domínio. Ele não garante que o dono do domínio é honesto. Um golpista registra `bancoo-seguro.com.br`, pega um certificado grátis e ganha o mesmo cadeado. Por isso, antes de digitar uma senha, confira o domínio na barra de endereço, letra por letra, e não o cadeado. Quando não usar http sem o s: em qualquer página com login, formulário ou dado pessoal."
+        "O mais importante: o cadeado garante que a conversa é privada e que o outro lado controla aquele domínio. Não garante que o dono é honesto. Um golpista registra `bancoo-seguro.com.br`, pega um certificado grátis e ganha o mesmo cadeado. Antes de digitar uma senha, confira o domínio na barra, letra por letra."
       ],
       [
         "h3",
         "O caminho inteiro, do Enter à tela"
-      ],
-      [
-        "p",
-        "Juntando tudo, em resumo declarado, é este o caminho de `https://pt.wikipedia.org/wiki/Economia`:"
       ],
       [
         "lista",
@@ -3791,40 +3966,6 @@ export const AULAS = {
           "**5. Resposta.** O servidor devolve o código 200 e o HTML.",
           "**6. O resto.** O navegador lê o HTML, pede estilo, imagens e {{script|scripts}}, e desenha a página."
         ]
-      ],
-      [
-        "h3",
-        "As perguntas que você deve estar se fazendo"
-      ],
-      [
-        "lista",
-        [
-          "**Preciso comprar um domínio para ter um site?** Não. A hospedagem dá um endereço grátis, como `seu-projeto.vercel.app`. O domínio próprio é para quando o nome importa; um `.com.br` custava R$ 40 por ano no Registro.br em 02/11/2026.",
-          "**Hospedagem custa?** Para site estático pequeno, há planos grátis, com limites de uso (o módulo 15 mostra quais). Site com programa no servidor e muito acesso costuma ser pago.",
-          "**O que é \"propagar o DNS\"?** É esperar as respostas antigas, guardadas pelos resolvedores, vencerem. Pode levar de minutos a algumas horas: não mexa de novo na configuração antes disso.",
-          "**Cadeado quer dizer que o site é seguro?** Quer dizer que a conversa é cifrada e que o servidor controla aquele domínio. Para saber se é o site certo, confira o domínio.",
-          "**O meu IP de casa é sempre o mesmo?** Em geral não: a operadora costuma trocar de tempos em tempos. Por isso o PC de casa é um servidor ruim, além dos riscos."
-        ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: IPv4, IPv6 e os servidores raiz",
-          "blocos": [
-            [
-              "p",
-              "O IP mais conhecido, o IPv4, tem quatro números de 0 a 255, como `185.15.58.224`, o que dá pouco mais de 4 bilhões de combinações: acabaram. O IPv6, mais novo, é bem mais longo e mistura números e letras, como `2a02:ec80:600:ed1a::1`. Os dois convivem hoje, e um mesmo site costuma ter um endereço de cada tipo."
-            ],
-            [
-              "p",
-              "Os servidores raiz, o começo da corrente do DNS, têm 13 nomes, de A a M, mantidos por um punhado de organizações. Juntos, eles têm cerca de 2 mil cópias espalhadas pelo mundo (2.048 em 08/11/2026, segundo o site oficial dos servidores raiz), umas letras com centenas e outras com poucas, e a mais próxima responde."
-            ],
-            [
-              "p",
-              "Você pode trocar o resolvedor do seu PC por um público, como o `1.1.1.1` ou o `8.8.8.8`, nas configurações de rede. Não é necessário para este curso."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -3976,6 +4117,172 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 6,
+          "blocos": [
+            [
+              "h3",
+              "Os pacotes, por dentro"
+            ],
+            [
+              "p",
+              "Um exemplo do começo ao fim: você manda uma foto pelo WhatsApp. O celular divide a foto em milhares de pacotes, cada um com o endereço de destino escrito. Eles saem pelo Wi-Fi, passam pela operadora e por vários equipamentos no caminho, às vezes por rotas diferentes, e chegam ao destino, onde são remontados na ordem. Se um pacote se perde, ele é pedido de novo. Você só vê a foto chegando inteira. Os cabos que levam esses pacotes entre continentes ficam, em boa parte, no fundo do mar."
+            ],
+            [
+              "h3",
+              "IPv4 e IPv6"
+            ],
+            [
+              "p",
+              "O IP mais conhecido, o IPv4, tem quatro números de 0 a 255, como `185.15.58.224`, o que dá pouco mais de 4 bilhões de combinações: acabaram. O IPv6, mais novo, é bem mais longo e mistura números e letras, como `2a02:ec80:600:ed1a::1`. Os dois convivem hoje, e um mesmo site costuma ter um endereço de cada tipo; é por isso que o `nslookup` desta aula devolve dois números para a Wikipédia."
+            ],
+            [
+              "h3",
+              "Como se lê um domínio"
+            ],
+            [
+              "p",
+              "O domínio se lê da direita para a esquerda. Em `pt.wikipedia.org`, o `.org` é o final, chamado de domínio de topo. O do Brasil é o `.br`, e o endereço brasileiro mais comum termina em `.com.br`: o `.com` ali é uma divisão dentro do `.br`. O `wikipedia` é o nome que alguém registrou. E o `pt` da frente é um subdomínio, que o dono do nome cria à vontade, sem pagar nada a mais. Por isso `pt.wikipedia.org` e `en.wikipedia.org` são do mesmo dono."
+            ],
+            [
+              "h3",
+              "Preço, renovação e domínio vencido"
+            ],
+            [
+              "p",
+              "O Registro.br administra os domínios `.br` e cobra o preço dele. Empresas revendedoras cobram o preço delas, às vezes com o primeiro ano mais barato e a renovação mais cara: quando alguém oferecer \"domínio grátis no primeiro ano\", confira quanto custa renovar. Domínio que venceu sem renovação costuma dar erro de DNS ou cair numa página da registradora, e não o 404 do site."
+            ],
+            [
+              "p",
+              "Os endereços grátis das hospedagens têm a cara de quem hospeda, como `seu-projeto.vercel.app` ou `seunome.github.io`, e funcionam igual a um domínio próprio; a hospedagem também pode alugar só um pedaço de um computador, dividido com outros sites, o que barateia o plano."
+            ],
+            [
+              "h3",
+              "Quem responde ao DNS"
+            ],
+            [
+              "p",
+              "Quando você aperta Enter, o navegador pergunta ao sistema do PC, que repassa ao resolvedor. Em geral é o da operadora, mas existem resolvedores públicos, como o `1.1.1.1`, da Cloudflare, e o `8.8.8.8`, do Google. Dá para trocar o resolvedor do PC nas configurações de rede; não é necessário para este curso. A memória do resolvedor vale para todo mundo que usa o mesmo: a resposta que ele guardou para uma pessoa serve para a próxima."
+            ],
+            [
+              "p",
+              "Os servidores raiz, o começo da corrente, têm 13 nomes, de A a M, mantidos por 12 organizações. Juntos, eles têm cerca de 2 mil cópias espalhadas pelo mundo (2.048 em 08/11/2026, segundo o site oficial dos servidores raiz), umas letras com centenas e outras com poucas, e a mais próxima responde."
+            ],
+            [
+              "h3",
+              "O cabeçalho da resposta, linha por linha"
+            ],
+            [
+              "p",
+              "A resposta do `example.com` tem mais linhas do que as cinco mostradas na aula; as outras trazem detalhes técnicos. Das cinco, duas ficaram sem explicação. `Date` é a data e a hora da resposta, no horário de Greenwich. `Connection: keep-alive` pede para manter a ligação aberta, porque logo vêm os outros pedidos da mesma página. E o `charset=utf-8` no fim do `Content-Type` diz que os acentos seguem o padrão {{utf8|UTF-8}}, que a aula 0.4b explicou."
+            ],
+            [
+              "h3",
+              "Os códigos de status mais comuns"
+            ],
+            [
+              "tabela",
+              {
+                "colunas": [
+                  "Código",
+                  "Quer dizer",
+                  "Exemplo"
+                ],
+                "linhas": [
+                  [
+                    "200",
+                    "Deu certo",
+                    "A página chegou"
+                  ],
+                  [
+                    "301",
+                    "Mudou de endereço, para sempre",
+                    "http://wikipedia.org manda para https://wikipedia.org"
+                  ],
+                  [
+                    "404",
+                    "Essa página não existe",
+                    "Link antigo ou digitado errado"
+                  ],
+                  [
+                    "500",
+                    "Erro dentro do servidor",
+                    "O programa do site quebrou"
+                  ],
+                  [
+                    "503",
+                    "Servidor indisponível no momento",
+                    "Manutenção ou sobrecarga"
+                  ]
+                ]
+              }
+            ],
+            [
+              "p",
+              "O 301 é o que faz o navegador pular sozinho de um endereço para outro: você digita o endereço velho, o servidor responde \"agora é ali\", e o navegador vai para o novo sem você perceber."
+            ],
+            [
+              "h3",
+              "As portas 443 e 80"
+            ],
+            [
+              "p",
+              "A porta 443 é a do https, e a 80 é a do http sem cifra. O navegador esconde esses números do endereço, porque são os de costume. Num endereço com outra porta, como os do servidor que roda no seu PC, o número aparece depois de dois-pontos; a aula 0.8 explica."
+            ],
+            [
+              "h3",
+              "Ver os pedidos de uma página"
+            ],
+            [
+              "p",
+              "Uma página comum faz dezenas de pedidos, e cada um tem a sua própria resposta, com o seu código de status. A aula 2.9 aprofunda os pedidos, e a 2.12 mostra como ver cada um deles no próprio navegador, com a tecla {{devtools|F12}}."
+            ],
+            [
+              "h3",
+              "O seu PC como servidor, e o IP de casa"
+            ],
+            [
+              "p",
+              "Além de precisar ficar ligado e exposto, o PC de casa tem outro problema: o IP que a operadora dá à sua casa em geral não é fixo, e muda de tempos em tempos. Um servidor precisa de um endereço que não muda. A aula 0.8 mostra o servidor que roda no seu PC e por que ele só serve para você."
+            ],
+            [
+              "p",
+              "Sobre custo: para site estático pequeno, há planos grátis, com limites de uso (o módulo 15 mostra quais). Site com programa no servidor e muito acesso costuma ser pago."
+            ],
+            [
+              "h3",
+              "O Chrome e as páginas sem https"
+            ],
+            [
+              "p",
+              "Hoje, o Chrome marca as páginas sem https como \"Não seguro\". E o Google anunciou que, a partir da versão 154 (outubro de 2026), o Chrome passa a avisar antes do primeiro acesso a um site público sem https; dá para continuar mesmo assim. Regra prática: nenhuma página com login, formulário ou dado pessoal deve usar http sem o s."
+            ],
+            [
+              "h3",
+              "Quando o DNS derruba um gigante"
+            ],
+            [
+              "p",
+              "Uma falha de DNS não afeta só site pequeno. Em outubro de 2025, um problema no DNS de um serviço da Amazon derrubou milhares de sites e apps por horas. A aula 0.7 conta o caso, como exemplo de por que ter o que importa em mais de um lugar."
+            ],
+            [
+              "h3",
+              "As quatro causas de um site que não abre"
+            ],
+            [
+              "lista",
+              [
+                "**O nome não acha o computador (DNS).** O Chrome mostra `DNS_PROBE_FINISHED_NXDOMAIN`. Confira a digitação; se o site é seu e novo, confira o registro no DNS e espere a propagação.",
+                "**O computador do site está fora do ar.** O servidor responde 500 ou 503, ou nem responde, e a página demora até desistir.",
+                "**A página não existe mais.** O servidor responde 404: o site está no ar, aquele endereço é que não leva a nada.",
+                "**A sua própria internet caiu.** Nenhum site abre, nem os grandes. Teste outro site antes de culpar o primeiro."
+              ]
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -4121,7 +4428,8 @@ export const AULAS = {
     ]
   },
   "0-7": {
-    "tempo": 23,
+    "tempo": 17,
+    "peso": "simples",
     "video": "a0-7",
     "videoTipo": "curto",
     "opcional": false,
@@ -4133,15 +4441,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Você já usa a nuvem o dia inteiro: o OneDrive ou o Google Drive guardam seus arquivos, o {{github|GitHub}} vai guardar a cópia dos seus projetos (módulo 3), a Vercel vai publicar os seus {{site|sites}} (módulo 15), e o próprio Claude pensa nos computadores da Anthropic. Cada vez que você coloca alguma coisa num desses lugares, toma quatro decisões, quase sempre sem perceber: quem pode ver, quanto vai custar quando passar do limite grátis, o que acontece se o serviço parar e se você vai conseguir trabalhar sem internet."
-      ],
-      [
-        "p",
-        "Essas decisões têm consequência prática. Um arquivo que \"está no OneDrive\" pode não estar no seu PC, e aí, no avião, ele não abre. Um site na Vercel continua no ar com o seu PC desligado, e é exatamente por isso que ele fica lá, e não no seu computador. Uma {{pasta}} compartilhada com \"qualquer pessoa com o link\" é, na prática, pública para quem receber o link encaminhado. E um plano grátis pode proibir o uso comercial, o que importa no dia em que o projeto vira negócio."
-      ],
-      [
-        "p",
-        "Esta aula dá nome ao que acontece por baixo, para que você tome essas decisões de propósito."
+        "Você já usa a nuvem o dia inteiro: o OneDrive guarda seus arquivos, o {{github|GitHub}} vai guardar seus projetos (módulo 3), a Vercel vai publicar seus {{site|sites}} (módulo 15), e o Claude pensa nos computadores da Anthropic. Cada vez que põe algo num desses lugares, você decide, quase sempre sem perceber, quem pode ver, quanto vai custar quando passar do limite grátis, o que acontece se o serviço parar e se dá para trabalhar sem internet."
       ],
       [
         "h2",
@@ -4149,11 +4449,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Guardar algo na nuvem é como alugar um box num **guarda-móveis**. A empresa cuida do prédio, da segurança, da energia e da limpeza, e o prédio fica aberto 24 horas. Você paga pelo espaço, e um box pequeno sai de graça. Para entrar, você usa a sua **chave**, que aqui é o login: quem tem a sua chave entra no seu box. E você aceita as regras da casa: o que pode guardar, o que acontece se atrasar o pagamento e o aviso de que, se a empresa fechar, você precisa tirar as suas coisas antes."
+        "Guardar algo na nuvem é como alugar um box num **guarda-móveis**. A empresa cuida do prédio, da segurança e da energia, e um box pequeno sai de graça. Para entrar, você usa a sua **chave**, que aqui é o login: quem tem a sua chave entra no seu box. E você aceita as regras da casa: o que pode guardar, o que acontece se atrasar o pagamento e o aviso de que, se a empresa fechar, você precisa tirar as suas coisas antes."
       ],
       [
         "quebra",
-        "Num guarda-móveis, a coisa sai da sua casa; na nuvem, quase sempre ela fica nos dois lugares, e o que você muda num aparece no outro. A nuvem também guarda cópias em vários {{disco|discos}}, às vezes em vários prédios, coisa que nenhum guarda-móveis faz. E a nuvem não só guarda: ela também trabalha. A Vercel {{rodar|roda}} o seu site e o Claude pensa nos computadores da Anthropic; seria um guarda-móveis que, além de guardar, cozinha."
+        "Num guarda-móveis, a coisa sai da sua casa; na nuvem, quase sempre ela fica nos dois lugares, e o que você muda num aparece no outro. A nuvem também guarda cópias em vários {{disco|discos}}, às vezes em vários prédios. E ela não só guarda: trabalha. A Vercel {{rodar|roda}} o seu site e o Claude pensa nos computadores da Anthropic, como um guarda-móveis que, além de guardar, cozinha."
       ],
       [
         "h2",
@@ -4165,90 +4465,31 @@ export const AULAS = {
       ],
       [
         "p",
-        "Quando um arquivo está na nuvem, ele está gravado em {{servidor|servidores}} de uma empresa, dentro de {{data-center|data centers}}: prédios cheios de computadores, com energia de reserva, refrigeração e gente de plantão. Você chega até eles pela internet, pelo caminho da aula 0.6: endereço, {{dns|DNS}}, pedido e resposta. \"Nuvem\" é só um apelido; o computador é bem real, ligado o tempo todo, e não é seu."
+        "Um arquivo na nuvem está gravado em {{servidor|servidores}} de uma empresa, dentro de {{data-center|data centers}}: prédios cheios de computadores, com energia de reserva e gente de plantão. Você chega até eles pela internet, pelo caminho da aula 0.6. Os serviços grandes guardam cada arquivo em mais de um disco, muitas vezes em mais de um prédio: o notebook pode ser roubado, e o arquivo continua lá."
       ],
       [
         "p",
-        "Por baixo, os serviços grandes costumam guardar cada arquivo em mais de um disco, e muitas vezes em mais de um prédio, para que um disco queimado não apague nada. Essa é a maior vantagem da nuvem sobre o seu PC: o notebook pode cair no chão, ser roubado ou queimar, e o arquivo continua lá."
+        "Você salva `proposta.docx` na {{pasta}} do OneDrive no PC, e o {{programa}} {{sincronizar|sincroniza}}: manda uma cópia para os servidores da Microsoft, e minutos depois o {{aplicativo|app}} do celular mostra o arquivo. São três cópias, no PC, nos servidores e no celular, que o programa mantém iguais."
       ],
       [
         "p",
-        "Um exemplo do começo ao fim, com o OneDrive: você salva `proposta.docx` na pasta do OneDrive no PC. O {{programa}} do OneDrive percebe e {{sincronizar|sincroniza}}: manda uma cópia para os servidores da Microsoft. Minutos depois, o {{aplicativo|app}} do OneDrive no celular mostra o arquivo. Você corrige uma frase pelo celular, e a mudança volta para o PC. São três cópias do mesmo arquivo, no PC, nos servidores e no celular, que o programa mantém iguais."
-      ],
-      [
-        "p",
-        "Um detalhe que pega muita gente: o Windows pode deixar arquivos só na nuvem, para economizar espaço. No {{explorador|Explorador}}, um ícone de nuvem azul ao lado do arquivo quer dizer \"só disponível online\": ele aparece na lista, mas não ocupa o disco, e sem internet não abre. Para viajar, clique com o botão direito na pasta e escolha \"Sempre manter neste dispositivo\": o OneDrive baixa tudo, e os arquivos passam a abrir sem internet. Quando não usar a pasta sincronizada: para uma pasta de projeto com {{git|Git}}, porque dois programas mexendo nos mesmos arquivos ao mesmo tempo se atrapalham, como a aula 3.1 avisa."
+        "Um detalhe que pega muita gente: o Windows pode deixar arquivos só na nuvem. No {{explorador|Explorador}}, uma nuvem azul ao lado do arquivo quer dizer \"só disponível online\": ele aparece na lista, mas não está no disco, e sem internet não abre. Antes de viajar, clique com o botão direito na pasta e escolha \"Sempre manter neste dispositivo\"."
       ],
       [
         "h3",
-        "Quatro nuvens do seu dia, quatro trabalhos"
+        "Quatro nuvens do seu dia"
       ],
       [
         "p",
-        "Nem toda nuvem faz a mesma coisa. O OneDrive e o Google Drive guardam e sincronizam arquivos. O GitHub guarda uma cópia do histórico do Git, que chega lá quando você faz o {{push}}. A Vercel guarda o seu site e entrega as páginas para quem visita, e ainda roda pequenos programas no servidor quando a página pede, a {{funcao-servidor|função no servidor}}, tudo com o seu PC desligado. E o Claude: o {{claude-code|Claude Code}} roda no seu PC, mas o {{modelo}} que pensa roda nos servidores da Anthropic, e cada pedido seu viaja pela internet até lá e volta. É por isso que, sem internet, o Claude Code não responde."
-      ],
-      [
-        "tabela",
-        {
-          "colunas": [
-            "Serviço",
-            "O que faz por você",
-            "Grátis até (em 02/11/2026)",
-            "Se ele cair"
-          ],
-          "linhas": [
-            [
-              "OneDrive",
-              "Guarda e sincroniza arquivos",
-              "5 GB, divididos com os anexos do e-mail Outlook",
-              "O que está só online não abre; o guardado no PC, sim"
-            ],
-            [
-              "Google Drive",
-              "Guarda e sincroniza arquivos",
-              "15 GB, divididos com o Gmail e o Google Fotos",
-              "Mesma coisa: o que está só na nuvem fica fora"
-            ],
-            [
-              "GitHub",
-              "Guarda a cópia do seu histórico do Git",
-              "{{repositorio|Repositórios}} privados sem limite de quantidade, com recursos limitados",
-              "O histórico continua no seu PC; só o push espera"
-            ],
-            [
-              "Vercel, plano Hobby",
-              "Publica o site e roda funções",
-              "Uso pessoal e não comercial, com cotas por mês",
-              "O site sai do ar para todo mundo"
-            ],
-            [
-              "Claude",
-              "O modelo pensa nos servidores da Anthropic",
-              "Depende do seu plano",
-              "O Claude Code para de responder"
-            ]
-          ]
-        }
-      ],
-      [
-        "p",
-        "Os números da tabela são das páginas oficiais, conferidas em 02/11/2026, e mudam com o tempo."
+        "O OneDrive e o Google Drive guardam e sincronizam arquivos. O GitHub guarda uma cópia do histórico do {{git|Git}}. A Vercel publica o seu site e o mantém no ar com o seu PC desligado, porque ele está nos servidores dela. E o {{claude-code|Claude Code}} roda no seu PC, mas o {{modelo}} pensa nos servidores da Anthropic: sem internet, ele não responde."
       ],
       [
         "h3",
-        "Custo: grátis até um limite, e depois?"
+        "Custo: grátis até um limite"
       ],
       [
         "p",
-        "Quase toda nuvem tem uma faixa grátis. Em ordem de grandeza, com as faixas de 02/11/2026: os 5 GB do OneDrive guardam cerca de 1.500 fotos de celular de 3 MB cada; os 15 GB do Google, umas três vezes isso, divididos com os seus e-mails. Para documentos de texto, cabe muita coisa; para fotos e vídeos, acaba rápido."
-      ],
-      [
-        "p",
-        "O que acontece quando passa do limite é o que pouca gente lê. No OneDrive, segundo a própria Microsoft: você não consegue mais enviar, editar nem sincronizar arquivos novos; os que já estão lá ficam só para leitura; o e-mail do Outlook para de enviar e receber; e, depois de seis meses acima da cota, a Microsoft pode apagar o OneDrive com tudo dentro. Na Vercel, o plano Hobby é grátis, mas só para uso pessoal e não comercial, e quem estoura as cotas em geral espera 30 dias para usar de novo. Um site de cliente, portanto, pede o plano pago, que começa em US$ 20 por usuário por mês (página do plano Hobby, atualizada em 14/09/2026)."
-      ],
-      [
-        "p",
-        "Por que importa para você: \"grátis\" tem regra. Antes de pôr um projeto de negócio numa nuvem grátis, leia duas coisas no plano: se o uso comercial é permitido e o que acontece quando o limite estoura."
+        "O OneDrive grátis guarda 5 GB, cerca de 1.500 fotos de celular (página da Microsoft em 02/11/2026). Passou do limite? Segundo a Microsoft, você não envia nem edita nada novo, o e-mail do Outlook para e, depois de seis meses acima da cota, ela pode apagar o OneDrive inteiro. E o plano grátis da Vercel, o Hobby, é só para uso pessoal e não comercial: site de cliente pede o plano pago. Grátis tem regra; leia antes de pôr ali um projeto de negócio."
       ],
       [
         "h3",
@@ -4256,27 +4497,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "Três grupos conseguem ver um arquivo na nuvem. Primeiro, você, e quem tiver o seu login: por isso a senha forte e a verificação em duas etapas importam tanto, e o módulo 11 trata disso. Segundo, as pessoas com quem você compartilhou. Aqui mora a armadilha mais comum: o compartilhamento \"qualquer pessoa com o link\" não pede login. Se você manda o link num grupo e alguém encaminha, um desconhecido abre. E um repositório privado no GitHub quer dizer \"só quem tem acesso\", e o acesso pode mudar."
-      ],
-      [
-        "p",
-        "Terceiro, a própria empresa, dentro das regras dela. Nos serviços comuns, os arquivos ficam cifrados nos discos, mas quem guarda as chaves da cifra é a empresa, que segue os próprios termos de uso e a lei, inclusive ordens judiciais. Para arquivo pessoal, isso costuma bastar. Para documento de cliente, com dados de outras pessoas, vale parar e pensar em quem acessa: o módulo 11 trata de dados de terceiros. E senhas e chaves nunca vão num arquivo de texto na nuvem, nem num repositório."
+        "Você e quem tiver o seu login (por isso a senha forte e a verificação em duas etapas importam); as pessoas com quem você compartilhou; e a própria empresa, dentro das regras dela. A armadilha mais comum é o compartilhamento \"qualquer pessoa com o link\": ele não pede login, e, se alguém encaminha o link num grupo, um desconhecido abre."
       ],
       [
         "h3",
-        "Se a empresa cair, bloquear a conta ou fechar o serviço"
+        "Se a empresa cair, bloquear a conta ou fechar"
       ],
       [
         "p",
-        "Ser de uma empresa grande não impede a queda. Em 20 de outubro de 2025, uma falha no sistema que cuida do DNS de um {{banco-de-dados|banco de dados}} da Amazon, na região da Virgínia, nos Estados Unidos, deixou o endereço desse serviço sem nenhum {{ip|IP}}. Milhares de sites e apps que dependiam dele pararam, nos Estados Unidos e na Europa, e a recuperação completa levou mais de 14 horas, segundo o relato da própria Amazon resumido pela imprensa. É o DNS da aula 0.6 derrubando um gigante. Nada se perdeu, mas, durante horas, ninguém conseguiu usar."
-      ],
-      [
-        "p",
-        "Há outros dois jeitos de perder o acesso. A conta pode ser bloqueada ou ficar inacessível, por exemplo se você esquece a senha e perde o celular da verificação em duas etapas sem ter guardado os códigos de recuperação. E o serviço pode fechar: o site separado do Claude Design, em `claude.ai/design`, fecha em 14 de dezembro de 2026, e quem tinha projetos lá precisa movê-los antes, segundo a central de ajuda da Anthropic."
-      ],
-      [
-        "p",
-        "A defesa é simples de dizer: o que importa fica em pelo menos dois lugares que não dependem da mesma empresa. Um projeto com Git fica no seu PC e no GitHub; um contrato fica no OneDrive e num HD externo. Se um cair, o outro segura."
+        "Empresa grande também cai. Em 20 de outubro de 2025, uma falha de {{dns|DNS}} num serviço da Amazon derrubou milhares de sites e apps, e a recuperação completa levou mais de 14 horas, segundo a própria Amazon. A conta também pode ficar bloqueada, se você perde o acesso ao login, e o serviço pode fechar. A defesa: o que importa fica em dois lugares que não dependem da mesma empresa, como um projeto no PC e no GitHub, ou um contrato no OneDrive e num HD externo."
       ],
       [
         "h3",
@@ -4284,45 +4513,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Sincronizar é copiar as mudanças, todas elas, inclusive os erros. Se você apaga um arquivo no PC, a sincronização apaga na nuvem e no celular. Se um programa estraga um arquivo, a versão estragada é a que vai para todo lado. Um {{backup}} é outra coisa: uma cópia que não muda quando o original muda."
-      ],
-      [
-        "p",
-        "Um exemplo do começo ao fim, que tem tudo a ver com quem usa o Claude Code em modo que não pede confirmação: você pede \"limpe os arquivos temporários desta pasta\", a pasta está dentro do OneDrive, e o Claude apaga alguns arquivos que não eram temporários. O OneDrive sincroniza a exclusão, e os arquivos somem do PC, da nuvem e do celular. O conserto existe, mas tem prazo: na conta pessoal, a lixeira do OneDrive guarda os itens apagados por 30 dias, e depois eles são eliminados de vez. O OneDrive também guarda versões anteriores de um arquivo alterado, o que ajuda quando ele foi estragado em vez de apagado."
-      ],
-      [
-        "p",
-        "Por que importa para você: a pasta sincronizada protege do notebook roubado, mas não do erro. Para o que não pode se perder, uma cópia separada, que não sincroniza sozinha, e, num projeto com {{codigo|código}}, o histórico do Git."
-      ],
-      [
-        "h3",
-        "As perguntas que você deve estar se fazendo"
-      ],
-      [
-        "lista",
-        [
-          "**Preciso de internet para abrir um arquivo da nuvem?** Depende de onde ele está. Se está guardado também no aparelho, abre sem internet; se aparece com a nuvem azul, só online, precisa de internet.",
-          "**Custa?** Até o limite grátis, não. Acima dele, os planos pagos são mensais, e as regras do que acontece quando estoura variam de empresa para empresa.",
-          "**A nuvem é mais segura que o meu PC?** Contra perda, roubo e defeito do aparelho, sim. Contra alguém entrar na sua conta, depende da senha e da verificação em duas etapas. Contra a empresa parar, só uma segunda cópia ajuda.",
-          "**Posso pôr documentos de clientes?** Antes, pense em quem acessa e em quem você compartilha. O módulo 11 trata de dados de outras pessoas.",
-          "**O que é \"subir\" e \"baixar\"?** Subir é mandar do seu aparelho para a nuvem; baixar é trazer da nuvem para o aparelho."
-        ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: as nuvens por trás das nuvens",
-          "blocos": [
-            [
-              "p",
-              "Três empresas alugam computadores em escala gigante para outras empresas: a Amazon (AWS), a Microsoft (Azure) e o Google (Google Cloud). Muitos serviços que você usa rodam em cima delas, e por isso uma queda numa dessas três derruba de uma vez apps que parecem não ter nada a ver um com o outro, como aconteceu em outubro de 2025."
-            ],
-            [
-              "p",
-              "Quem trabalha com isso divide a nuvem em três camadas. Na mais baixa, você aluga o computador cru e instala tudo (em inglês, IaaS). Na do meio, a empresa cuida do computador e você só manda o seu código, como na Vercel (PaaS). Na de cima, você usa um programa pronto, como o OneDrive, o Gmail ou o Claude (SaaS)."
-            ]
-          ]
-        }
+        "Sincronizar copia todas as mudanças, inclusive os erros: apagou um arquivo no PC, ele some da nuvem e do celular. Na conta pessoal, a lixeira do OneDrive guarda o que foi apagado por 30 dias, e depois elimina de vez. Um {{backup}} é outra coisa: uma cópia separada, que não muda quando o original muda. Para o que não pode se perder, tenha uma."
       ],
       [
         "h2",
@@ -4436,6 +4627,145 @@ export const AULAS = {
             "Quanto custa, e o que acontece, quando passar do limite grátis?",
             "Quem consegue ver?",
             "O que acontece se o serviço cair, bloquear a conta ou fechar?"
+          ]
+        }
+      ],
+      [
+        "aprofundamento",
+        {
+          "tempo": 5,
+          "blocos": [
+            [
+              "h3",
+              "Os números de cada nuvem"
+            ],
+            [
+              "tabela",
+              {
+                "colunas": [
+                  "Serviço",
+                  "O que faz por você",
+                  "Grátis até (em 02/11/2026)",
+                  "Se ele cair"
+                ],
+                "linhas": [
+                  [
+                    "OneDrive",
+                    "Guarda e sincroniza arquivos",
+                    "5 GB, divididos com os anexos do e-mail Outlook",
+                    "O que está só online não abre; o guardado no PC, sim"
+                  ],
+                  [
+                    "Google Drive",
+                    "Guarda e sincroniza arquivos",
+                    "15 GB, divididos com o Gmail e o Google Fotos",
+                    "Mesma coisa: o que está só na nuvem fica fora"
+                  ],
+                  [
+                    "GitHub",
+                    "Guarda a cópia do seu histórico do Git",
+                    "{{repositorio|Repositórios}} privados sem limite de quantidade, com recursos limitados",
+                    "O histórico continua no seu PC; só o push espera"
+                  ],
+                  [
+                    "Vercel, plano Hobby",
+                    "Publica o site e roda funções",
+                    "Uso pessoal e não comercial, com cotas por mês",
+                    "O site sai do ar para todo mundo"
+                  ],
+                  [
+                    "Claude",
+                    "O modelo pensa nos servidores da Anthropic",
+                    "Depende do seu plano",
+                    "O Claude Code para de responder"
+                  ]
+                ]
+              }
+            ],
+            [
+              "p",
+              "Os números são das páginas oficiais, conferidas em 02/11/2026, e mudam com o tempo. Em ordem de grandeza: os 15 GB do Google guardam umas três vezes as 1.500 fotos dos 5 GB do OneDrive, divididos com os seus e-mails. Para documentos de texto, cabe muita coisa; para fotos e vídeos, acaba rápido."
+            ],
+            [
+              "p",
+              "Dois trabalhos da tabela merecem uma frase. O GitHub recebe o histórico quando você faz o {{push}}, que o módulo 3 ensina. E a Vercel, além de entregar as páginas, roda pequenos programas no servidor quando a página pede, a {{funcao-servidor|função no servidor}}."
+            ],
+            [
+              "h3",
+              "O que acontece quando o limite estoura"
+            ],
+            [
+              "p",
+              "No OneDrive, segundo a Microsoft, os arquivos que já estão lá ficam só para leitura: dá para abrir, não para mudar nem sincronizar. O e-mail do Outlook, que divide os mesmos 5 GB, para de enviar e receber. E, depois de seis meses acima da cota, a Microsoft pode apagar o OneDrive com tudo dentro."
+            ],
+            [
+              "p",
+              "Na Vercel, quem estoura as cotas do plano Hobby em geral espera 30 dias para usar de novo. O plano pago começa em US$ 20 por usuário por mês (página do plano Hobby, atualizada em 14/09/2026). Antes de pôr um projeto de negócio numa nuvem grátis, leia duas coisas no plano: se o uso comercial é permitido e o que acontece quando o limite estoura."
+            ],
+            [
+              "h3",
+              "A empresa vê os seus arquivos?"
+            ],
+            [
+              "p",
+              "Nos serviços comuns, os arquivos ficam cifrados nos discos, mas quem guarda as chaves da cifra é a empresa, que segue os próprios termos de uso e a lei, inclusive ordens judiciais. Para arquivo pessoal, isso costuma bastar. Para documento de cliente, com dados de outras pessoas, vale parar e pensar em quem acessa: o módulo 11 trata de dados de terceiros. E senhas e chaves nunca vão num arquivo de texto na nuvem, nem num repositório."
+            ],
+            [
+              "p",
+              "Um repositório privado no GitHub quer dizer \"só quem tem acesso\", e o acesso pode mudar: quem você convidou ontem continua lendo até você tirar. A senha forte e a verificação em duas etapas, que protegem o seu login, são assunto do módulo 11."
+            ],
+            [
+              "h3",
+              "O caso da Amazon, por dentro"
+            ],
+            [
+              "p",
+              "Em 20 de outubro de 2025, o sistema que cuida do DNS de um {{banco-de-dados|banco de dados}} da Amazon, na região da Virgínia, nos Estados Unidos, falhou e deixou o endereço desse serviço sem nenhum {{ip|IP}}. Milhares de sites e apps que dependiam dele pararam, nos Estados Unidos e na Europa, segundo o relato da própria Amazon resumido pela imprensa. É o DNS da aula 0.6 derrubando um gigante. Nada se perdeu, mas, durante horas, ninguém conseguiu usar."
+            ],
+            [
+              "h3",
+              "Conta bloqueada e serviço que fecha"
+            ],
+            [
+              "p",
+              "O jeito mais comum de perder a própria conta é esquecer a senha e perder o celular da verificação em duas etapas sem ter guardado os códigos de recuperação: guarde esses códigos num lugar fora da conta. E serviço fecha de verdade: o site separado do Claude Design, em `claude.ai/design`, fecha em 14 de dezembro de 2026, e quem tinha projetos lá precisa movê-los antes, segundo a central de ajuda da Anthropic."
+            ],
+            [
+              "h3",
+              "Lixeira, versões e o Claude apagando arquivos"
+            ],
+            [
+              "p",
+              "Um exemplo do começo ao fim, que tem tudo a ver com quem usa o Claude Code em modo que não pede confirmação: você pede \"limpe os arquivos temporários desta pasta\", a pasta está dentro do OneDrive, e o Claude apaga alguns arquivos que não eram temporários. O OneDrive sincroniza a exclusão, e os arquivos somem do PC, da nuvem e do celular. O conserto é a lixeira do OneDrive, no site do OneDrive, dentro dos 30 dias. O OneDrive também guarda versões anteriores de um arquivo alterado, o que ajuda quando ele foi estragado em vez de apagado."
+            ],
+            [
+              "p",
+              "A pasta sincronizada protege do notebook roubado, mas não do erro. Num projeto com {{codigo|código}}, a cópia que segura é o histórico do Git. E não ponha uma pasta de projeto com Git dentro da pasta sincronizada: dois programas mexendo nos mesmos arquivos ao mesmo tempo se atrapalham, como a aula 3.1 avisa."
+            ],
+            [
+              "h3",
+              "As nuvens por trás das nuvens"
+            ],
+            [
+              "p",
+              "Três empresas alugam computadores em escala gigante para outras empresas: a Amazon (AWS), a Microsoft (Azure) e o Google (Google Cloud). Muitos serviços que você usa rodam em cima delas, e por isso uma queda numa dessas três derruba de uma vez apps que parecem não ter nada a ver um com o outro, como aconteceu em outubro de 2025."
+            ],
+            [
+              "p",
+              "Quem trabalha com isso divide a nuvem em três camadas. Na mais baixa, você aluga o computador cru e instala tudo (em inglês, IaaS). Na do meio, a empresa cuida do computador e você só manda o seu código, como na Vercel (PaaS). Na de cima, você usa um programa pronto, como o OneDrive, o Gmail ou o Claude (SaaS)."
+            ],
+            [
+              "h3",
+              "As perguntas que você deve estar se fazendo"
+            ],
+            [
+              "lista",
+              [
+                "**A nuvem é mais segura que o meu PC?** Contra perda, roubo e defeito do aparelho, sim. Contra alguém entrar na sua conta, depende da senha e da verificação em duas etapas. Contra a empresa parar, só uma segunda cópia ajuda.",
+                "**Custa?** Até o limite grátis, não. Acima dele, os planos pagos são mensais, e as regras do que acontece quando estoura variam de empresa para empresa.",
+                "**O que é \"subir\" e \"baixar\"?** Subir é mandar do seu aparelho para a nuvem; baixar é trazer da nuvem para o aparelho."
+              ]
+            ]
           ]
         }
       ],
@@ -4571,7 +4901,8 @@ export const AULAS = {
     ]
   },
   "0-8": {
-    "tempo": 44,
+    "tempo": 41,
+    "peso": "tecnica",
     "video": "a0-8",
     "videoTipo": "curto",
     "opcional": false,
@@ -4583,15 +4914,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Quando o Claude faz um site para você, quase sempre ele liga um {{servidor-local}} e entrega um endereço que começa com `http://localhost`. Isso é a oficina: você vê o site funcionando, do jeito que vai ficar, sem publicar nada. Mas a oficina tem duas regras que pegam todo iniciante. O endereço só funciona no seu PC, e só enquanto o {{programa}} que entrega as páginas estiver {{rodar|rodando}}."
+        "Quando o Claude faz um site para você, quase sempre ele liga um {{servidor-local}} e entrega um endereço que começa com `http://localhost`. Isso é a oficina: você vê o site funcionando, sem publicar nada. Mas a oficina tem duas regras que pegam todo iniciante: o endereço só funciona no seu PC, e só enquanto o {{programa}} que entrega as páginas estiver {{rodar|rodando}}."
       ],
       [
         "p",
-        "Entender isso evita três tropeços comuns: mandar um link de localhost para um cliente, que não abre nada do lado dele; achar que o site \"sumiu\" depois de fechar uma janela, quando os {{arquivo|arquivos}} continuam todos na {{pasta}}; e se assustar com a tela \"Não é possível acessar esse site\", que aqui quase sempre quer dizer só \"o {{servidor}} está desligado\"."
-      ],
-      [
-        "p",
-        "E é o degrau antes de publicar. No módulo 15, os mesmos arquivos que você testa no localhost vão para um servidor de verdade, com {{dominio|domínio}} e {{https}}, como a aula 0.6 mostrou, e aí sim qualquer pessoa abre."
+        "Entender isso evita três tropeços: mandar um link de localhost a um cliente, que não abre nada do lado dele; achar que o site \"sumiu\" ao fechar uma janela, quando os {{arquivo|arquivos}} continuam na {{pasta}}; e se assustar com \"Não é possível acessar esse site\", que aqui quase sempre quer dizer só \"o {{servidor}} está desligado\". E é o degrau antes de publicar, no módulo 15."
       ],
       [
         "h2",
@@ -4603,7 +4930,7 @@ export const AULAS = {
       ],
       [
         "quebra",
-        "Num prédio de verdade, a sala existe mesmo vazia. Uma porta de rede só existe enquanto um programa está ouvindo nela: fechou o programa, a sala some, e quem bate recebe \"conexão recusada\". Um prédio de verdade também não deixa duas pessoas atenderem a mesma sala; o Windows, às vezes, deixa, e o laboratório quebrado desta aula é sobre isso. E, com outra configuração, gente da mesma rede Wi-Fi consegue bater na sua sala: a caixa \"Para ir mais fundo\" explica. Por fim, um aviso de vocabulário: na aula 0.0, a sala era a pasta em que o Claude Code trabalha; aqui, a sala é a porta de rede. São duas imagens diferentes, e nesta aula sala quer dizer sempre porta."
+        "Num prédio de verdade, a sala existe mesmo vazia. Uma porta de rede só existe enquanto um programa está ouvindo nela: fechou o programa, a sala some, e quem bate recebe \"conexão recusada\". Um prédio de verdade também não deixa duas pessoas atenderem a mesma sala; o Windows, às vezes, deixa, e o laboratório quebrado desta aula é sobre isso. Um aviso de vocabulário: na aula 0.0, a sala era a pasta em que o Claude Code trabalha; aqui, sala quer dizer sempre porta."
       ],
       [
         "h2",
@@ -4615,15 +4942,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Localhost é o nome que todo aparelho usa para falar consigo mesmo. Ele corresponde ao {{ip|endereço IP}} `127.0.0.1` (e ao `::1`, na versão nova dos endereços), e o próprio sistema resolve esse nome, sem perguntar ao {{dns|DNS}} da {{internet}}. Por isso, no PC, `localhost` é o PC; no celular, é o celular; no computador do cliente, é o computador do cliente. O link não está quebrado: ele quer dizer \"eu\" para cada aparelho que o abre."
+        "Localhost é o nome que todo aparelho usa para falar consigo mesmo. Ele corresponde ao {{ip|endereço IP}} `127.0.0.1`, e o próprio sistema resolve esse nome, sem perguntar ao {{dns|DNS}} da {{internet}}. No PC, `localhost` é o PC; no celular, é o celular; no computador do cliente, é o computador do cliente."
       ],
       [
         "p",
-        "Um exemplo do começo ao fim: no PC, o {{navegador}} pede `http://localhost:8000`. O pedido nem sai do computador: vai do navegador direto para o programa que está ouvindo na porta 8000, que responde com a página. Agora o celular: o navegador do celular pede o mesmo endereço, olha para o próprio celular, não acha nenhum programa ouvindo na porta 8000 e mostra a tela de conexão recusada. Nenhum dos dois chegou a usar a internet."
-      ],
-      [
-        "p",
-        "Por que importa para você: um endereço com `localhost` nunca serve para mandar a outra pessoa. Quando o Claude disser \"está rodando em localhost\", leia como \"está rodando aqui, no seu PC, para você conferir\"."
+        "No PC, o {{navegador}} pede `http://localhost:8000`, e o pedido nem sai do computador: vai direto ao programa que está ouvindo na porta 8000, que responde com a página. No celular, o mesmo endereço olha para o próprio celular, não acha ninguém ouvindo na porta 8000 e mostra conexão recusada. Por isso, um endereço com `localhost` nunca serve para mandar a outra pessoa: leia \"está rodando em localhost\" como \"está rodando aqui, no seu PC, para você conferir\"."
       ],
       [
         "h3",
@@ -4631,11 +4954,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Um computador roda muitos programas que usam a rede ao mesmo tempo, e a porta é o número que diz qual deles recebe cada conversa. Os sites publicados usam a 443 (https) e a 80 (http), e o navegador esconde esses números do endereço. Os servidores locais usam outros números, e cada ferramenta tem o seu costume: o servidor simples do {{python|Python}} usa a 8000; outras ferramentas que o Claude usa para sites costumam usar a 3000 ou a 5173. No endereço `http://localhost:8000`, o `:8000` é a porta."
-      ],
-      [
-        "p",
-        "Um exemplo: dá para ter dois sites locais abertos ao mesmo tempo, um em `localhost:8000` e outro em `localhost:8001`, cada um com o seu servidor. Por que importa para você: o número diz qual programa atende. Se o Claude ligar o projeto A na 3000 e, mais tarde, o projeto B também quiser a 3000, um dos dois precisa mudar de número, ou um desliga o outro."
+        "Um computador roda muitos programas que usam a rede, e a porta é o número que diz qual deles recebe cada conversa. Os sites publicados usam a 443 (https) e a 80 (http), que o navegador esconde do endereço. Os servidores locais usam outros números: o servidor do {{python|Python}} costuma usar a 8000; outras ferramentas que o Claude usa, a 3000 ou a 5173. Em `http://localhost:8000`, o `:8000` é a porta. Dois projetos querendo a mesma porta? Um precisa mudar de número, como 8001, ou um atrapalha o outro."
       ],
       [
         "h3",
@@ -4643,7 +4962,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O jeito mais simples de ter um servidor local no Windows é o Python, que traz um servidor pronto. O Python não vem com o Windows: o laboratório desta aula confere se ele está no seu PC e, se faltar, instala. O {{comando}} deste laboratório é `python -m http.server 8000 --bind 127.0.0.1`. Parte por parte: `python` roda o Python; `-m http.server` usa o servidor que já vem com ele, que entrega os arquivos da pasta onde você está; `8000` é a porta; e `--bind 127.0.0.1` manda ouvir só pedidos do próprio PC. Ao ligar, ele responde com esta linha, que é a saída real:"
+        "O jeito mais simples de ter um servidor local no Windows é o Python, que traz um servidor pronto. O Python não vem com o Windows: o laboratório confere se ele está no seu PC e, se faltar, instala. O {{comando}} é `python -m http.server 8000 --bind 127.0.0.1`. Parte por parte: `python` roda o Python; `-m http.server` usa o servidor que vem com ele, que entrega os arquivos da pasta onde você está; `8000` é a porta; e `--bind 127.0.0.1` manda ouvir só pedidos do próprio PC. Ao ligar, ele responde com esta linha, que é a saída real:"
       ],
       [
         "saida",
@@ -4651,7 +4970,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Em português: \"servindo HTTP no 127.0.0.1, porta 8000\". A janela fica ocupada: não aparece um cursor novo, porque o programa está esperando pedidos. Enquanto ela estiver aberta, o site existe. A cada página aberta, aparece uma linha nova, como estas, também reais:"
+        "Em português: \"servindo HTTP no 127.0.0.1, porta 8000\". A janela fica ocupada, sem cursor novo, porque o programa está esperando pedidos; enquanto ela estiver aberta, o site existe. A cada página aberta, aparece uma linha nova, como estas, também reais:"
       ],
       [
         "saida",
@@ -4659,7 +4978,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "A primeira linha é o navegador pedindo a página `/` e recebendo 200, o \"deu certo\" da aula 0.6. As outras duas são o navegador pedindo sozinho o iconezinho da aba, o `favicon.ico`; a pasta não tem esse arquivo, e o servidor responde 404. Não é erro seu. Quando o endereço não tem nome de arquivo, o servidor procura um `index.html` na pasta; se não achar, mostra a lista de todos os arquivos da pasta. Por isso, nunca ligue um servidor numa pasta como Documentos \"só para testar\": ele entregaria a lista de tudo o que está lá."
+        "A primeira é a página `/` entregue com 200, o \"deu certo\" da aula 0.6. As outras são o navegador pedindo sozinho o iconezinho da aba, o `favicon.ico`, que a pasta não tem: 404, e não é erro seu. Quando o endereço não tem nome de arquivo, o servidor procura um `index.html`; se não achar, mostra a lista de todos os arquivos da pasta. Por isso, nunca ligue um servidor numa pasta como Documentos \"só para testar\": ele entregaria a lista de tudo o que está lá."
       ],
       [
         "p",
@@ -4671,7 +4990,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Em português: \"recebi a interrupção do teclado, saindo\". A partir daí, recarregar a página no navegador do PC mostra esta tela, lida no Chrome em português no teste feito para esta aula:"
+        "Em português: \"recebi a interrupção do teclado, saindo\". Agora, recarregar a página no navegador do PC mostra esta tela, lida no Chrome em português no teste feito para esta aula:"
       ],
       [
         "saida",
@@ -4679,15 +4998,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "`ERR_CONNECTION_REFUSED` quer dizer \"conexão recusada\": o pedido chegou ao prédio certo, mas ninguém atende na sala 8000. A internet não tem nada a ver com isso. E os arquivos continuam na pasta, intactos: ligando o servidor de novo, o site volta. A própria documentação do Python avisa que esse servidor não é recomendado para uso em produção, porque só faz verificações básicas de segurança. O trabalho dele é a oficina, não o público."
-      ],
-      [
-        "h3",
-        "Dois cliques no arquivo e servidor local não são a mesma coisa"
-      ],
-      [
-        "p",
-        "Na aula 0.3, você abriu um {{html|HTML}} com dois cliques, sem servidor nenhum. Nesse caso, o endereço na barra começa com `file:///C:/`, e o navegador lê o arquivo direto do {{disco}}. Funciona para página simples. Mas algumas coisas só funcionam quando a página chega por `http://`: uma página que busca outros arquivos com {{javascript|JavaScript}}, por exemplo, é bloqueada pelo Chrome quando aberta como arquivo, por segurança. Este curso é um caso desses: ele carrega as aulas sob demanda, e não abre com dois cliques no `index.html`. É por isso que, para sites de verdade, o Claude prefere ligar um servidor local, e não mandar você dar dois cliques."
+        "`ERR_CONNECTION_REFUSED` quer dizer \"conexão recusada\": o pedido chegou ao prédio certo, mas ninguém atende na sala 8000. A internet não tem nada a ver com isso. E os arquivos continuam na pasta, intactos: ligando o servidor de novo, o site volta."
       ],
       [
         "h3",
@@ -4695,7 +5006,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Publicar é copiar os mesmos arquivos para um servidor que fica ligado o tempo todo, alcançável pela internet, com um endereço público, como os da aula 0.6, e com https. Nada muda nos arquivos; muda quem consegue chegar até eles e por quanto tempo. Veja lado a lado:"
+        "Publicar é copiar os mesmos arquivos para um servidor ligado o tempo todo, alcançável pela internet, com {{dominio|domínio}} e {{https}}, como na aula 0.6. Nada muda nos arquivos; muda quem consegue chegar até eles e por quanto tempo:"
       ],
       [
         "tabela",
@@ -4736,7 +5047,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Por que não publicar a partir do seu próprio PC: ele teria de ficar ligado o dia inteiro, com um endereço que muda de tempos em tempos, e você teria de abrir uma porta do seu computador para a internet inteira, o que expõe o PC a ataques. A {{hospedagem}} faz isso melhor, e de graça para site pequeno. Quando não usar o localhost: para mostrar o trabalho a alguém. Nesse caso, publique, mesmo que num endereço provisório, ou mande uma página publicada pelo próprio Claude, que a aula 6B.3 mostra."
+        "E por que não publicar do seu PC? Ele teria de ficar ligado o dia inteiro, com uma porta aberta para a internet inteira, o que expõe o PC a ataques. A {{hospedagem}} faz isso melhor, e de graça para site pequeno. Para mostrar o trabalho a alguém, publique, mesmo que num endereço provisório."
       ],
       [
         "h3",
@@ -4745,32 +5056,9 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso instalar alguma coisa?** Só o Python, que muitos PCs já têm. Se o comando responder \"Python was not found\", os passos 3 a 5 do laboratório instalam o Python; se ainda assim não funcionar, deixe o laboratório para depois da aula 2.2, que explica a instalação passo a passo.",
-          "**Custa?** Nada. O servidor local roda no seu PC, sem conta e sem internet.",
-          "**O servidor local deixa o meu PC exposto?** Com o `--bind 127.0.0.1`, só o próprio PC conversa com ele. Sem essa parte, o Python ouve a rede inteira, e aí outros aparelhos do mesmo Wi-Fi podem chegar: a caixa abaixo explica.",
-          "**E se a porta 8000 estiver ocupada?** Use outra, como 8001, no comando e no endereço. E confira se não ficou um servidor antigo ligado: é o laboratório quebrado.",
-          "**Por que o Claude usa 3000 ou 5173, e não 8000?** Cada ferramenta tem a sua porta de costume. O número muda; a ideia é a mesma."
+          "**Preciso instalar alguma coisa?** Só o Python, que o laboratório confere e, se faltar, instala. Se ainda assim não funcionar, deixe o laboratório para depois da aula 2.2, que explica a instalação passo a passo.",
+          "**Custa?** Nada. O servidor local roda no seu PC, sem conta e sem internet."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: abrir o site local no celular, na mesma rede",
-          "blocos": [
-            [
-              "p",
-              "Sem o `--bind 127.0.0.1`, o servidor do Python ouve todas as interfaces de rede do PC, segundo a documentação dele. Aí o celular, no mesmo Wi-Fi, consegue abrir o site pelo IP do PC na rede de casa, um número como `192.168.0.15`, seguido de `:8000`. Na primeira vez, o Firewall do Windows costuma perguntar se o Python pode receber conexões; numa rede pública, como a de um café, a resposta segura é não."
-            ],
-            [
-              "p",
-              "Mesmo assim, isso não é publicar: só funciona dentro da mesma rede, enquanto o PC está ligado e o servidor está rodando. Para quem está fora da sua casa, o endereço continua não existindo."
-            ],
-            [
-              "p",
-              "`localhost` e `127.0.0.1` levam ao mesmo lugar. A diferença é só que um é nome e o outro é número."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -4998,6 +5286,78 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 3,
+          "blocos": [
+            [
+              "h3",
+              "localhost, 127.0.0.1 e ::1"
+            ],
+            [
+              "p",
+              "`localhost` e `127.0.0.1` levam ao mesmo lugar: um é nome, o outro é número. Na versão nova dos endereços IP, o IPv6, o mesmo \"eu\" se escreve `::1`. Nenhum dos três passa pela internet nem pela placa de rede: o pedido dá a volta dentro do próprio computador."
+            ],
+            [
+              "h3",
+              "Abrir o site local no celular, na mesma rede"
+            ],
+            [
+              "p",
+              "Sem o `--bind 127.0.0.1`, o servidor do Python ouve todas as interfaces de rede do PC, segundo a documentação dele. Aí o celular, no mesmo Wi-Fi, consegue abrir o site pelo IP do PC na rede de casa, um número como `192.168.0.15`, seguido de `:8000`. Na primeira vez, o Firewall do Windows costuma perguntar se o Python pode receber conexões; numa rede pública, como a de um café, a resposta segura é não, porque qualquer pessoa daquela rede poderia bater na sua sala."
+            ],
+            [
+              "p",
+              "Mesmo assim, isso não é publicar: só funciona dentro da mesma rede, enquanto o PC está ligado e o servidor está rodando. Para quem está fora da sua casa, o endereço continua não existindo. E repare que, mesmo na mesma rede, digitar `localhost` no celular continua apontando para o celular: o que funciona é o IP do PC."
+            ],
+            [
+              "h3",
+              "Dois cliques no arquivo e servidor local não são a mesma coisa"
+            ],
+            [
+              "p",
+              "Na aula 0.3, você abriu um {{html|HTML}} com dois cliques, sem servidor nenhum. Nesse caso, o endereço na barra começa com `file:///C:/`, e o navegador lê o arquivo direto do {{disco}}. Funciona para página simples. Mas algumas coisas só funcionam quando a página chega por `http://`: uma página que busca outros arquivos com {{javascript|JavaScript}}, por exemplo, é bloqueada pelo Chrome quando aberta como arquivo, por segurança."
+            ],
+            [
+              "p",
+              "Este curso é um caso desses: ele carrega as aulas sob demanda, e não abre com dois cliques no `index.html`. É por isso que, para sites de verdade, o Claude prefere ligar um servidor local, e não mandar você dar dois cliques."
+            ],
+            [
+              "h3",
+              "O servidor do Python é só para a oficina"
+            ],
+            [
+              "p",
+              "A própria documentação do Python avisa que o `http.server` não é recomendado para uso em produção, isto é, para atender o público, porque só faz verificações básicas de segurança. Ele serve para você conferir o site no seu PC. As outras ferramentas que o Claude usa para sites, nas portas 3000 ou 5173, seguem a mesma lógica: são servidores de desenvolvimento, feitos para a oficina, e muitos recarregam a página sozinhos quando um arquivo muda."
+            ],
+            [
+              "h3",
+              "Portas ocupadas e servidores esquecidos"
+            ],
+            [
+              "p",
+              "Se a porta 8000 estiver ocupada, use outra, como 8001, no comando e no endereço. Mas confira antes se não ficou um servidor antigo ligado numa janela minimizada: no Windows, o Python deixa um segundo servidor ligar numa porta já ocupada sem dar erro, e quem continua respondendo pode ser o antigo. É o assunto do laboratório quebrado, que mostra também o comando que lista quem está ouvindo numa porta."
+            ],
+            [
+              "p",
+              "O número da porta não tem significado especial: 3000, 5173 e 8000 são costumes de cada ferramenta. O que importa é que cada servidor tenha a sua, e que o endereço use o mesmo número do comando."
+            ],
+            [
+              "h3",
+              "Por que o seu PC é um servidor ruim para o público"
+            ],
+            [
+              "p",
+              "Além de precisar ficar ligado o dia inteiro, o PC de casa tem um endereço na internet que muda de tempos em tempos, porque a operadora troca o IP da sua casa. E abrir uma porta do seu computador para a internet inteira expõe tudo o que roda nele. A hospedagem resolve as três coisas."
+            ],
+            [
+              "p",
+              "Quando você só quer mostrar o trabalho a alguém, há caminhos mais curtos que montar uma hospedagem: publicar num endereço provisório, como os que a Vercel e o GitHub Pages dão de graça, ou mandar uma página publicada pelo próprio Claude, que a aula 6B.3 mostra."
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -5110,7 +5470,8 @@ export const AULAS = {
     ]
   },
   "0-9": {
-    "tempo": 39,
+    "tempo": 34,
+    "peso": "simples",
     "video": "a0-9",
     "videoTipo": "curto",
     "opcional": false,
@@ -5122,15 +5483,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Ir direto ao site pronto custa caro em mudança. Numa página acabada, trocar um bloco de lugar mexe em cores, espaços, textos e {{codigo|código}}, e uma mudança puxa outra. Por isso quem desenha telas trabalha em etapas, cada uma com mais {{fidelidade}}, ou seja, mais parecida com o resultado final: primeiro a estrutura, depois a aparência, depois o comportamento. Com o Claude, cada etapa leva minutos, mas a lógica continua valendo: decidir a ordem antes da cor, e a cor antes do código."
-      ],
-      [
-        "p",
-        "Os nomes importam na hora de pedir. \"Faça um wireframe\" traz caixas cinza com rótulos. \"Faça um mock\" traz uma tela com cara de pronta, mas parada. \"Faça um protótipo\" traz algo em que dá para clicar. E \"faça o site\" traz tudo de uma vez, com o Claude decidindo sozinho o que vai em cada tela, a cor, o texto e a ordem. Pedir pelo nome é o jeito de manter as decisões com você."
-      ],
-      [
-        "p",
-        "E cada etapa é um ponto de aprovação. No módulo 15, você vai aprovar um wireframe antes de o Claude escrever o site; e o mock aprovado vira a referência para conferir se o site construído ficou como combinado, uma conferência que você consegue fazer sem ler código."
+        "Ir direto ao site pronto custa caro em mudança: numa página acabada, trocar um bloco de lugar mexe em cores, espaços, textos e {{codigo|código}}. Por isso quem desenha telas trabalha em etapas, cada uma com mais {{fidelidade}}, isto é, mais parecida com o resultado final: primeiro a estrutura, depois a aparência, depois o comportamento. E os nomes importam na hora de pedir: \"faça o site\" traz tudo de uma vez, com o Claude decidindo sozinho cor, texto e ordem. Pedir cada etapa pelo nome mantém as decisões com você."
       ],
       [
         "h2",
@@ -5142,7 +5495,7 @@ export const AULAS = {
       ],
       [
         "quebra",
-        "Numa obra, mudar a planta depois de levantar as paredes é caríssimo, e ninguém pula a planta. Com o Claude, refazer um wireframe custa uma frase, e numa página simples dá para pular etapas sem drama. E, em software, o protótipo às vezes vira o primeiro pedaço do produto de verdade, coisa que apartamento decorado nunca vira. Além disso, a imagem do folheto tem um tamanho só, enquanto um mock de tela precisa ser pensado no celular e no PC."
+        "Numa obra, mudar a planta depois de levantar as paredes é caríssimo, e ninguém pula a planta. Com o Claude, refazer um wireframe custa uma frase, e numa página simples dá para pular etapas sem drama. E, em software, o protótipo às vezes vira o primeiro pedaço do produto de verdade, coisa que apartamento decorado nunca vira."
       ],
       [
         "h2",
@@ -5154,15 +5507,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O Wireframe mostra o que vai em cada tela e em que ordem, sem decidir a aparência. São caixas, linhas e rótulos, quase sempre em cinza, com texto de exemplo entre colchetes, como `[Foto do bolo]` ou `[Botão: Encomendar]`. A falta de cor é de propósito: sem cor, você julga a estrutura e o conteúdo, e não se distrai discutindo o tom de rosa."
+        "O wireframe mostra o que vai em cada tela e em que ordem, sem decidir a aparência: caixas, linhas e rótulos, quase sempre em cinza, com texto de exemplo entre colchetes, como `[Foto do bolo]`. A falta de cor é de propósito: sem cor, você julga a estrutura e o conteúdo, e não discute o tom de rosa."
       ],
       [
         "p",
-        "Um exemplo do começo ao fim: a página inicial de uma confeitaria que recebe encomendas pelo site, pensada para o celular. O wireframe tem, de cima para baixo: `[Logo]`, `[Título: Bolos por encomenda]`, `[Foto do bolo]`, `[Botão: Encomendar]`, `[Os três sabores mais pedidos]` e `[Rodapé: endereço e WhatsApp]`. Olhando no celular, você percebe que a foto é grande e empurra o botão para baixo: a pessoa precisa rolar para achar o que mais importa. Você pede \"suba o botão para logo abaixo do título\", e pronto: uma frase, uma decisão importante tomada antes de existir qualquer cor ou código."
-      ],
-      [
-        "p",
-        "Por baixo, o Claude pode fazer o wireframe como uma página {{html|HTML}} de caixas cinza, que abre no {{navegador}} como qualquer {{arquivo}} da aula 0.3, ou como um desenho numa tela de design, que a seção sobre pedidos mostra adiante. Por que importa para você: é no wireframe que se decide o que o site faz, e essa decisão é sua, não do Claude. Quando não usar: numa mudança pequena numa página que já existe, ou numa página de um bloco só; aí, peça direto."
+        "Exemplo: a página inicial de uma confeitaria que recebe encomendas, no celular. De cima para baixo: `[Logo]`, `[Título: Bolos por encomenda]`, `[Foto do bolo]`, `[Botão: Encomendar]`, `[Os três sabores mais pedidos]` e `[Rodapé: endereço e WhatsApp]`. Olhando, você percebe que a foto é grande e empurra o botão para baixo. Você pede \"suba o botão para logo abaixo do título\": uma frase, e uma decisão importante tomada antes de qualquer cor ou código. É no wireframe que se decide o que o site faz, e essa decisão é sua."
       ],
       [
         "h3",
@@ -5170,15 +5519,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O mock (de \"mockup\", maquete em inglês) é a tela com a aparência final: cores, fontes, imagens e textos de verdade. Ele responde à pergunta \"como vai parecer?\". Mas é parado: os botões não fazem nada, porque ninguém programou o comportamento ainda."
-      ],
-      [
-        "p",
-        "Um exemplo do começo ao fim: com o wireframe aprovado, você pede \"agora faça o mock: rosa e marrom, fonte com cara de confeitaria, o texto real do cardápio e o nome Doce Ponto\". O Claude devolve a mesma estrutura, já vestida. Você mostra para a sócia e para dois clientes, ouve que o rosa está forte demais e pede um tom mais claro. Ninguém escreveu o sistema de encomendas ainda, e a aparência já está aprovada."
-      ],
-      [
-        "p",
-        "Por baixo, o mock pode ser uma imagem, como um PNG, ou uma página HTML sem comportamento. Por que importa para você: aprovar a aparência com outras pessoas antes do código evita refazer o site depois; e o mock aprovado é a régua para conferir o resultado final. Quando não usar: quando a aparência ainda não importa, como numa ferramenta só sua; aí, pule do wireframe para o protótipo. Um aviso de vocabulário: em programação, \"mock\" também quer dizer outra coisa, uma peça falsa usada em testes. O contexto diz qual é."
+        "O mock (de \"mockup\", maquete em inglês) é a tela com a aparência final: cores, fontes, imagens e textos de verdade. Mas é parado: os botões não fazem nada. Com o wireframe aprovado, você pede o mock em rosa e marrom, com o texto real do cardápio, mostra para a sócia e para dois clientes, ouve que o rosa está forte demais e pede um tom mais claro, antes de alguém escrever o sistema. O mock aprovado vira a régua para conferir o site pronto."
       ],
       [
         "h3",
@@ -5186,15 +5527,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O protótipo se comporta como o produto: botões respondem, telas mudam, um formulário mostra um resultado. Mas não tem nada por trás: nenhum pedido é guardado, nenhum pagamento acontece, nenhuma mensagem sai. Ele responde à pergunta \"funciona do jeito que a pessoa espera?\"."
+        "O protótipo se comporta como o produto: botões respondem, telas mudam. Você toca em \"Encomendar\", escolhe o sabor e a data e vê \"Encomenda recebida!\". Aí entrega o celular a uma amiga e só observa: ela trava na data, porque o calendário começa no mês errado. Erro de caminho, achado antes de o sistema existir."
       ],
       [
         "p",
-        "Um exemplo do começo ao fim: o protótipo do fluxo de encomenda. Você toca em \"Encomendar\", escolhe o sabor, escolhe a data e vê a tela \"Encomenda recebida!\". Você entrega o celular a uma amiga, pede \"encomende um bolo de chocolate para sexta\" e só observa. Ela trava na escolha da data, porque o calendário começa no mês errado. Você descobriu um problema de fluxo antes de existir o sistema de verdade, e nenhum bolo foi encomendado de fato."
-      ],
-      [
-        "p",
-        "Por baixo, o protótipo costuma ser uma página HTML com {{javascript|JavaScript}} que finge as respostas, ou um protótipo interativo feito numa ferramenta de design. A parte que guardaria a encomenda e avisaria a confeitaria, o {{backend}}, não existe. Por que importa para você: o protótipo pega erro de caminho com gente de verdade, barato. Quando não usar: como se fosse o produto. Ele parece pronto, e é justamente por isso que é perigoso pôr um protótipo na frente de clientes como se recebesse pedidos."
+        "Mas não tem nada por trás: nenhum pedido é guardado, nenhum pagamento acontece, nenhuma mensagem sai. A parte que guardaria a encomenda e avisaria a confeitaria, o {{backend}}, não existe. Por isso, nunca ponha um protótipo na frente de clientes como se recebesse pedidos."
       ],
       [
         "tabela",
@@ -5237,53 +5574,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Em novembro de 2026, há três caminhos, conferidos na documentação oficial em português em 02/11/2026."
-      ],
-      [
-        "p",
-        "O primeiro é pedir ao {{claude-code|Claude Code}} um arquivo HTML: \"crie wireframe.html com o wireframe da página inicial da confeitaria\". Funciona em qualquer plano que tenha o Claude Code, o arquivo fica na sua {{pasta}} e abre no navegador sem conta nem {{internet}}. É o caminho do laboratório."
-      ],
-      [
-        "p",
-        "O segundo é o `/design`, uma {{skill}} que vem com o Claude Code. Você digita `/design` seguido de um resumo do que quer, e o Claude rascunha o desenho como pranchetas numa tela de design e publica tudo como um {{artifact}} do Claude Design: uma página privada no claude.ai, que abre no navegador do PC. Lá você seleciona um elemento e altera à mão, as mudanças se salvam sozinhas, e cada prancheta pode ser exportada como PNG ou PDF. A documentação pede o Claude Code numa {{versao|versão}} recente (o número está na fonte desta aula), uma {{sessao|sessão}} em que os artifacts estejam disponíveis, o que exige login com a conta do claude.ai num plano pago, e o modelo Design ativado na conta. A documentação fala em mockups, fluxos de tela, páginas de destino e pôsteres; para sair um wireframe, diga no pedido \"em tons de cinza, só caixas e rótulos\"."
-      ],
-      [
-        "p",
-        "O terceiro é o {{app|app}} do Claude, no navegador ou no celular: numa conversa, peça um design, ou escolha a opção de saída Design na caixa de mensagem. A central de ajuda diz que o Claude Design está nos planos Free, Pro, Max, Ultra, Team e Enterprise, e que nos apps de celular basta pedir um design em qualquer conversa; o resultado começa privado e fica na aba de artifacts. Um aviso: o site separado do Claude Design, em `claude.ai/design`, fecha em 14 de dezembro de 2026. Não comece projeto lá."
-      ],
-      [
-        "p",
-        "Em qualquer caminho, o pedido bom diz quem vai usar, em que aparelho (celular primeiro, quase sempre), quais telas, o que cada uma precisa fazer e o que ainda não é para decidir, como cor e logo. Por que importa para você: o arquivo HTML é seu e não depende de conta; o `/design` é mais fácil de ajustar à mão e de exportar; e o app funciona do celular, quando você está longe do PC."
-      ],
-      [
-        "h3",
-        "As perguntas que você deve estar se fazendo"
-      ],
-      [
-        "lista",
-        [
-          "**Preciso instalar alguma coisa?** Não. O caminho do arquivo HTML usa o Claude Code da aula 0.0; o `/design` vem com o Claude Code atualizado; o app você já tem.",
-          "**Custa?** Gasta do limite do seu plano, como qualquer pedido. Uma página caprichada gasta mais que texto simples, e um wireframe cinza é dos pedidos mais leves.",
-          "**Preciso seguir as três etapas sempre?** Não. Para uma página simples, dá para pular. Quanto mais telas e mais gente envolvida, mais cada etapa vale.",
-          "**Um rabisco no papel vale como wireframe?** Vale. Fotografe e mande ao Claude, que lê imagens, pedindo para transformar em wireframe.",
-          "**E o Figma?** É a ferramenta profissional mais conhecida para essas etapas. Este curso não precisa dela."
-        ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: fidelidade baixa e alta",
-          "blocos": [
-            [
-              "p",
-              "Os designers falam em fidelidade baixa e alta, e as fontes nem sempre concordam nos nomes. Para o Nielsen Norman Group, referência em usabilidade, um protótipo pode ser até de papel: uma pessoa faz o papel do computador e troca as folhas conforme o usuário \"toca\". Nesse sentido, o que separa protótipo de mock não é o clique funcionar, e sim testar o fluxo com alguém. Já em textos de divulgação, como o do Tecnoblog, o protótipo é o que dá para clicar. Esta aula usa o sentido mais comum no dia a dia, o clicável."
-            ],
-            [
-              "p",
-              "Quem faz muitos sites junta cores, fontes e peças repetidas, como botões e cartões, num sistema de design, para que todo mock saia com a mesma cara. O `/design-sync` leva o sistema de design de um projeto para o Claude Design; ele ainda depende do site separado que fecha em 14/12/2026, segundo a documentação."
-            ]
-          ]
-        }
+        "Em novembro de 2026 há três caminhos (documentação oficial em português, conferida em 02/11/2026). O {{claude-code|Claude Code}} faz um {{arquivo}} {{html|HTML}} na sua {{pasta}}, que abre no {{navegador}} sem conta nem {{internet}}: é o caminho do laboratório. O `/design`, uma {{skill}} que vem com o Claude Code, desenha em pranchetas e publica um {{artifact}} do Claude Design; exige login com a conta do claude.ai num plano pago. E o {{app|app}} do Claude faz um design numa conversa, até pelo celular. O site separado do Claude Design, em `claude.ai/design`, fecha em 14 de dezembro de 2026: não comece projeto lá."
       ],
       [
         "h2",
@@ -5489,6 +5780,107 @@ export const AULAS = {
           ],
           "naoTestado": "Os passos 12 e 13 (o /design e o app do Claude) não foram rodados: exigem a sua conta, o login do claude.ai e o Claude Code aberto numa conversa de verdade. Os pedidos dos passos 5 e 10 foram seguidos pelo Claude que escreveu a aula, numa pasta de teste; os comandos dos passos 2 e 3 e os cliques no Explorador não foram rodados nesta pasta, mas são os mesmos da aula 0.0.",
           "errado": "se o arquivo vier colorido ou com fotos, ele virou mock: peça \"refaça como wireframe, só cinza, caixas e rótulos\". Se o Claude disser que criou o arquivo, mas ele não aparece na pasta, peça o caminho completo e confira se o Claude Code está na pasta certa (a aula 0.1 ensina a ler um caminho). Se o /design responder que os artifacts não estão disponíveis, a sessão precisa estar com login da conta do claude.ai (o comando `/login`) e o Claude Code numa versão recente; sem isso, os passos 1 a 11 já ensinam tudo desta aula. Se o cd do passo 3 responder Cannot find path, a pasta não foi criada: repita o passo 2 e depois o 3."
+        }
+      ],
+      [
+        "aprofundamento",
+        {
+          "tempo": 4,
+          "blocos": [
+            [
+              "h3",
+              "Cada etapa é um ponto de aprovação"
+            ],
+            [
+              "p",
+              "No módulo 15, você vai aprovar um wireframe antes de o Claude escrever o site; e o mock aprovado vira a referência para conferir se o site construído ficou como combinado. É uma conferência que você consegue fazer sem ler código: basta pôr o mock e o site lado a lado."
+            ],
+            [
+              "h3",
+              "Do que cada etapa é feita, por baixo"
+            ],
+            [
+              "p",
+              "O Claude pode fazer o wireframe como uma página HTML de caixas cinza, que abre no navegador como qualquer arquivo da aula 0.3, ou como um desenho numa tela de design, como o `/design` faz. O mock pode ser uma imagem, como um PNG, ou uma página HTML sem comportamento. E o protótipo costuma ser uma página HTML com {{javascript|JavaScript}} que finge as respostas, ou um protótipo interativo feito numa ferramenta de design."
+            ],
+            [
+              "p",
+              "O exercício \"Preveja antes de ver\" desta aula mostra as três etapas no mesmo pedaço de página: as caixas cinza do wireframe, o mesmo pedaço vestido com cor no mock, e um botão que responde no protótipo."
+            ],
+            [
+              "h3",
+              "Quando pular uma etapa"
+            ],
+            [
+              "p",
+              "As três etapas valem mais quanto mais telas e mais gente envolvida. Para uma página simples, dá para pular. O wireframe sobra numa mudança pequena numa página que já existe, ou numa página de um bloco só: aí, peça direto. O mock sobra quando a aparência ainda não importa, como numa ferramenta só sua: pule do wireframe para o protótipo. E o protótipo nunca substitui o produto: ele pega erro de caminho com gente de verdade, barato, e para por aí."
+            ],
+            [
+              "h3",
+              "Dois cuidados com a palavra mock"
+            ],
+            [
+              "p",
+              "Em programação, \"mock\" também quer dizer outra coisa: uma peça falsa usada em testes, que finge ser outra parte do sistema. O contexto diz qual é. E um mock de tela tem um cuidado que o folheto da analogia não tem: a imagem do folheto tem um tamanho só, enquanto a tela precisa ser pensada no celular e no PC. Quase sempre, comece pelo celular."
+            ],
+            [
+              "h3",
+              "Fidelidade baixa e alta"
+            ],
+            [
+              "p",
+              "Os designers falam em fidelidade baixa e alta, e as fontes nem sempre concordam nos nomes. Para o Nielsen Norman Group, referência em usabilidade, um protótipo pode ser até de papel: uma pessoa faz o papel do computador e troca as folhas conforme o usuário \"toca\". Nesse sentido, o que separa protótipo de mock não é o clique funcionar, e sim testar o fluxo com alguém. Já em textos de divulgação, como o do Tecnoblog, o protótipo é o que dá para clicar. Esta aula usa o sentido mais comum no dia a dia, o clicável."
+            ],
+            [
+              "h3",
+              "O /design no Claude Code, em detalhe"
+            ],
+            [
+              "p",
+              "Você digita `/design` seguido de um resumo do que quer, e o Claude rascunha o desenho como pranchetas numa tela de design e publica tudo como um artifact do Claude Design: uma página privada no claude.ai, que abre no navegador do PC. Lá você seleciona um elemento e altera à mão, as mudanças se salvam sozinhas, e cada prancheta pode ser exportada como PNG ou PDF."
+            ],
+            [
+              "p",
+              "A documentação pede o Claude Code numa {{versao|versão}} recente (o número está na fonte desta aula), uma {{sessao|sessão}} em que os artifacts estejam disponíveis, o que exige login com a conta do claude.ai num plano pago, e o modelo Design ativado na conta. Ela fala em mockups, fluxos de tela, páginas de destino e pôsteres; para sair um wireframe, diga no pedido \"em tons de cinza, só caixas e rótulos\"."
+            ],
+            [
+              "h3",
+              "O Claude Design no app"
+            ],
+            [
+              "p",
+              "No app do Claude, no navegador ou no celular, peça um design numa conversa ou escolha a opção de saída Design na caixa de mensagem. A central de ajuda diz que o Claude Design está nos planos Free, Pro, Max, Ultra, Team e Enterprise, e que nos apps de celular basta pedir um design em qualquer conversa; o resultado começa privado e fica na aba de artifacts."
+            ],
+            [
+              "h3",
+              "Sistema de design e o /design-sync"
+            ],
+            [
+              "p",
+              "Quem faz muitos sites junta cores, fontes e peças repetidas, como botões e cartões, num sistema de design, para que todo mock saia com a mesma cara. O `/design-sync` leva o sistema de design de um projeto para o Claude Design; ele ainda depende do site separado que fecha em 14/12/2026, segundo a documentação."
+            ],
+            [
+              "h3",
+              "O pedido bom, e qual caminho escolher"
+            ],
+            [
+              "p",
+              "Em qualquer caminho, o pedido bom diz quem vai usar, em que aparelho (celular primeiro, quase sempre), quais telas, o que cada uma precisa fazer e o que ainda não é para decidir, como cor e logo. Na escolha do caminho: o arquivo HTML é seu e não depende de conta; o `/design` é mais fácil de ajustar à mão e de exportar; e o app funciona do celular, quando você está longe do PC."
+            ],
+            [
+              "h3",
+              "As perguntas que você deve estar se fazendo"
+            ],
+            [
+              "lista",
+              [
+                "**Preciso instalar alguma coisa?** Não. O caminho do arquivo HTML usa o Claude Code da aula 0.0; o `/design` vem com o Claude Code atualizado; o app você já tem.",
+                "**Custa?** Gasta do limite do seu plano, como qualquer pedido. Uma página caprichada gasta mais que texto simples, e um wireframe cinza é dos pedidos mais leves.",
+                "**Um rabisco no papel vale como wireframe?** Vale. Fotografe e mande ao Claude, que lê imagens, pedindo para transformar em wireframe.",
+                "**E o Figma?** É a ferramenta profissional mais conhecida para essas etapas. Este curso não precisa dela."
+              ]
+            ]
+          ]
         }
       ],
       [

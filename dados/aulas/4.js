@@ -2,7 +2,8 @@
 // Marcação no texto: {{termo}} ou {{termo|texto}} abre nota do glossário; `x` é código; **x** é destaque.
 export const AULAS = {
   "4-1": {
-    "tempo": 35,
+    "tempo": 30,
+    "peso": "tecnica",
     "video": "s3-biblioteca",
     "videoTipo": "curto",
     "abertura": "Você pediu uma tarefa simples ao Claude e, no meio do caminho, ele quis {{instalar}} uma {{biblioteca}} de nome estranho, ou instalou sem perguntar. Esta aula ensina o que olhar antes de dizer sim, e o que conferir depois.",
@@ -49,15 +50,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Instalar é baixar esse código para o seu computador e colocá-lo em uma pasta onde o Python o encontra. O {{comando}} clássico é `pip install nome`, do {{pip}}, e o moderno é `uv pip install nome`, do {{uv}}, que faz o mesmo mais rápido e dentro de um {{ambiente-isolado}}. Só que o uv exige o ambiente criado antes: primeiro `uv venv`, que cria a pasta `.venv` com o ambiente, e só depois o `install`. Os três nomes são a mesma coisa: ambiente isolado, a pasta `.venv` e, em inglês, {{ambiente-virtual|virtual environment}}, que é o \"venv\" do nome e o que aparece nas mensagens. Sem o ambiente, a resposta real é esta:"
-      ],
-      [
-        "saida",
-        "error: No virtual environment found; run `uv venv` to create an environment, or pass `--system` to install into a non-virtual environment"
-      ],
-      [
-        "p",
-        "Em português: \"não achei nenhum ambiente; rode `uv venv` para criar um\". Com o ambiente criado, `uv pip install requests`, rodado na mesma pasta, acha o `.venv` sozinho. Veja a saída real de instalar a biblioteca `requests`, que serve para falar com sites, num ambiente novo:"
+        "Instalar é baixar esse código para o seu computador e colocá-lo em uma pasta onde o Python o encontra. O {{comando}} clássico é `pip install nome`, do {{pip}}, e o moderno é `uv pip install nome`, do {{uv}}, que faz o mesmo mais rápido e dentro de um {{ambiente-isolado}}. Veja a saída real de instalar a biblioteca `requests`, que serve para falar com sites, num ambiente novo:"
       ],
       [
         "saida",
@@ -65,15 +58,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Você pediu uma e vieram cinco pacotes: a `requests` e quatro {{dependencia|dependências}}, bibliotecas de que ela precisa para funcionar. \"Resolved 5 packages\" é o uv calculando quais versões combinam entre si; \"Installed 5 packages\" é a cópia para o ambiente. Quando ele precisa baixar algo que ainda não estava guardado no PC, aparece também uma linha \"Prepared\". Vir mais de um pacote é normal, e é um dos motivos para olhar antes: ao instalar uma biblioteca, você confia em todas as que vêm junto. O número depois do `==` é a {{versao|versão}} que foi instalada."
+        "Você pediu uma e vieram cinco pacotes: a `requests` e quatro {{dependencia|dependências}}, bibliotecas de que ela precisa para funcionar. Vir mais de um pacote é normal, e é um dos motivos para olhar antes: ao instalar uma biblioteca, você confia em todas as que vêm junto. O número depois do `==` é a {{versao|versão}} que foi instalada."
       ],
       [
         "p",
-        "Usar a biblioteca depois disso é uma linha: `requests.get(\"https://...\")` pede uma página a um site e devolve a resposta. Dentro dela vem um código de status, um número que diz como foi: 200 significa \"deu certo\", 404 significa \"não achei\". A aula 2.9 explicou esses códigos, e você vai vê-los de novo no exercício abaixo."
-      ],
-      [
-        "p",
-        "O que acontece por baixo importa aqui, porque um pacote pode rodar código antes de você usá-lo. Em Python, quando o PyPI tem o pacote já montado, a chamada wheel, instalar só copia arquivos. Quando só existe o código-fonte, a sdist, o pip precisa montar o pacote antes, e essa montagem roda código do próprio pacote, **durante a instalação**. No npm, um pacote pode trazer {{script|scripts}} que rodam na instalação. E mesmo uma instalação que só copia pode deixar código pronto para rodar sozinho: um arquivo `.pth` roda toda vez que o Python abre, e o `import` roda o código da biblioteca na primeira vez que o seu programa a usa. São recursos legítimos, e são exatamente por onde um pacote malicioso age. Desinstalar depois tira os arquivos, mas não desfaz o que já rodou."
+        "O que acontece por baixo importa aqui, porque um pacote pode rodar código antes de você usá-lo, às vezes **durante a instalação**: em Python, quando o pacote precisa ser montado no seu PC; no npm, quando ele traz {{script|scripts}} que rodam na instalação. São recursos legítimos, e são exatamente por onde um pacote malicioso age. Desinstalar depois tira os arquivos, mas não desfaz o que já rodou."
       ],
       [
         "h3",
@@ -89,7 +78,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Todo erro do Python vem nesse formato, o {{traceback|Traceback}}, e se lê de baixo para cima. Leia a última linha primeiro: ela diz o tipo do erro e a causa. As linhas de cima são o caminho até o erro: que arquivo e que linha. Aqui, `File \"<string>\", line 1` quer dizer \"linha 1 de um programa digitado direto no comando\". Num programa seu, aparece o caminho do arquivo e o número da linha, e às vezes uma linha de `~` e `^` embaixo do trecho, apontando o ponto exato do erro."
+        "Todo erro do Python vem nesse formato, o {{traceback|Traceback}}, e se lê de baixo para cima. Leia a última linha primeiro: ela diz o tipo do erro e a causa."
       ],
       [
         "p",
@@ -105,19 +94,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Como um pacote malicioso pode agir já na instalação, essa pergunta tem de vir antes de qualquer `install`. Em outubro de 2025, a campanha chamada PhantomRaven colocou 126 pacotes no npm que roubavam chaves e senhas no momento da instalação. Conferir é rápido: abra a página do pacote no PyPI e veja se o nome é exato, se o link do projeto leva ao repositório conhecido e se o pacote não apareceu semana passada. A página do PyPI não mostra downloads; para isso existe o pypistats.org, que conta os downloads por mês de cada pacote. Muitos downloads ajudam, mas também podem ser inflados por robôs, então são um sinal a mais, não a prova."
-      ],
-      [
-        "p",
-        "Para ver qual é a versão atual sem instalar nada, existe um comando que só pergunta ao PyPI. Estas são as três primeiras linhas da saída real de `pip index versions requests`, em 01/11/2026; a lista de versões foi cortada aqui, e o \"…\" marca o corte:"
-      ],
-      [
-        "saida",
-        "WARNING: pip index is currently an experimental command. It may be removed/changed in a future release without prior warning.\nrequests (2.34.2)\nAvailable versions: 2.34.2, 2.34.1, 2.34.0, 2.33.1, 2.33.0, 2.32.5, 2.32.4, …"
-      ],
-      [
-        "p",
-        "A primeira linha avisa que o comando ainda é experimental e pode mudar. A segunda traz a versão atual, e a terceira, todas as versões já publicadas, mais de 150 no caso da `requests`. No fim, a saída completa ainda tem duas linhas com `[notice]`, que só avisam que existe um pip mais novo. Com um nome que não existe, como `requestss`, a resposta é `ERROR: No matching distribution found for requestss`, e ninguém instalou nada. Mas repare no limite: o comando prova que o nome **existe** no PyPI, não que é o original. Um golpista que registrou um nome parecido também aparece ali, com versão e tudo. Quem confirma a origem é a página do pacote: o link do projeto e a data em que ele apareceu."
+        "Como um pacote malicioso pode agir já na instalação, essa pergunta tem de vir antes de qualquer `install`. Conferir é rápido: abra a página do pacote no PyPI e veja se o nome é exato, se o link do projeto leva ao {{repositorio|repositório}} conhecido e se o pacote não apareceu semana passada. Mas repare no limite: aparecer no PyPI prova que o nome **existe**, não que é o original. Um golpista que registrou um nome parecido também aparece ali, com versão e tudo."
       ],
       [
         "h3",
@@ -162,15 +139,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Um exemplo inteiro, com a `pandas`, a biblioteca mais usada para ler planilhas em Python. **É a original?** O nome é exato, `pandas`, e na página do PyPI o link do código leva a github.com/pandas-dev/pandas, o {{repositorio|repositório}} conhecido. **Resolve o meu problema?** A descrição fala em estruturas de dados para análise, e o exemplo inicial lê um arquivo {{csv|CSV}}, uma tabela em texto, em uma linha. Para planilhas `.xlsx` do Excel, a página de instalação da pandas avisa que ela precisa de outra biblioteca, a `openpyxl`; é uma dependência opcional, que não vem sozinha. **Está viva?** Em 01/11/2026, a última versão era a 3.1.0, publicada em 22/10/2026, e o repositório recebeu commit no próprio dia 01/11/2026 (conferido). **Muita gente usa?** O pypistats.org mostrava cerca de 547 milhões de downloads no último mês, e o GitHub, perto de 50 mil estrelas, os dois conferidos em 01/11/2026. **Está bem explicada?** A documentação tem um guia chamado \"10 minutes to pandas\", com exemplos que rodam. Passou nas cinco, e a licença, BSD, é permissiva. Tempo gasto: uns cinco minutos, quase todos na página do PyPI."
-      ],
-      [
-        "p",
         "Sobre as estrelas: um estudo de 2024 encontrou milhões de estrelas falsas no GitHub, vendidas em lotes. Elas medem popularidade, e popularidade pode ser comprada. Uma biblioteca com 40 mil estrelas e nenhuma versão há três anos está mais morta que uma com 800 estrelas e versão do mês passado. Olhe a data antes do número."
-      ],
-      [
-        "p",
-        "E a {{licenca|licença}}, o documento que diz o que você pode fazer com aquele código? Para uso pessoal, quase nunca atrapalha. Se um dia você for vender algo com aquele código dentro, importa: licenças como MIT e Apache são permissivas, e outras obrigam a abrir o seu próprio código. Na página do PyPI, a licença fica no bloco \"License expression\" ou, em pacotes que ainda usam o campo antigo, \"License\": no PC, na coluna lateral; no celular, na aba \"Metadata\"."
       ],
       [
         "h3",
@@ -181,16 +150,12 @@ export const AULAS = {
         "O Claude escolhe bem na maior parte do tempo, e também erra: às vezes sugere um pacote abandonado porque ele era o padrão quando o modelo foi treinado, às vezes inventa um nome plausível. Num modo que não pede confirmação, ele instala sem perguntar, então o controle é seu e vem antes do pedido. Uma frase resolve: \"antes de instalar qualquer biblioteca, me diga o nome exato, o link no PyPI e a data da última versão, e espere eu confirmar\". Isso cabe até no {{claude-md|CLAUDE.md}}, o arquivo de regras que a aula 7.5 ensina."
       ],
       [
-        "p",
-        "Quando ele instalar algo que você não pediu, não entre em pânico nem apague tudo: pergunte \"o que você instalou e por quê?\", passe o nome pelas cinco perguntas e, se não passar, trate como incidente, do jeito que o módulo 11 ensina."
-      ],
-      [
         "h3",
         "Quando não usar biblioteca nenhuma"
       ],
       [
         "p",
-        "O Python já vem com dezenas de bibliotecas prontas, a chamada biblioteca padrão: ler e escrever {{json|JSON}}, abrir CSV, mexer com datas, baixar uma página simples. Para tarefa pequena, peça ao Claude \"faça só com a biblioteca padrão\". Menos coisa instalada é menos coisa para conferir e menos coisa para quebrar. Uma biblioteca de fora vale a pena quando ela resolve algo grande que você não quer escrever, como ler uma planilha do Excel ou desenhar um gráfico bonito."
+        "O Python já vem com dezenas de bibliotecas prontas, a chamada biblioteca padrão: ler e escrever {{json|JSON}}, abrir {{csv|CSV}}, mexer com datas, baixar uma página simples. Para tarefa pequena, peça ao Claude \"faça só com a biblioteca padrão\". Menos coisa instalada é menos coisa para conferir e menos coisa para quebrar. Uma biblioteca de fora vale a pena quando ela resolve algo grande que você não quer escrever, como ler uma planilha do Excel ou desenhar um gráfico bonito."
       ],
       [
         "h3",
@@ -199,28 +164,8 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Custa alguma coisa?** Não. PyPI, npm e quase todas as bibliotecas são gratuitas e de {{codigo-aberto|código aberto}}.",
-          "**Instalei o pacote errado. Desinstalar resolve?** Desinstalar tira os arquivos, mas não desfaz o que um script de instalação já fez. Se o nome era suspeito, trate como vazamento: revogue primeiro as chaves que estavam no PC, e só depois crie outras, como a aula 11.3 ensina.",
-          "**O Claude não confere isso por mim?** Confere se você pedir, e mesmo assim confira você: a página do pacote é a fonte, a resposta do Claude é uma leitura dela.",
-          "**Por que a versão importa?** Porque uma versão nova pode mudar o que a antiga fazia, e o seu programa para de funcionar sem você ter mexido nele. A aula 4.2 mostra como travar a versão.",
-          "**E biblioteca \"oficial\", de empresa grande?** Também envelhece. Olhe a data da última versão do mesmo jeito."
+          "**Custa alguma coisa?** Não. PyPI, npm e quase todas as bibliotecas são gratuitas e de {{codigo-aberto|código aberto}}."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: os números da versão e dois casos famosos",
-          "blocos": [
-            [
-              "p",
-              "Uma versão como `2.34.2` tem três números: o primeiro muda quando algo quebra a compatibilidade, o segundo quando entra recurso novo, o terceiro quando é só conserto. Isso se chama versionamento semântico. A maioria das bibliotecas segue esse padrão, mas não todas: a `certifi`, que veio junto com a `requests` lá em cima, usa a data, como em `2026.10.23`. Ver o primeiro número subir, numa biblioteca que segue o padrão, é o aviso de que o seu código pode parar."
-            ],
-            [
-              "p",
-              "Dois casos que viraram aula de segurança: em 2018, a biblioteca `event-stream`, do npm, muito usada, passou para um novo mantenedor, que acrescentou a ela uma dependência com código escondido para roubar carteiras de criptomoeda de um aplicativo específico, segundo o relato do próprio npm. Em 2024, o `xz`, um utilitário de compressão muito usado no Linux, apareceu com uma porta dos fundos nas versões 5.6.0 e 5.6.1, posta por quem tinha ganhado a confiança do projeto, e foi descoberta por um engenheiro que estranhou logins lentos. Nos dois, o pacote era \"a original\" e tinha muita gente usando. Por isso as perguntas são cinco, e por isso a aula 4.2 ensina a travar versões."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -353,7 +298,7 @@ export const AULAS = {
             },
             {
               "faz": "Abra no {{navegador}} o link do pandas, pypi.org/project/pandas.",
-              "espera": "Abre a página do pacote no PyPI, com o nome no alto, a versão atual, a data dela e os links do projeto. A licença fica no bloco \"License expression\" (em pacotes que ainda usam o campo antigo, \"License\"): na coluna lateral, no PC; na aba \"Metadata\", no celular."
+              "espera": "Abre a página do pacote no PyPI, com o nome no alto, a versão atual, a data dela e os links do projeto. A {{licenca|licença}} fica no bloco \"License expression\" (em pacotes que ainda usam o campo antigo, \"License\"): na coluna lateral, no PC; na aba \"Metadata\", no celular."
             },
             {
               "faz": "Compare a data e a licença da página com o que o Claude escreveu sobre o pandas.",
@@ -381,6 +326,139 @@ export const AULAS = {
             }
           ],
           "errado": "se um link não abrir, ou o pacote não existir, peça ao Claude para conferir de novo, e não instale nada. Se ele instalar algo sem você pedir, pergunte \"o que você instalou e por quê?\" antes de seguir."
+        }
+      ],
+      [
+        "aprofundamento",
+        {
+          "tempo": 6,
+          "blocos": [
+            [
+              "h3",
+              "O uv pede o ambiente antes do install"
+            ],
+            [
+              "p",
+              "O `uv pip install` exige o ambiente criado antes: primeiro `uv venv`, que cria a pasta `.venv` com o ambiente, e só depois o `install`. Os três nomes são a mesma coisa: ambiente isolado, a pasta `.venv` e, em inglês, {{ambiente-virtual|virtual environment}}, que é o \"venv\" do nome e o que aparece nas mensagens. Sem o ambiente, a resposta real é esta:"
+            ],
+            [
+              "saida",
+              "error: No virtual environment found; run `uv venv` to create an environment, or pass `--system` to install into a non-virtual environment"
+            ],
+            [
+              "p",
+              "Em português: \"não achei nenhum ambiente; rode `uv venv` para criar um\". Com o ambiente criado, `uv pip install requests`, rodado na mesma pasta, acha o `.venv` sozinho."
+            ],
+            [
+              "p",
+              "Na saída da `requests`, mostrada na aula, \"Resolved 5 packages\" é o uv calculando quais versões combinam entre si; \"Installed 5 packages\" é a cópia para o ambiente. Quando ele precisa baixar algo que ainda não estava guardado no PC, aparece também uma linha \"Prepared\"."
+            ],
+            [
+              "h3",
+              "Usar a biblioteca depois de instalar"
+            ],
+            [
+              "p",
+              "Usar a biblioteca depois disso é uma linha: `requests.get(\"https://api.github.com\")` pede uma página a um site e devolve a resposta. Dentro dela vem um {{codigo-de-status|código de status}}, um número que diz como foi: 200 significa \"deu certo\", 404 significa \"não achei\". A aula 2.9 explicou esses códigos, e você vai vê-los de novo no \"Preveja antes de ver\" da aula."
+            ],
+            [
+              "h3",
+              "Quando a instalação roda código: wheel, sdist e .pth"
+            ],
+            [
+              "p",
+              "Em Python, quando o PyPI tem o pacote já montado, a chamada wheel, instalar só copia arquivos. Quando só existe o código-fonte, a sdist, o pip precisa montar o pacote antes, e essa montagem roda código do próprio pacote, **durante a instalação**. E mesmo uma instalação que só copia pode deixar código pronto para rodar sozinho: um arquivo `.pth` roda toda vez que o Python abre, e o `import` roda o código da biblioteca na primeira vez que o seu programa a usa."
+            ],
+            [
+              "h3",
+              "O resto do Traceback"
+            ],
+            [
+              "p",
+              "As linhas de cima são o caminho até o erro: que arquivo e que linha. Aqui, `File \"<string>\", line 1` quer dizer \"linha 1 de um programa digitado direto no comando\". Num programa seu, aparece o caminho do arquivo e o número da linha, e às vezes uma linha de `~` e `^` embaixo do trecho, apontando o ponto exato do erro."
+            ],
+            [
+              "h3",
+              "Ver a versão atual sem instalar nada"
+            ],
+            [
+              "p",
+              "Para ver qual é a versão atual sem instalar nada, existe um comando que só pergunta ao PyPI. Estas são as três primeiras linhas da saída real de `pip index versions requests`, em 01/11/2026; a lista de versões foi cortada aqui, e o \"…\" marca o corte:"
+            ],
+            [
+              "saida",
+              "WARNING: pip index is currently an experimental command. It may be removed/changed in a future release without prior warning.\nrequests (2.34.2)\nAvailable versions: 2.34.2, 2.34.1, 2.34.0, 2.33.1, 2.33.0, 2.32.5, 2.32.4, …"
+            ],
+            [
+              "p",
+              "A primeira linha avisa que o comando ainda é experimental e pode mudar. A segunda traz a versão atual, e a terceira, todas as versões já publicadas, mais de 150 no caso da `requests`. No fim, a saída completa ainda tem duas linhas com `[notice]`, que só avisam que existe um pip mais novo. Com um nome que não existe, como `requestss`, a resposta é `ERROR: No matching distribution found for requestss`, e ninguém instalou nada. O limite é o mesmo da página do PyPI: o comando prova que o nome **existe**, não que é o original. Quem confirma a origem é a página do pacote: o link do projeto e a data em que ele apareceu."
+            ],
+            [
+              "h3",
+              "Downloads: onde ver e quanto valem"
+            ],
+            [
+              "p",
+              "A página do PyPI não mostra downloads; para isso existe o pypistats.org, que conta os downloads por mês de cada pacote. Muitos downloads ajudam, mas também podem ser inflados por robôs, então são um sinal a mais, não a prova."
+            ],
+            [
+              "h3",
+              "Um exemplo inteiro: a pandas nas cinco perguntas"
+            ],
+            [
+              "p",
+              "Um exemplo inteiro, com a `pandas`, a biblioteca mais usada para ler planilhas em Python. **É a original?** O nome é exato, `pandas`, e na página do PyPI o link do código leva a github.com/pandas-dev/pandas, o {{repositorio|repositório}} conhecido. **Resolve o meu problema?** A descrição fala em estruturas de dados para análise, e o exemplo inicial lê um arquivo {{csv|CSV}}, uma tabela em texto, em uma linha. Para planilhas `.xlsx` do Excel, a página de instalação da pandas avisa que ela precisa de outra biblioteca, a `openpyxl`; é uma dependência opcional, que não vem sozinha. **Está viva?** Em 01/11/2026, a última versão era a 3.1.0, publicada em 22/10/2026, e o repositório recebeu commit no próprio dia 01/11/2026 (conferido). **Muita gente usa?** O pypistats.org mostrava cerca de 547 milhões de downloads no último mês, e o GitHub, perto de 50 mil estrelas, os dois conferidos em 01/11/2026. **Está bem explicada?** A documentação tem um guia chamado \"10 minutes to pandas\", com exemplos que rodam. Passou nas cinco, e a licença, BSD, é permissiva. Tempo gasto: uns cinco minutos, quase todos na página do PyPI."
+            ],
+            [
+              "h3",
+              "A licença"
+            ],
+            [
+              "p",
+              "E a {{licenca|licença}}, o documento que diz o que você pode fazer com aquele código? Para uso pessoal, quase nunca atrapalha. Se um dia você for vender algo com aquele código dentro, importa: licenças como MIT e Apache são permissivas, e outras obrigam a abrir o seu próprio código. Na página do PyPI, a licença fica no bloco \"License expression\" ou, em pacotes que ainda usam o campo antigo, \"License\": no PC, na coluna lateral; no celular, na aba \"Metadata\"."
+            ],
+            [
+              "h3",
+              "Os números da versão"
+            ],
+            [
+              "p",
+              "Uma versão como `2.34.2` tem três números: o primeiro muda quando algo quebra a compatibilidade, o segundo quando entra recurso novo, o terceiro quando é só conserto. Isso se chama {{versionamento-semantico|versionamento semântico}}. A maioria das bibliotecas segue esse padrão, mas não todas: a `certifi`, que veio junto com a `requests` lá em cima, usa a data, como em `2026.10.23`. Ver o primeiro número subir, numa biblioteca que segue o padrão, é o aviso de que o seu código pode parar."
+            ],
+            [
+              "h3",
+              "Três casos que viraram aula de segurança"
+            ],
+            [
+              "p",
+              "Em outubro de 2025, a campanha chamada PhantomRaven colocou 126 pacotes no npm que roubavam chaves e senhas no momento da instalação."
+            ],
+            [
+              "p",
+              "Os outros dois são mais antigos. Em 2018, a biblioteca `event-stream`, do npm, muito usada, passou para um novo mantenedor, que acrescentou a ela uma dependência com código escondido para roubar carteiras de criptomoeda de um aplicativo específico, segundo o relato do próprio npm. Em 2024, o `xz`, um utilitário de compressão muito usado no Linux, apareceu com uma porta dos fundos nas versões 5.6.0 e 5.6.1, posta por quem tinha ganhado a confiança do projeto, e foi descoberta por um engenheiro que estranhou logins lentos. Nesses dois, o pacote era \"a original\" e tinha muita gente usando. Por isso as perguntas são cinco, e por isso a aula 4.2 ensina a travar versões."
+            ],
+            [
+              "h3",
+              "Se o Claude instalar algo que você não pediu"
+            ],
+            [
+              "p",
+              "Quando ele instalar algo que você não pediu, não entre em pânico nem apague tudo: pergunte \"o que você instalou e por quê?\", passe o nome pelas cinco perguntas e, se não passar, trate como incidente, do jeito que o módulo 11 ensina."
+            ],
+            [
+              "h3",
+              "Mais perguntas de iniciante"
+            ],
+            [
+              "lista",
+              [
+                "**Instalei o pacote errado. Desinstalar resolve?** Desinstalar tira os arquivos, mas não desfaz o que um script de instalação já fez. Se o nome era suspeito, trate como vazamento: revogue primeiro as chaves que estavam no PC, e só depois crie outras, como a aula 11.3 ensina.",
+                "**O Claude não confere isso por mim?** Confere se você pedir, e mesmo assim confira você: a página do pacote é a fonte, a resposta do Claude é uma leitura dela.",
+                "**Por que a versão importa?** Porque uma versão nova pode mudar o que a antiga fazia, e o seu programa para de funcionar sem você ter mexido nele. A aula 4.2 mostra como travar a versão.",
+                "**E biblioteca \"oficial\", de empresa grande?** Também envelhece. Olhe a data da última versão do mesmo jeito."
+              ]
+            ]
+          ]
         }
       ],
       [
@@ -560,7 +638,8 @@ export const AULAS = {
     ]
   },
   "4-2": {
-    "tempo": 44,
+    "tempo": 37,
+    "peso": "tecnica",
     "video": "a4-2",
     "videoTipo": "curto",
     "opcional": false,
@@ -577,10 +656,6 @@ export const AULAS = {
       [
         "p",
         "Três problemas reais saem daqui. O programa que funcionava quebra porque, numa reinstalação, uma biblioteca veio numa versão mais nova. O famoso \"instalei e continua dando erro\" acontece porque a biblioteca foi para um Python e o programa {{rodar|rodou}} em outro. E o projeto que você manda a um colega instala versões diferentes no PC dele. Os três se resolvem com três peças: um ambiente só do projeto, uma ficha com o que ele pede e uma trava com o que foi instalado."
-      ],
-      [
-        "p",
-        "Para quem usa o {{claude-code|Claude Code}}, isso pesa ainda mais. Ele instala bibliotecas o tempo todo e, num modo que não pede confirmação, instala sem perguntar. Sabendo ler a ficha e a trava, você confere o que ele fez sem ler {{codigo|código}}, e sabe pedir do jeito certo. E tem um lado de segurança: a trava impede que uma versão nova, que ninguém revisou, entre no seu projeto sem você pedir."
       ],
       [
         "h2",
@@ -604,50 +679,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O gerenciador de pacotes é o programa que conversa com o {{site}} das bibliotecas (o PyPI, para Python, e o registro do npm, para {{javascript|JavaScript}}), baixa o {{pacote}} certo, coloca numa {{pasta}} onde o seu programa o encontra e anota o que fez. Você vai ver três:"
-      ],
-      [
-        "tabela",
-        {
-          "colunas": [
-            "Gerenciador",
-            "Para",
-            "Ficha",
-            "Trava",
-            "Onde instala"
-          ],
-          "linhas": [
-            [
-              "pip",
-              "Python; vem junto com ele",
-              "Não cria sozinho",
-              "Não tem uma oficial; o mais perto é o `requirements.txt`",
-              "No Python que rodou o {{comando}}"
-            ],
-            [
-              "uv",
-              "Python; instala-se à parte",
-              "`pyproject.toml`",
-              "`uv.lock`",
-              "Na pasta `.venv` do projeto"
-            ],
-            [
-              "npm",
-              "JavaScript; vem com o {{node|Node.js}}",
-              "`package.json`",
-              "`package-lock.json`",
-              "Na pasta `node_modules` do projeto"
-            ]
-          ]
-        }
-      ],
-      [
-        "p",
-        "Este curso usa o uv nos projetos em Python porque ele faz sozinho as três coisas desta aula: cria o ambiente, escreve a ficha e grava a trava. O pip continua importante: é o que vem com o Python, é o que os tutoriais antigos usam e é o que o Claude às vezes sugere. O npm aparece quando o projeto é um site em JavaScript, no módulo 15; você não escreve JavaScript, mas vai rodar `npm install` e ler os arquivos que ele cria."
-      ],
-      [
-        "p",
-        "O uv não vem com o Python: você instala uma vez, pelo {{winget}}, como mostra o laboratório. Ele também passou pelas cinco perguntas da 4.1: é de {{codigo-aberto|código aberto}}, da empresa Astral, o nome é exato, o link do PyPI leva ao {{repositorio|repositório}} dela no {{github|GitHub}}, github.com/astral-sh/uv, e a versão mais nova era a 0.13.7, de 03/11/2026 (conferido em 08/11/2026)."
+        "Você vai ver três gerenciadores: o {{pip}}, que vem com o Python; o {{uv}}, também para Python, que se instala uma vez, pelo {{winget}}, como mostra o laboratório; e o {{npm}}, para {{javascript|JavaScript}}, que vem com o {{node|Node.js}}. Este curso usa o uv porque ele faz sozinho as três coisas desta aula: cria o ambiente, escreve a ficha e grava a trava."
       ],
       [
         "h3",
@@ -655,11 +687,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Sem ambiente isolado, `pip install` põe a biblioteca no Python do PC inteiro. Funciona até o dia em que dois projetos precisam de versões diferentes da mesma biblioteca: só cabe uma, e instalar a do projeto B quebra o projeto A. O ambiente isolado resolve isso com uma pasta, em geral chamada `.venv`, dentro do projeto, com um Python e as bibliotecas só daquele projeto. Ambiente isolado, `.venv` e {{ambiente-virtual|ambiente virtual}} são três nomes para a mesma coisa, como a 4.1 avisou."
+        "Sem ambiente isolado, `pip install` põe a biblioteca no Python do PC inteiro. Funciona até o dia em que dois projetos precisam de versões diferentes da mesma biblioteca: só cabe uma, e instalar a do projeto B quebra o projeto A. O ambiente isolado resolve isso com uma pasta, em geral chamada `.venv`, dentro do projeto, com um Python e as bibliotecas só daquele projeto. Ele também é chamado de {{ambiente-virtual|ambiente virtual}}."
       ],
       [
         "p",
-        "Um exemplo do começo ao fim, com o uv. Numa pasta nova, `uv init --bare` cria a ficha, e `uv add requests` faz o resto: cria a `.venv`, escolhe as versões, instala e anota. Esta é a saída real, numa pasta nova, em 08/11/2026; a primeira linha mostra o {{caminho}} do Python do seu PC:"
+        "Um exemplo do começo ao fim, com o uv. Numa {{pasta}} nova, `uv init --bare` cria a ficha, e `uv add requests` faz o resto: cria a `.venv`, escolhe as versões, instala e anota. Esta é a saída real, em 08/11/2026:"
       ],
       [
         "saida",
@@ -667,35 +699,19 @@ export const AULAS = {
       ],
       [
         "p",
-        "Linha por linha: \"Using CPython 3.12.10\" é o Python do PC que serviu de base (CPython é o nome do Python oficial). \"Creating virtual environment at: .venv\" é a pasta nova. \"Resolved 6 packages\" conta a `requests`, as quatro {{dependencia|dependências}} dela e o próprio projeto. \"Prepared\" é o download, e \"Installed 5 packages\" é a cópia para dentro da `.venv`. Nada foi para o Python do PC."
-      ],
-      [
-        "p",
         "Para rodar um programa com as bibliotecas da `.venv`, o jeito do uv é `uv run app.py`: ele acha a `.venv` da pasta e usa o Python de lá. Já `python app.py` usa o Python do PC, que não tem a `requests`, e o resultado é o `ModuleNotFoundError` da aula 4.1. É por isso que \"instalei e continua dando erro\" quase sempre é ambiente diferente: a biblioteca está num Python, e o programa rodou em outro."
       ],
       [
         "p",
-        "O caminho antigo, com o pip, tem dois passos: `python -m venv .venv` cria a pasta, e `.venv\\Scripts\\python -m pip install requests` instala dentro dela. Muitos tutoriais mandam \"ativar\" o ambiente antes, com `.venv\\Scripts\\Activate.ps1`, e num Windows comum isso falha com esta mensagem real, aqui com o caminho de uma pasta C:\\Projetos\\versoes:"
-      ],
-      [
-        "saida",
-        ".venv\\Scripts\\Activate.ps1 : File C:\\Projetos\\versoes\\.venv\\Scripts\\activate.ps1 cannot be loaded because running scripts is disabled on this system. For more information, see about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.\nAt line:1 char:1\n+ .venv\\Scripts\\Activate.ps1\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : SecurityError: (:) [], PSSecurityException\n    + FullyQualifiedErrorId : UnauthorizedAccess"
+        "Muitos tutoriais mandam \"ativar\" o ambiente com `.venv\\Scripts\\Activate.ps1`, e num Windows comum isso falha: a {{politica-de-execucao|política de execução}} do {{powershell|PowerShell}}, uma regra de segurança, bloqueia {{script|scripts}}. Com o uv, você não precisa ativar nada, porque o `uv run` já usa a `.venv`."
       ],
       [
         "p",
-        "Em português: \"o arquivo activate.ps1 não pode ser carregado porque rodar {{script|scripts}} está desativado neste sistema\". É a {{politica-de-execucao|política de execução}} do {{powershell|PowerShell}}, uma regra de segurança que, no Windows comum, bloqueia scripts `.ps1`. As fontes aqui discordam no conselho: a {{documentacao|documentação}} do Python sugere liberar os scripts do seu usuário com o comando `Set-ExecutionPolicy`, enquanto o uv dispensa a ativação. Liberar é mexer numa regra de segurança do Windows; com o uv, você não precisa, porque o `uv run` já usa a `.venv`. Com o pip, chamar `.venv\\Scripts\\python` direto também dispensa a ativação."
-      ],
-      [
-        "p",
-        "Quando não usar ambiente isolado: num {{script}} de uma tela que só usa a biblioteca padrão do Python, a que já vem com ele, não há o que isolar. E a `.venv` não viaja: ela tem caminhos do seu PC lá dentro, então não se copia para outro computador e não vai para o {{git|Git}}. O uv já põe dentro dela um arquivo `.gitignore` com um `*`, que manda o Git ignorar tudo ali. Quem vai para o Git são a ficha e a trava, e com as duas o comando `uv sync` recria a `.venv` em qualquer PC."
+        "E a `.venv` não viaja: tem {{caminho|caminhos}} do seu PC lá dentro, então não vai para outro computador nem para o {{git|Git}}. A ficha e a trava vão, e com as duas o {{comando}} `uv sync` recria a `.venv` em qualquer PC."
       ],
       [
         "h3",
-        "O que a versão quer dizer, e a faixa que a ficha aceita"
-      ],
-      [
-        "p",
-        "Uma versão como `2.34.2` segue, na maioria das bibliotecas, o {{versionamento-semantico|versionamento semântico}} da caixa \"Para ir mais fundo\" da 4.1: o primeiro número sobe quando algo quebra a compatibilidade, o segundo quando entra recurso novo, o terceiro quando é só conserto. É uma promessa de quem publica, e não uma garantia: às vezes um conserto quebra alguma coisa sem querer."
+        "A faixa de versões que a ficha aceita"
       ],
       [
         "p",
@@ -713,17 +729,12 @@ export const AULAS = {
             [
               "`requests>=2.34.2`",
               "No `pyproject.toml`, escrito pelo `uv add`",
-              "A 2.34.2 ou qualquer mais nova, até uma 3.0"
+              "A 2.34.2 ou qualquer mais nova, inclusive uma 3.0 ou 4.0"
             ],
             [
               "`requests==2.34.2`",
               "No `requirements.txt`, ou em quem quer fixar",
               "Só a 2.34.2"
-            ],
-            [
-              "`urllib3<3,>=1.26`",
-              "Nas exigências da própria `requests`",
-              "Da 1.26 em diante, mas abaixo da 3"
             ],
             [
               "`\"dayjs\": \"^1.11.23\"`",
@@ -735,11 +746,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Repare na diferença: o `>=` que o uv escreve aceita até uma versão que quebra, e o `^` do npm para antes dela. As dependências também têm faixas: ao instalar a `requests` com o pip, a saída real mostra `Collecting urllib3<3,>=1.26 (from requests)`, a faixa que a própria `requests` exige. Por isso a faixa sozinha não repete uma instalação: hoje, `>=2.34.2` dá a 2.34.2; no mês que vem, pode dar uma 2.35. Quem fixa a versão exata é a trava."
+        "Repare na diferença: o `>=` que o uv escreve não tem teto e aceita até uma versão que quebra, e o `^` do npm para antes dela. Por isso a faixa sozinha não repete uma instalação: hoje, `>=2.34.2` dá a 2.34.2; no mês que vem, pode dar uma 2.35. Quem fixa a versão exata é a trava."
       ],
       [
         "h3",
-        "A ficha do projeto: pyproject.toml e package.json"
+        "A ficha do projeto: pyproject.toml"
       ],
       [
         "p",
@@ -755,23 +766,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "As linhas `name` e `version` são o nome e a versão do **seu** projeto, e não da biblioteca. A `requires-python` é a versão mínima do Python, tirada do Python do seu PC. E `dependencies` é a lista de compras: só o que você pediu, com a faixa. As quatro dependências da `requests` não aparecem aqui, porque quem pediu foi a `requests`, e não você."
-      ],
-      [
-        "p",
-        "Em JavaScript, a ficha é o `package.json`. O comando `npm init -y` cria a ficha, e o `npm install dayjs` acrescenta a biblioteca, uma pequena biblioteca de datas. Este é o arquivo real depois dos dois comandos:"
-      ],
-      [
-        "codigo",
-        {
-          "texto": "{\n  \"name\": \"site-npm\",\n  \"version\": \"1.0.0\",\n  \"description\": \"\",\n  \"main\": \"index.js\",\n  \"scripts\": {\n    \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\"\n  },\n  \"keywords\": [],\n  \"author\": \"\",\n  \"license\": \"ISC\",\n  \"type\": \"commonjs\",\n  \"dependencies\": {\n    \"dayjs\": \"^1.11.23\"\n  }\n}",
-          "linguagem": "json",
-          "rotulo": "package.json"
-        }
-      ],
-      [
-        "p",
-        "A parte que importa aqui é `dependencies`, com a faixa `^1.11.23`. O `scripts` guarda atalhos que o `npm run` executa, e a aula 4.4 volta a ele. A saída real do `npm install dayjs` foi curta: `added 1 package, and audited 2 packages in 1s` e `found 0 vulnerabilities`, que quer dizer \"nenhuma falha conhecida nessas versões\". E o `npm install` sem nome lê a ficha e instala tudo o que está nela, na pasta {{node-modules|node_modules}}."
+        "A lista `dependencies` é a lista de compras: só o que você pediu, com a faixa. As quatro {{dependencia|dependências}} da `requests` não aparecem, porque quem as pediu foi a `requests`, e não você. No npm, a ficha é o `package.json`, com a mesma lista em `dependencies`, e as bibliotecas vão para a pasta {{node-modules|node_modules}}."
       ],
       [
         "h3",
@@ -779,51 +774,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "O arquivo de trava é a nota fiscal. O gerenciador escreve sozinho, a cada instalação, a versão exata de cada pacote, inclusive das dependências, o lugar de onde ele veio e o hash do arquivo. O `uv.lock` do exemplo tem 187 linhas, quase todas endereços e hashes. Filtrando só os nomes e as versões, com o comando `Select-String -Path uv.lock -Pattern '^name = |^version = '`, a saída real é esta:"
-      ],
-      [
-        "saida",
-        "version = 1\nname = \"certifi\"\nversion = \"2026.10.23\"\nname = \"charset-normalizer\"\nversion = \"3.5.2\"\nname = \"idna\"\nversion = \"3.20\"\nname = \"requests\"\nversion = \"2.34.2\"\nname = \"urllib3\"\nversion = \"2.8.0\"\nname = \"versoes\"\nversion = \"0.1.0\""
+        "O arquivo de trava é a nota fiscal. O gerenciador escreve sozinho, a cada instalação, a versão exata de cada {{pacote}}, inclusive das dependências, o lugar de onde ele veio e o {{hash}} do arquivo. No npm, o `package-lock.json` faz o mesmo."
       ],
       [
         "p",
-        "A primeira linha é a versão do {{formato}} do próprio arquivo. Depois vem cada pacote, com o nome e a versão exata, e no fim o próprio projeto. No arquivo inteiro, cada pacote traz também `source`, o endereço do PyPI, e, para cada arquivo que pode ser baixado, um `hash` que começa com `sha256:` e segue com 64 letras e números. No npm, o `package-lock.json` faz o mesmo: para a dayjs, guarda `\"version\": \"1.11.23\"`, o endereço do pacote em `resolved` e a impressão digital em `integrity`."
+        "Três regras de uso. **Primeira:** a trava vai para o Git, junto com a ficha. **Segunda:** ninguém edita a trava à mão. Quem muda a trava é o gerenciador, quando você adiciona (`uv add`), remove (`uv remove`) ou atualiza uma biblioteca: `uv lock --upgrade-package requests` sobe só a `requests`, de propósito, e o {{diff|git diff}} do `uv.lock` mostra o que mudou. **Terceira:** para instalar exatamente o que está na trava, num PC novo ou depois de apagar a `.venv`, use `uv sync`; no npm, `npm ci`."
       ],
       [
         "p",
-        "Três regras de uso. **Primeira:** a trava vai para o Git, junto com a ficha; a documentação do uv e a do npm dizem isso com todas as letras. **Segunda:** ninguém edita a trava à mão. Quem muda a trava é o gerenciador, quando você adiciona (`uv add`), remove (`uv remove`) ou atualiza uma biblioteca. **Terceira:** para instalar exatamente o que está na trava, num PC novo ou depois de apagar a `.venv`, use `uv sync`; no npm, `npm ci`, que só instala a partir da trava e recusa trabalhar sem ela. Estas são as primeiras linhas da saída real do `npm ci` numa pasta sem a trava; depois delas, a mensagem lista as opções do comando:"
-      ],
-      [
-        "saida",
-        "npm error code EUSAGE\nnpm error\nnpm error The `npm ci` command can only install with an existing package-lock.json or\nnpm error npm-shrinkwrap.json with lockfileVersion >= 1. Run an install with npm@5 or\nnpm error later to generate a package-lock.json file, then try again."
-      ],
-      [
-        "p",
-        "O uv tem a mesma proteção: `uv sync --locked` instala pela trava e para com erro se ela faltar ou não combinar com a ficha. Numa pasta sem a trava, a resposta real é esta:"
-      ],
-      [
-        "saida",
-        "error: Unable to find lockfile at `uv.lock`, but `--locked` was provided. To create a lockfile, run `uv lock` or `uv sync` without the flag."
-      ],
-      [
-        "h3",
-        "Instalar é deixar código rodar"
-      ],
-      [
-        "p",
-        "A aula 4.1 mostrou que um pacote pode rodar código já na instalação. A trava ajuda de dois jeitos: com ela, uma versão nova não entra sem você pedir, e o hash impede que o arquivo seja trocado no caminho. No módulo 11, você vai ver casos de versões novas de pacotes famosos publicadas com código malicioso; quem instalava pela trava continuava na versão antiga, que era boa."
-      ],
-      [
-        "p",
-        "O npm 11.16, a versão do PC em que esta aula foi testada, passou a avisar quando um pacote traz script de instalação que ninguém revisou. Saída real de `npm install esbuild`, um pacote conhecido que, ao ser instalado, baixa um programa:"
-      ],
-      [
-        "saida",
-        "added 2 packages, and audited 3 packages in 2s\n\nfound 0 vulnerabilities\nnpm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn allow-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn allow-scripts\nnpm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow."
-      ],
-      [
-        "p",
-        "Em português: \"1 pacote tem scripts de instalação que ainda não estão na lista dos permitidos\", e o script é `node install.js`, que rodou depois da instalação (postinstall). Repare na ordem: o aviso chega depois de o script rodar. A documentação do npm diz que, por enquanto, essa lista é só um aviso, e que uma versão futura vai bloquear os scripts que ninguém revisou. Hoje, ele serve para você saber o que rodou no seu PC."
+        "A trava também protege: com ela, uma versão nova não entra sem você pedir, e o hash impede que o arquivo seja trocado no caminho. No módulo 11, você vai ver versões novas de pacotes famosos publicadas com {{codigo|código}} malicioso; quem instalava pela trava ficou na versão antiga, que era boa."
       ],
       [
         "h3",
@@ -831,7 +790,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Quando o Claude precisa de uma biblioteca, ele às vezes roda `pip install` no Python do PC inteiro, sem ambiente. Peça do jeito certo, e a frase cabe no {{claude-md|CLAUDE.md}} da aula 7.5: \"neste projeto, instale bibliotecas com `uv add` e rode programas com `uv run`; nunca use `pip install` fora da `.venv`\". Depois que ele instalar algo, o {{diff|git diff}} das aulas do módulo 3 mostra exatamente o que mudou no `pyproject.toml` e no `uv.lock`: uma linha nova na ficha e um bloco novo na trava para cada pacote que entrou."
+        "O {{claude-code|Claude Code}} às vezes roda `pip install` no Python do PC inteiro, sem ambiente. Peça do jeito certo, numa frase que cabe no {{claude-md|CLAUDE.md}} da aula 7.5: \"neste projeto, instale bibliotecas com `uv add` e rode programas com `uv run`; nunca use `pip install` fora da `.venv`\"."
       ],
       [
         "p",
@@ -844,33 +803,9 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso instalar alguma coisa?** O uv, uma vez, pelo laboratório. O pip já vem com o Python, e o npm, com o Node.js.",
           "**Custa?** Não. O uv, o pip e o npm são gratuitos, e as bibliotecas do PyPI e do npm também.",
-          "**E se eu apagar a .venv sem querer?** Nada se perde: `uv sync` recria a pasta a partir da ficha e da trava, com as mesmas versões.",
-          "**Uma .venv por projeto não ocupa espaço demais?** Ocupa algum, e o uv economiza: ele guarda uma cópia de cada pacote baixado numa pasta de {{cache}} e reaproveita nos outros projetos, sem baixar de novo.",
-          "**Devo pôr o uv.lock no Git?** Sim, junto com o `pyproject.toml`. A `.venv`, não.",
-          "**E o requirements.txt que aparece em tanto tutorial?** É o jeito antigo do pip: uma lista com `==`, gerada por `pip freeze > requirements.txt`. Serve como trava simples, sem hash. Num projeto do uv, `uv add -r requirements.txt` traz as bibliotecas dele para a ficha."
+          "**Devo pôr o uv.lock no Git?** Sim, junto com o `pyproject.toml`. A `.venv`, não."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: atualizar de propósito e travar num dia passado",
-          "blocos": [
-            [
-              "p",
-              "Para ver o que tem versão nova sem mudar nada, `uv tree --outdated` mostra a árvore com a versão mais nova ao lado de cada pacote. Saída real num projeto travado em junho de 2025: `requests v2.32.3 (latest: v2.34.2)`, e o mesmo para cada dependência. Para atualizar de propósito, `uv lock --upgrade-package requests` sobe só a `requests` (dentro da faixa da ficha) e o que for preciso para ela, e `uv lock --upgrade` sobe tudo. Depois, `uv sync` instala, e o `git diff` do `uv.lock` mostra o que mudou."
-            ],
-            [
-              "p",
-              "A opção `--exclude-newer` faz o uv fingir que é outro dia: `uv add requests --exclude-newer 2025-06-01` escolhe as versões que existiam até aquela data. Foi assim que esta aula montou o projeto antigo do \"Preveja antes de ver\": com essa opção e, depois, tirando da trava, à mão, as duas linhas que registravam a data, para ela ficar igual à de um projeto criado naquele dia. Foi a única vez que uma trava foi editada à mão nesta aula, e só para montar o exemplo."
-            ],
-            [
-              "p",
-              "A trava não é invenção do uv nem do npm: quase todo gerenciador moderno tem uma, e o Python aprovou em 2025 um formato padrão de trava, o `pylock.toml` (PEP 751), para gerenciadores diferentes lerem o mesmo arquivo."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -1009,7 +944,7 @@ export const AULAS = {
           "lugar": "No PC, com o PowerShell",
           "tempo": "15 minutos",
           "antes": "Você vai criar um projeto em Python com o uv, adicionar a biblioteca `requests`, ler a ficha e a trava que ele escreve e rodar um programa que pergunta ao PyPI qual é a versão mais nova da `requests`. Precisa do Python, que entrou no seu PC no laboratório da aula 2.2 (se `python --version` não responder com um número, faça antes os passos de lá), e de {{internet}}, porque o uv baixa as bibliotecas. Se o uv ainda não estiver no PC, o laboratório instala, pelo winget. Os comandos são para colar no PowerShell; se preferir, peça ao {{claude-code|Claude Code}} para rodar cada um e mostrar a saída exata, e, se ele pedir {{permissao|permissão}}, aceite. Pelo {{app}} do Claude: não dá, porque o uv roda no seu PC.",
-          "naoTestado": "Os passos 3 e 4 (instalar o uv pelo winget e reabrir o PowerShell) não foram feitos, porque o uv já estava no PC do teste. Os outros passos foram rodados de verdade em 08/11/2026, no Windows PowerShell 5.1, com Python 3.12.10 e uv 0.13.7, numa pasta de teste; a saída do passo 7 é de uma execução sem o cache do uv, como a de quem instala pela primeira vez.",
+          "naoTestado": "Os passos 3 e 4 (instalar o uv pelo winget e reabrir o PowerShell) não foram feitos, porque o uv já estava no PC do teste. Os outros passos foram rodados de verdade em 08/11/2026, no Windows PowerShell 5.1, com Python 3.12.10 e uv 0.13.7, numa pasta de teste; a saída do passo 7 é de uma execução sem o {{cache}} do uv, como a de quem instala pela primeira vez.",
           "passos": [
             {
               "faz": "Abra o PowerShell: aperte a tecla Windows junto com X e escolha {{terminal|Terminal}} (ou Windows PowerShell).",
@@ -1093,6 +1028,218 @@ export const AULAS = {
           "saida": "Initialized project `relatorio`\nUsing CPython 3.12.10 interpreter at: C:\\Users\\SeuNome\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\nCreating virtual environment at: .venv\nResolved 2 packages in 434ms\nPrepared 1 package in 30ms\nInstalled 1 package in 9ms\n + tabulate==0.10.0\nTraceback (most recent call last):\n  File \"C:\\Projetos\\relatorio\\relatorio.py\", line 1, in <module>\n    from tabulate import tabulate\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'tabulate'",
           "dica": "A instalação deu certo: \"Installed 1 package\" e \"+ tabulate\" estão lá. O erro está na última linha do bloco, a que roda o programa. Compare com o comando que o laboratório usou para rodar o app.py e pense em qual Python cada um usa.",
           "resposta": "O `uv add` instalou a tabulate na `.venv` da pasta, e a última linha rodou `python relatorio.py`, que usa o Python do PC inteiro, onde a tabulate não existe. São dois Pythons, cada um com a sua lista de bibliotecas. O conserto é rodar pelo uv, que usa o Python da `.venv`: `uv run relatorio.py`. A saída real foi a tabela, com as colunas Mês e Saldo e uma linha por mês, de Janeiro (1000) a Março (1102.5). Chamar o Python da `.venv` direto, `.venv\\Scripts\\python relatorio.py`, também funciona. O que não resolve: `pip install tabulate` sem ambiente, que poria a biblioteca no Python do PC, fora da ficha e da trava, e deixaria dois lugares para confundir depois."
+        }
+      ],
+      [
+        "aprofundamento",
+        {
+          "tempo": 7,
+          "blocos": [
+            [
+              "h3",
+              "Os três gerenciadores lado a lado"
+            ],
+            [
+              "p",
+              "O gerenciador de pacotes é o programa que conversa com o {{site}} das bibliotecas (o PyPI, para Python, e o registro do npm, para {{javascript|JavaScript}}), baixa o {{pacote}} certo, coloca numa {{pasta}} onde o seu programa o encontra e anota o que fez. Você vai ver três:"
+            ],
+            [
+              "tabela",
+              {
+                "colunas": [
+                  "Gerenciador",
+                  "Para",
+                  "Ficha",
+                  "Trava",
+                  "Onde instala"
+                ],
+                "linhas": [
+                  [
+                    "pip",
+                    "Python; vem junto com ele",
+                    "Não cria sozinho",
+                    "Não tem uma oficial; o mais perto é o `requirements.txt`",
+                    "No Python que rodou o {{comando}}"
+                  ],
+                  [
+                    "uv",
+                    "Python; instala-se à parte",
+                    "`pyproject.toml`",
+                    "`uv.lock`",
+                    "Na pasta `.venv` do projeto"
+                  ],
+                  [
+                    "npm",
+                    "JavaScript; vem com o {{node|Node.js}}",
+                    "`package.json`",
+                    "`package-lock.json`",
+                    "Na pasta `node_modules` do projeto"
+                  ]
+                ]
+              }
+            ],
+            [
+              "p",
+              "O pip continua importante: é o que vem com o Python, é o que os tutoriais antigos usam e é o que o Claude às vezes sugere. O npm aparece quando o projeto é um site em JavaScript, no módulo 15; você não escreve JavaScript, mas vai rodar `npm install` e ler os arquivos que ele cria."
+            ],
+            [
+              "p",
+              "O uv também passou pelas cinco perguntas da 4.1: é de {{codigo-aberto|código aberto}}, da empresa Astral, o nome é exato, o link do PyPI leva ao {{repositorio|repositório}} dela no {{github|GitHub}}, github.com/astral-sh/uv, e a versão mais nova era a 0.13.7, de 03/11/2026 (conferido em 08/11/2026)."
+            ],
+            [
+              "h3",
+              "A saída do uv add, linha por linha"
+            ],
+            [
+              "p",
+              "Linha por linha: \"Using CPython 3.12.10\", com o caminho do Python do seu PC, é o Python que serviu de base (CPython é o nome do Python oficial). \"Creating virtual environment at: .venv\" é a pasta nova. \"Resolved 6 packages\" conta a `requests`, as quatro {{dependencia|dependências}} dela e o próprio projeto. \"Prepared\" é o download, e \"Installed 5 packages\" é a cópia para dentro da `.venv`. Nada foi para o Python do PC."
+            ],
+            [
+              "h3",
+              "O caminho antigo: pip, venv e ativar"
+            ],
+            [
+              "p",
+              "O caminho antigo, com o pip, tem dois passos: `python -m venv .venv` cria a pasta, e `.venv\\Scripts\\python -m pip install requests` instala dentro dela. Ativar o ambiente, num Windows comum, falha com esta mensagem real, aqui com o caminho de uma pasta C:\\Projetos\\versoes:"
+            ],
+            [
+              "saida",
+              ".venv\\Scripts\\Activate.ps1 : File C:\\Projetos\\versoes\\.venv\\Scripts\\activate.ps1 cannot be loaded because running scripts is disabled on this system. For more information, see about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.\nAt line:1 char:1\n+ .venv\\Scripts\\Activate.ps1\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : SecurityError: (:) [], PSSecurityException\n    + FullyQualifiedErrorId : UnauthorizedAccess"
+            ],
+            [
+              "p",
+              "Em português: \"o arquivo activate.ps1 não pode ser carregado porque rodar {{script|scripts}} está desativado neste sistema\". As fontes aqui discordam no conselho: a {{documentacao|documentação}} do Python sugere liberar os scripts do seu usuário com o comando `Set-ExecutionPolicy`, enquanto o uv dispensa a ativação. Liberar é mexer numa regra de segurança do Windows. Com o pip, chamar `.venv\\Scripts\\python` direto também dispensa a ativação."
+            ],
+            [
+              "h3",
+              "Quando não usar ambiente isolado"
+            ],
+            [
+              "p",
+              "Num {{script}} de uma tela que só usa a biblioteca padrão do Python, a que já vem com ele, não há o que isolar. E o uv já põe dentro da `.venv` um arquivo `.gitignore` com um `*`, que manda o Git ignorar tudo ali: é por isso que ela fica fora do Git sem você fazer nada."
+            ],
+            [
+              "h3",
+              "O que os números da versão querem dizer"
+            ],
+            [
+              "p",
+              "Uma versão como `2.34.2` segue, na maioria das bibliotecas, o {{versionamento-semantico|versionamento semântico}} do Aprofundamento da aula 4.1: o primeiro número sobe quando algo quebra a compatibilidade, o segundo quando entra recurso novo, o terceiro quando é só conserto. É uma promessa de quem publica, e não uma garantia: às vezes um conserto quebra alguma coisa sem querer."
+            ],
+            [
+              "h3",
+              "As dependências também têm faixas"
+            ],
+            [
+              "p",
+              "A ficha guarda a faixa do que você pediu, mas cada biblioteca também pede uma faixa para as dependências dela. A `requests` exige `urllib3<3,>=1.26`: da 1.26 em diante, mas abaixo da 3. Ao instalar a `requests` com o pip, a saída real mostra essa exigência: `Collecting urllib3<3,>=1.26 (from requests)`."
+            ],
+            [
+              "h3",
+              "O resto da ficha, e a ficha do npm"
+            ],
+            [
+              "p",
+              "As linhas `name` e `version` são o nome e a versão do **seu** projeto, e não da biblioteca. A `requires-python` é a versão mínima do Python, tirada do Python do seu PC."
+            ],
+            [
+              "p",
+              "Em JavaScript, a ficha é o `package.json`. O comando `npm init -y` cria a ficha, e o `npm install dayjs` acrescenta a biblioteca, uma pequena biblioteca de datas. Este é o arquivo real depois dos dois comandos:"
+            ],
+            [
+              "codigo",
+              {
+                "texto": "{\n  \"name\": \"site-npm\",\n  \"version\": \"1.0.0\",\n  \"description\": \"\",\n  \"main\": \"index.js\",\n  \"scripts\": {\n    \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\"\n  },\n  \"keywords\": [],\n  \"author\": \"\",\n  \"license\": \"ISC\",\n  \"type\": \"commonjs\",\n  \"dependencies\": {\n    \"dayjs\": \"^1.11.23\"\n  }\n}",
+                "linguagem": "json",
+                "rotulo": "package.json"
+              }
+            ],
+            [
+              "p",
+              "A parte que importa aqui é `dependencies`, com a faixa `^1.11.23`. O `scripts` guarda atalhos que o `npm run` executa, e a aula 4.4 volta a ele. A saída real do `npm install dayjs` foi curta: `added 1 package, and audited 2 packages in 1s` e `found 0 vulnerabilities`, que quer dizer \"nenhuma falha conhecida nessas versões\". E o `npm install` sem nome lê a ficha e instala tudo o que está nela, na pasta {{node-modules|node_modules}}, que, como a `.venv`, não vai para o Git."
+            ],
+            [
+              "h3",
+              "Por dentro da trava"
+            ],
+            [
+              "p",
+              "A {{documentacao|documentação}} do uv e a do npm dizem com todas as letras que a trava vai para o Git. O `uv.lock` do exemplo tem 187 linhas, quase todas endereços e hashes. Filtrando só os nomes e as versões, com o comando `Select-String -Path uv.lock -Pattern '^name = |^version = '`, a saída real é esta:"
+            ],
+            [
+              "saida",
+              "version = 1\nname = \"certifi\"\nversion = \"2026.10.23\"\nname = \"charset-normalizer\"\nversion = \"3.5.2\"\nname = \"idna\"\nversion = \"3.20\"\nname = \"requests\"\nversion = \"2.34.2\"\nname = \"urllib3\"\nversion = \"2.8.0\"\nname = \"versoes\"\nversion = \"0.1.0\""
+            ],
+            [
+              "p",
+              "A primeira linha é a versão do {{formato}} do próprio arquivo. Depois vem cada pacote, com o nome e a versão exata, e no fim o próprio projeto. No arquivo inteiro, cada pacote traz também `source`, o endereço do PyPI, e, para cada arquivo que pode ser baixado, um `hash` que começa com `sha256:` e segue com 64 letras e números. No npm, o `package-lock.json` faz o mesmo: para a dayjs, guarda `\"version\": \"1.11.23\"`, o endereço do pacote em `resolved` e a impressão digital em `integrity`."
+            ],
+            [
+              "h3",
+              "A trava como guarda: npm ci e uv sync --locked"
+            ],
+            [
+              "p",
+              "O `npm ci` só instala a partir da trava e recusa trabalhar sem ela. Estas são as primeiras linhas da saída real do `npm ci` numa pasta sem a trava; depois delas, a mensagem lista as opções do comando:"
+            ],
+            [
+              "saida",
+              "npm error code EUSAGE\nnpm error\nnpm error The `npm ci` command can only install with an existing package-lock.json or\nnpm error npm-shrinkwrap.json with lockfileVersion >= 1. Run an install with npm@5 or\nnpm error later to generate a package-lock.json file, then try again."
+            ],
+            [
+              "p",
+              "O uv tem a mesma proteção: `uv sync --locked` instala pela trava e para com erro se ela faltar ou não combinar com a ficha. Numa pasta sem a trava, a resposta real é esta:"
+            ],
+            [
+              "saida",
+              "error: Unable to find lockfile at `uv.lock`, but `--locked` was provided. To create a lockfile, run `uv lock` or `uv sync` without the flag."
+            ],
+            [
+              "h3",
+              "O aviso do npm sobre scripts de instalação"
+            ],
+            [
+              "p",
+              "O npm 11.16, a versão do PC em que esta aula foi testada, passou a avisar quando um pacote traz script de instalação que ninguém revisou. Saída real de `npm install esbuild`, um pacote conhecido que, ao ser instalado, baixa um programa:"
+            ],
+            [
+              "saida",
+              "added 2 packages, and audited 3 packages in 2s\n\nfound 0 vulnerabilities\nnpm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn allow-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn allow-scripts\nnpm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow."
+            ],
+            [
+              "p",
+              "Em português: \"1 pacote tem scripts de instalação que ainda não estão na lista dos permitidos\", e o script é `node install.js`, que rodou depois da instalação (postinstall). Repare na ordem: o aviso chega depois de o script rodar. A documentação do npm diz que, por enquanto, essa lista é só um aviso, e que uma versão futura vai bloquear os scripts que ninguém revisou. Hoje, ele serve para você saber o que rodou no seu PC."
+            ],
+            [
+              "h3",
+              "Atualizar de propósito, e travar num dia passado"
+            ],
+            [
+              "p",
+              "Para ver o que tem versão nova sem mudar nada, `uv tree --outdated` mostra a árvore com a versão mais nova ao lado de cada pacote. Saída real num projeto travado em junho de 2025: `requests v2.32.3 (latest: v2.34.2)`, e o mesmo para cada dependência. Para atualizar de propósito, `uv lock --upgrade-package requests` sobe só a `requests` (dentro da faixa da ficha) e o que for preciso para ela, e `uv lock --upgrade` sobe tudo. Depois, `uv sync` instala, e o `git diff` do `uv.lock` mostra o que mudou."
+            ],
+            [
+              "p",
+              "A opção `--exclude-newer` faz o uv fingir que é outro dia: `uv add requests --exclude-newer 2025-06-01` escolhe as versões que existiam até aquela data. Foi assim que esta aula montou o projeto antigo do \"Preveja antes de ver\": com essa opção e, depois, tirando da trava, à mão, as duas linhas que registravam a data, para ela ficar igual à de um projeto criado naquele dia. Foi a única vez que uma trava foi editada à mão nesta aula, e só para montar o exemplo."
+            ],
+            [
+              "p",
+              "A trava não é invenção do uv nem do npm: quase todo gerenciador moderno tem uma, e o Python aprovou em 2025 um formato padrão de trava, o `pylock.toml` (PEP 751), para gerenciadores diferentes lerem o mesmo arquivo."
+            ],
+            [
+              "h3",
+              "Mais perguntas de iniciante"
+            ],
+            [
+              "lista",
+              [
+                "**Preciso instalar alguma coisa?** O uv, uma vez, pelo laboratório. O pip já vem com o Python, e o npm, com o Node.js.",
+                "**E se eu apagar a .venv sem querer?** Nada se perde: `uv sync` recria a pasta a partir da ficha e da trava, com as mesmas versões.",
+                "**Uma .venv por projeto não ocupa espaço demais?** Ocupa algum, e o uv economiza: ele guarda uma cópia de cada pacote baixado numa pasta de {{cache}} e reaproveita nos outros projetos, sem baixar de novo.",
+                "**E o requirements.txt que aparece em tanto tutorial?** É o jeito antigo do pip: uma lista com `==`, gerada por `pip freeze > requirements.txt`. Serve como trava simples, sem hash. Num projeto do uv, `uv add -r requirements.txt` traz as bibliotecas dele para a ficha."
+              ]
+            ]
+          ]
         }
       ],
       [
@@ -1274,7 +1421,8 @@ export const AULAS = {
     ]
   },
   "4-3": {
-    "tempo": 22,
+    "tempo": 18,
+    "peso": "tecnica",
     "video": "a4-3",
     "videoTipo": "relembrar",
     "opcional": false,
@@ -1287,10 +1435,6 @@ export const AULAS = {
       [
         "p",
         "O Claude escolhe bibliotecas o tempo todo, e quase sempre as mesmas: umas quinze cobrem a maior parte do que você vai pedir. Conhecendo essas fichas, você entende o plano dele antes de ele começar (\"vou ler a planilha com a pandas e fazer o gráfico com a matplotlib\"), questiona a escolha quando ela não combina (\"pandas para somar dez números?\") e reconhece quando ele troca uma biblioteca por outra no meio do caminho."
-      ],
-      [
-        "p",
-        "As fichas também poupam tempo com as aulas anteriores. As cinco perguntas da 4.1 continuam valendo para cada nome desta aula, e o jeito de {{instalar}} é o da 4.2: `uv add nome` dentro do projeto, e `uv run arquivo.py` para {{rodar|rodar}}. Aqui, a pergunta é outra: das bibliotecas boas e conhecidas, qual serve para qual trabalho."
       ],
       [
         "p",
@@ -1318,7 +1462,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Cada ficha tem quatro partes. **O que faz**, em uma frase. **Quando usar**, com o caso típico do seu dia, e quando não usar. **Alternativa**, que pode ser outra biblioteca ou o que já vem com o Python. E **Exemplo**, um {{programa}} curto que rodou de verdade num projeto do uv, com a saída real logo abaixo. A versão, a data e a {{licenca|licença}} de cada uma vêm do {{pypi|PyPI}}, consultado em 08/11/2026."
+        "Cada ficha tem quatro partes: **o que faz**, em uma frase; **quando usar**, e quando não usar; a **alternativa**, outra biblioteca ou o que já vem com o Python; e um **exemplo**, um {{programa}} curto que rodou de verdade num projeto do uv, com a saída real logo abaixo. Para {{instalar}} qualquer uma, é o jeito da aula 4.2: o {{comando}} `uv add nome` dentro do projeto, e `uv run arquivo.py` para {{rodar}}."
       ],
       [
         "h3",
@@ -1326,7 +1470,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "**O que faz:** pede páginas e dados a um {{servidor}} pela {{internet}} e entrega a resposta pronta para usar. **Quando usar:** quando o programa precisa buscar dados de uma {{api|API}}, como a do PyPI, a do {{github|GitHub}} ou a do Banco Central. **Quando não usar:** para centenas de pedidos ao mesmo tempo, em que ela vai um por um. **Alternativa:** a `httpx`, com quase o mesmo jeito de escrever e capaz de fazer vários pedidos de uma vez; ou a `urllib`, que já vem com o Python e a aula 2.9 usou. Versão 2.34.2, de 14/05/2026, licença Apache-2.0."
+        "**O que faz:** pede páginas e dados a um {{servidor}} pela {{internet}} e entrega a resposta pronta para usar. **Quando usar:** quando o programa precisa buscar dados de uma {{api|API}}, como a do {{pypi|PyPI}} ou a do Banco Central. **Alternativa:** a `httpx`, que faz vários pedidos de uma vez, ou a `urllib`, que já vem com o Python e a aula 2.9 usou."
       ],
       [
         "codigo",
@@ -1342,7 +1486,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O `200` é o \"deu certo\" da aula 2.9, o `application/json` avisa que a resposta veio em {{json|JSON}}, e o `.json()` transforma esse texto num {{dicionario|dicionário}} do Python. O `timeout=10` manda desistir depois de 10 segundos, para o programa não ficar parado para sempre se o {{site}} não responder."
+        "O `200` é o \"deu certo\" da aula 2.9, e o `.json()` transforma a resposta, que veio em {{json|JSON}}, num {{dicionario|dicionário}} do Python."
       ],
       [
         "h3",
@@ -1350,7 +1494,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "**O que faz:** lê tabelas de {{csv|CSV}}, Excel e outras fontes, e filtra, agrupa, soma e cruza as linhas em poucas palavras. **Quando usar:** extrato, planilha de gastos, série de preços, qualquer tabela que você abriria no Excel para fazer contas. **Quando não usar:** para somar meia dúzia de números, que o Python faz sozinho, ou para tabelas de milhões de linhas, em que ela fica lenta. **Alternativa:** a `polars`, mais rápida em tabelas grandes, que o laboratório da 4.1 comparou com a pandas; ou o {{modulo-python|módulo}} `csv`, que já vem com o Python e lê o {{arquivo}} linha por linha. Versão 3.1.1, de 04/11/2026, licença BSD-3-Clause."
+        "**O que faz:** lê tabelas de {{csv|CSV}}, Excel e outras fontes, e filtra, agrupa, soma e cruza as linhas em poucas palavras. **Quando usar:** extrato, planilha de gastos, série de preços, qualquer tabela que você abriria no Excel para fazer contas. **Quando não usar:** para somar meia dúzia de números, que o Python faz sozinho. **Alternativa:** a `polars`, mais rápida em tabelas grandes, que o laboratório da 4.1 comparou com a pandas."
       ],
       [
         "codigo",
@@ -1366,7 +1510,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O `gastos.csv` tinha seis linhas, com as colunas `data`, `categoria` e `valor`. O `groupby(\"categoria\")` junta as linhas de mesma categoria, e o `[\"valor\"].sum()` soma a coluna valor de cada grupo: três mercados davam 640,5. A última linha só descreve o resultado: a coluna se chama valor, e os números são decimais (`float64`). O `as pd` é um apelido: daí em diante, `pd` quer dizer `pandas`."
+        "O `gastos.csv` tinha seis linhas, com as colunas `data`, `categoria` e `valor`. O `groupby(\"categoria\")` junta as linhas de mesma categoria, e o `[\"valor\"].sum()` soma a coluna valor de cada grupo: três mercados davam 640,5."
       ],
       [
         "h3",
@@ -1374,11 +1518,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "**O que faz:** lê e escreve arquivos `.xlsx`, com abas, fórmulas e formatação. **Quando usar:** quando a saída precisa ser uma planilha de verdade, com a fórmula na célula, ou quando a pandas precisa abrir um Excel, porque ela usa a openpyxl por baixo, como uma {{dependencia|dependência}} opcional, que não vem junto. **Alternativa:** a `xlsxwriter`, que só escreve, mas escreve bem; ou salvar em CSV, que o Excel também abre. Versão 3.1.5, de 28/06/2024, licença MIT."
-      ],
-      [
-        "p",
-        "Repare na data: a última versão é de mais de dois anos antes desta aula. A pergunta 3 da 4.1, \"está viva?\", pede para olhar com calma: numa biblioteca que faz uma coisa só, e faz bem, poucas versões novas nem sempre é abandono, mas é o sinal para conferir o {{repositorio|repositório}} antes. Veja o que acontece quando um programa pede à pandas um `.xlsx` sem a openpyxl instalada; estas são as últimas linhas da saída real:"
+        "**O que faz:** lê e escreve {{arquivo|arquivos}} `.xlsx`, com abas, fórmulas e formatação. **Quando usar:** quando a saída precisa ser uma planilha de verdade, ou quando a pandas precisa abrir um Excel, porque ela usa a openpyxl por baixo, como uma {{dependencia|dependência}} opcional, que não vem junto. **Alternativa:** salvar em CSV, que o Excel também abre. Sem a openpyxl, um programa que pede à pandas um `.xlsx` termina assim; estas são as últimas linhas da saída real:"
       ],
       [
         "saida",
@@ -1394,7 +1534,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "**O que faz:** desenha gráficos de linha, barra, pizza e dispersão e salva como imagem. **Quando usar:** para um gráfico num relatório, num slide ou num PDF. **Quando não usar:** quando o gráfico vai dentro de uma página {{html|HTML}} e precisa responder ao toque; aí a escolha costuma ser uma biblioteca de {{javascript|JavaScript}}, como a Chart.js da aula 4.4. **Alternativa:** a `plotly`, que faz gráficos interativos em HTML; ou a `seaborn`, que faz gráficos de estatística por cima da matplotlib. Versão 3.11.2, de 11/09/2026, com licença própria, baseada na do Python e permissiva."
+        "**O que faz:** desenha gráficos de linha, barra, pizza e dispersão e salva como imagem. **Quando usar:** para um gráfico num relatório, num slide ou num PDF. **Quando não usar:** quando o gráfico vai dentro de uma página {{html|HTML}} e precisa responder ao toque; aí a escolha costuma ser uma biblioteca de {{javascript|JavaScript}}, como a Chart.js da aula 4.4. **Alternativa:** a `plotly`, que faz gráficos interativos em HTML."
       ],
       [
         "codigo",
@@ -1410,7 +1550,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O programa não abre janela: o `savefig` grava a imagem `saldo.png` na {{pasta}}, com 22 KB no teste, uma linha subindo de 1.000 a 1.157,63 com um ponto em cada mês."
+        "O programa não abre janela: o `savefig` grava a imagem `saldo.png` na {{pasta}}, uma linha subindo de 1.000 a 1.157,63 com um ponto em cada mês."
       ],
       [
         "h3",
@@ -1418,11 +1558,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "**O que faz:** lê o arquivo {{env|.env}} da pasta e coloca cada linha `NOME=valor` nas variáveis de ambiente do programa. **Quando usar:** sempre que o programa precisar de uma {{chave-api|chave de API}} ou de outro segredo que não pode ficar escrito no código. **Quando não usar:** num servidor de {{hospedagem}}, onde as variáveis costumam vir do painel do serviço, e não de um arquivo. **Alternativa:** definir a {{variavel|variável de ambiente}} no Windows, com os cuidados que o módulo 10 vai mostrar. Versão 1.2.4, de 01/10/2026, licença BSD-3-Clause."
+        "**O que faz:** lê o arquivo {{env|.env}} da pasta e coloca cada linha `NOME=valor` nas variáveis de ambiente do programa. **Quando usar:** sempre que o programa precisar de uma {{chave-api|chave de API}} ou de outro segredo que não pode ficar escrito no {{codigo|código}}. **Alternativa:** definir a {{variavel|variável de ambiente}} no Windows, com os cuidados que o módulo 10 do curso vai mostrar."
       ],
       [
         "p",
-        "O ponto que mais confunde: o `.env` **não é lido sozinho**. Com o arquivo na pasta e sem a biblioteca, o programa abaixo dá erro. No teste, o `.env` tinha uma linha só, `CHAVE_TESTE=valor-falso-de-exemplo`, e o programa mostra só o tamanho da chave, nunca o valor, como todo programa com segredo deve fazer:"
+        "O ponto que mais confunde: o `.env` **não é lido sozinho**. No teste, o `.env` tinha uma linha só, `CHAVE_TESTE=valor-falso-de-exemplo`, e o programa mostra só o tamanho da chave, nunca o valor, como todo programa com segredo deve fazer:"
       ],
       [
         "codigo",
@@ -1446,7 +1586,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "**O que faz:** confere se os dados vieram no formato combinado: este campo é texto, aquele é número inteiro, este outro é obrigatório. Quando dá para converter, converte (o texto \"35\" vira o número 35); quando não dá, para com um erro que diz qual campo e por quê. **Quando usar:** com dados que vêm de fora, como uma resposta de API, um formulário ou um arquivo de outra pessoa. A FastAPI, a próxima ficha, usa a Pydantic por baixo. **Quando não usar:** em dados que o próprio programa criou e já conhece. **Alternativa:** as `dataclasses`, que já vêm com o Python e organizam os campos, mas não conferem nada. Versão 2.14.3, de 05/11/2026, licença MIT."
+        "**O que faz:** confere se os dados vieram no formato combinado: este campo é texto, aquele é número inteiro, este outro é obrigatório. Quando dá para converter, converte (o texto \"35\" vira o número 35); quando não dá, para com um erro que diz qual campo e por quê. **Quando usar:** com dados que vêm de fora, como uma resposta de API ou um formulário. **Alternativa:** as `dataclasses`, que já vêm com o Python, mas não conferem nada."
       ],
       [
         "codigo",
@@ -1462,7 +1602,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "A `class Cliente` descreve o formato, com as {{anotacao-de-tipo|anotações de tipo}} da aula 2.6: `nome` é texto (`str`) e `idade` é número inteiro (`int`). Em português, o erro diz: \"1 erro de validação em Cliente, no campo idade: deveria ser um número inteiro, e não deu para converter o texto\". Com `idade=\"35\"`, a saída real foi `nome='Ana' idade=35`: o texto virou número. Sem o `nome`, o erro foi `Field required`, \"campo obrigatório\"."
+        "A `class Cliente` descreve o formato, com as {{anotacao-de-tipo|anotações de tipo}} da aula 2.6: `nome` é texto (`str`) e `idade` é número inteiro (`int`). O {{try-except|try e except}} da aula 2.8 quer dizer \"tente criar o cliente; se der erro de validação, mostre o erro em vez de parar o programa\". Em português, o erro diz que o campo idade deveria ser um número inteiro, e não deu para converter o texto."
       ],
       [
         "h3",
@@ -1470,7 +1610,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "**O que faz:** transforma funções do Python numa API, o lado que **responde** aos pedidos, enquanto a `requests` é o lado que pede. **Quando usar:** quando outro programa, uma página ou um {{bot}} precisa pedir algo ao seu código pela internet, como uma calculadora de juros que um site consulta. **Quando não usar:** num site só de páginas prontas, que não precisa de código no servidor, ou quando você só quer buscar dados de outros (aí é a `requests`). **Alternativa:** a `Flask`, mais antiga e simples; ou o `Django`, que vem com login, painel de administração e {{banco-de-dados|banco de dados}}. Versão 0.162.2, de 07/11/2026, licença MIT, e a {{documentacao|documentação}} tem versão em português."
+        "**O que faz:** transforma funções do Python numa API, o lado que **responde** aos pedidos, enquanto a `requests` é o lado que pede. **Quando usar:** quando outro programa, uma página ou um {{bot}} precisa pedir algo ao seu código pela internet, como uma calculadora de juros que um {{site}} consulta. **Alternativa:** a `Flask`, mais antiga e simples."
       ],
       [
         "codigo",
@@ -1482,15 +1622,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "A linha com `@` diz: \"quando alguém pedir o endereço `/juros`, rode esta {{funcao|função}}\". Para ligar o servidor, a FastAPI precisa de outra biblioteca, a `uvicorn` (`uv run uvicorn main:app`). No teste, o pedido `/juros?valor=1000&taxa=0.01&meses=12` voltou com `{\"valor_final\":1126.83}`, mil reais a 1% ao mês por um ano. Com a taxa escrita \"um por cento\", a resposta veio com o código 422 e o detalhe do erro, conferido pela Pydantic:"
-      ],
-      [
-        "saida",
-        "{\"detail\":[{\"type\":\"float_parsing\",\"loc\":[\"query\",\"taxa\"],\"msg\":\"Input should be a valid number, unable to parse string as a number\",\"input\":\"um por cento\"}]}"
-      ],
-      [
-        "p",
-        "Um detalhe de versão que a 4.2 ajuda a ler: a FastAPI ainda está na \"versão zero\" (0.162). Pelo versionamento semântico, versão que começa com 0 pode mudar qualquer coisa a qualquer momento. Na prática, ela é muito usada e estável, mas é mais um motivo para o projeto ter a trava. E o endereço `/docs` do servidor abre uma página de documentação gerada sozinha, em que dá para testar cada endereço."
+        "A linha com `@` diz: \"quando alguém pedir o endereço `/juros`, rode esta {{funcao|função}}\". No teste, o pedido `/juros?valor=1000&taxa=0.01&meses=12` voltou com `{\"valor_final\":1126.83}`, mil reais a 1% ao mês por um ano."
       ],
       [
         "h3",
@@ -1498,48 +1630,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "**O que faz:** roda funções de teste, cada uma conferindo uma resposta esperada, e mostra quais passaram e quais falharam, com o motivo. **Quando usar:** para guardar a prova de que uma conta continua certa depois de cada mudança, sua ou do Claude. **Quando não usar:** como garantia total: o teste só confere o que alguém mandou conferir, e a aula 16.1b mostra um teste que não testa nada. **Alternativa:** o módulo `unittest`, que já vem com o Python, com um jeito de escrever mais longo. Versão 9.2.0, de 27/10/2026, licença MIT. O exemplo está no \"Preveja antes de ver\", logo abaixo."
-      ],
-      [
-        "h3",
-        "Outras que você vai ver"
-      ],
-      [
-        "tabela",
-        {
-          "colunas": [
-            "Biblioteca",
-            "Para quê",
-            "Onde aparece no curso"
-          ],
-          "linhas": [
-            [
-              "anthropic",
-              "O kit oficial para o seu programa conversar com o Claude pela API",
-              "Módulo 10"
-            ],
-            [
-              "httpx",
-              "Pedidos a sites, como a requests, inclusive vários de uma vez",
-              "Aqui, como alternativa"
-            ],
-            [
-              "beautifulsoup4",
-              "Ler o HTML de uma página e achar as partes que interessam",
-              "Aula 4.5"
-            ],
-            [
-              "playwright",
-              "Abrir e controlar um {{navegador}} de verdade pelo código",
-              "Aula 4.5"
-            ],
-            [
-              "uvicorn",
-              "O servidor que liga uma API feita com a FastAPI",
-              "Aqui, junto com a FastAPI"
-            ]
-          ]
-        }
+        "**O que faz:** roda funções de teste, cada uma conferindo uma resposta esperada, e mostra quais passaram e quais falharam, com o motivo. **Quando usar:** para guardar a prova de que uma conta continua certa depois de cada mudança, sua ou do Claude. **Quando não usar:** como garantia total: o teste só confere o que alguém mandou conferir. **Alternativa:** o {{modulo-python|módulo}} `unittest`, que já vem com o Python. O exemplo está no \"Preveja antes de ver\", logo abaixo."
       ],
       [
         "h3",
@@ -1549,26 +1640,8 @@ export const AULAS = {
         "lista",
         [
           "**Preciso instalar todas agora?** Não. Instale cada uma quando um projeto pedir, com `uv add nome` dentro da pasta dele.",
-          "**Custa?** Não. Todas desta aula são gratuitas e de {{codigo-aberto|código aberto}}; as licenças (MIT, BSD, Apache e a da matplotlib) deixam usar até em projeto comercial.",
-          "**E se o Claude escolher outra?** Passe o nome pelas cinco perguntas da 4.1 e pergunte \"por que esta, e não a de sempre?\". Às vezes a resposta é boa; às vezes ele só escolheu a primeira que lembrou.",
-          "**Qual eu aprendo primeiro?** Nenhuma \"se aprende\" neste curso: quem escreve o código é o Claude. O que vale é reconhecer a ficha, e a pandas e a python-dotenv são as que mais vão aparecer."
+          "**E se o Claude escolher outra?** Passe o nome pelas cinco perguntas da 4.1 e pergunte \"por que esta, e não a de sempre?\". Às vezes a resposta é boa; às vezes ele só escolheu a primeira que lembrou."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: o que vem junto, e onde conferir as fichas",
-          "blocos": [
-            [
-              "p",
-              "No teste desta aula, `uv add requests pandas pydantic fastapi httpx pytest python-dotenv matplotlib` instalou 36 pacotes. A pandas trouxe a `numpy`, que faz as contas por baixo; a matplotlib trouxe a `pillow`, que grava as imagens; a FastAPI trouxe a `starlette`, que cuida da parte de servidor, além da Pydantic. O {{comando}} `uv tree` mostra quem trouxe quem, e é por ele que você descobre por que um pacote de nome estranho apareceu no projeto."
-            ],
-            [
-              "p",
-              "Para conferir uma ficha por conta própria, abra a página da biblioteca no PyPI: a versão e a data ficam no alto, a licença na coluna lateral (no celular, na aba Metadata) e o link do projeto leva ao repositório. A pergunta \"está viva?\" se responde em \"Release history\"."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -1693,6 +1766,224 @@ export const AULAS = {
           "r": [
             "Com load_dotenv(), ela lê o arquivo .env e põe cada NOME=valor nas variáveis do programa.",
             "Sem carregar o .env, os.environ não acha o nome e dá KeyError."
+          ]
+        }
+      ],
+      [
+        "aprofundamento",
+        {
+          "tempo": 5,
+          "blocos": [
+            [
+              "h3",
+              "Versões e licenças das fichas"
+            ],
+            [
+              "p",
+              "A versão, a data e a {{licenca|licença}} de cada ficha vêm do PyPI, consultado em 08/11/2026. Todas são gratuitas e de {{codigo-aberto|código aberto}}, e as licenças (MIT, BSD, Apache e a da matplotlib) deixam usar até em projeto comercial."
+            ],
+            [
+              "tabela",
+              {
+                "colunas": [
+                  "Biblioteca",
+                  "Versão",
+                  "Data",
+                  "Licença"
+                ],
+                "linhas": [
+                  [
+                    "requests",
+                    "2.34.2",
+                    "14/05/2026",
+                    "Apache-2.0"
+                  ],
+                  [
+                    "pandas",
+                    "3.1.1",
+                    "04/11/2026",
+                    "BSD-3-Clause"
+                  ],
+                  [
+                    "openpyxl",
+                    "3.1.5",
+                    "28/06/2024",
+                    "MIT"
+                  ],
+                  [
+                    "matplotlib",
+                    "3.11.2",
+                    "11/09/2026",
+                    "Própria, baseada na do Python e permissiva"
+                  ],
+                  [
+                    "python-dotenv",
+                    "1.2.4",
+                    "01/10/2026",
+                    "BSD-3-Clause"
+                  ],
+                  [
+                    "Pydantic",
+                    "2.14.3",
+                    "05/11/2026",
+                    "MIT"
+                  ],
+                  [
+                    "FastAPI",
+                    "0.162.2",
+                    "07/11/2026",
+                    "MIT; a {{documentacao|documentação}} tem versão em português"
+                  ],
+                  [
+                    "pytest",
+                    "9.2.0",
+                    "27/10/2026",
+                    "MIT"
+                  ]
+                ]
+              }
+            ],
+            [
+              "h3",
+              "requests: o resto da resposta"
+            ],
+            [
+              "p",
+              "A `requests` também lê a API do {{github|GitHub}}, entre muitas outras. Ela não serve bem para centenas de pedidos ao mesmo tempo, em que ela vai um por um. Na primeira linha da saída, o `application/json` avisa que a resposta veio em JSON. E o `timeout=10` manda desistir depois de 10 segundos, para o programa não ficar parado para sempre se o site não responder. A `httpx` tem quase o mesmo jeito de escrever da `requests`."
+            ],
+            [
+              "h3",
+              "pandas: tabelas grandes, o csv e o apelido pd"
+            ],
+            [
+              "p",
+              "A pandas também não é a melhor escolha para tabelas de milhões de linhas, em que ela fica lenta. Para arquivos simples, o {{modulo-python|módulo}} `csv`, que já vem com o Python, lê o {{arquivo}} linha por linha. A última linha só descreve o resultado: a coluna se chama valor, e os números são decimais (`float64`). O `as pd` é um apelido: daí em diante, `pd` quer dizer `pandas`."
+            ],
+            [
+              "h3",
+              "openpyxl: a data da última versão, e quem só escreve"
+            ],
+            [
+              "p",
+              "Repare na data: a última versão é de mais de dois anos antes desta aula. A pergunta 3 da 4.1, \"está viva?\", pede para olhar com calma: numa biblioteca que faz uma coisa só, e faz bem, poucas versões novas nem sempre é abandono, mas é o sinal para conferir o {{repositorio|repositório}} antes. Outra alternativa é a `xlsxwriter`, que só escreve, mas escreve bem. E a openpyxl serve também quando a planilha precisa da fórmula na própria célula, e não só do resultado."
+            ],
+            [
+              "h3",
+              "matplotlib: o arquivo e as outras opções"
+            ],
+            [
+              "p",
+              "No teste, a imagem `saldo.png` ficou com 22 KB. Além da `plotly`, há a `seaborn`, que faz gráficos de estatística por cima da matplotlib."
+            ],
+            [
+              "h3",
+              "python-dotenv: quando não usar"
+            ],
+            [
+              "p",
+              "Num servidor de {{hospedagem}}, as variáveis costumam vir do painel do serviço, e não de um arquivo `.env`: lá, a python-dotenv não tem o que ler."
+            ],
+            [
+              "h3",
+              "Pydantic: os outros dois testes, e quando não usar"
+            ],
+            [
+              "p",
+              "Com `idade=\"35\"`, a saída real foi `nome='Ana' idade=35`: o texto virou número. Sem o `nome`, o erro foi `Field required`, \"campo obrigatório\". Outro caso típico de dado de fora é um arquivo de outra pessoa. Já em dados que o próprio programa criou e já conhece, a conferência sobra. As `dataclasses` organizam os campos, mas não conferem nada. A FastAPI, a próxima ficha, usa a Pydantic por baixo, e é por isso que ela recusa um pedido com um campo no formato errado."
+            ],
+            [
+              "h3",
+              "FastAPI: ligar o servidor, o código 422 e a versão zero"
+            ],
+            [
+              "p",
+              "Para ligar o servidor, a FastAPI precisa de outra biblioteca, a `uvicorn` (`uv run uvicorn main:app`). Com a taxa escrita \"um por cento\", a resposta veio com o {{codigo-de-status|código}} 422, que quer dizer \"os dados vieram num formato que não dá para aceitar\", e com o detalhe do erro, conferido pela Pydantic:"
+            ],
+            [
+              "saida",
+              "{\"detail\":[{\"type\":\"float_parsing\",\"loc\":[\"query\",\"taxa\"],\"msg\":\"Input should be a valid number, unable to parse string as a number\",\"input\":\"um por cento\"}]}"
+            ],
+            [
+              "p",
+              "Um detalhe de versão que a 4.2 ajuda a ler: a FastAPI ainda está na \"versão zero\" (0.162). Pelo versionamento semântico, versão que começa com 0 pode mudar qualquer coisa a qualquer momento. Na prática, ela é muito usada e estável, mas é mais um motivo para o projeto ter a trava. E o endereço `/docs` do servidor abre uma página de documentação gerada sozinha, em que dá para testar cada endereço."
+            ],
+            [
+              "p",
+              "A FastAPI não serve num site só de páginas prontas, que não precisa de código no servidor, nem quando você só quer buscar dados de outros: aí é a `requests`. Além da `Flask`, outra alternativa é o `Django`, que vem com login, painel de administração e {{banco-de-dados|banco de dados}}."
+            ],
+            [
+              "h3",
+              "pytest: o limite do teste, e o unittest"
+            ],
+            [
+              "p",
+              "A aula 16.1b mostra até um teste que não testa nada. E o `unittest`, que já vem com o Python, faz o mesmo trabalho da pytest com um jeito de escrever mais longo."
+            ],
+            [
+              "h3",
+              "Outras que você vai ver"
+            ],
+            [
+              "tabela",
+              {
+                "colunas": [
+                  "Biblioteca",
+                  "Para quê",
+                  "Onde aparece no curso"
+                ],
+                "linhas": [
+                  [
+                    "anthropic",
+                    "O kit oficial para o seu programa conversar com o Claude pela API",
+                    "Módulo 10"
+                  ],
+                  [
+                    "httpx",
+                    "Pedidos a sites, como a requests, inclusive vários de uma vez",
+                    "Aqui, como alternativa"
+                  ],
+                  [
+                    "beautifulsoup4",
+                    "Ler o HTML de uma página e achar as partes que interessam",
+                    "Aula 4.5"
+                  ],
+                  [
+                    "playwright",
+                    "Abrir e controlar um {{navegador}} de verdade pelo código",
+                    "Aula 4.5"
+                  ],
+                  [
+                    "uvicorn",
+                    "O servidor que liga uma API feita com a FastAPI",
+                    "Aqui, junto com a FastAPI"
+                  ]
+                ]
+              }
+            ],
+            [
+              "h3",
+              "O que vem junto"
+            ],
+            [
+              "p",
+              "No teste desta aula, `uv add requests pandas pydantic fastapi httpx pytest python-dotenv matplotlib` instalou 36 pacotes. A pandas trouxe a `numpy`, que faz as contas por baixo; a matplotlib trouxe a `pillow`, que grava as imagens; a FastAPI trouxe a `starlette`, que cuida da parte de servidor, além da Pydantic. O {{comando}} `uv tree` mostra quem trouxe quem, e é por ele que você descobre por que um pacote de nome estranho apareceu no projeto."
+            ],
+            [
+              "h3",
+              "Onde conferir uma ficha"
+            ],
+            [
+              "p",
+              "As cinco perguntas da 4.1 continuam valendo para cada nome desta aula. Para conferir uma ficha por conta própria, abra a página da biblioteca no PyPI: a versão e a data ficam no alto, a licença na coluna lateral (no celular, na aba Metadata) e o link do projeto leva ao repositório. A pergunta \"está viva?\" se responde em \"Release history\"."
+            ],
+            [
+              "h3",
+              "Qual eu aprendo primeiro?"
+            ],
+            [
+              "p",
+              "Nenhuma \"se aprende\" neste curso: quem escreve o código é o Claude. O que vale é reconhecer a ficha, e a pandas e a python-dotenv são as que mais vão aparecer."
+            ]
           ]
         }
       ],
@@ -1894,7 +2185,8 @@ export const AULAS = {
     ]
   },
   "4-4": {
-    "tempo": 22,
+    "tempo": 19,
+    "peso": "tecnica",
     "video": "a4-4",
     "videoTipo": "relembrar",
     "opcional": false,
@@ -1906,7 +2198,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Páginas de venda, guias de estudo em {{html|HTML}}, simuladores, painéis: tudo o que roda no {{navegador}} acaba passando por JavaScript, e o Claude escolhe as bibliotecas sozinho. Neste curso você não escreve JavaScript até o módulo 15, mas vai ver esses nomes em toda conversa sobre site. Conhecendo as fichas, você entende o plano dele (\"vou criar um projeto com Vite e React e estilizar com Tailwind\") e consegue perguntar se é o tamanho certo para o trabalho."
+        "Páginas de venda, guias de estudo em {{html|HTML}}, simuladores, painéis: tudo o que {{rodar|roda}} no {{navegador}} acaba passando por JavaScript, e o Claude escolhe as bibliotecas sozinho. Neste curso você não escreve JavaScript até o módulo 15, mas vai ver esses nomes em toda conversa sobre site. Conhecendo as fichas, você entende o plano dele (\"vou criar um projeto com Vite e React e estilizar com Tailwind\") e consegue perguntar se é o tamanho certo para o trabalho."
       ],
       [
         "p",
@@ -1950,7 +2242,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "**Num projeto com o npm.** O `npm install` baixa as bibliotecas para a `node_modules`, a ficha e a trava registram as versões, e uma {{ferramenta}} junta tudo numa versão enxuta para publicar, a etapa chamada {{build}}. É o jeito dos sites maiores, com muitas páginas e partes que conversam. O preço: centenas de pacotes no projeto, que você confia ao instalar, e um passo a mais antes de publicar. Esse JavaScript {{rodar|roda}} no navegador de quem visita; já o {{node|Node.js}} roda JavaScript no seu PC, e é ele que traz o npm."
+        "**Num projeto com o npm.** O `npm install` baixa as bibliotecas para a `node_modules`, a ficha e a trava registram as versões, e uma {{ferramenta-geral|ferramenta}} junta tudo numa versão enxuta para publicar, a etapa chamada {{build}}. É o jeito dos sites maiores, com muitas páginas e partes que conversam. O preço: centenas de pacotes no projeto, que você confia ao instalar, e um passo a mais antes de publicar."
       ],
       [
         "p",
@@ -1962,7 +2254,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "**O que faz:** monta a interface em {{componente|componentes}}, peças com nome que se repetem e se atualizam sozinhas quando um dado muda, como um carrinho que recalcula o total. **Quando usar:** em aplicativos com muitas telas, login, filtros e dados que mudam na tela. **Quando não usar:** numa landing page ou num guia de estudo; HTML e CSS dão conta, com menos peças para conferir. **Alternativa:** a `Svelte` ou a `Vue`, que fazem o mesmo trabalho com outro jeito de escrever; ou HTML puro. Versão 19.3.1, de 14/10/2026, {{licenca|licença}} MIT, com {{documentacao|documentação}} oficial em português."
+        "**O que faz:** monta a interface em {{componente|componentes}}, peças com nome que se repetem e se atualizam sozinhas quando um dado muda, como um carrinho que recalcula o total. **Quando usar:** em aplicativos com muitas telas, login, filtros e dados que mudam na tela. **Quando não usar:** numa landing page ou num guia de estudo; HTML e CSS dão conta, com menos peças para conferir. **Alternativa:** a `Svelte` ou a `Vue`, que fazem o mesmo trabalho com outro jeito de escrever; ou HTML puro."
       ],
       [
         "codigo",
@@ -1974,7 +2266,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Parece HTML dentro de JavaScript, e é essa a ideia: o formato se chama JSX. A {{funcao|função}} `Botao` recebe um texto e devolve um botão; depois, `<Botao texto=\"Comprar\" />` usa a peça pronta, quantas vezes for preciso. Repare no `className`: no React, o `class` do HTML se escreve assim."
+        "Parece HTML dentro de JavaScript, e é essa a ideia: a {{funcao|função}} `Botao` recebe um texto e devolve um botão; depois, `<Botao texto=\"Comprar\" />` usa a peça pronta, quantas vezes for preciso."
       ],
       [
         "h3",
@@ -1982,7 +2274,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "**O que faz:** é um {{framework}}, uma estrutura pronta em cima do React que já resolve o que todo site maior precisa: cada arquivo numa pasta vira uma página, parte do {{codigo|código}} pode rodar no servidor, e publicar na Vercel, a empresa que mantém o Next.js, leva poucos cliques. **Quando usar:** num site com várias páginas, login e {{banco-de-dados|banco de dados}}, como os do módulo 15. **Quando não usar:** numa página única. **Alternativa:** o `Astro`, feito para sites de conteúdo, que manda pouco JavaScript ao navegador; ou o Vite com React, quando só a parte da página importa. Versão 16.4.5, de 03/11/2026, licença MIT."
+        "**O que faz:** é um {{framework}}, uma estrutura pronta em cima do React que já resolve o que todo site maior precisa: cada arquivo numa pasta vira uma página, parte do {{codigo|código}} pode rodar no servidor, e publicar na Vercel, a empresa que mantém o Next.js, leva poucos cliques. **Quando usar:** num site com várias páginas, login e {{banco-de-dados|banco de dados}}, como os do módulo 15. **Quando não usar:** numa página única."
       ],
       [
         "p",
@@ -1994,11 +2286,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "**O que faz:** liga um {{servidor-local|servidor local}} que atualiza a página no navegador assim que um arquivo muda, e, na hora de publicar, faz o build: junta e enxuga os arquivos na pasta `dist`. **Quando usar:** em qualquer projeto de site com npm que não use o Next.js, que já traz a ferramenta dele. **Quando não usar:** num HTML de um arquivo só, que não tem nada para juntar. **Alternativa:** a ferramenta própria do Next.js, nos projetos dele. Versão 8.3.6, de 05/11/2026, licença MIT."
+        "**O que faz:** liga um {{servidor-local|servidor local}} que atualiza a página no navegador assim que um arquivo muda, e, na hora de publicar, faz o build: junta e enxuga os arquivos na pasta `dist`. **Quando usar:** em qualquer projeto de site com npm que não use o Next.js, que já traz o seu próprio jeito de fazer isso. **Quando não usar:** num HTML de um arquivo só, que não tem nada para juntar."
       ],
       [
         "p",
-        "Um exemplo do começo ao fim, rodado para esta aula. O {{comando}} `npm create vite@latest meu-site -- --template react` criou o projeto, com a mensagem final real \"Done. Now run:\" seguida de três comandos: `cd meu-site`, `npm install` e `npm run dev`. O `npm install` respondeu `added 24 packages, and audited 25 packages in 6s`. E a ficha que o Vite escreveu tem esta parte, a dos atalhos:"
+        "Um exemplo, rodado para esta aula: o {{comando}} `npm create vite@latest meu-site -- --template react` criou o projeto, e o `npm install` respondeu `added 24 packages, and audited 25 packages in 6s`. A ficha que o Vite escreveu tem esta parte, a dos atalhos:"
       ],
       [
         "codigo",
@@ -2018,7 +2310,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "**O que faz:** em vez de um arquivo de CSS separado, o visual vai em classes curtas no próprio HTML: `bg-blue-600` é fundo azul, `text-white` é letra branca, `px-4` é espaço dos lados, `rounded-lg` são cantos arredondados. Na montagem, o Tailwind gera só o CSS das classes que a página usa. **Quando usar:** em projetos com npm em que o Claude vai ajustar o visual muitas vezes, porque cada mudança fica na linha do {{elemento-html|elemento}}. **Quando não usar:** num guia de um arquivo só, em que um CSS próprio, curto, é mais simples de ler. **Alternativa:** CSS comum, ou a `Bootstrap`, que traz componentes prontos. Versão 4.3.5, de 06/11/2026, licença MIT."
+        "**O que faz:** em vez de um arquivo de CSS separado, o visual vai em classes curtas no próprio HTML: `bg-blue-600` é fundo azul, `text-white` é letra branca, `px-4` é espaço dos lados, `rounded-lg` são cantos arredondados. **Quando usar:** em projetos com npm em que o Claude vai ajustar o visual muitas vezes. **Quando não usar:** num guia de um arquivo só, em que um CSS próprio, curto, é mais simples de ler. **Alternativa:** CSS comum."
       ],
       [
         "codigo",
@@ -2029,7 +2321,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Existe um jeito de usar o Tailwind por endereço, sem projeto, o Play CDN; a própria documentação avisa que ele é feito só para testar, e não para o site publicado. Se o Claude colocar o Tailwind assim numa página que vai para o ar, peça para trocar por CSS comum ou por um projeto com build."
+        "Existe um jeito de usar o Tailwind por endereço, sem projeto, o Play CDN; a própria {{documentacao|documentação}} avisa que ele é feito só para testar, e não para o site publicado. Se o Claude colocar o Tailwind assim numa página que vai para o ar, peça para trocar por CSS comum ou por um projeto com build."
       ],
       [
         "h3",
@@ -2037,23 +2329,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "**O que faz:** acrescenta ao JavaScript o tipo de cada valor, como as {{anotacao-de-tipo|anotações de tipo}} do {{python|Python}} que a aula 2.6 mostrou, e confere tudo antes de rodar. Diferente do Python, em que a anotação é só um aviso, no TypeScript a conferência barra o erro. **Quando usar:** em projetos médios e grandes; o Claude costuma escolher TypeScript sozinho, e os arquivos terminam em `.ts` ou `.tsx`. **Quando não usar:** num {{script}} de uma página. **Alternativa:** JavaScript puro. Versão 7.0.2, de 08/07/2026, licença Apache-2.0."
-      ],
-      [
-        "codigo",
-        {
-          "texto": "function reajustar(valor: number, taxa: number): number {\n  return valor * (1 + taxa);\n}\n\nconsole.log(reajustar(\"1000\", 0.05));",
-          "linguagem": "javascript",
-          "rotulo": "reajuste.ts"
-        }
-      ],
-      [
-        "saida",
-        "reajuste.ts(5,23): error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'."
-      ],
-      [
-        "p",
-        "É a saída real do conferidor do TypeScript, o `tsc`. Em português: \"na linha 5, coluna 23, o {{argumento}} é um texto (`string`), e o {{parametro|parâmetro}} pede um número (`number`)\". O `\"1000\"`, entre aspas, é texto. Em JavaScript puro, o mesmo código rodaria sem reclamar e daria um resultado sem sentido."
+        "**O que faz:** acrescenta ao JavaScript o tipo de cada valor, como as {{anotacao-de-tipo|anotações de tipo}} do {{python|Python}} que a aula 2.6 mostrou, e confere tudo antes de rodar; diferente do Python, em que a anotação é só um aviso, no TypeScript a conferência barra o erro. **Quando usar:** em projetos médios e grandes; o Claude costuma escolher TypeScript sozinho, e os arquivos terminam em `.ts` ou `.tsx`. **Alternativa:** JavaScript puro."
       ],
       [
         "h3",
@@ -2061,56 +2337,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "**O que faz:** desenha gráficos de linha, barra e pizza dentro da página, interativos: passar o dedo ou o mouse mostra o valor de cada ponto. **Quando usar:** num guia de estudo ou num painel em HTML, inclusive de um arquivo só, pelo endereço com a versão. **Quando não usar:** num relatório em PDF, em que uma imagem basta; aí a matplotlib da aula 4.3 resolve. **Alternativa:** a `Plotly`, que também tem versão para Python, ou a `ECharts`, para painéis grandes. Versão 4.6.1, de 22/10/2026, licença MIT."
-      ],
-      [
-        "h3",
-        "GSAP: animações, grátis com licença própria"
-      ],
-      [
-        "p",
-        "**O que faz:** anima elementos da página: entradas, movimentos guiados pela rolagem, sequências. **Quando usar:** em páginas de apresentação em que o movimento conta a história. **Quando não usar:** para um efeito simples de passar o mouse, que o CSS faz sozinho. **Alternativa:** as animações do próprio CSS, ou a biblioteca `Motion`. Versão 3.15.1, de 04/11/2026. A licença merece um parágrafo: a GSAP é grátis para todos, inclusive em uso comercial, mas não é de {{codigo-aberto|código aberto}}. A licença padrão, da Webflow, dona da GSAP, proíbe usá-la para construir uma ferramenta de criar animações sem código que concorra com a da Webflow. Para um site seu ou de um cliente, não atrapalha; é o tipo de detalhe que a pergunta da licença, na 4.1, existe para pegar."
-      ],
-      [
-        "h3",
-        "Outras que você vai ver"
-      ],
-      [
-        "tabela",
-        {
-          "colunas": [
-            "Biblioteca",
-            "Para quê",
-            "Parente em Python"
-          ],
-          "linhas": [
-            [
-              "Express",
-              "Criar um servidor em JavaScript que responde a pedidos",
-              "A FastAPI, da aula 4.3"
-            ],
-            [
-              "Zod",
-              "Conferir o formato dos dados",
-              "A Pydantic, da aula 4.3"
-            ],
-            [
-              "supabase-js",
-              "Ler e gravar no banco de dados do Supabase",
-              "A supabase, da aula 4.5"
-            ],
-            [
-              "Playwright",
-              "Controlar um navegador de verdade pelo código",
-              "A playwright, da aula 4.5"
-            ],
-            [
-              "Astro e Svelte",
-              "Sites e páginas com menos JavaScript",
-              "Nenhum direto"
-            ]
-          ]
-        }
+        "**O que faz:** desenha gráficos de linha, barra e pizza dentro da página, interativos: passar o dedo ou o mouse mostra o valor de cada ponto. **Quando usar:** num guia de estudo ou num painel em HTML, inclusive de um arquivo só, pelo endereço com a versão. **Quando não usar:** num relatório em PDF, em que uma imagem basta; aí a matplotlib da aula 4.3 resolve. **Alternativa:** a `Plotly`, que também tem versão para Python."
       ],
       [
         "h3",
@@ -2119,27 +2346,9 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso instalar alguma coisa?** Só se o projeto usar npm: o Node.js, que já traz o npm. O comando `node --version`, da aula 2.10, diz se ele está no PC. Biblioteca por endereço não instala nada.",
-          "**Custa?** As bibliotecas desta aula são gratuitas. A GSAP é grátis, mas com licença própria. Publicar o site pode custar, e o módulo 15 mostra as opções grátis.",
-          "**Por que a node_modules tem milhares de arquivos?** Porque cada biblioteca traz as dependências dela, e elas trazem outras. Só o projeto do Vite com React deste exemplo instalou 24 pacotes. Ela não vai para o Git, e `npm install` a recria.",
-          "**Tenho de aprender JavaScript agora?** Não. Até o módulo 15, você só lê, e o objetivo é reconhecer as peças e as escolhas."
+          "**Preciso instalar alguma coisa?** Só se o projeto usar npm: o {{node|Node.js}}, que já traz o npm. O comando `node --version`, da aula 2.10, diz se ele está no PC. Biblioteca por endereço não instala nada.",
+          "**Custa?** As bibliotecas desta aula são gratuitas. Publicar o site pode custar, e o módulo 15 mostra as opções grátis."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: o que o build faz, e o devDependencies",
-          "blocos": [
-            [
-              "p",
-              "O build pega os arquivos que o Claude escreveu, em JSX ou TypeScript, que o navegador não entende do jeito que estão, traduz para JavaScript comum, junta tudo em poucos arquivos, tira espaços e comentários e dá a cada arquivo um nome com um pedaço de {{hash}}, como `index-DSXtc1GT.js`. Esse pedaço muda quando o conteúdo muda, e é assim que o navegador sabe que precisa baixar a versão nova, em vez de usar a que guardou."
-            ],
-            [
-              "p",
-              "No `package.json` do Vite, as bibliotecas vêm em duas listas: `dependencies` (o React, que vai para o site) e `devDependencies` (o próprio Vite e o conferidor `oxlint`, que só trabalham no seu PC durante o desenvolvimento). As duas entram na trava; só a primeira chega ao navegador de quem visita."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -2264,6 +2473,225 @@ export const AULAS = {
           "r": [
             "Por endereço de CDN, numa linha do HTML: precisa de internet e da versão no endereço.",
             "Num projeto com npm: ficha, trava e node_modules, com build antes de publicar."
+          ]
+        }
+      ],
+      [
+        "aprofundamento",
+        {
+          "tempo": 4,
+          "blocos": [
+            [
+              "h3",
+              "Onde roda o JavaScript"
+            ],
+            [
+              "p",
+              "O JavaScript das bibliotecas desta aula {{rodar|roda}} no navegador de quem visita; já o {{node|Node.js}} roda JavaScript no seu PC, e é ele que traz o npm."
+            ],
+            [
+              "h3",
+              "Versões das fichas"
+            ],
+            [
+              "p",
+              "As versões, as datas e as {{licenca|licenças}} das fichas, conferidas em 08/11/2026:"
+            ],
+            [
+              "tabela",
+              {
+                "colunas": [
+                  "Biblioteca",
+                  "Versão",
+                  "Data",
+                  "Licença"
+                ],
+                "linhas": [
+                  [
+                    "React",
+                    "19.3.1",
+                    "14/10/2026",
+                    "MIT, com documentação oficial em português"
+                  ],
+                  [
+                    "Next.js",
+                    "16.4.5",
+                    "03/11/2026",
+                    "MIT"
+                  ],
+                  [
+                    "Vite",
+                    "8.3.6",
+                    "05/11/2026",
+                    "MIT"
+                  ],
+                  [
+                    "Tailwind CSS",
+                    "4.3.5",
+                    "06/11/2026",
+                    "MIT"
+                  ],
+                  [
+                    "TypeScript",
+                    "7.0.2",
+                    "08/07/2026",
+                    "Apache-2.0"
+                  ],
+                  [
+                    "Chart.js",
+                    "4.6.1",
+                    "22/10/2026",
+                    "MIT"
+                  ],
+                  [
+                    "GSAP",
+                    "3.15.1",
+                    "04/11/2026",
+                    "Própria (veja abaixo)"
+                  ]
+                ]
+              }
+            ],
+            [
+              "h3",
+              "React: o JSX e o className"
+            ],
+            [
+              "p",
+              "O formato em que o botão do exemplo foi escrito, HTML dentro de JavaScript, se chama JSX. Repare no `className`: no React, o `class` do HTML se escreve assim."
+            ],
+            [
+              "h3",
+              "Next.js: as alternativas"
+            ],
+            [
+              "p",
+              "No lugar do Next.js, há o `Astro`, feito para sites de conteúdo, que manda pouco JavaScript ao navegador; ou o Vite com React, quando só a parte da página importa."
+            ],
+            [
+              "h3",
+              "Vite: o fim da criação do projeto"
+            ],
+            [
+              "p",
+              "O `npm create vite@latest` termina com a mensagem real \"Done. Now run:\", seguida de três comandos: `cd meu-site`, `npm install` e `npm run dev`. E, nos projetos do Next.js, quem faz o papel do Vite é a ferramenta própria do Next.js."
+            ],
+            [
+              "h3",
+              "Tailwind: o que a montagem faz, e a outra alternativa"
+            ],
+            [
+              "p",
+              "Na montagem, o Tailwind gera só o CSS das classes que a página usa. Ele combina com o trabalho do Claude porque cada mudança de visual fica na linha do {{elemento-html|elemento}}. Além do CSS comum, outra alternativa é a `Bootstrap`, que traz componentes prontos."
+            ],
+            [
+              "h3",
+              "TypeScript na prática"
+            ],
+            [
+              "p",
+              "Num {{script}} de uma página, o TypeScript sobra: JavaScript puro resolve. Veja a conferência funcionando num arquivo em que o valor foi escrito como texto:"
+            ],
+            [
+              "codigo",
+              {
+                "texto": "function reajustar(valor: number, taxa: number): number {\n  return valor * (1 + taxa);\n}\n\nconsole.log(reajustar(\"1000\", 0.05));",
+                "linguagem": "javascript",
+                "rotulo": "reajuste.ts"
+              }
+            ],
+            [
+              "saida",
+              "reajuste.ts(5,23): error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'."
+            ],
+            [
+              "p",
+              "É a saída real do conferidor do TypeScript, o `tsc`. Em português: \"na linha 5, coluna 23, o {{argumento}} é um texto (`string`), e o {{parametro|parâmetro}} pede um número (`number`)\". O `\"1000\"`, entre aspas, é texto. Em JavaScript puro, o mesmo código rodaria sem reclamar e daria um resultado sem sentido."
+            ],
+            [
+              "h3",
+              "Chart.js: mais uma alternativa"
+            ],
+            [
+              "p",
+              "Para painéis grandes, há a `ECharts`."
+            ],
+            [
+              "h3",
+              "GSAP: animações, grátis com licença própria"
+            ],
+            [
+              "p",
+              "**O que faz:** anima elementos da página: entradas, movimentos guiados pela rolagem, sequências. **Quando usar:** em páginas de apresentação em que o movimento conta a história. **Quando não usar:** para um efeito simples de passar o mouse, que o CSS faz sozinho. **Alternativa:** as animações do próprio CSS, ou a biblioteca `Motion`. Versão 3.15.1, de 04/11/2026. A licença merece um parágrafo: a GSAP é grátis para todos, inclusive em uso comercial, mas não é de {{codigo-aberto|código aberto}}. A licença padrão, da Webflow, dona da GSAP, proíbe usá-la para construir uma ferramenta de criar animações sem código que concorra com a da Webflow. Para um site seu ou de um cliente, não atrapalha; é o tipo de detalhe que a pergunta da licença, na 4.1, existe para pegar."
+            ],
+            [
+              "h3",
+              "Outras que você vai ver"
+            ],
+            [
+              "tabela",
+              {
+                "colunas": [
+                  "Biblioteca",
+                  "Para quê",
+                  "Parente em Python"
+                ],
+                "linhas": [
+                  [
+                    "Express",
+                    "Criar um servidor em JavaScript que responde a pedidos",
+                    "A FastAPI, da aula 4.3"
+                  ],
+                  [
+                    "Zod",
+                    "Conferir o formato dos dados",
+                    "A Pydantic, da aula 4.3"
+                  ],
+                  [
+                    "supabase-js",
+                    "Ler e gravar no banco de dados do Supabase",
+                    "A supabase, da aula 4.5"
+                  ],
+                  [
+                    "Playwright",
+                    "Controlar um navegador de verdade pelo código",
+                    "A playwright, da aula 4.5"
+                  ],
+                  [
+                    "Astro e Svelte",
+                    "Sites e páginas com menos JavaScript",
+                    "Nenhum direto"
+                  ]
+                ]
+              }
+            ],
+            [
+              "h3",
+              "O que o build faz"
+            ],
+            [
+              "p",
+              "O build pega os arquivos que o Claude escreveu, em JSX ou TypeScript, que o navegador não entende do jeito que estão, traduz para JavaScript comum, junta tudo em poucos arquivos, tira espaços e comentários e dá a cada arquivo um nome com um pedaço de {{hash}}, como `index-DSXtc1GT.js`. Esse pedaço muda quando o conteúdo muda, e é assim que o navegador sabe que precisa baixar a versão nova, em vez de usar a que guardou."
+            ],
+            [
+              "h3",
+              "dependencies e devDependencies"
+            ],
+            [
+              "p",
+              "No `package.json` do Vite, as bibliotecas vêm em duas listas: `dependencies` (o React, que vai para o site) e `devDependencies` (o próprio Vite e o conferidor `oxlint`, que só trabalham no seu PC durante o desenvolvimento). As duas entram na trava; só a primeira chega ao navegador de quem visita."
+            ],
+            [
+              "h3",
+              "Mais perguntas de iniciante"
+            ],
+            [
+              "lista",
+              [
+                "**Por que a node_modules tem milhares de arquivos?** Porque cada biblioteca traz as dependências dela, e elas trazem outras. Só o projeto do Vite com React deste exemplo instalou 24 pacotes. Ela não vai para o Git, e `npm install` a recria.",
+                "**Tenho de aprender JavaScript agora?** Não. Até o módulo 15, você só lê, e o objetivo é reconhecer as peças e as escolhas."
+              ]
+            ]
           ]
         }
       ],
@@ -2427,7 +2855,8 @@ export const AULAS = {
     ]
   },
   "4-5": {
-    "tempo": 24,
+    "tempo": 22,
+    "peso": "tecnica",
     "video": "a4-5",
     "videoTipo": "relembrar",
     "opcional": false,
@@ -2443,7 +2872,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Saber qual é qual evita dois erros caros. O primeiro é técnico: usar a {{ferramenta}} pesada quando a leve resolvia, ou a leve numa página que ela não consegue ler, e achar que o site está quebrado. O segundo é de outra natureza: copiar dados de um site sem olhar se há um jeito oficial de pegar, se o dono permite e se os dados são de pessoas. Para quem tem uma empresa, esse segundo erro pode virar problema com a {{lgpd|LGPD}}."
+        "Saber qual é qual evita dois erros caros. O primeiro é técnico: usar a {{ferramenta-geral|ferramenta}} pesada quando a leve resolvia, ou a leve numa página que ela não consegue ler, e achar que o site está quebrado. O segundo é de outra natureza: copiar dados de um site sem olhar se há um jeito oficial de pegar, se o dono permite e se os dados são de pessoas. Para quem tem uma empresa, esse segundo erro pode virar problema com a {{lgpd|LGPD}}."
       ],
       [
         "p",
@@ -2479,11 +2908,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "**O que faz:** é um serviço na {{nuvem}} que entrega um {{banco-de-dados|banco de dados}} (o Postgres) com {{login}} de usuários, guarda de arquivos e uma API gerada sozinha. As bibliotecas `supabase`, para Python, e `supabase-js`, para {{javascript|JavaScript}}, conversam com ele. **Quando usar:** num site ou aplicativo que precisa guardar dados de várias pessoas, como os do módulo 15. **Quando não usar:** para dados só seus, num PC só, em que um arquivo resolve. **Alternativa:** o SQLite, um banco que mora num arquivo e cujo {{modulo-python|módulo}} `sqlite3` já vem com o Python; ou uma planilha em {{csv|CSV}}. Versões: `supabase` 2.34.1, de 06/11/2026, e `supabase-js` 2.119.0, de 04/11/2026, as duas com {{licenca|licença}} MIT."
+        "**O que faz:** é um serviço na {{nuvem}} que entrega um {{banco-de-dados|banco de dados}} (o Postgres) com {{login}} de usuários, guarda de arquivos e uma API gerada sozinha. As bibliotecas `supabase`, para Python, e `supabase-js`, para {{javascript|JavaScript}}, conversam com ele. **Quando usar:** num site ou aplicativo que precisa guardar dados de várias pessoas, como os do módulo 15. **Quando não usar:** para dados só seus, num PC só, em que um {{arquivo}} resolve. **Alternativa:** o SQLite, um banco que mora num arquivo e já vem com o Python; ou uma planilha em {{csv|CSV}}."
       ],
       [
         "p",
-        "O plano grátis, conferido na página de preços em 08/11/2026, permite 2 projetos ativos, com 500 MB de banco cada, e pausa o projeto depois de uma semana sem uso; dá para religar quando precisar. O exemplo abaixo lê a tabela `gastos` de um projeto. **Não foi rodado** para esta aula, porque exige um projeto no Supabase, que o módulo 15 cria com você:"
+        "O exemplo abaixo lê a tabela `gastos` de um projeto. **Não foi rodado** para esta aula, porque exige um projeto no Supabase, que o módulo 15 cria com você:"
       ],
       [
         "codigo",
@@ -2495,7 +2924,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O endereço e a chave vêm das {{variavel|variáveis de ambiente}}, nunca escritos no {{codigo|código}}, como a ficha da python-dotenv mostrou. E aqui mora o cuidado principal desta ficha: o Supabase tem dois tipos de {{chave-api|chave}}. A chave publicável (`sb_publishable_`) pode ir para o site, porque o que ela alcança é limitado pelas regras de acesso do banco, a {{rls|RLS}}. A chave secreta (`sb_secret_`) passa por cima dessas regras: a {{documentacao|documentação}} manda nunca colocá-la num navegador, num aplicativo distribuído ou no {{git|Git}}. A aula 15.4 conta um caso real de site que expôs o banco inteiro por falta dessas regras."
+        "O endereço e a chave vêm das {{variavel|variáveis de ambiente}}, nunca escritos no {{codigo|código}}, como a ficha da python-dotenv mostrou. E aqui mora o cuidado principal desta ficha: o Supabase tem dois tipos de {{chave-api|chave}}. A chave publicável (`sb_publishable_`) pode ir para o site, porque o que ela alcança é limitado pelas regras de acesso do banco, a {{rls|RLS}}. A chave secreta (`sb_secret_`) passa por cima dessas regras: a {{documentacao|documentação}} manda nunca colocá-la num navegador, num aplicativo distribuído ou no {{git|Git}}."
       ],
       [
         "h3",
@@ -2503,11 +2932,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "**O que faz:** a `requests` baixa o {{html|HTML}} da página, e a `beautifulsoup4`, a Beautiful Soup, lê esse HTML e acha as partes que interessam, pelo nome da marcação e da classe, como \"todo `small` com a classe `author` dentro de um `div` com a classe `quote`\". **Quando usar:** para dado público, sem API, numa página que chega pronta do {{servidor}}. **Quando não usar:** em página montada por JavaScript depois de abrir (a próxima ficha), em dados de pessoas e em sites que proíbem. **Alternativa:** para tabelas simples, a própria pandas tem uma leitura de tabelas de HTML; para raspagens grandes, existem ferramentas inteiras dedicadas a isso, com o risco jurídico crescendo junto com o volume. {{versao|Versão}} 4.15.0, de 07/06/2026, licença MIT, com documentação em português."
+        "**O que faz:** a `requests` baixa o {{html|HTML}} da página, e a `beautifulsoup4`, a Beautiful Soup, lê esse HTML e acha as partes que interessam, pelo nome da marcação e da classe, como \"todo `small` com a classe `author` dentro de um `div` com a classe `quote`\". **Quando usar:** para dado público, sem API, numa página que chega pronta do {{servidor}}. **Quando não usar:** em página montada por JavaScript depois de abrir (a próxima ficha), em dados de pessoas e em sites que proíbem."
       ],
       [
         "p",
-        "O exemplo usa o toscrape.com, um site feito para quem aprende a raspar, com citações de pessoas famosas. O {{programa}} conta as citações da primeira página e mostra o autor das três primeiras; a saída real está no \"Preveja antes de ver\", mais abaixo, com uma surpresa:"
+        "O exemplo usa o toscrape.com, um site feito para quem aprende a raspar. O {{programa}} conta as citações da primeira página e mostra o autor das três primeiras; a saída real está no \"Preveja antes de ver\", mais abaixo, com uma surpresa:"
       ],
       [
         "codigo",
@@ -2518,16 +2947,12 @@ export const AULAS = {
         }
       ],
       [
-        "p",
-        "O `select` usa o mesmo jeito de apontar partes da página que o {{css|CSS}} usa, e você consegue descobrir esses nomes sozinho: é a aba Elementos do F12, da aula 2.12. Clique com o botão direito numa citação, escolha Inspecionar, e a árvore mostra o `div` com a classe `quote`."
-      ],
-      [
         "h3",
         "Playwright: um navegador que o código dirige"
       ],
       [
         "p",
-        "**O que faz:** abre um navegador de verdade (Chrome, Edge ou Firefox), com ou sem janela, e faz pelo código o que uma pessoa faria: abre endereços, espera a página terminar, clica, preenche, lê o que aparece e tira print. **Quando usar:** em página que se monta com JavaScript, para tirar print de um site, e para testar o seu próprio site, como a aula 6.5 e o módulo 16 vão mostrar. **Quando não usar:** quando a `requests` resolve, porque um navegador inteiro é mais lento e pesado; e nunca para entrar com a sua senha em banco ou em conta pessoal. **Alternativa:** o Selenium, mais antigo, que faz o mesmo trabalho. Versão 1.64.1 para Python, de 22/10/2026, licença Apache-2.0; a de JavaScript estava na 1.65.0."
+        "**O que faz:** abre um {{navegador}} de verdade (Chrome, Edge ou Firefox), com ou sem janela, e faz pelo código o que uma pessoa faria: abre endereços, espera a página terminar, clica, preenche, lê o que aparece e tira print. **Quando usar:** em página que se monta com JavaScript, para tirar print de um site, e para testar o seu próprio site. **Quando não usar:** quando a `requests` resolve, porque um navegador inteiro é mais lento e pesado; e nunca para entrar com a sua senha em banco ou em conta pessoal."
       ],
       [
         "codigo",
@@ -2543,7 +2968,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Repare no endereço: `/js/`, uma versão da página em que as citações só aparecem depois que o JavaScript roda. A Playwright esperou, achou as 10 e ainda gravou um print, `pagina.png`. O `channel=\"chrome\"` manda usar o Chrome que já está no PC. Sem ele, a Playwright usa navegadores próprios, que se baixam uma vez com o {{comando}} `playwright install`, e a documentação avisa que, a cada atualização da biblioteca, pode ser preciso rodar esse comando de novo."
+        "Repare no endereço: `/js/`, uma versão da página em que as citações só aparecem depois que o JavaScript roda. A Playwright esperou, achou as 10 e ainda gravou um print, `pagina.png`."
       ],
       [
         "h3",
@@ -2555,7 +2980,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "**2. Confira o que o dono pede aos robôs.** Quase todo site tem, no endereço `/robots.txt`, o {{robots-txt|robots.txt}}: a lista do que os robôs podem visitar. As primeiras linhas reais do site do Banco Central, pedidas com `curl.exe -s https://www.bcb.gov.br/robots.txt`:"
+        "**2. Confira o que o dono pede aos robôs.** Quase todo site tem, no endereço `/robots.txt`, o {{robots-txt|robots.txt}}: a lista do que os robôs podem visitar. Estas são as primeiras linhas reais do site do Banco Central:"
       ],
       [
         "saida",
@@ -2571,19 +2996,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "**4. Identifique-se e vá devagar.** Há sites que recusam quem não diz quem é. No teste desta aula, a Wikipédia respondeu assim a um pedido da `requests` sem identificação, e aceitou o mesmo pedido com um {{cabecalho}} {{user-agent|User-Agent}} que dizia o nome do programa e um e-mail de contato:"
-      ],
-      [
-        "saida",
-        "403 Please set a user-agent and respect our robot policy https://w.wiki/4wJS. See also https://phabricator.wikimed\n200 text/html; charset=UTF-8"
+        "**4. Identifique-se e vá devagar.** Há sites que recusam quem não diz quem é. No teste desta aula, a Wikipédia recusou um pedido da `requests` sem identificação, com o código 403, \"proibido\", e aceitou o mesmo pedido com um {{cabecalho}} {{user-agent|User-Agent}} que dizia o nome do programa e um e-mail de contato. Ir devagar quer dizer deixar um intervalo entre os pedidos, para não pesar no servidor de ninguém; quem pede demais costuma receber o código 429, o \"{{limite-de-pedidos|limite de pedidos}}\", ou um bloqueio."
       ],
       [
         "p",
-        "A primeira linha é o código 403, \"proibido\", com o pedido do site: \"defina um user-agent e respeite a nossa política de robôs\". A segunda, depois de se identificar, é o 200. Ir devagar quer dizer deixar um intervalo entre os pedidos, para não pesar no servidor de ninguém; quem pede demais costuma receber o código 429, o \"{{limite-de-pedidos|limite de pedidos}}\", ou um bloqueio."
-      ],
-      [
-        "p",
-        "**5. Dado de pessoa é dado pessoal, mesmo público.** A LGPD diz que tratar dado pessoal de acesso público deve respeitar a finalidade, a boa-fé e o interesse público que justificaram ele estar disponível (art. 7º, § 3º). Nome, telefone e e-mail num site não viram livres por estarem lá. A lei não vale para o uso por pessoa física com fim só particular e não econômico (art. 4º, I); numa empresa, vale. A aula 11.8 aprofunda; aqui, a regra prática é não raspar dado de pessoas."
+        "**5. Dado de pessoa é dado pessoal, mesmo público.** A {{lgpd|LGPD}} diz que tratar dado pessoal de acesso público deve respeitar a finalidade, a boa-fé e o interesse público que justificaram ele estar disponível. Nome, telefone e e-mail num site não viram livres por estarem lá. Numa empresa, a lei vale. A aula 11.8 aprofunda; aqui, a regra prática é não raspar dado de pessoas."
       ],
       [
         "p",
@@ -2596,27 +3013,9 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso {{instalar}} alguma coisa?** As bibliotecas, com `uv add` no projeto: `requests`, `beautifulsoup4`, `playwright`, `supabase`. A Playwright pode usar o Chrome que você já tem.",
           "**Custa?** As bibliotecas, não. O Supabase tem plano grátis com limites; acima deles, é pago.",
-          "**Raspar site é crime?** Depende do site, dos termos, do dado e do uso, e a resposta varia de caso para caso. Os seis cuidados acima reduzem muito o risco; para uso na empresa, com dados de pessoas, a conversa é com um advogado.",
-          "**E se o site mudar?** A raspagem quebra: basta o site trocar o nome de uma classe. É mais um motivo para preferir a API, que é feita para não mudar sem aviso."
+          "**Raspar site é crime?** Depende do site, dos termos, do dado e do uso, e a resposta varia de caso para caso. Os seis cuidados acima reduzem muito o risco; para uso na empresa, com dados de pessoas, a conversa é com um advogado."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: o print comparado e o SQLite",
-          "blocos": [
-            [
-              "p",
-              "Um uso da Playwright que vale para quem pede sites ao Claude: tirar um print da página pronta e comparar com o modelo aprovado. Em vez de confiar no \"ficou igual ao mock\", você põe as duas imagens lado a lado. É um dos hábitos de conferência que a aula 6.5 apresenta."
-            ],
-            [
-              "p",
-              "O SQLite é um banco de dados inteiro dentro de um arquivo só, sem servidor e sem conta. Para guardar o histórico de um robô que roda no seu PC, ele costuma ser melhor que o Supabase: nada para configurar, nada exposto na {{internet}}. O Supabase passa a valer quando várias pessoas ou um site publicado precisam dos mesmos dados."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -2742,6 +3141,109 @@ export const AULAS = {
           "r": [
             "requests e Beautiful Soup: página que chega pronta do servidor; mais leve e rápido.",
             "Playwright: página montada por JavaScript, print de tela ou teste do seu próprio site."
+          ]
+        }
+      ],
+      [
+        "aprofundamento",
+        {
+          "tempo": 3,
+          "blocos": [
+            [
+              "h3",
+              "Versões e licenças das fichas"
+            ],
+            [
+              "p",
+              "Conferidas em 08/11/2026: na Supabase, `supabase` 2.34.1, de 06/11/2026, e `supabase-js` 2.119.0, de 04/11/2026, as duas com {{licenca|licença}} MIT. A Beautiful Soup estava na versão 4.15.0, de 07/06/2026, com licença MIT e documentação em português. A Playwright estava na 1.64.1 para Python, de 22/10/2026, com licença Apache-2.0; a de JavaScript estava na 1.65.0."
+            ],
+            [
+              "h3",
+              "Supabase: o plano grátis, o SQLite e um caso real"
+            ],
+            [
+              "p",
+              "O plano grátis, conferido na página de preços em 08/11/2026, permite 2 projetos ativos, com 500 MB de banco cada, e pausa o projeto depois de uma semana sem uso; dá para religar quando precisar."
+            ],
+            [
+              "p",
+              "O {{modulo-python|módulo}} `sqlite3`, que deixa o Python usar o SQLite, já vem com ele. O SQLite é um banco de dados inteiro dentro de um arquivo só, sem servidor e sem conta. Para guardar o histórico de um robô que roda no seu PC, ele costuma ser melhor que o Supabase: nada para configurar, nada exposto na {{internet}}. O Supabase passa a valer quando várias pessoas ou um site publicado precisam dos mesmos dados."
+            ],
+            [
+              "p",
+              "Sobre as chaves: a aula 15.4 conta um caso real de site que expôs o banco inteiro por falta das regras de acesso, a RLS."
+            ],
+            [
+              "h3",
+              "Beautiful Soup: as alternativas e como achar os nomes"
+            ],
+            [
+              "p",
+              "No lugar da Beautiful Soup, para tabelas simples, a própria pandas tem uma leitura de tabelas de HTML; para raspagens grandes, existem ferramentas inteiras dedicadas a isso, com o risco jurídico crescendo junto com o volume."
+            ],
+            [
+              "p",
+              "O site do exemplo, o toscrape.com, traz citações de pessoas famosas. O `select` usa o mesmo jeito de apontar partes da página que o {{css|CSS}} usa, e você consegue descobrir esses nomes sozinho: é a aba Elementos do F12, da aula 2.12. Clique com o botão direito numa citação, escolha Inspecionar, e a árvore mostra o `div` com a classe `quote`."
+            ],
+            [
+              "h3",
+              "Playwright: qual navegador ela usa, e mais usos"
+            ],
+            [
+              "p",
+              "O `channel=\"chrome\"` manda usar o Chrome que já está no PC. Sem ele, a Playwright usa navegadores próprios, que se baixam uma vez com o {{comando}} `playwright install`, e a documentação avisa que, a cada atualização da biblioteca, pode ser preciso rodar esse comando de novo."
+            ],
+            [
+              "p",
+              "Ela também serve para testar o seu próprio site, como a aula 6.5 e o módulo 16 vão mostrar. A alternativa mais antiga é o Selenium, que faz o mesmo trabalho."
+            ],
+            [
+              "p",
+              "Um uso da Playwright que vale para quem pede sites ao Claude: tirar um print da página pronta e comparar com o modelo aprovado. Em vez de confiar no \"ficou igual ao {{mock}}\", você põe as duas imagens lado a lado. É um dos hábitos de conferência que a aula 6.5 apresenta."
+            ],
+            [
+              "h3",
+              "Como pedir o robots.txt pelo terminal"
+            ],
+            [
+              "p",
+              "As linhas do robots.txt do Banco Central, mostradas na aula, vieram do comando `curl.exe -s https://www.bcb.gov.br/robots.txt`. O `curl.exe` é um programa que já vem no Windows: ele baixa o que está num endereço e mostra no {{terminal}}, sem abrir o navegador. O `-s`, de silencioso, esconde a barra de progresso."
+            ],
+            [
+              "h3",
+              "A resposta real da Wikipédia"
+            ],
+            [
+              "p",
+              "Estas são as duas respostas do teste: a primeira, sem identificação; a segunda, com o User-Agent."
+            ],
+            [
+              "saida",
+              "403 Please set a user-agent and respect our robot policy https://w.wiki/4wJS. See also https://phabricator.wikimed\n200 text/html; charset=UTF-8"
+            ],
+            [
+              "p",
+              "A primeira linha é o código 403, \"proibido\", com o pedido do site: \"defina um user-agent e respeite a nossa política de robôs\". A segunda, depois de se identificar, é o 200."
+            ],
+            [
+              "h3",
+              "Os artigos da LGPD"
+            ],
+            [
+              "p",
+              "A regra sobre dado pessoal de acesso público está no art. 7º, § 3º, da LGPD. A lei não vale para o uso por pessoa física com fim só particular e não econômico (art. 4º, I); numa empresa, vale."
+            ],
+            [
+              "h3",
+              "Mais perguntas de iniciante"
+            ],
+            [
+              "lista",
+              [
+                "**Preciso {{instalar}} alguma coisa?** As bibliotecas, com `uv add` no projeto: `requests`, `beautifulsoup4`, `playwright`, `supabase`. A Playwright pode usar o Chrome que você já tem.",
+                "**E se o site mudar?** A raspagem quebra: basta o site trocar o nome de uma classe. É mais um motivo para preferir a API, que é feita para não mudar sem aviso."
+              ]
+            ]
           ]
         }
       ],
@@ -2919,7 +3421,8 @@ export const AULAS = {
     ]
   },
   "4-6": {
-    "tempo": 22,
+    "tempo": 20,
+    "peso": "tecnica",
     "video": "a4-6",
     "videoTipo": "curto",
     "opcional": true,
@@ -2975,7 +3478,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "**O que é:** o seu programa chama a API do Claude, descreve as ferramentas que o modelo pode pedir e escreve o laço. **Quando usar:** em agentes pequenos, quando você quer ver cada pedido e cada resposta, e quando o custo importa. **Quando não usar:** quando o agente precisa de muitas ferramentas de arquivo e de {{terminal}}, que você teria de escrever do zero. É o ponto de partida que a própria Anthropic recomenda: o texto \"Building effective agents\", de 19/12/2024, sugere começar pela API direto, porque muitos padrões cabem em poucas linhas, e avisa que frameworks criam camadas que escondem os pedidos e as respostas de verdade, o que dificulta achar erros. O mesmo texto diz que, ao usar um framework, é preciso entender o código por baixo. O módulo 10 e o projeto final do curso seguem esse caminho."
+        "**O que é:** o seu programa chama a API do Claude, descreve as ferramentas que o modelo pode pedir e escreve o laço. **Quando usar:** em agentes pequenos, quando você quer ver cada pedido e cada resposta, e quando o custo importa. **Quando não usar:** quando o agente precisa de muitas ferramentas de arquivo e de {{terminal}}, que você teria de escrever do zero. É o ponto de partida que a própria Anthropic recomenda: começar pela API direto, porque muitos padrões cabem em poucas linhas, e porque frameworks criam camadas que escondem os pedidos e as respostas de verdade, o que dificulta achar erros. O módulo 10 e o projeto final do curso seguem esse caminho."
       ],
       [
         "h3",
@@ -2983,11 +3486,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "**O que é:** a {{biblioteca}} da Anthropic, para {{python|Python}} e TypeScript, que entrega ao seu programa as mesmas ferramentas, o mesmo ciclo e o mesmo cuidado com o {{contexto}} do Claude Code. Por baixo, ela roda o próprio Claude Code como um processo separado, um por {{sessao|sessão}} de agente. **Quando usar:** quando o seu agente precisa ler e escrever arquivos, rodar comandos e se organizar como o Claude Code faz, só que dentro de um programa seu. **Quando não usar:** num {{bot}} que só responde mensagens, em que a API com ferramentas faz o trabalho com menos máquina; a aula 17.2 compara os dois. O {{pacote}} se chama `claude-agent-sdk`, estava na {{versao|versão}} 0.2.179, de 06/11/2026, tem {{licenca|licença}} MIT, e o uso segue os Termos Comerciais da Anthropic."
+        "**O que é:** a {{biblioteca}} da Anthropic, para {{python|Python}} e TypeScript, que entrega ao seu programa as mesmas ferramentas, o mesmo ciclo e o mesmo cuidado com o {{contexto}} do Claude Code. Por baixo, ela roda o próprio Claude Code, um por {{sessao|sessão}} de agente. **Quando usar:** quando o seu agente precisa ler e escrever arquivos, rodar comandos e se organizar como o Claude Code faz, só que dentro de um programa seu. **Quando não usar:** num {{bot}} que só responde mensagens, em que a API com ferramentas faz o trabalho com menos máquina."
       ],
       [
         "p",
-        "Três detalhes da documentação que pesam. Peso: a página de {{hospedagem}} sugere começar com 1 GiB de memória, 5 GiB de {{disco}} e 1 processador por agente, e avisa que a memória cresce com o tamanho da sessão. Conta: para um produto, a autenticação é por {{chave-api|chave de API}}; a Anthropic não permite, sem aprovação, oferecer o {{login}} do claude.ai num produto feito com o Agent SDK. E freio: a sessão não tem tempo máximo sozinha, então a documentação manda definir `max_turns`, o limite de voltas; e o modo de {{permissao|permissão}} precisa ser escolhido: desde a versão 2.1.302 do Claude Code, uma sessão do SDK sem modo definido começa no Manual em alguns casos, como numa instalação nova, e, sem ninguém para aprovar, o que pediria aprovação não acontece."
+        "Três cuidados vêm junto. Ela pesa mais que uma chamada à API: a documentação sugere começar com 1 {{gib|GiB}} de {{memoria-ram|memória}} por agente. Para um produto, a autenticação é por {{chave-api|chave de API}}: a Anthropic não permite, sem aprovação, oferecer o {{login}} do claude.ai num produto feito com o Agent SDK. E ela precisa de um limite de voltas, o `max_turns`, porque a sessão não tem tempo máximo sozinha."
       ],
       [
         "h3",
@@ -2995,7 +3498,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "**O que é:** a documentação o define como uma estrutura de baixo nível para agentes de longa duração que guardam estado. Você descreve o trabalho como um desenho de etapas ligadas por setas, um grafo: algumas etapas são código fixo, outras são decisões do modelo. Ele guarda o estado a cada passo, então dá para pausar para uma pessoa revisar e retomar depois de uma falha. Funciona com modelos de várias empresas e não exige a biblioteca LangChain, da mesma empresa. **Quando usar:** num fluxo com etapas conhecidas, pontos de aprovação e trabalho que leva horas e precisa sobreviver a uma queda. **Quando não usar:** num agente simples, em que o desenho dá mais trabalho que o problema. Versão 1.2.20, de 05/11/2026, licença MIT."
+        "**O que é:** você descreve o trabalho como um desenho de etapas ligadas por setas, um grafo: algumas etapas são código fixo, outras são decisões do modelo. Ele guarda o estado a cada passo, então dá para pausar para uma pessoa revisar e retomar depois de uma falha. **Quando usar:** num fluxo com etapas conhecidas, pontos de aprovação e trabalho que leva horas e precisa sobreviver a uma queda. **Quando não usar:** num agente simples, em que o desenho dá mais trabalho que o problema."
       ],
       [
         "h3",
@@ -3003,38 +3506,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "**O que é:** monta \"equipes\" (crews) de agentes, cada um com um papel, um objetivo e tarefas, que trabalham em sequência ou com um coordenador, e \"fluxos\" (flows) para organizar as etapas e guardar o estado. **Quando usar:** quando a tarefa se divide naturalmente em papéis, como pesquisar, escrever e revisar. **Quando não usar:** quando um agente só resolve: cada agente a mais é mais uma rodada de pedidos ao modelo, e o custo cresce junto. Versão 1.15.37, de 07/11/2026, licença MIT. Um detalhe que a 4.2 ensina a ler: a ficha dela no {{pypi|PyPI}} exige Python da 3.10 em diante, mas abaixo da 3.14, uma {{faixa-de-versoes|faixa de versões}} que pode não combinar com um Python muito novo."
-      ],
-      [
-        "h3",
-        "Outros nomes que aparecem"
-      ],
-      [
-        "tabela",
-        {
-          "colunas": [
-            "Nome",
-            "De quem",
-            "Em uma linha"
-          ],
-          "linhas": [
-            [
-              "OpenAI Agents SDK",
-              "OpenAI",
-              "O kit de agentes da OpenAI, parecido em espírito com o Agent SDK; pacote `openai-agents`, versão 0.24.0"
-            ],
-            [
-              "Pydantic AI",
-              "A equipe da Pydantic",
-              "Agentes com a conferência de dados da Pydantic, da aula 4.3"
-            ],
-            [
-              "smolagents",
-              "Hugging Face",
-              "Uma biblioteca pequena, boa para estudar como o ciclo funciona"
-            ]
-          ]
-        }
+        "**O que é:** monta \"equipes\" (crews) de agentes, cada um com um papel, um objetivo e tarefas, que trabalham em sequência ou com um coordenador. **Quando usar:** quando a tarefa se divide naturalmente em papéis, como pesquisar, escrever e revisar. **Quando não usar:** quando um agente só resolve: cada agente a mais é mais uma rodada de pedidos ao modelo, e o custo cresce junto."
       ],
       [
         "h3",
@@ -3083,9 +3555,7 @@ export const AULAS = {
         "lista",
         [
           "**Preciso {{instalar}} algum agora?** Não. Esta aula é para reconhecer e decidir. O Agent SDK aparece no módulo 12, e o projeto final do curso começa pela API.",
-          "**Custa?** Os frameworks são gratuitos. Quem cobra é o modelo, por {{token}}, e um agente faz muitos pedidos por tarefa. Com equipes de agentes, a conta multiplica.",
-          "**A minha assinatura do Claude cobre um agente meu?** Para um produto, o caminho é a chave de API, como a documentação do Agent SDK diz. O módulo 10 mostra a chave e os créditos.",
-          "**Qual framework eu aprendo primeiro?** Nenhum antes do ciclo. Entendido o ciclo, na 12.2, a escolha vira uma decisão de uma linha da tabela acima."
+          "**Custa?** Os frameworks são gratuitos. Quem cobra é o modelo, por {{token}}, e um agente faz muitos pedidos por tarefa. Com equipes de agentes, a conta multiplica."
         ]
       ],
       [
@@ -3098,7 +3568,7 @@ export const AULAS = {
           "pergunta": "Este programa é um agente de mentira: a {{funcao|função}} `modelo` segue regras fixas, no lugar da IA, e a ferramenta `ler_saldo` devolve um saldo inventado. O laço repete o ciclo até o \"modelo\" responder ou até 3 voltas. O que você acha que aparece na tela? E se a ferramenta falhar e devolver \"erro: sem conexão\"?",
           "codigo": "def modelo(historico):\n    ultimo = historico[-1]\n    if ultimo.startswith(\"saldo =\"):\n        return \"responder\", \"Seu saldo é \" + ultimo[8:]\n    return \"usar ferramenta\", \"ler_saldo\"\n\n\ndef ler_saldo():\n    return \"saldo = 1050.0\"\n\n\nhistorico = [\"pedido: qual é o meu saldo?\"]\nacao = \"\"\nvoltas = 0\nwhile acao != \"responder\" and voltas < 3:\n    voltas = voltas + 1\n    acao, detalhe = modelo(historico)\n    print(f\"Volta {voltas}: {acao} -> {detalhe}\")\n    if acao == \"usar ferramenta\":\n        historico.append(ler_saldo())\nprint(\"Fim depois de\", voltas, \"voltas\")",
           "linguagem": "python",
-          "resposta": "Com a ferramenta funcionando, são duas voltas. Na primeira, o \"modelo\" vê só o pedido e decide usar a ferramenta (agir); o programa roda `ler_saldo` e junta o resultado ao histórico (reunir contexto). Na segunda, o \"modelo\" vê o saldo e responde (verificar e terminar). Com a ferramenta falhando, o \"modelo\" nunca vê um saldo e pede a ferramenta de novo a cada volta: quem para o ciclo é o limite de 3 voltas. Sem o `voltas < 3`, o teste desta aula seguiu pedindo a ferramenta sem parar. É por isso que o Agent SDK tem o `max_turns`: com IA de verdade, cada volta é um pedido pago. Use os botões para ver as duas saídas reais.",
+          "resposta": "Com a ferramenta funcionando, são duas voltas. Na primeira, o programa entrega o pedido ao \"modelo\" (reunir contexto); o \"modelo\" pede a ferramenta, e o programa roda `ler_saldo` e junta o resultado ao histórico (agir). Na segunda, o \"modelo\" olha o saldo e decide responder (verificar e terminar). Com a ferramenta falhando, o \"modelo\" nunca vê um saldo e pede a ferramenta de novo a cada volta: quem para o ciclo é o limite de 3 voltas. Sem o `voltas < 3`, o teste desta aula seguiu pedindo a ferramenta sem parar. É por isso que o Agent SDK tem o `max_turns`: com IA de verdade, cada volta é um pedido pago. Use os botões para ver as duas saídas reais.",
           "vivo": [
             [
               "Rodar com a ferramenta funcionando",
@@ -3213,6 +3683,96 @@ export const AULAS = {
             "Agent SDK: agente que mexe em arquivos e roda comandos, como o Claude Code.",
             "LangGraph: fluxo longo, com etapas fixas, aprovação e retomada.",
             "CrewAI: tarefa que se divide em papéis bem diferentes."
+          ]
+        }
+      ],
+      [
+        "aprofundamento",
+        {
+          "tempo": 2,
+          "blocos": [
+            [
+              "h3",
+              "O texto da Anthropic sobre agentes"
+            ],
+            [
+              "p",
+              "A recomendação de começar pela API vem do texto \"Building effective agents\", da Anthropic, de 19/12/2024. O mesmo texto diz que, ao usar um framework, é preciso entender o código por baixo."
+            ],
+            [
+              "h3",
+              "Agent SDK: por dentro, os números e o freio"
+            ],
+            [
+              "p",
+              "Por baixo, o Agent SDK roda o próprio Claude Code como um {{processo}} separado, um por sessão de agente: cada agente é um programa a mais aberto no computador. A aula 17.2 compara o Agent SDK com a API com ferramentas. O {{pacote}} se chama `claude-agent-sdk`, estava na {{versao|versão}} 0.2.179, de 06/11/2026, tem {{licenca|licença}} MIT, e o uso segue os Termos Comerciais da Anthropic."
+            ],
+            [
+              "p",
+              "Os números da página de {{hospedagem}} da documentação: começar com 1 GiB de memória, 5 GiB de {{disco}} e 1 {{processador}} por agente, sabendo que a memória cresce com o tamanho da sessão."
+            ],
+            [
+              "p",
+              "E o freio tem duas partes. A primeira é o `max_turns`, o limite de voltas. A segunda é o modo de {{permissao|permissão}}, que precisa ser escolhido: desde a versão 2.1.302 do Claude Code, uma sessão do SDK sem modo definido começa no Manual em alguns casos, como numa instalação nova, e, sem ninguém para aprovar, o que pediria aprovação não acontece."
+            ],
+            [
+              "h3",
+              "LangGraph: a definição oficial e a LangChain"
+            ],
+            [
+              "p",
+              "A documentação define o LangGraph como uma estrutura de baixo nível para agentes de longa duração que guardam estado. Ele funciona com modelos de várias empresas e não exige a biblioteca LangChain, da mesma empresa. Estava na versão 1.2.20, de 05/11/2026, com licença MIT."
+            ],
+            [
+              "h3",
+              "CrewAI: os fluxos e a faixa de Python"
+            ],
+            [
+              "p",
+              "Além das equipes, o CrewAI tem \"fluxos\" (flows), para organizar as etapas e guardar o estado. Versão 1.15.37, de 07/11/2026, licença MIT. Um detalhe que a 4.2 ensina a ler: a ficha dela no {{pypi|PyPI}} exige Python da 3.10 em diante, mas abaixo da 3.14, uma {{faixa-de-versoes|faixa de versões}} que pode não combinar com um Python muito novo."
+            ],
+            [
+              "h3",
+              "Outros nomes que aparecem"
+            ],
+            [
+              "tabela",
+              {
+                "colunas": [
+                  "Nome",
+                  "De quem",
+                  "Em uma linha"
+                ],
+                "linhas": [
+                  [
+                    "OpenAI Agents SDK",
+                    "OpenAI",
+                    "O kit de agentes da OpenAI, parecido em espírito com o Agent SDK; pacote `openai-agents`, versão 0.24.0"
+                  ],
+                  [
+                    "Pydantic AI",
+                    "A equipe da Pydantic",
+                    "Agentes com a conferência de dados da Pydantic, da aula 4.3"
+                  ],
+                  [
+                    "smolagents",
+                    "Hugging Face",
+                    "Uma biblioteca pequena, boa para estudar como o ciclo funciona"
+                  ]
+                ]
+              }
+            ],
+            [
+              "h3",
+              "Mais perguntas de iniciante"
+            ],
+            [
+              "lista",
+              [
+                "**A minha assinatura do Claude cobre um agente meu?** Para um produto, o caminho é a chave de API, como a documentação do Agent SDK diz. O módulo 10 mostra a chave e os créditos.",
+                "**Qual framework eu aprendo primeiro?** Nenhum antes do ciclo. Entendido o ciclo, na 12.2, a escolha vira uma decisão de uma linha da tabela acima."
+              ]
+            ]
           ]
         }
       ],

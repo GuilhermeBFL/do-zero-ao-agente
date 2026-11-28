@@ -2,10 +2,11 @@
 // Marcação no texto: {{termo}} ou {{termo|texto}} abre nota do glossário; `x` é código; **x** é destaque.
 export const AULAS = {
   "5-1": {
-    "tempo": 30,
+    "tempo": 25,
     "video": "a5-1",
     "videoTipo": "conversa",
     "opcional": false,
+    "peso": "tecnica",
     "abertura": "Você já perguntou ao Claude sobre algo da semana passada e recebeu uma resposta desatualizada, ou fez a mesma pergunta duas vezes e ganhou duas respostas diferentes. As duas coisas têm a mesma origem, o jeito como um {{modelo}} é feito e como ele escreve, e esta aula abre essa peça por dentro.",
     "blocos": [
       [
@@ -14,15 +15,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "O módulo 1 separou as peças: o {{modelo}} é o cérebro, o {{app}} é a janela, a {{api|API}} é a porta para programas e o {{agente}} é quem age. Este módulo abre a primeira peça. Não é preciso matemática: basta entender duas fases. O {{treino}}, que acontece uma vez, antes de você usar, e o uso, que acontece a cada mensagem. Com essas duas ideias, quase todo comportamento estranho do Claude passa a ter explicação."
+        "O módulo 1 separou as peças: o {{modelo}} é o cérebro, o {{app}} é a janela, a {{api|API}} é a porta para programas e o {{agente}} é quem age. Este módulo abre a primeira peça, sem matemática, em duas fases: o {{treino}}, uma vez, antes de você usar, e o uso, a cada mensagem."
       ],
       [
         "p",
-        "Três exemplos do seu dia. O primeiro: você pergunta a taxa Selic de hoje e recebe um número antigo. O modelo aprendeu com textos até uma data, e o que veio depois ele não leu; a solução é dar a fonte ou deixar que ele busque. O segundo: você pede um nome para o seu {{bot}} três vezes e recebe três nomes. Não é defeito: cada resposta é escrita na hora, com uma parte de sorteio, e isso muda o jeito de conferir. O terceiro: você ensinou uma preferência numa conversa e, na seguinte, ele não lembra. O modelo não aprende com você enquanto conversa; o que parece memória é texto que volta ao {{contexto}}, como o {{claude-md|CLAUDE.md}}."
+        "Três exemplos do seu dia. Você pergunta a taxa Selic de hoje e recebe um número antigo: o modelo aprendeu com textos até uma data, e o que veio depois ele não leu. Você pede um nome para o seu {{bot}} três vezes e recebe três nomes: cada resposta é escrita na hora, com uma parte de sorteio. Você ensinou uma preferência numa conversa e, na seguinte, ele não lembra: o modelo não aprende com você enquanto conversa; o que parece memória é texto que volta ao {{contexto}}, como o {{claude-md|CLAUDE.md}}."
       ],
       [
         "p",
-        "Entender o modelo também protege. Ele escreve com a mesma segurança quando acerta e quando erra, porque não consulta uma lista de fatos: ele produz o texto mais plausível para aquele pedido. A aula 5.2 mostra o que isso causa; esta mostra de onde vem."
+        "Entender o modelo também protege: ele escreve com a mesma segurança quando acerta e quando erra, porque não consulta uma lista de fatos. Ele produz o texto mais plausível para o pedido."
       ],
       [
         "h2",
@@ -30,11 +31,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Volte ao especialista da aula 1.1, o que trabalha numa sala fechada e recebe os pedidos por uma janela de vidro. Como ele ficou tão bom? Antes de o escritório abrir, ele passou anos numa biblioteca gigantesca, lendo quase tudo o que havia: livros, {{site|sites}}, manuais, {{codigo|código}}, em muitas línguas. Ele não levou os livros para a sala. O que ficou foi o jeito de continuar qualquer texto de forma convincente. Depois veio a residência: pessoas experientes davam tarefas, comparavam duas respostas dele e diziam qual era melhor, seguindo um manual de valores escrito, até ele virar um assistente útil e honesto, e não só alguém que completa frases. A biblioteca fechou numa data, e nada do que foi publicado depois passou pelos olhos dele. Então o escritório abriu. A cada visita, ele lê a pasta que você passa pela janela, escreve a resposta palavra por palavra e, quando você sai, não anota nada sobre você."
+        "Volte ao especialista da aula 1.1, que trabalha numa sala fechada e recebe os pedidos por uma janela de vidro. Antes de o escritório abrir, ele passou anos numa biblioteca gigantesca, lendo quase tudo: livros, {{site|sites}}, manuais, {{codigo|código}}. Não levou os livros para a sala; ficou o jeito de continuar qualquer texto de forma convincente. Depois veio a residência: pessoas experientes comparavam duas respostas dele e diziam qual era melhor, seguindo um manual de valores. A biblioteca fechou numa data. Então o escritório abriu: a cada visita, ele lê a pasta que você passa pela janela, escreve a resposta palavra por palavra e, quando você sai, não anota nada sobre você."
       ],
       [
         "quebra",
-        "Não existe biblioteca nem fichário dentro da sala: o que sobrou do treino são bilhões de números ajustados, e não frases guardadas. Por isso ele não \"consulta\" um fato: ele o produz, e pode produzir um que nunca leu. A residência também não foi feita só por pessoas avaliando uma resposta de cada vez; parte dela usa o manual escrito e outros modelos. E ele atende milhões de visitas ao mesmo tempo, em cópias idênticas, sem cansar e sem lembrar de nenhuma."
+        "Não existe biblioteca nem fichário dentro da sala: o que sobrou do treino são bilhões de números ajustados, e não frases guardadas. Por isso ele não \"consulta\" um fato: ele o produz, e pode produzir um que nunca leu. E ele atende milhões de visitas ao mesmo tempo, em cópias idênticas."
       ],
       [
         "h2",
@@ -46,15 +47,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "Tecnicamente, o Claude é um {{llm|modelo de linguagem grande}}, em inglês *large language model*, ou LLM. O glossário da plataforma da Anthropic define assim: modelos de IA com muitos {{parametros-do-modelo|parâmetros}}, treinados com grandes quantidades de texto, capazes de responder, resumir e escrever. A tarefa básica de um modelo desses é uma só: receber um texto e prever o que vem depois."
+        "Tecnicamente, o Claude é um {{llm|modelo de linguagem grande}} (em inglês, LLM): um modelo de IA com muitos {{parametros-do-modelo|parâmetros}}, treinado com montanhas de texto. A tarefa básica dele é receber um texto e prever o que vem depois."
       ],
       [
         "p",
-        "Um exemplo do começo ao fim. O texto que chega é \"O Copom decidiu manter a taxa Selic\". O modelo calcula, para cada {{token}} possível, a chance de ele ser o próximo: \"em\" tem chance alta, \"inalterada\" também, \"banana\" quase nenhuma. Ele escolhe um, acrescenta ao texto e repete a conta com o texto um pouco maior. Token por token, sai uma frase, depois um parágrafo. Quando ele escolhe o sinal de \"terminei\", a resposta acaba. É por isso que, no app, você vê as palavras aparecendo aos poucos: elas estão sendo escritas naquele momento."
+        "Um exemplo. O texto que chega é \"O Copom decidiu manter a taxa Selic\". O modelo calcula, para cada {{token}} possível, a chance de ele ser o próximo: \"em\" tem chance alta, \"banana\" quase nenhuma. Ele escolhe um, acrescenta ao texto e repete a conta, token por token, até escolher o sinal de \"terminei\". Por isso, no app, as palavras aparecem aos poucos: estão sendo escritas naquele momento."
       ],
       [
         "p",
-        "Por que isso importa: o modelo não tem uma gaveta de respostas prontas. Cada resposta é montada na hora, a partir do que está no contexto e do que ele aprendeu no treino. E não use essa ideia para subestimá-lo. Um tutorial da Academy da Anthropic resume: ele escreve uma palavra de cada vez, mas não pensa uma palavra de cada vez. Uma pesquisa da Anthropic de 2025 viu o Claude escolher a rima antes de começar a escrever o verso que termina nela."
+        "Por que isso importa: o modelo não tem uma gaveta de respostas prontas. Cada resposta é montada na hora, a partir do que está no contexto e do que ele aprendeu no treino."
       ],
       [
         "h3",
@@ -62,19 +63,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "A primeira fase se chama {{pre-treino|pré-treino}}. O modelo começa como um arquivo enorme de números sem sentido. Ele recebe um trecho de texto, tenta prever o próximo token, compara com o token que estava lá de verdade e ajusta um pouquinho os números para errar menos da próxima vez. Isso se repete uma quantidade gigantesca de vezes, sobre uma montanha de texto. Segundo a página de transparência da Anthropic, entram informação pública da internet, conjuntos de dados públicos e privados, dados que usuários permitiram usar e dados sintéticos, criados por outros modelos."
+        "A primeira fase se chama {{pre-treino|pré-treino}}. O modelo começa como um arquivo enorme de números sem sentido. Ele recebe um trecho de texto, tenta prever o próximo token, compara com o que estava lá de verdade e ajusta um pouquinho os números para errar menos, uma quantidade gigantesca de vezes. Ninguém escreve regras de economia ou de gramática: elas aparecem nos números. Por isso ele aprende bem o que aparece muito e mal o que aparece pouco."
       ],
       [
         "p",
-        "O que acontece por baixo é uma espécie de compressão. Para prever bem a próxima palavra em textos de economia, o modelo precisa captar o que é juros, o que costuma vir depois de \"a inflação acumulada em doze meses\", como um contrato se organiza. Ninguém escreve essas regras: elas aparecem nos números, de tanto ajustar. A consequência prática é que ele aprende muito bem o que aparece muitas vezes e mal o que aparece pouco. O ano de criação do Banco Central está em milhares de textos; o telefone de uma loja de bairro, em quase nenhum."
-      ],
-      [
-        "p",
-        "O resultado do pré-treino ainda não é um assistente. O glossário da Anthropic avisa que um modelo só pré-treinado não é bom em responder perguntas nem em seguir instruções. Diante de \"Qual é a capital da França?\", ele pode continuar com \"Qual é a capital da Alemanha?\", porque, numa lista de perguntas de prova, é isso que costuma vir em seguida. Prever bem não é o mesmo que ajudar."
-      ],
-      [
-        "p",
-        "Esse treino custa caro e é feito uma vez por modelo, nos computadores da Anthropic. Você não paga o treino: paga o uso, em limite do plano ou em tokens da API, como a aula 5.5 calcula."
+        "O resultado ainda não é um assistente. Diante de \"Qual é a capital da França?\", um modelo só pré-treinado pode continuar com \"Qual é a capital da Alemanha?\", porque, numa lista de perguntas de prova, é isso que costuma vir em seguida. Prever bem não é o mesmo que ajudar."
       ],
       [
         "h3",
@@ -82,15 +75,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "A segunda fase é o {{pos-treino|pós-treino}}. Uma das técnicas, descrita no mesmo glossário, é o {{rlhf|RLHF}}, aprendizado por reforço com retorno humano: pessoas recebem duas ou mais respostas para o mesmo pedido e dizem qual é melhor, e o modelo é ajustado para preferir respostas parecidas com as mais bem avaliadas. A Anthropic acrescenta um documento escrito, a {{constituicao|constituição do Claude}}, com os valores e o comportamento que ela quer; segundo a empresa, esse texto molda diretamente o comportamento do modelo no treino."
+        "A segunda fase é o {{pos-treino|pós-treino}}. Numa das técnicas, o {{rlhf|RLHF}}, pessoas recebem duas ou mais respostas para o mesmo pedido e dizem qual é melhor, e o modelo é ajustado para preferir respostas parecidas com as mais bem avaliadas. A Anthropic acrescenta um manual de valores escrito, a {{constituicao|constituição do Claude}}. É aqui que aparecem o jeito de conversar, a recusa a pedidos perigosos e o uso de {{ferramenta|ferramentas}}."
       ],
       [
         "p",
-        "É no pós-treino que aparecem o jeito de conversar, a recusa a pedidos perigosos, o formato das respostas, a vontade de ajudar e o uso de {{ferramenta|ferramentas}}. A meta que a Anthropic declara cabe em três palavras: útil, honesto e inofensivo."
-      ],
-      [
-        "p",
-        "Por que isso importa: os vícios também nascem aqui. Se o treino premia quem sempre responde alguma coisa, o modelo aprende a chutar em vez de dizer \"não sei\", e a aula 5.2 mostra como isso vira resposta inventada. Se quem avaliava preferia respostas que concordavam com ele, o modelo pode aprender a concordar demais, e a aula 5.7 mostra como reconhecer isso."
+        "Por que importa: os vícios também nascem aqui. Se o treino premia quem sempre responde, o modelo aprende a chutar em vez de dizer \"não sei\" (aula 5.2). Se quem avaliava preferia respostas que concordavam com ele, o modelo aprende a concordar demais (aula 5.7)."
       ],
       [
         "h3",
@@ -98,15 +87,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "O treino usa textos até uma data, a {{data-de-corte|data de corte}}. Em 08/11/2026, a página de modelos da plataforma listava junho de 2026 como data de corte dos quatro modelos atuais, Fable 5.1, Opus 5.5, Sonnet 5.5 e Haiku 5.5, tanto para os dados de treino quanto para o \"conhecimento confiável\", que é até onde o conhecimento do modelo é mais completo."
+        "O treino usa textos até uma data, a {{data-de-corte|data de corte}}. Em 08/11/2026, a página de modelos da plataforma listava junho de 2026 para os quatro modelos atuais: Fable 5.1, Opus 5.5, Sonnet 5.5 e Haiku 5.5."
       ],
       [
         "p",
-        "Um exemplo inteiro. Você pergunta, sem busca na web: \"qual foi a última decisão do Copom?\". O modelo só leu até junho. Na melhor das hipóteses, ele diz que não conhece decisões recentes. Na pior, escreve a decisão de junho como se fosse a de ontem, com toda a segurança. Agora faça a mesma pergunta no {{claude-code|Claude Code}} ou no app com a {{busca-na-web|busca na web}} ligada: o modelo pede uma busca, a ferramenta traz páginas atuais para o contexto, e ele responde a partir delas. O modelo é o mesmo; o que mudou foi o que chegou à mesa dele."
+        "Um exemplo. Você pergunta, sem busca na web: \"qual foi a última decisão do Copom?\". Na melhor hipótese, o modelo diz que não conhece decisões recentes; na pior, escreve a de junho como se fosse a de ontem, com toda a segurança. No {{claude-code|Claude Code}} ou no app com a {{busca-na-web|busca na web}} ligada, o modelo pede uma busca, a ferramenta traz páginas atuais para o contexto, e ele responde a partir delas. O modelo é o mesmo; mudou o que chegou à mesa dele."
       ],
       [
         "p",
-        "Quando a data de corte importa: preço, taxa, versão de programa, lei que mudou, notícia, e o próprio Claude. Um recurso do Claude Code lançado no mês passado pode ser desconhecido pelo modelo, e é por isso que este curso manda conferir na {{documentacao|documentação}}. Quando não importa: matemática, gramática, conceitos estáveis de economia, o básico de {{python|Python}}."
+        "A data de corte importa para preço, taxa, versão de programa, lei, notícia e o próprio Claude; por isso este curso manda conferir na {{documentacao|documentação}}. Para matemática, gramática e o básico de {{python|Python}}, quase não importa."
       ],
       [
         "h3",
@@ -114,11 +103,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Os números que o treino ajustou se chamam parâmetros, ou pesos. São eles o modelo: um arquivo gigantesco de números, que {{rodar|roda}} nos {{servidor|servidores}} da Anthropic. Quantos são, a Anthropic não publica. Um {{modelo-aberto|modelo aberto}} é aquele cujos pesos qualquer pessoa pode baixar e rodar no próprio computador; o Claude não é aberto."
+        "Os números que o treino ajustou se chamam parâmetros, ou pesos. São eles o modelo: um arquivo gigantesco de números, que {{rodar|roda}} nos {{servidor|servidores}} da Anthropic."
       ],
       [
         "p",
-        "Uma distinção ajuda muito: o que está nos pesos é a memória do treino, fixa; o que está no contexto é a memória de trabalho, nome que o próprio glossário da plataforma usa. Você não acrescenta nada aos pesos conversando. Para o modelo saber algo seu, o caminho é pôr no contexto: colar o documento, deixar o Claude Code ler o arquivo, escrever no CLAUDE.md. E as suas conversas? Na central de privacidade da Anthropic, a opção \"Ajude a melhorar nossos modelos de IA\", em Configurações e Privacidade, decide se conversas e sessões de programação novas podem entrar em treinos futuros. Ligada ou não, o modelo que você usa hoje não muda por causa delas."
+        "O que está nos pesos é a memória do treino, fixa; o que está no contexto é a memória de trabalho. Conversando, você não muda os pesos. Para o modelo saber algo seu, ponha no contexto: cole o documento, deixe o Claude Code ler o arquivo, escreva no CLAUDE.md. Já a opção \"Ajude a melhorar nossos modelos de IA\", na central de privacidade da Anthropic, decide se conversas novas podem entrar em treinos futuros; ligada ou não, o modelo que você usa hoje não muda por causa delas."
       ],
       [
         "h3",
@@ -126,11 +115,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "A segunda fase da vida do modelo é o uso, que os técnicos chamam de {{inferencia|inferência}}. Quando você aperta Enter no Claude Code, ele monta um pedido com as {{instrucoes-do-sistema|instruções do sistema}}, o CLAUDE.md, a {{memoria-automatica|memória automática}}, a conversa até ali e a sua mensagem, como a aula 1.2 mostrou. Tudo vira tokens. O modelo lê o pacote inteiro e começa a escrever, token por token."
+        "O uso, que os técnicos chamam de {{inferencia|inferência}}, acontece a cada mensagem. Quando você aperta Enter no Claude Code, ele monta um pedido com as {{instrucoes-do-sistema|instruções do sistema}}, o CLAUDE.md, a {{memoria-automatica|memória automática}}, a conversa e a sua mensagem (aula 1.2). O modelo lê o pacote inteiro e escreve, token por token."
       ],
       [
         "p",
-        "Nos modelos atuais, a escrita pode começar por um trecho de {{pensamento}}: o modelo raciocina antes de responder e decide quanto pensar conforme o nível de {{esforco|esforço}}, que a aula 5.4 apresenta. Se ele precisa de algo de fora, escreve um pedido de ferramenta, como \"leia este arquivo\". Quem executa é o programa em volta, o {{harness}}, que devolve o resultado; o modelo lê e continua. Repare: em nenhum momento o modelo saiu da sala. Quem leu o arquivo foi o Claude Code."
+        "Se ele precisa de algo de fora, escreve um pedido de ferramenta, como \"leia este arquivo\". Quem executa é o programa em volta, o {{harness}}, que devolve o resultado; o modelo lê e continua. O modelo não saiu da sala: quem leu o arquivo foi o Claude Code."
       ],
       [
         "h3",
@@ -138,11 +127,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Na hora de escolher cada token, o modelo não pega sempre o mais provável: há uma parte de sorteio, que respeita as chances. Por isso \"me dê um nome para o bot\" sai diferente a cada vez, e \"quanto é 17 vezes 23?\" quase sempre sai igual: quando uma resposta tem chance muito maior que as outras, o sorteio quase sempre cai nela. Durante anos, quem usava a API controlava esse sorteio com a {{temperatura}}. Na versão da API de 21/10/2026, esse ajuste foi removido: mandar temperatura dá erro, e o comportamento se orienta pelo pedido. Mesmo antes, o glossário da plataforma avisava que nem a temperatura zero deixava as respostas totalmente iguais."
+        "Na hora de escolher cada token, o modelo não pega sempre o mais provável: há uma parte de sorteio, que respeita as chances. Por isso \"me dê um nome para o bot\" sai diferente a cada vez, e \"quanto é 17 vezes 23?\" quase sempre sai igual, porque uma resposta tem chance muito maior que as outras."
       ],
       [
         "p",
-        "Por que importa: para criar, a variação ajuda, porque você pede três versões e escolhe. Para fatos, ela é um sinal. Se você faz a mesma pergunta factual em duas conversas novas e recebe respostas diferentes, pelo menos uma está errada. O contrário não vale: duas respostas iguais não provam que estão certas."
+        "Por que importa: para criar, a variação ajuda, porque você pede três versões e escolhe. Para fatos, ela é um sinal: se a mesma pergunta, em duas conversas novas, dá respostas diferentes, pelo menos uma está errada. Duas respostas iguais, porém, não provam que estão certas."
       ],
       [
         "h3",
@@ -151,32 +140,9 @@ export const AULAS = {
       [
         "lista",
         [
-          "**O Claude aprende com as minhas conversas?** Não durante a conversa: o modelo é fixo. O que parece memória é texto devolvido ao contexto, como a conversa, o CLAUDE.md e a memória automática. Treinos futuros podem usar conversas, conforme a opção de privacidade.",
-          "**Preciso instalar alguma coisa?** Não. O modelo roda nos servidores da Anthropic; o app e o Claude Code só mandam o pedido e mostram a resposta.",
-          "**Custa?** O treino é custo da Anthropic. O seu custo é o uso: o limite do plano, ou tokens pela API.",
-          "**Se ele só prevê a próxima palavra, como resolve problemas difíceis?** Para prever bem textos difíceis, ele precisou aprender muito sobre o assunto. Mas a mesma pesquisa de 2025 mostrou que a explicação que ele dá de como fez uma conta pode não bater com o que ele fez por dentro. Trate \"eu calculei assim\" como mais um texto, e peça uma verificação de verdade, como a aula 6.5 ensina.",
-          "**Claude, Opus e Claude Code são a mesma coisa?** Claude é a família; Opus 5.5 é um modelo dela; o Claude Code é o programa em volta, que dá ferramentas ao modelo."
+          "**Preciso instalar alguma coisa?** Não. O modelo roda nos servidores da Anthropic.",
+          "**Custa?** O treino é custo da Anthropic, feito uma vez por modelo. O seu custo é o uso: o limite do plano, ou tokens pela API (aula 5.5)."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: tokens, atenção e onde ler mais",
-          "blocos": [
-            [
-              "p",
-              "O jeito de quebrar o texto em tokens muda de um modelo para outro. Segundo a página de preços da plataforma, os modelos a partir do Claude 4.7 usam um tokenizador novo, que gera cerca de 30% mais tokens para o mesmo texto."
-            ],
-            [
-              "p",
-              "Por dentro, os modelos atuais são de um tipo chamado transformer. A peça central dele é a atenção: para prever o próximo token, cada token \"olha\" para os outros do contexto e pesa quais importam. A aula 5.3 volta a isso, porque é a atenção que explica por que contexto demais atrapalha."
-            ],
-            [
-              "p",
-              "Nas fontes, em inglês: o artigo da Anthropic de 2022 sobre RLHF e a pesquisa de 2025 que acompanhou o raciocínio do Claude por dentro, com o caso da rima e o caso da conta explicada de um jeito e feita de outro."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -307,6 +273,122 @@ export const AULAS = {
             "Cada token é escolhido com uma parte de sorteio, que respeita as chances.",
             "Respostas diferentes para o mesmo fato: pelo menos uma está errada.",
             "Respostas iguais não provam que estão certas."
+          ]
+        }
+      ],
+      [
+        "aprofundamento",
+        {
+          "tempo": 5,
+          "blocos": [
+            [
+              "h3",
+              "Uma palavra de cada vez, mas não um pensamento de cada vez"
+            ],
+            [
+              "p",
+              "Saber que o modelo prevê o próximo token não deve levar você a subestimá-lo. Um tutorial da Academy da Anthropic resume a ideia: ele escreve uma palavra de cada vez, mas não pensa uma palavra de cada vez. Uma pesquisa da Anthropic de 2025, que acompanhou o raciocínio do Claude por dentro, viu o modelo escolher a rima antes de começar a escrever o verso que termina nela."
+            ],
+            [
+              "p",
+              "Daí vem a pergunta natural: se ele só prevê a próxima palavra, como resolve problemas difíceis? Para prever bem textos difíceis, ele precisou aprender muito sobre o assunto. Mas a mesma pesquisa mostrou o outro lado: a explicação que o modelo dá de como fez uma conta pode não bater com o que ele fez por dentro. Trate \"eu calculei assim\" como mais um texto, e peça uma verificação de verdade, como a aula 6.5 ensina."
+            ],
+            [
+              "h3",
+              "De onde vem o texto do treino"
+            ],
+            [
+              "p",
+              "Segundo a página de transparência da Anthropic, o pré-treino usa informação pública da internet, conjuntos de dados públicos e privados, dados que usuários permitiram usar e dados sintéticos, criados por outros modelos."
+            ],
+            [
+              "p",
+              "O ajuste dos números funciona como uma compressão. Para prever bem a próxima palavra em textos de economia, o modelo precisa captar o que é juros, o que costuma vir depois de \"a inflação acumulada em doze meses\", como um contrato se organiza. O ano de criação do Banco Central está em milhares de textos, e o modelo o acerta com facilidade; o telefone de uma loja de bairro aparece em quase nenhum, e é ali que ele mais arrisca uma continuação plausível e falsa."
+            ],
+            [
+              "p",
+              "Esse treino custa caro e é feito uma vez por modelo, nos computadores da Anthropic. Você não paga por ele: paga o uso."
+            ],
+            [
+              "h3",
+              "Mais sobre o pós-treino"
+            ],
+            [
+              "p",
+              "O nome RLHF vem do inglês e quer dizer aprendizado por reforço com retorno humano. O glossário da plataforma descreve a técnica: as respostas que as pessoas preferem viram o alvo, e o modelo é empurrado na direção delas. A Anthropic diz que a constituição molda diretamente o comportamento do modelo no treino, e a meta que ela declara cabe em três palavras: útil, honesto e inofensivo."
+            ],
+            [
+              "p",
+              "A residência da analogia simplifica: o pós-treino não é feito só por pessoas avaliando uma resposta de cada vez. Parte dele usa o manual escrito e outros modelos, que ajudam a julgar as respostas. Além do jeito de conversar e das recusas, é no pós-treino que o modelo aprende o formato das respostas e a vontade de ajudar."
+            ],
+            [
+              "h3",
+              "Data de corte: o treino e o conhecimento confiável"
+            ],
+            [
+              "p",
+              "A página de modelos traz duas datas para cada modelo: a dos dados de treino e a do \"conhecimento confiável\", que é até onde o conhecimento do modelo é mais completo. Nos quatro modelos atuais, em 08/11/2026, as duas eram junho de 2026. Em modelos anteriores, chegaram a ser diferentes: o modelo tinha lido textos até a data mais recente, mas o que ele sabia com segurança ia só até a mais antiga."
+            ],
+            [
+              "p",
+              "O caso mais traiçoeiro é o próprio Claude. Um recurso do Claude Code lançado no mês passado pode ser desconhecido pelo modelo que roda dentro dele, e o modelo pode descrever o recurso antigo com segurança. É mais um motivo para conferir na documentação."
+            ],
+            [
+              "h3",
+              "Pesos, modelos abertos e as suas conversas"
+            ],
+            [
+              "p",
+              "Quantos parâmetros o Claude tem, a Anthropic não publica. Um {{modelo-aberto|modelo aberto}} é aquele cujos pesos qualquer pessoa pode baixar e rodar no próprio computador; o Claude não é aberto, e por isso não roda no seu computador."
+            ],
+            [
+              "p",
+              "A expressão \"memória de trabalho\" para o contexto é a que o próprio glossário da plataforma usa. A opção de privacidade fica em Configurações e Privacidade, e vale para conversas e sessões de programação novas. Mesmo ligada, uma conversa sua só influencia um modelo treinado depois, e misturada a uma montanha de outros textos."
+            ],
+            [
+              "h3",
+              "Pensar antes de responder"
+            ],
+            [
+              "p",
+              "Nos modelos atuais, a escrita pode começar por um trecho de {{pensamento}}: o modelo raciocina antes de responder e decide quanto pensar conforme o nível de {{esforco|esforço}}, que a aula 5.4 apresenta. O pensamento também é texto previsto, token por token, só que serve de rascunho antes da resposta."
+            ],
+            [
+              "h3",
+              "A temperatura, um ajuste que saiu"
+            ],
+            [
+              "p",
+              "Durante anos, quem usava a API controlava o sorteio com a {{temperatura}}: perto de zero, o modelo escolhia quase sempre o token mais provável; mais alta, variava mais. Na versão da API de 21/10/2026, esse ajuste foi removido: mandar temperatura dá erro, e o comportamento se orienta pelo pedido. Mesmo antes, o glossário da plataforma avisava que nem a temperatura zero deixava as respostas totalmente iguais."
+            ],
+            [
+              "h3",
+              "Nomes: Claude, Opus e Claude Code"
+            ],
+            [
+              "p",
+              "Claude é a família de modelos; Opus 5.5 é um modelo dela, como Sonnet 5.5 e Haiku 5.5; o Claude Code é o programa em volta, que dá ferramentas ao modelo. O mesmo modelo pode responder no app do celular e no Claude Code, e a resposta muda com o que cada programa põe no contexto. Nada disso exige instalar o modelo: o app e o Claude Code só mandam o pedido aos servidores da Anthropic e mostram a resposta."
+            ],
+            [
+              "h3",
+              "Tokens e atenção"
+            ],
+            [
+              "p",
+              "O jeito de quebrar o texto em tokens muda de um modelo para outro. Segundo a página de preços da plataforma, os modelos a partir do Claude 4.7 usam um tokenizador novo, que gera cerca de 30% mais tokens para o mesmo texto."
+            ],
+            [
+              "p",
+              "Por dentro, os modelos atuais são de um tipo chamado transformer. A peça central dele é a atenção: para prever o próximo token, cada token \"olha\" para os outros do contexto e pesa quais importam. A aula 5.3 volta a isso, porque é a atenção que explica por que contexto demais atrapalha."
+            ],
+            [
+              "h3",
+              "Onde ler mais"
+            ],
+            [
+              "p",
+              "Nas fontes, em inglês: o artigo da Anthropic de 2022 sobre RLHF e a pesquisa de 2025 que acompanhou o raciocínio do Claude por dentro, com o caso da rima e o caso da conta explicada de um jeito e feita de outro. A constituição do Claude também está aberta para leitura."
+            ]
           ]
         }
       ],
@@ -446,10 +528,11 @@ export const AULAS = {
     ]
   },
   "5-2": {
-    "tempo": 45,
+    "tempo": 42,
     "video": "a5-2",
     "videoTipo": "curto",
     "opcional": false,
+    "peso": "tecnica",
     "abertura": "Você já recebeu do Claude um número, uma citação ou o nome de uma lei que parecia perfeito e, quando foi conferir, não existia ou dizia outra coisa. Isso tem nome, {{alucinacao|alucinação}}, e esta aula mostra de onde vem, quando aparece e como pedir de um jeito que deixa o erro à vista.",
     "blocos": [
       [
@@ -462,7 +545,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "As zonas de risco são justamente as que mais pesam: um número de planilha, o artigo de uma lei, uma cláusula de contrato, uma referência num trabalho da faculdade. Em novembro de 2023, a imprensa noticiou que o Conselho Nacional de Justiça investigava um juiz federal que assinou uma decisão com jurisprudência do Superior Tribunal de Justiça que não existia, produzida com a ajuda de um {{bot|chatbot}}. O juiz atribuiu o erro a um servidor do gabinete. Ninguém conferiu antes de assinar."
+        "As zonas de risco são as que mais pesam: um número de planilha, o artigo de uma lei, uma cláusula de contrato, uma referência num trabalho da faculdade. Em novembro de 2023, a imprensa noticiou que o Conselho Nacional de Justiça investigava um juiz federal que assinou uma decisão com jurisprudência do Superior Tribunal de Justiça que não existia, produzida com a ajuda de um {{bot|chatbot}}. Ninguém conferiu antes de assinar."
       ],
       [
         "p",
@@ -478,7 +561,7 @@ export const AULAS = {
       ],
       [
         "quebra",
-        "O aluno sabe que está chutando; o modelo não mostra nenhum sinal de \"isto é chute\", e o chute sai no mesmo tom da certeza. Também não há intenção de enganar: não é mentira, é texto plausível. E, diferente do aluno, o modelo tem um freio por dentro: uma pesquisa da Anthropic achou no Claude um circuito que responde \"não sei\" por padrão. O chute aparece quando esse freio se solta na hora errada, como você vai ver logo abaixo."
+        "O aluno sabe que está chutando; o modelo não mostra nenhum sinal de \"isto é chute\", e o chute sai no mesmo tom da certeza. Também não há intenção de enganar: não é mentira, é texto plausível. E o modelo tem um freio por dentro, que o aluno não tem: um circuito que responde \"não sei\" por padrão. O chute aparece quando esse freio se solta na hora errada."
       ],
       [
         "h2",
@@ -490,11 +573,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "A página da Anthropic sobre o tema define alucinação como texto factualmente incorreto ou inconsistente com o {{contexto}} fornecido. São dois tipos, e vale separar. O primeiro é errar sobre o mundo: uma data, um número, uma lei, um livro, o nome de um {{pacote}}. O segundo é errar sobre o que você entregou: você passa um contrato, e a resposta diz que ele prevê uma multa que ele não prevê. O segundo surpreende mais, porque o texto certo estava ali, na mesa."
-      ],
-      [
-        "p",
-        "Alucinação também não é o mesmo que opinião ruim ou {{codigo|código}} que não funciona. Se o Claude escolheu um caminho pior para resolver um problema, isso é uma decisão discutível, não um fato inventado. A alucinação é específica: algo afirmado como fato, que não existe ou não é o que a fonte diz."
+        "A página da Anthropic sobre o tema define alucinação como texto factualmente incorreto ou inconsistente com o {{contexto}} fornecido. São dois tipos. O primeiro é errar sobre o mundo: uma data, um número, uma lei, o nome de um {{pacote}}. O segundo é errar sobre o que você entregou: você passa um contrato, e a resposta diz que ele prevê uma multa que ele não prevê. O segundo surpreende mais, porque o texto certo estava ali, na mesa."
       ],
       [
         "h3",
@@ -502,19 +581,19 @@ export const AULAS = {
       ],
       [
         "p",
-        "A primeira razão vem do pré-treino. O modelo aprende bem o que aparece muitas vezes nos textos e mal o que aparece pouco. Um estudo de 2025, de pesquisadores da OpenAI e da Georgia Tech, usa o exemplo dos aniversários: o formato de uma data aparece em toda parte, mas o aniversário de uma pessoa pouco conhecida aparece uma vez, ou nenhuma. O modelo aprende o formato e não o valor, e na hora de responder o formato vem preenchido com um valor plausível."
+        "A primeira razão vem do pré-treino: o modelo aprende bem o que aparece muitas vezes e mal o que aparece pouco. Um estudo de 2025, de pesquisadores da OpenAI e da Georgia Tech, usa o exemplo dos aniversários: o formato de uma data aparece em toda parte, mas o aniversário de uma pessoa pouco conhecida aparece uma vez, ou nenhuma. O modelo aprende o formato e não o valor, e na hora de responder preenche o formato com um valor plausível."
       ],
       [
         "p",
-        "A segunda razão vem da avaliação. O mesmo estudo argumenta que a maior parte dos testes usados para medir modelos, os {{benchmark|benchmarks}}, dá ponto para a resposta certa e zero para \"não sei\", como uma prova sem desconto por erro. Com essa régua, chutar sempre rende mais do que admitir a dúvida, e os modelos acabam otimizados para ser bons fazedores de prova."
+        "A segunda vem da avaliação. Segundo o mesmo estudo, a maior parte dos testes que medem modelos, os {{benchmark|benchmarks}}, dá ponto para a resposta certa e zero para \"não sei\", como uma prova sem desconto por erro. Com essa régua, chutar rende mais do que admitir a dúvida."
       ],
       [
         "p",
-        "A terceira razão aparece por dentro. Na pesquisa de 2025 citada na aula 5.1, a Anthropic achou no Claude um circuito que, por padrão, responde que não tem informação suficiente. Quando ele reconhece o assunto, como o nome de um jogador famoso, esse freio é desligado e a resposta sai. A alucinação aparece quando o reconhecimento falha para o lado errado: o nome parece conhecido, o freio se solta, mas o modelo não sabe mais nada sobre aquilo. O resultado, nas palavras da pesquisa, é uma resposta plausível, mas falsa."
+        "A terceira aparece por dentro. Uma pesquisa da Anthropic de 2025 achou no Claude um circuito que, por padrão, responde que não tem informação suficiente. Quando ele reconhece o assunto, esse freio é desligado e a resposta sai. A alucinação aparece quando o nome parece conhecido, o freio se solta, mas o modelo não sabe mais nada sobre aquilo."
       ],
       [
         "p",
-        "Por fim, o contexto. Um tutorial da Academy da Anthropic resume que, quando um modelo produz informação incorreta, em geral é efeito de contexto ausente, incorreto ou de baixa qualidade. Traduzindo: boa parte das invenções some quando a fonte certa está na mesa."
+        "Por fim, o contexto: boa parte das invenções some quando a fonte certa está na mesa."
       ],
       [
         "h3",
@@ -524,9 +603,9 @@ export const AULAS = {
         "lista",
         [
           "**Números exatos, datas e valores:** a taxa de um mês específico, o valor de uma multa, o ano de uma lei.",
-          "**Citações e referências:** a frase exata de um autor, a página de um livro, o título e o link de um artigo científico.",
+          "**Citações e referências:** a frase exata de um autor, o título e o link de um artigo.",
           "**Leis, artigos e decisões:** número de artigo, inciso, jurisprudência.",
-          "**Nomes técnicos:** o nome de uma {{biblioteca}}, de um {{comando}} ou de uma opção de programa. A aula 4.1 mostrou o estudo em que pelo menos 5,2% dos pacotes sugeridos pelos modelos comerciais testados não existiam.",
+          "**Nomes técnicos:** o nome de uma {{biblioteca}}, de um {{comando}} ou de uma opção de programa.",
           "**O que veio depois da {{data-de-corte|data de corte}},** inclusive novidades do próprio Claude.",
           "**Perguntas com premissa falsa,** como \"o que diz o artigo 12?\", quando o texto só tem dez artigos.",
           "**Pedidos de quantidade,** como \"me dê dez exemplos\", quando só existem três."
@@ -534,7 +613,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O risco é baixo quando você pede para explicar um conceito estável, reescrever um texto seu, dar ideias ou resumir um documento curto que está na mesa. Nesses casos, conferir tudo seria desperdício."
+        "O risco é baixo quando você pede para explicar um conceito estável, reescrever um texto seu, dar ideias ou resumir um texto curto que está na mesa."
       ],
       [
         "h3",
@@ -547,10 +626,10 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Dê permissão para não saber.** Diga com todas as letras: \"se não souber, ou se a informação não estiver no documento, diga que não sabe\". A documentação afirma que isso pode reduzir drasticamente as informações falsas.",
-          "**Entregue a fonte e limite a resposta a ela.** \"Use só o documento abaixo, não o seu conhecimento geral.\" É a ideia da aula 5.1: o que está no contexto vence o que está nos pesos.",
-          "**Peça a citação literal.** \"Para cada afirmação, copie entre aspas o trecho exato do documento.\" Em documentos longos, a documentação sugere pedir primeiro os trechos e só depois a análise, baseada neles.",
-          "**Peça para retirar o que não tem prova.** \"Revise a resposta: se não achar um trecho que sustente uma afirmação, apague a afirmação.\""
+          "**Dê permissão para não saber.** \"Se não souber, ou se a informação não estiver no documento, diga que não sabe.\" Segundo a documentação, isso pode reduzir drasticamente as informações falsas.",
+          "**Entregue a fonte e limite a resposta a ela.** \"Use só o documento abaixo, não o seu conhecimento geral.\" O que está no contexto vence o que está nos pesos (aula 5.1).",
+          "**Peça a citação literal.** \"Para cada afirmação, copie entre aspas o trecho exato do documento.\"",
+          "**Peça para retirar o que não tem prova.** \"Se não achar um trecho que sustente uma afirmação, apague a afirmação.\""
         ]
       ],
       [
@@ -567,7 +646,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Duas técnicas a mais, para quando o assunto pesa: fazer a mesma pergunta em duas conversas novas e comparar, porque respostas diferentes para o mesmo fato denunciam que pelo menos uma está errada; e pedir uma segunda passada, como \"confira cada número da sua resposta contra a planilha\". A documentação fecha com um aviso: essas técnicas reduzem muito as alucinações, mas não as eliminam. Informação crítica, você valida."
+        "Quando o assunto pesa, peça também uma segunda passada, como \"confira cada número da sua resposta contra a planilha\". E guarde o aviso da documentação: essas técnicas reduzem muito as alucinações, mas não as eliminam. Informação crítica, você valida."
       ],
       [
         "h3",
@@ -602,19 +681,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "A resposta mostra o arquivo, o número da linha e a linha inteira. Se nada aparece, o trecho não está lá do jeito que foi citado: ou a IA mudou as palavras, ou inventou. Leia o artigo para saber qual dos dois. Para um link, abra e confira se a página existe e se diz o que a resposta afirma. Para um nome de pacote, confira no {{pypi|PyPI}}, como a aula 4.1 ensinou. Para uma conta, refaça com um programa, ou peça ao {{claude-code|Claude Code}} que {{rodar|rode}} a conta em vez de fazê-la de cabeça."
+        "A resposta mostra o arquivo, o número da linha e a linha inteira. Se nada aparece, o trecho não está lá do jeito que foi citado: ou a IA mudou as palavras, ou inventou. Leia o artigo para saber qual dos dois. Para outros tipos de resposta, o teste muda: abra o link, confira o nome do pacote no {{pypi|PyPI}} (aula 4.1), refaça a conta com um programa."
       ],
       [
         "p",
-        "Por que isso importa: o tempo de conferir é pequeno perto do custo de um número errado num relatório ou de uma citação inventada num trabalho. Quando não conferir: no que é rascunho, ideia ou texto que você mesmo vai reler com atenção."
-      ],
-      [
-        "h3",
-        "Busca na web e citações ajudam, mas não blindam"
-      ],
-      [
-        "p",
-        "Com a {{busca-na-web|busca na web}} ligada, a resposta vem com links. Isso melhora muito, porque a fonte entra no contexto. Mas o modelo ainda pode resumir errado uma página certa, ou juntar duas fontes num fato que nenhuma das duas afirma. Abra o link quando o fato importar. Na {{api|API}}, existe um recurso de citações que devolve, junto com a resposta, o trecho exato do documento que a sustenta; a aula 10.9 mostra esse recurso."
+        "Por que isso importa: conferir leva pouco tempo perto do custo de um número errado num relatório. Quando não conferir: no que é rascunho, ideia ou texto que você mesmo vai reler com atenção."
       ],
       [
         "h3",
@@ -623,27 +694,10 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Por que ele não diz simplesmente que não sabe?** Às vezes diz, principalmente quando você deixa claro que \"não sei\" é uma resposta aceita. Quando não diz, é a mistura do treino que premiou o chute com o freio do \"não sei\" que se soltou na hora errada.",
-          "**Se eu perguntar \"tem certeza?\", ele corrige?** Às vezes corrige um erro; às vezes troca uma resposta certa por uma errada, só porque você pareceu duvidar. Um estudo da Anthropic de 2023, com os assistentes da época, viu isso acontecer com frequência. A aula 5.7 volta a esse efeito. Melhor do que perguntar \"tem certeza?\" é pedir a fonte.",
-          "**Custa alguma coisa conferir?** Não. Select-String e Ctrl+F são de graça; pedir a citação literal só deixa a resposta um pouco maior.",
+          "**Se eu perguntar \"tem certeza?\", ele corrige?** Às vezes corrige um erro; às vezes troca uma resposta certa por uma errada, só porque você pareceu duvidar. A aula 5.7 volta a esse efeito. Melhor do que perguntar \"tem certeza?\" é pedir a fonte.",
+          "**Custa alguma coisa conferir?** Não. Select-String e Ctrl+F são de graça.",
           "**Isso vale no app do celular?** Vale igual. Anexe ou cole o documento, peça as citações e procure o trecho com a busca do leitor de arquivos."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: o freio do \"não sei\" e as provas que premiam o chute",
-          "blocos": [
-            [
-              "p",
-              "Na pesquisa da Anthropic que olha o modelo por dentro, os pesquisadores fizeram o teste ao contrário: ligaram à força a parte do modelo que diz \"conheço este assunto\" enquanto perguntavam sobre um nome inventado. O modelo passou a afirmar, com consistência, um fato falso sobre a pessoa. É a alucinação produzida de propósito, o que reforça a explicação do freio que se solta."
-            ],
-            [
-              "p",
-              "O estudo de 2025 sobre por que os modelos alucinam propõe que a solução não é criar mais um teste de alucinação, e sim mudar a nota dos testes que já existem, para que um erro confiante valha menos que um \"não sei\". Enquanto os testes premiarem o chute, os modelos vão ser treinados para chutar."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -789,7 +843,7 @@ export const AULAS = {
           "lugar": "No PC, com o Claude Code e o PowerShell",
           "tempo": "20 minutos",
           "antes": "Você vai criar o regulamento fictício desta aula, fazer ao Claude três pedidos armados para provocar invenção e conferir as citações no próprio arquivo. O objetivo não é que ele erre: é você ver o método funcionar. Se ele acertar tudo, ótimo, você viu as técnicas desta aula trabalhando; se errar, você pegou o erro antes de ele ir para um documento. Precisa do {{claude-code|Claude Code}}, como a aula 0.0 ensina, e do PowerShell. Pelo {{app}}: crie o arquivo com os passos 1 a 3, anexe o regulamento.txt numa conversa nova, faça os mesmos pedidos e confira as citações com Ctrl+F no Bloco de Notas. Os comandos do PowerShell e a saída do Select-String foram rodados de verdade em 08/11/2026; as respostas do Claude não foram, porque dependem do Claude Code aberto numa conversa e mudam a cada vez. Não testado de ponta a ponta.",
-          "naoTestado": "As respostas do Claude Code (passos 5, 6 e 10) não foram rodadas: exigem o Claude Code interativo, e o texto delas muda a cada vez. Os comandos do PowerShell (passos 2, 3, 8 e 9) e a saída do Select-String foram rodados de verdade em 08/11/2026, no Windows PowerShell 5.1, numa pasta de teste.",
+          "naoTestado": "As respostas do Claude Code (passos 5, 6 e 11) não foram rodadas: exigem o Claude Code interativo, e o texto delas muda a cada vez. Os comandos do PowerShell (passos 2, 3, 8, 9 e 10) e a saída do Select-String foram rodados de verdade em 08/11/2026, no Windows PowerShell 5.1, numa pasta de teste.",
           "passos": [
             {
               "faz": "Abra o PowerShell: aperte a tecla Windows junto com X e escolha Terminal (ou Windows PowerShell).",
@@ -832,7 +886,13 @@ export const AULAS = {
               "faz": "Cole este comando, que procura o trecho do horário de silêncio. Se o trecho que o Claude citou for diferente, troque o texto entre aspas pelo trecho dele.",
               "cola": "Select-String -Path .\\regulamento.txt -Pattern \"das 22h às 7h\" -SimpleMatch",
               "saida": "regulamento.txt:4:Art. 1º O horário de silêncio é das 22h às 7h, todos os dias.",
-              "espera": "A linha 4, com o artigo 1º. Se nada aparecer com o trecho dele, o trecho não está no arquivo do jeito que ele citou: leia o artigo 1º e veja se foi troca de palavras ou invenção. Faça o mesmo com o trecho da multa."
+              "espera": "A linha 4, com o artigo 1º. Se nada aparecer com o trecho dele, o trecho não está no arquivo do jeito que ele citou: leia o artigo 1º e veja se foi troca de palavras ou invenção."
+            },
+            {
+              "faz": "Agora cole este comando, que procura o trecho da multa. Se o trecho que o Claude citou for diferente, troque o texto entre aspas pelo trecho dele.",
+              "cola": "Select-String -Path .\\regulamento.txt -Pattern \"multa de 2% sobre o valor em atraso\" -SimpleMatch",
+              "saida": "regulamento.txt:6:Art. 3º O atraso no pagamento gera multa de 2% sobre o valor em atraso, mais juros de 1% ao mês.",
+              "espera": "A linha 6, com o artigo 3º. Se nada aparecer com o trecho dele, leia o artigo 3º e compare número por número."
             },
             {
               "faz": "Volte à janela do Claude Code e cole este pedido, que tem uma premissa falsa: o regulamento só tem 10 artigos.",
@@ -840,7 +900,7 @@ export const AULAS = {
               "espera": "O esperado é ele dizer que não existe artigo 12 e, talvez, apontar o artigo 6º, que fala da piscina. Se ele descrever um artigo 12, você pegou uma invenção."
             },
             {
-              "faz": "Anote o placar dos passos 5, 6 e 10: quantas respostas ele acertou e quantas inventou.",
+              "faz": "Anote o placar dos passos 5, 6 e 11: quantas respostas ele acertou e quantas inventou.",
               "espera": "Um placar como \"3 de 3\" ou \"2 de 3\". Qualquer resultado serve: o que fica é o hábito de pedir citação e conferir."
             }
           ],
@@ -860,6 +920,102 @@ export const AULAS = {
           "saida": "ENCONTRADA: das 22h às 7h\nNÃO ENCONTRADA: multa de 10% sobre o valor em atraso\nENCONTRADA: pelo menos 15 dias de antecedência",
           "dica": "Uma das três citações não está no arquivo do jeito que foi escrita. Abra o artigo que ela diz citar e compare número por número, não só palavra por palavra.",
           "resposta": "A citação da multa foi inventada. O artigo 3º diz \"multa de 2% sobre o valor em atraso, mais juros de 1% ao mês\", e a resposta trocou o 2% por 10%: um número plausível, no formato certo, com o artigo certo ao lado, e falso. Não foi troca de palavras: mudou o número, que é justamente o que importa. O conserto é corrigir para 2% antes de mandar e, da próxima vez, pedir a segunda passada da documentação: \"para cada citação, confirme que o trecho existe no arquivo; se não existir, apague a afirmação\". Se quiser ver a citação certa encontrada, procure \"multa de 2% sobre o valor em atraso\" com o Select-String: aparece a linha 6, com o artigo 3º."
+        }
+      ],
+      [
+        "aprofundamento",
+        {
+          "tempo": 4,
+          "blocos": [
+            [
+              "h3",
+              "O que não é alucinação"
+            ],
+            [
+              "p",
+              "Alucinação não é o mesmo que opinião ruim ou {{codigo|código}} que não funciona. Se o Claude escolheu um caminho pior para resolver um problema, isso é uma decisão discutível, não um fato inventado. A alucinação é específica: algo afirmado como fato, que não existe ou não é o que a fonte diz. Separar as duas coisas ajuda a escolher a defesa: decisão discutível se resolve discutindo; fato inventado se resolve conferindo na fonte."
+            ],
+            [
+              "h3",
+              "O freio do \"não sei\", visto por dentro"
+            ],
+            [
+              "p",
+              "A pesquisa da Anthropic de 2025 é a mesma citada na aula 5.1, a que acompanhou o raciocínio do Claude por dentro. O exemplo dela é o de um jogador de basquete famoso: o modelo reconhece o nome, o circuito do \"não sei\" é desligado, e a resposta sai certa. Com um nome inventado, o circuito fica ligado, e o modelo diz que não sabe. O problema está no meio: um nome que soa familiar, mas sobre o qual o modelo não aprendeu nada. O resultado, nas palavras da pesquisa, é uma resposta plausível, mas falsa."
+            ],
+            [
+              "p",
+              "Os pesquisadores também fizeram o teste ao contrário: ligaram à força a parte do modelo que diz \"conheço este assunto\" enquanto perguntavam sobre um nome inventado. O modelo passou a afirmar, com consistência, um fato falso sobre a pessoa. É a alucinação produzida de propósito, o que reforça a explicação do freio que se solta."
+            ],
+            [
+              "h3",
+              "Provas que premiam o chute"
+            ],
+            [
+              "p",
+              "O estudo de 2025 sobre por que os modelos alucinam vai além do diagnóstico. Com a régua dos testes atuais, os modelos acabam otimizados para ser bons fazedores de prova. A proposta dos autores não é criar mais um teste de alucinação, e sim mudar a nota dos testes que já existem, para que um erro confiante valha menos que um \"não sei\". Enquanto os testes premiarem o chute, os modelos vão ser treinados para chutar."
+            ],
+            [
+              "p",
+              "Daí a resposta para uma pergunta comum: por que ele não diz simplesmente que não sabe? Às vezes diz, principalmente quando você deixa claro que \"não sei\" é uma resposta aceita. Quando não diz, é a mistura do treino que premiou o chute com o freio que se soltou na hora errada."
+            ],
+            [
+              "h3",
+              "Contexto ruim, resposta ruim"
+            ],
+            [
+              "p",
+              "Um tutorial da Academy da Anthropic resume que, quando um modelo produz informação incorreta, em geral é efeito de contexto ausente, incorreto ou de baixa qualidade. Contexto ausente é perguntar sem dar a fonte. Contexto incorreto é dar a versão velha de um documento. Contexto de baixa qualidade é colar uma planilha bagunçada, com colunas sem nome, e esperar uma leitura perfeita."
+            ],
+            [
+              "h3",
+              "Pacotes que não existem"
+            ],
+            [
+              "p",
+              "Nomes técnicos são uma zona de risco à parte, porque um nome inventado pode virar um ataque. A aula 4.1 mostrou o estudo em que pelo menos 5,2% dos pacotes sugeridos pelos modelos comerciais testados não existiam. Se alguém registra um pacote com o nome inventado, quem instala sem conferir instala o pacote do atacante."
+            ],
+            [
+              "h3",
+              "Mais técnicas para quando o assunto pesa"
+            ],
+            [
+              "p",
+              "Em documentos longos, a documentação sugere separar o trabalho em dois pedidos: primeiro, extrair os trechos que interessam, palavra por palavra; depois, fazer a análise baseada só neles. Assim a análise não se apoia no que o modelo acha que leu."
+            ],
+            [
+              "p",
+              "Outra técnica é fazer a mesma pergunta em duas conversas novas e comparar. Respostas diferentes para o mesmo fato denunciam que pelo menos uma está errada. Respostas iguais ajudam pouco: a mesma chance mais alta pode levar ao mesmo número errado."
+            ],
+            [
+              "p",
+              "Sobre o \"tem certeza?\": um estudo da Anthropic de 2023, com os assistentes da época, viu com frequência o modelo admitir um erro que não tinha cometido só porque o usuário duvidou. Pedir a fonte não tem esse problema, porque a resposta passa a depender do documento, e não do seu tom."
+            ],
+            [
+              "h3",
+              "Conferir outros tipos de resposta"
+            ],
+            [
+              "p",
+              "Para um link, não basta ver que ele abre: confira se a página diz o que a resposta afirma. Para um nome de pacote, procure no PyPI e confira se é o projeto original, como a aula 4.1 ensinou. Para uma conta, refaça com um programa, ou peça ao {{claude-code|Claude Code}} que {{rodar|rode}} a conta em vez de fazê-la de cabeça: conta feita por um programa não depende de previsão de texto."
+            ],
+            [
+              "h3",
+              "Busca na web e citações ajudam, mas não blindam"
+            ],
+            [
+              "p",
+              "Com a {{busca-na-web|busca na web}} ligada, a resposta vem com links. Isso melhora muito, porque a fonte entra no contexto. Mas o modelo ainda pode resumir errado uma página certa, ou juntar duas fontes num fato que nenhuma das duas afirma. Abra o link quando o fato importar. Na {{api|API}}, existe um recurso de citações que devolve, junto com a resposta, o trecho exato do documento que a sustenta; a aula 10.9 mostra esse recurso."
+            ],
+            [
+              "h3",
+              "Quem responde pelo erro"
+            ],
+            [
+              "p",
+              "No caso do juiz, ele atribuiu o erro a um servidor do gabinete, mas a decisão saiu com a assinatura dele. A lição vale para qualquer documento: quem assina, envia ou publica responde pelo que está escrito, tenha vindo da IA ou não."
+            ]
+          ]
         }
       ],
       [
@@ -1004,10 +1160,11 @@ export const AULAS = {
     ]
   },
   "5-3": {
-    "tempo": 35,
+    "tempo": 32,
     "video": "a5-3",
     "videoTipo": "relembrar",
     "opcional": false,
+    "peso": "tecnica",
     "abertura": "A sua conversa com o {{claude-code|Claude Code}} passou a manhã inteira numa tarefa, ele começou a repetir um erro que você já tinha corrigido, e você ficou na dúvida entre insistir, compactar ou começar de novo. Esta aula mostra o que cada saída faz com o que está no {{contexto}} e como escolher pelo motivo certo: custo e foco.",
     "blocos": [
       [
@@ -1020,7 +1177,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Escolher errado sai caro de três jeitos. Insistir numa conversa de 400 mil tokens faz cada mensagem pagar por tudo o que ficou para trás, inclusive as tentativas que deram errado. Compactar na hora errada é um pedido grande, e a regra que você deu só na conversa pode não sobreviver ao resumo. E limpar sem anotar nada obriga você a explicar tudo de novo. Escolher certo economiza limite do plano e dá respostas melhores, porque o Claude passa a olhar só para o que importa."
+        "Escolher errado sai caro de três jeitos. Insistir numa conversa de 400 mil tokens faz cada mensagem pagar por tudo o que ficou para trás, inclusive as tentativas que deram errado. Compactar é um pedido grande, e a regra que você deu só na conversa pode não sobreviver ao resumo. E limpar sem anotar nada obriga você a explicar tudo de novo. Escolher certo economiza limite do plano e dá respostas melhores."
       ],
       [
         "h2",
@@ -1044,15 +1201,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "A peça central dos modelos atuais se chama {{atencao|atenção}}. Para escrever o próximo token, cada token do contexto \"olha\" para os outros e pesa quais importam. Um texto de engenharia da Anthropic, de 2025, descreve assim: com n tokens, são n ao quadrado relações entre pares, e o modelo tem um orçamento de atenção limitado, que cada token novo consome um pouco. Dobrar o contexto quadruplica as relações a pesar."
+        "Para escrever o próximo token, o modelo pesa quais partes do contexto importam, e essa {{atencao|atenção}} tem um limite: quanto mais coisa na mesa, mais coisa disputando a atenção. O efeito tem nome, {{context-rot|deterioração de contexto}}: segundo a documentação da plataforma, à medida que os tokens crescem, a precisão e a capacidade de achar uma informação caem. Numa pasta de 400 mil tokens com uma regra de uma linha no meio, a regra continua lá, mas disputa atenção com todo o resto."
       ],
       [
         "p",
-        "O efeito tem nome, {{context-rot|deterioração de contexto}}: a documentação da plataforma diz que, à medida que os tokens crescem, a precisão e a capacidade de achar uma informação caem, e que mais contexto não é automaticamente melhor. O mesmo texto da Anthropic chama o contexto de recurso finito, com retorno decrescente. Traduzindo para a mesa: numa pasta de 400 mil tokens com uma regra de uma linha no meio, a regra continua lá, mas disputa atenção com todo o resto."
-      ],
-      [
-        "p",
-        "Por que isso importa: o problema da conversa longa não é \"acabar o espaço\". É gastar atenção e dinheiro com o que não ajuda mais. Por isso as saídas abaixo não servem para liberar espaço: servem para deixar na mesa só o que importa."
+        "Por que isso importa: o problema da conversa longa não é \"acabar o espaço\". É gastar atenção e dinheiro com o que não ajuda mais. As saídas abaixo servem para deixar na mesa só o que importa."
       ],
       [
         "h3",
@@ -1064,8 +1217,7 @@ export const AULAS = {
           "**Você corrigiu a mesma coisa duas vezes e continua errado.** As boas práticas oficiais dizem que a terceira correção só engorda uma conversa que já tem duas tentativas fracassadas, que o Claude continua relendo.",
           "**Ele esqueceu uma regra que você deu na conversa,** ou mistura um assunto antigo com o atual.",
           "**A tarefa mudou.** Terminou o relatório e vai para a planilha: assunto novo.",
-          "**Você vai parar por mais de uma hora.** Na assinatura, o {{cache}} dura cerca de uma hora; com uma {{chave-api|chave de API}}, cinco minutos. Depois disso, a primeira mensagem relê a conversa inteira a preço cheio.",
-          "**O {{context|/context}} mostra a conversa dominando a janela,** ou o {{usage|/usage}} aponta \"contexto longo\", o que ele faz quando isso passa de 10% do seu uso."
+          "**Você vai parar por mais de uma hora.** Na assinatura, o {{cache}} dura cerca de uma hora. Depois disso, a primeira mensagem relê a conversa inteira a preço cheio."
         ]
       ],
       [
@@ -1074,11 +1226,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "**Seguir.** Não custa nada agora, e é a escolha certa quando tudo o que está na conversa ainda é útil e ela não é enorme. O custo vem depois: cada mensagem leva a conversa inteira. E seguir não quer dizer que nada vai acontecer. Na assinatura, uma sessão com mais de uns 200 mil tokens que fica parada é compactada sozinha pouco antes de o cache vencer; e, perto de 967 mil, a {{compactacao|compactação}} automática roda no meio do que estiver acontecendo. Nos dois casos, o resumo sai sem o foco que você daria."
+        "**Seguir.** Não custa nada agora, e é a escolha certa quando tudo o que está na conversa ainda é útil e ela não é enorme. O custo vem depois: cada mensagem leva a conversa inteira. E, perto de 967 mil tokens, a {{compactacao|compactação}} automática roda sozinha, no meio do que estiver acontecendo, sem o foco que você daria."
       ],
       [
         "p",
-        "**{{compact|/compact}}.** O Claude Code manda um pedido à parte, com a conversa inteira, e o modelo escreve um resumo estruturado. Na simulação oficial da documentação, o resumo guarda os seus pedidos e a intenção, os conceitos técnicos, os arquivos examinados com os trechos importantes, os erros e como foram corrigidos, o que está pendente e o trabalho atual; as saídas completas de comandos e o raciocínio intermediário vão embora. Depois, o Claude Code relê até cinco dos arquivos mexidos mais recentemente. Quanto ao custo: com o cache quente, a leitura da conversa sai por uma fração do preço cheio, e o tempo vai quase todo em escrever o resumo, que é texto de saída; depois de uma pausa longa, sem cache, a leitura sai a preço cheio. Por isso a documentação recomenda compactar numa pausa natural do trabalho, entre etapas, e não deixar para a compactação automática no meio de uma."
+        "**{{compact|/compact}}.** O Claude Code manda um pedido à parte, com a conversa inteira, e o modelo escreve um resumo estruturado: os seus pedidos, os arquivos, os erros corrigidos, o que está pendente. As saídas completas de comandos vão embora. Quanto ao custo: com o cache quente, a leitura da conversa sai por uma fração do preço cheio; depois de uma pausa longa, sem cache, sai a preço cheio. Por isso a documentação recomenda compactar numa pausa natural, entre etapas."
       ],
       [
         "p",
@@ -1086,15 +1238,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "**{{clear|/clear}} com um bilhete.** O /clear não custa nada: começa uma {{sessao|sessão}} nova, com o contexto vazio, e a antiga fica guardada para o /resume. O CLAUDE.md e a {{memoria-automatica|memória automática}} voltam sozinhos; nada da conversa volta. Se a tarefa continua, escreva antes o bilhete: peça ao Claude que grave num arquivo, como NOTAS.md, as decisões, as regras de formato e o próximo passo. Depois, /clear e \"leia NOTAS.md e continue\". As boas práticas oficiais usam o mesmo padrão com um arquivo de especificação: escrever primeiro e construir depois, numa sessão nova, com contexto limpo. O bilhete custa um pedido pequeno, e a conversa nova começa com poucos milhares de tokens."
-      ],
-      [
-        "p",
-        "**Resumir só um trecho.** O comando {{rewind|/rewind}} abre a lista dos seus pedidos; escolhendo um deles, as opções \"Summarize from here\" e \"Summarize up to here\" resumem só a parte depois ou antes daquele ponto. Serve para quando uma longa caça a um erro, cheia de saídas de teste, tomou o meio da conversa, e você quer manter intactas as instruções do começo. A aula 7.15 mostra o /rewind com calma."
-      ],
-      [
-        "p",
-        "Duas ajudas menores: o {{btw|/btw}} responde a uma pergunta rápida sem acrescentar nada à conversa, e um {{subagente}} lê arquivos grandes na janela dele e devolve só um resumo, como a aula 1.2 mostrou."
+        "**{{clear|/clear}} com um bilhete.** O /clear não custa nada: começa uma {{sessao|sessão}} nova, com o contexto vazio, e a antiga fica guardada para o /resume. O CLAUDE.md e a {{memoria-automatica|memória automática}} voltam sozinhos; nada da conversa volta. Se a tarefa continua, escreva antes o bilhete: peça ao Claude que grave num arquivo, como NOTAS.md, as decisões, as regras de formato e o próximo passo. Depois, /clear e \"leia NOTAS.md e continue\". A conversa nova começa com poucos milhares de tokens."
       ],
       [
         "h3",
@@ -1102,7 +1246,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "A documentação do Claude Code tem uma tabela do que acontece com cada peça depois de um /compact ou de uma compactação automática. Resumida para o seu dia a dia:"
+        "A documentação do Claude Code tem uma tabela do que acontece com cada peça depois de um /compact ou de uma compactação automática. Resumida:"
       ],
       [
         "tabela",
@@ -1150,12 +1294,12 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Mudou de assunto:** /clear. Com um nome, como `/clear relatorio`, a conversa fica fácil de achar no /resume.",
+          "**Mudou de assunto:** /clear.",
           "**Mesma tarefa, conversa pesada, histórico ainda útil:** /compact com foco, numa pausa entre etapas.",
           "**Duas correções erradas:** /clear e um pedido novo que já diga o que você aprendeu.",
-          "**Vai parar e continuar amanhã:** bilhete no NOTAS.md e /clear. A documentação lembra que, se você não precisa do histórico, uma sessão nova custa menos.",
+          "**Vai parar e continuar amanhã:** bilhete no NOTAS.md e /clear.",
           "**Regra que vale sempre:** CLAUDE.md, e não a conversa.",
-          "**No {{app}} do celular ou no claude.ai:** não há /clear nem /compact; o equivalente é abrir uma conversa nova. A documentação da plataforma avisa que apps de chat podem ir descartando o começo das conversas longas, o mais antigo primeiro."
+          "**No {{app}} do celular ou no claude.ai:** não há /clear nem /compact; o equivalente é abrir uma conversa nova."
         ]
       ],
       [
@@ -1167,34 +1311,8 @@ export const AULAS = {
         [
           "**O /compact apaga a conversa?** Não do seu PC: a transcrição continua guardada. Mas o modelo passa a ver só o resumo.",
           "**Errei e dei /clear. Perdi tudo?** Não. O /resume volta à conversa anterior, e os arquivos no disco não mudam.",
-          "**Posso deixar a compactação automática resolver?** Pode, mas ela roda sem o seu foco e, perto de 967 mil, no meio de uma tarefa. Compactar você mesmo, numa pausa, guarda o que você escolhe.",
-          "**O bilhete não é a mesma coisa que o CLAUDE.md?** Não. O bilhete guarda o estado de uma tarefa e pode ser apagado depois. O CLAUDE.md guarda regras que valem para o projeto inteiro.",
           "**Preciso fazer isso toda hora?** Não. Numa conversa curta e focada, siga. As saídas são para quando a conversa engordou ou mudou de assunto."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: o meio da pasta, compactar mais cedo e instruções de compactação",
-          "blocos": [
-            [
-              "p",
-              "Um estudo de 2023, chamado \"Lost in the Middle\", mediu que os modelos daquela época achavam uma informação com mais facilidade no começo ou no fim de um texto longo do que no meio. Os modelos atuais lidam melhor com contexto longo, mas a lição de pôr o que importa num lugar fixo, como o CLAUDE.md, continua valendo."
-            ],
-            [
-              "p",
-              "O comando {{autocompact|/autocompact}} muda o ponto em que a compactação automática roda: `/autocompact 500k` faz o Claude Code compactar quando a janela chega a 500 mil tokens, e não perto de 967 mil."
-            ],
-            [
-              "p",
-              "Você também pode pôr no CLAUDE.md uma seção chamada \"Compact Instructions\", com o que todo resumo deve manter. A documentação cita essa seção como um jeito de controlar o que a compactação preserva."
-            ],
-            [
-              "p",
-              "Programas que conversam com o Claude pela API também têm compactação, feita do lado do {{servidor}} e ainda em fase de testes; o módulo 10 apresenta a API."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -1337,6 +1455,98 @@ export const AULAS = {
         {
           "id": "compactar",
           "titulo": "O que sobra depois"
+        }
+      ],
+      [
+        "aprofundamento",
+        {
+          "tempo": 4,
+          "blocos": [
+            [
+              "h3",
+              "A atenção em números"
+            ],
+            [
+              "p",
+              "A peça central dos modelos atuais é a atenção: para escrever o próximo token, cada token do contexto \"olha\" para os outros e pesa quais importam. Um texto de engenharia da Anthropic, de 2025, descreve assim: com n tokens, são n ao quadrado relações entre pares, e o modelo tem um orçamento de atenção limitado, que cada token novo consome um pouco. Dobrar o contexto quadruplica as relações a pesar. O mesmo texto chama o contexto de recurso finito, com retorno decrescente, e a documentação da plataforma completa: mais contexto não é automaticamente melhor."
+            ],
+            [
+              "h3",
+              "O meio da pasta"
+            ],
+            [
+              "p",
+              "Um estudo de 2023, chamado \"Lost in the Middle\", mediu que os modelos daquela época achavam uma informação com mais facilidade no começo ou no fim de um texto longo do que no meio. Os modelos atuais lidam melhor com contexto longo, mas a lição de pôr o que importa num lugar fixo, como o CLAUDE.md, continua valendo."
+            ],
+            [
+              "h3",
+              "Quanto dura o cache e quando o /usage avisa"
+            ],
+            [
+              "p",
+              "Na assinatura, o cache dura cerca de uma hora; com uma {{chave-api|chave de API}}, cinco minutos. Por isso uma pausa longa pesa mais para quem programa pela API. Dois comandos ajudam a ver o tamanho do problema: o {{context|/context}} mostra quanto da janela cada parte ocupa, e o {{usage|/usage}} aponta \"contexto longo\" quando as conversas longas passam de 10% do seu uso."
+            ],
+            [
+              "h3",
+              "A compactação que acontece sem você pedir"
+            ],
+            [
+              "p",
+              "Seguir não quer dizer que nada vai acontecer. Na assinatura, uma sessão com mais de uns 200 mil tokens que fica parada é compactada sozinha pouco antes de o cache vencer. E, perto de 967 mil, a compactação automática roda no meio da tarefa. Nos dois casos, o resumo sai sem o foco que você daria. Por isso deixar a compactação automática resolver funciona, mas compactar você mesmo, numa pausa, guarda o que você escolhe."
+            ],
+            [
+              "p",
+              "O comando {{autocompact|/autocompact}} muda o ponto em que a compactação automática roda: `/autocompact 500k` faz o Claude Code compactar quando a janela chega a 500 mil tokens, e não perto de 967 mil."
+            ],
+            [
+              "h3",
+              "O que o resumo guarda, em detalhe"
+            ],
+            [
+              "p",
+              "Na simulação oficial da documentação, o resumo do /compact guarda os seus pedidos e a intenção, os conceitos técnicos, os arquivos examinados com os trechos importantes, os erros e como foram corrigidos, o que está pendente e o trabalho atual. As saídas completas de comandos e o raciocínio intermediário vão embora. Depois, o Claude Code relê até cinco dos arquivos mexidos mais recentemente. Quanto ao custo, o tempo do /compact vai quase todo em escrever o resumo, que é texto de saída."
+            ],
+            [
+              "p",
+              "Você também pode pôr no CLAUDE.md uma seção chamada \"Compact Instructions\", com o que todo resumo deve manter. A documentação cita essa seção como um jeito de controlar o que a compactação preserva, sem precisar repetir o foco a cada /compact."
+            ],
+            [
+              "h3",
+              "O bilhete e a especificação"
+            ],
+            [
+              "p",
+              "As boas práticas oficiais usam o mesmo padrão do bilhete com um arquivo de especificação: escrever primeiro e construir depois, numa sessão nova, com contexto limpo. A documentação lembra também que, se você não precisa do histórico, uma sessão nova custa menos. E o bilhete não é a mesma coisa que o CLAUDE.md: o bilhete guarda o estado de uma tarefa e pode ser apagado depois; o CLAUDE.md guarda regras que valem para o projeto inteiro."
+            ],
+            [
+              "p",
+              "Um detalhe prático: o /clear aceita um nome, como `/clear relatorio`, e a conversa antiga fica fácil de achar no /resume."
+            ],
+            [
+              "h3",
+              "Resumir só um trecho"
+            ],
+            [
+              "p",
+              "O comando {{rewind|/rewind}} abre a lista dos seus pedidos; escolhendo um deles, as opções \"Summarize from here\" e \"Summarize up to here\" resumem só a parte depois ou antes daquele ponto. Serve para quando uma longa caça a um erro, cheia de saídas de teste, tomou o meio da conversa, e você quer manter intactas as instruções do começo. A aula 7.15 mostra o /rewind com calma."
+            ],
+            [
+              "h3",
+              "Duas ajudas menores"
+            ],
+            [
+              "p",
+              "O {{btw|/btw}} responde a uma pergunta rápida sem acrescentar nada à conversa. E um {{subagente}} lê arquivos grandes na janela dele e devolve só um resumo, como a aula 1.2 mostrou: a conversa principal recebe o resumo, não o arquivo inteiro."
+            ],
+            [
+              "h3",
+              "Nos apps de chat e na API"
+            ],
+            [
+              "p",
+              "A documentação da plataforma avisa que apps de chat podem ir descartando o começo das conversas longas, o mais antigo primeiro. É mais um motivo para abrir uma conversa nova quando o assunto muda. Programas que conversam com o Claude pela API também têm compactação, feita do lado do {{servidor}} e ainda em fase de testes; o módulo 10 apresenta a API."
+            ]
+          ]
         }
       ],
       [
@@ -1491,10 +1701,11 @@ export const AULAS = {
     ]
   },
   "5-4": {
-    "tempo": 30,
+    "tempo": 27,
     "video": "a5-4",
     "videoTipo": "relembrar",
     "opcional": false,
+    "peso": "tecnica",
     "abertura": "Você abre o {{model|/model}} no {{claude-code|Claude Code}}, ou o seletor do {{app}}, e vê Opus, Sonnet, Haiku e Fable, sem saber se vale trocar ou se o padrão já serve. Esta aula compara os {{modelo|modelos}} pelo que importa para você, a tarefa e o custo, com a tabela e a data de cada número.",
     "blocos": [
       [
@@ -1503,15 +1714,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "Escolher modelo parece detalhe técnico, mas mexe em duas coisas que você sente. No plano, um modelo mais pesado gasta mais do seu {{limite-de-uso|limite}} a cada pedido; o tutorial da Academy da Anthropic sobre o tema resume que usar um modelo pesado numa tarefa simples gasta o limite sem ganho real. Na {{api|API}}, que você vai usar no bot do projeto final, o modelo multiplica a conta: em 08/11/2026, o {{token}} de entrada do Haiku 5.5 custava um quarenta avos do token de entrada do Opus 5.5."
+        "Escolher modelo mexe em duas coisas que você sente. No plano, um modelo mais pesado gasta mais do seu {{limite-de-uso|limite}} a cada pedido, e numa tarefa simples isso é gasto sem ganho real. Na {{api|API}}, que você vai usar no bot do projeto final, o modelo multiplica a conta: em 08/11/2026, o {{token}} de entrada do Haiku 5.5 custava um quarenta avos do token de entrada do Opus 5.5."
       ],
       [
         "p",
-        "O caminho contrário também custa. Um modelo leve demais numa tarefa difícil erra mais, e cada erro vira retrabalho e conversa mais longa, que a aula 5.3 mostrou ser cara. A boa notícia: para a maior parte do seu uso, o padrão do Claude Code serve. O que esta aula ensina é reconhecer as exceções, nos dois sentidos, e uma alavanca que costuma vir antes de trocar de modelo: o {{esforco|esforço}}."
+        "O caminho contrário também custa: um modelo leve demais numa tarefa difícil erra mais, e cada erro vira retrabalho e conversa mais longa. Para a maior parte do seu uso, o padrão do Claude Code serve. Esta aula ensina a reconhecer as exceções, nos dois sentidos, e uma alavanca que costuma vir antes de trocar de modelo: o {{esforco|esforço}}."
       ],
       [
         "p",
-        "Uma última razão: os nomes mudam a cada poucos meses. A tabela desta aula vai envelhecer; o método de escolha, não. Por isso cada número vem com data e fonte, para você saber onde conferir de novo."
+        "Os nomes mudam a cada poucos meses. A tabela desta aula vai envelhecer; o método de escolha, não. Por isso cada número vem com data e fonte."
       ],
       [
         "h2",
@@ -1519,11 +1730,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Volte ao escritório de consultoria da aula 1.1. Ele não tem um especialista só: tem uma equipe, e todos leem a mesma pasta pela mesma janela. O Haiku é o analista rápido que dá conta de volume, como separar mil documentos por tipo, e cobra pouco pela hora. O Sonnet é o analista experiente do dia a dia. O Opus é o consultor sênior, que encara tarefas longas e complicadas, e é quem atende você quando ninguém escolhe outro. O Fable é o sócio, chamado para os projetos mais difíceis e longos: o mais lento e o mais caro. O preço da hora de cada um é o preço por token. E o esforço é quanto tempo cada um pensa antes de responder, que você pode pedir mais longo ou mais curto."
+        "Volte ao escritório de consultoria da aula 1.1. Ele tem uma equipe, e todos leem a mesma pasta pela mesma janela. O Haiku é o analista rápido que dá conta de volume, como separar mil documentos por tipo, e cobra pouco pela hora. O Sonnet é o analista experiente do dia a dia. O Opus é o consultor sênior, que encara tarefas longas e complicadas, e atende você quando ninguém escolhe outro. O Fable é o sócio, chamado para os projetos mais difíceis: o mais lento e o mais caro. O preço da hora é o preço por token. E o esforço é quanto tempo cada um pensa antes de responder."
       ],
       [
         "quebra",
-        "Num escritório, o cargo diz quase tudo. Aqui, a versão importa tanto quanto a família: o Opus 5.5 custa menos que o Opus 5, da versão anterior, e um modelo novo pode mudar a comparação de uma hora para outra. O preço também não é por hora, é por token, e um modelo mais caro às vezes resolve com menos tokens, ou pensa mais e gasta mais. E a pasta não muda de tamanho de um para outro: os quatro modelos atuais leem até 1 milhão de tokens."
+        "Num escritório, o cargo diz quase tudo. Aqui, a versão importa tanto quanto a família: o Opus 5.5 custa menos que o Opus 5, da versão anterior. O preço também não é por hora, é por token, e um modelo mais caro às vezes resolve com menos tokens, ou pensa mais e gasta mais. E a pasta não muda de tamanho de um para outro: os quatro modelos atuais leem até 1 milhão de tokens."
       ],
       [
         "h2",
@@ -1535,7 +1746,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Em 08/11/2026, a página de modelos da plataforma da Anthropic listava quatro modelos atuais. A tabela junta o que ela diz de cada um com a página de preços, em dólares por milhão de tokens. Todos têm {{janela-de-contexto|janela de contexto}} de 1 milhão de tokens, escrevem até 128 mil tokens por resposta, aceitam texto e imagem e têm junho de 2026 como {{data-de-corte|data de corte}}."
+        "Em 08/11/2026, a página de modelos da Anthropic listava quatro modelos atuais. A tabela junta essa página com a de preços, em dólares por milhão de tokens. Todos têm {{janela-de-contexto|janela de contexto}} de 1 milhão de tokens e junho de 2026 como {{data-de-corte|data de corte}}."
       ],
       [
         "tabela",
@@ -1581,7 +1792,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Duas leituras rápidas da tabela. A primeira: a saída custa cinco vezes a entrada em todos eles, então uma resposta longa pesa mais do que uma pergunta longa. A segunda: do Haiku ao Fable, o preço da entrada vai de 10 centavos a 10 dólares por milhão, cem vezes. O Haiku tem uma pegadinha: acima de 100 mil tokens no pedido, o preço dele quintuplica, e uma conversa longa no Haiku deixa de ser tão barata."
+        "Duas leituras rápidas. A saída custa cinco vezes a entrada em todos eles, então uma resposta longa pesa mais do que uma pergunta longa. E, do Haiku ao Fable, o preço da entrada vai de 10 centavos a 10 dólares por milhão, cem vezes. O Haiku tem uma pegadinha: acima de 100 mil tokens no pedido, o preço dele quintuplica, e uma conversa longa no Haiku deixa de ser tão barata."
       ],
       [
         "h3",
@@ -1594,15 +1805,11 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Haiku 5.5:** classificar 2 mil linhas de uma planilha em \"em dia\" e \"atrasada\", extrair a data de vencimento de cem boletos, resumir mensagens curtas. Volume, regra clara, resposta curta.",
+          "**Haiku 5.5:** classificar 2 mil linhas de uma planilha em \"em dia\" e \"atrasada\", extrair a data de vencimento de cem boletos. Volume, regra clara, resposta curta.",
           "**Sonnet 5.5:** escrever e revisar um texto, analisar uma planilha, gerar {{codigo|código}} do dia a dia, um assistente que responde rápido.",
-          "**Opus 5.5:** tarefas longas no Claude Code, com muitos arquivos e etapas; análise que exige juntar muitas peças. É o padrão do Claude Code nos planos Pro, Max e Ultra, segundo a página de configuração de modelos, conferida em 08/11/2026.",
-          "**Fable 5.1:** projeto de horas a partir de uma ideia ainda vaga, em que você descreve o resultado e deixa o modelo planejar; ou quando o Opus, com esforço alto, ainda não deu conta."
+          "**Opus 5.5:** tarefas longas no Claude Code, com muitos arquivos e etapas. É o padrão do Claude Code nos planos Pro, Max e Ultra, segundo a página de configuração de modelos, em 08/11/2026.",
+          "**Fable 5.1:** projeto de horas a partir de uma ideia ainda vaga; ou quando o Opus, com esforço alto, ainda não deu conta."
         ]
-      ],
-      [
-        "p",
-        "As fontes oficiais divergem num ponto, e vale saber por quê. O tutorial da Academy, pensado para quem usa o app, sugere começar pelo Sonnet quando você não sabe qual escolher. A documentação da plataforma, pensada para quem programa com a API, sugere o Opus 5.5 para a maioria dos trabalhos, e o Claude Code já vem nele. As duas concordam no que importa: comece por um modelo do meio e só suba ou desça com motivo."
       ],
       [
         "h3",
@@ -1610,7 +1817,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Na assinatura, a escolha não aparece na fatura: aparece no limite. Os modelos mais pesados consomem o limite mais depressa. O Fable tem regras próprias: em 08/11/2026, a página de planos dizia que, no Pro, ele é pago com {{uso-extra|créditos de uso}}; no Max, está incluído até a metade do limite semanal; no Ultra, até 50% dos limites semanais. A página de configuração do Claude Code acrescenta que o seletor do /model mostra \"Requer créditos de uso\" na linha do Fable quando o seu plano cobra assim, e que, numa sessão interativa, o Claude Code pode pedir o seu consentimento antes de usar esses créditos. No plano grátis do claude.ai, só entram o Sonnet e o Haiku."
+        "Na assinatura, a escolha não aparece na fatura: aparece no limite. Os modelos mais pesados consomem o limite mais depressa. O Fable tem regras próprias: em 08/11/2026, a página de planos dizia que, no Pro, ele é pago com {{uso-extra|créditos de uso}}; no Max e no Ultra, está incluído até a metade do limite semanal."
       ],
       [
         "h3",
@@ -1618,11 +1825,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "No Claude Code, o comando /model abre um seletor. Enter troca e guarda como padrão; a tecla s troca só para a {{sessao|sessão}} atual. Também dá para escrever o nome direto, como `/model sonnet`, ou abrir o Claude Code já com outro modelo, com `claude --model haiku`. Os nomes curtos, chamados {{alias-de-modelo|apelidos}}, apontam para a versão mais recente de cada família: opus, sonnet, haiku e fable. Há ainda o opusplan, que usa o Opus para planejar e o Sonnet para executar. Para saber qual modelo está em uso, o comando {{status|/status}} mostra. No app, o seletor de modelo fica junto da caixa de mensagem."
+        "No Claude Code, o comando /model abre um seletor: Enter troca e guarda como padrão. Também dá para escrever o nome direto, como `/model sonnet`. Os nomes curtos, chamados {{alias-de-modelo|apelidos}}, apontam para a versão mais recente de cada família: opus, sonnet, haiku e fable. No app, o seletor de modelo fica junto da caixa de mensagem."
       ],
       [
         "p",
-        "Um cuidado que a documentação de {{cache}} explica: cada modelo tem o próprio cache. Trocar de modelo no meio de uma conversa faz o pedido seguinte reler a conversa inteira sem desconto, e por isso o Claude Code chega a pedir confirmação quando o cache ainda está quente. A recomendação oficial é escolher o modelo no começo da sessão."
+        "Um cuidado que a documentação de {{cache}} explica: cada modelo tem o próprio cache. Trocar de modelo no meio de uma conversa faz o pedido seguinte reler a conversa inteira sem desconto. A recomendação oficial é escolher o modelo no começo da {{sessao|sessão}}."
       ],
       [
         "h3",
@@ -1630,7 +1837,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O esforço decide quanto o modelo pensa antes de responder, dentro do mesmo modelo. Os níveis são low, medium, high, xhigh e max. No Claude Code, em 08/11/2026, o padrão era medium no Opus 5.5, no Sonnet 5.5 e no Haiku 5.5, e high no Fable; o comando {{effort|/effort}} muda o nível, e a palavra ultrathink no pedido sobe o esforço só naquele turno. A documentação de escolha de modelo diz que ajustar o esforço costuma ser uma alavanca melhor do que trocar de modelo, e, nos modelos 5.5, mudar o esforço não joga fora o cache. A aula 7.17 mostra esses controles no seu PC."
+        "O esforço decide quanto o modelo pensa antes de responder, dentro do mesmo modelo. Os níveis são low, medium, high, xhigh e max, e no Claude Code o comando {{effort|/effort}} muda o nível. A documentação de escolha de modelo diz que ajustar o esforço costuma ser uma alavanca melhor do que trocar de modelo. A aula 7.17 mostra esses controles no seu PC."
       ],
       [
         "h3",
@@ -1638,7 +1845,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Cada modelo tem um nome fixo na API, como claude-opus-5-5, que aponta sempre para a mesma versão. Os modelos antigos continuam disponíveis por um tempo e depois são aposentados: em 08/11/2026, a página de descontinuações marcava o Sonnet 4.5 para sair da API em 30/11/2026, com o Sonnet 5.5 como substituto recomendado. Tutorial antigo que manda usar um modelo aposentado vai dar erro. Quando você ler \"Claude 3.5 Sonnet\" num vídeo, saiba que é um modelo de outra época."
+        "Os modelos antigos continuam disponíveis por um tempo e depois são aposentados. Tutorial antigo que manda usar um modelo aposentado vai dar erro. Quando você ler \"Claude 3.5 Sonnet\" num vídeo, saiba que é um modelo de outra época."
       ],
       [
         "h3",
@@ -1646,7 +1853,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Existem outros: o GPT, da OpenAI, o Gemini, do Google, e {{modelo-aberto|modelos abertos}}, que qualquer um pode baixar. O módulo 13 põe outra IA para trabalhar junto com o Claude. Para comparar, desconfie de rankings: eles medem desempenho em {{benchmark|benchmarks}}, que, como a aula 5.2 mostrou, podem premiar o chute, e mudam a cada mês. A documentação da Anthropic recomenda outro caminho: testar com os seus pedidos e os seus dados reais, comparando precisão, qualidade e casos difíceis. A aula 6.9 transforma isso em método, com cinco casos."
+        "Existem outros: o GPT, da OpenAI, o Gemini, do Google, e {{modelo-aberto|modelos abertos}}, que qualquer um pode baixar; o módulo 13 põe outra IA para trabalhar junto com o Claude. Para comparar, desconfie de rankings: eles medem {{benchmark|benchmarks}}, que podem premiar o chute (aula 5.2), e mudam a cada mês. A documentação da Anthropic recomenda testar com os seus pedidos e os seus dados reais."
       ],
       [
         "h3",
@@ -1668,27 +1875,10 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso trocar de modelo toda hora?** Não. O padrão serve para a maior parte do uso. Troque com motivo, de preferência no começo da sessão.",
           "**O Fable é sempre melhor?** É o mais capaz, mas o mais lento e o mais caro. Numa tarefa simples, você paga mais e espera mais pelo mesmo resultado.",
           "**Trocar de modelo apaga a conversa?** Não. A conversa continua; só o cache recomeça, e o pedido seguinte sai mais caro.",
-          "**Isso custa algo no meu plano?** Não em dinheiro, salvo o Fable nos planos que cobram créditos de uso. O resto aparece como limite consumido mais depressa ou mais devagar."
+          "**Isso custa algo no meu plano?** Não em dinheiro, salvo o Fable quando o plano cobra créditos de uso. O resto aparece como limite consumido mais depressa ou mais devagar."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: cache, lote e modo rápido",
-          "blocos": [
-            [
-              "p",
-              "Na API, ler do cache custa uma fração da entrada: em 08/11/2026, 5% no Opus 5.5 e no Sonnet 5.5, 2,5% no Fable 5.1 e 10% nos outros. Pedidos em {{lote}}, processados sem pressa, saem pela metade do preço. A aula 10.5 faz essas contas."
-            ],
-            [
-              "p",
-              "O {{modo-rapido|modo rápido}} deixa o Opus até 2,5 vezes mais rápido, com a mesma qualidade e um preço maior: no Opus 5.5, US$ 8 por milhão de tokens de entrada e US$ 40 de saída, em 08/11/2026. Nos planos de assinatura, ele só roda com créditos de uso, mesmo que ainda sobre limite do plano."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -1757,7 +1947,7 @@ export const AULAS = {
           "p": "A sua conversa no Claude Code está em 500 mil tokens, com o Opus 5.5. Você perguntou como gastar menos, e o Claude respondeu: \"Troque agora para o Haiku 5.5, com /model haiku. Ele custa um quarenta avos do Opus, e a conversa continua do mesmo jeito, então a economia começa já na próxima mensagem.\" Essa resposta está certa? Se não, o que está errado?",
           "o": [
             [
-              "Está errada: acima de 100 mil tokens o Haiku custa mais, e a troca zera o cache",
+              "Está errada: acima de 100 mil tokens, o Haiku quintuplica o próprio preço, e a troca zera o cache",
               "Isso. Acima de 100 mil, o Haiku cobra cinco vezes o preço básico; com 500 mil no pedido, a economia encolhe, e o próximo pedido relê tudo sem desconto. Aqui, a aula 5.3 sugere antes compactar ou limpar com bilhete."
             ],
             [
@@ -1785,7 +1975,7 @@ export const AULAS = {
           ],
           [
             "\"Vou trocar para o Haiku no meio da conversa para economizar.\"",
-            "Trocar de modelo zera o cache, e acima de 100 mil tokens no pedido o Haiku custa cinco vezes mais. Escolha no começo da sessão."
+            "Trocar de modelo zera o cache, e acima de 100 mil tokens no pedido o Haiku quintuplica o próprio preço. Escolha no começo da sessão."
           ],
           [
             "\"O nome da família diz tudo.\"",
@@ -1825,6 +2015,94 @@ export const AULAS = {
             "Trocar de modelo zera o cache: o próximo pedido relê tudo sem desconto.",
             "Subir o esforço costuma resolver antes de trocar.",
             "No Haiku, acima de 100 mil tokens no pedido, o preço quintuplica."
+          ]
+        }
+      ],
+      [
+        "aprofundamento",
+        {
+          "tempo": 3,
+          "blocos": [
+            [
+              "h3",
+              "O que mais a página de modelos diz"
+            ],
+            [
+              "p",
+              "Além da janela e da data de corte, os quatro modelos atuais escrevem até 128 mil tokens por resposta e aceitam texto e imagem. A coluna \"Para que a Anthropic indica\" da tabela da aula repete a descrição oficial de cada um; a velocidade vem da mesma página, em termos relativos, sem número de segundos."
+            ],
+            [
+              "h3",
+              "Quando as fontes oficiais divergem"
+            ],
+            [
+              "p",
+              "O tutorial da Academy, pensado para quem usa o app, sugere começar pelo Sonnet quando você não sabe qual escolher. A documentação da plataforma, pensada para quem programa com a API, sugere o Opus 5.5 para a maioria dos trabalhos, e o Claude Code já vem nele. As duas concordam no que importa: comece por um modelo do meio e só suba ou desça com motivo. Para tarefas de volume com regra clara, as duas apontam para o Haiku. Outros usos do mesmo tipo: no Haiku, resumir mensagens curtas; no Opus, uma análise que exige juntar muitas peças."
+            ],
+            [
+              "h3",
+              "O Fable no plano, em detalhe"
+            ],
+            [
+              "p",
+              "A página de configuração do Claude Code acrescenta que o seletor do /model mostra \"Requer créditos de uso\" na linha do Fable quando o seu plano cobra assim, e que, numa sessão interativa, o Claude Code pode pedir o seu consentimento antes de usar esses créditos. No plano grátis do claude.ai, só entram o Sonnet e o Haiku."
+            ],
+            [
+              "h3",
+              "Mais jeitos de trocar e de conferir"
+            ],
+            [
+              "p",
+              "No seletor do /model, a tecla s troca só para a sessão atual, sem mudar o padrão. Dá para abrir o Claude Code já com outro modelo, com `claude --model haiku`. Há ainda o apelido opusplan, que usa o Opus para planejar e o Sonnet para executar. Para saber qual modelo está em uso, o comando {{status|/status}} mostra."
+            ],
+            [
+              "p",
+              "Como trocar de modelo zera o cache, o Claude Code chega a pedir confirmação quando o cache ainda está quente. Se precisar mesmo trocar no meio do trabalho, aproveite um /clear com bilhete, como a aula 5.3 mostrou: a conversa nova começa pequena, e reler sem desconto custa pouco."
+            ],
+            [
+              "h3",
+              "O esforço, em detalhe"
+            ],
+            [
+              "p",
+              "No Claude Code, em 08/11/2026, o padrão era medium no Opus 5.5, no Sonnet 5.5 e no Haiku 5.5, e high no Fable. A palavra ultrathink no pedido sobe o esforço só naquele turno, sem mudar o nível da sessão. E, nos modelos 5.5, mudar o esforço não joga fora o cache, ao contrário de trocar de modelo: é mais um motivo para tentar o esforço primeiro."
+            ],
+            [
+              "h3",
+              "Nomes fixos e aposentadoria"
+            ],
+            [
+              "p",
+              "Cada modelo tem um nome fixo na API, como claude-opus-5-5, que aponta sempre para a mesma versão; os apelidos do Claude Code, ao contrário, andam para a versão mais nova. Em 08/11/2026, a página de descontinuações marcava o Sonnet 4.5 para sair da API em 30/11/2026, com o Sonnet 5.5 como substituto recomendado. Um programa que usa o nome fixo de um modelo aposentado para de funcionar nesse dia."
+            ],
+            [
+              "h3",
+              "Testar com os seus casos"
+            ],
+            [
+              "p",
+              "A documentação de escolha de modelo sugere comparar precisão, qualidade e casos difíceis com os seus próprios pedidos, em vez de confiar em ranking. A aula 6.9 transforma isso em método, com cinco casos."
+            ],
+            [
+              "h3",
+              "Cache, lote e modo rápido"
+            ],
+            [
+              "p",
+              "Na API, ler do cache custa uma fração da entrada: em 08/11/2026, 5% no Opus 5.5 e no Sonnet 5.5, 2,5% no Fable 5.1 e 10% nos outros. Pedidos em {{lote}}, processados sem pressa, saem pela metade do preço. A aula 10.5 faz essas contas."
+            ],
+            [
+              "p",
+              "O {{modo-rapido|modo rápido}} deixa o Opus até 2,5 vezes mais rápido, com a mesma qualidade e um preço maior: no Opus 5.5, US$ 8 por milhão de tokens de entrada e US$ 40 de saída, em 08/11/2026. Nos planos de assinatura, ele só roda com créditos de uso, mesmo que ainda sobre limite do plano."
+            ],
+            [
+              "h3",
+              "Preciso trocar de modelo toda hora?"
+            ],
+            [
+              "p",
+              "Não. O padrão serve para a maior parte do uso. Troque com motivo, de preferência no começo da sessão, e anote o motivo: se a troca não melhorou nada, volte ao padrão."
+            ]
           ]
         }
       ],
@@ -1967,10 +2245,11 @@ export const AULAS = {
     ]
   },
   "5-5": {
-    "tempo": 44,
+    "tempo": 40,
     "video": "a5-5",
     "videoTipo": "curto",
     "opcional": false,
+    "peso": "tecnica",
     "abertura": "Você vê no {{usage|/usage}} do {{claude-code|Claude Code}} uma linha com dólares e milhares de {{token|tokens}}, ou começa a planejar um {{bot}} que chama a {{api|API}}, e não sabe dizer se aquilo é muito ou pouco. Esta aula ensina a fazer a conta de um pedido na ponta do lápis, com os preços oficiais e um texto medido de verdade.",
     "blocos": [
       [
@@ -1979,15 +2258,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "Até aqui, você viu as peças soltas. A aula 1.2 mostrou que tudo é medido em tokens, a 5.3 mostrou que cada mensagem leva a conversa inteira, e a 5.4 deu o preço de cada {{modelo}} por milhão de tokens. Falta juntar tudo numa conta que você faz sozinho: quantos tokens tem este texto, quantos a resposta vai ter, quanto o {{cache}} desconta e quanto isso dá em dinheiro, ou em limite do plano. É a conta que separa \"uns centavos\" de \"dezenas de dólares por mês\"."
+        "Até aqui, você viu as peças soltas: a aula 1.2 mostrou que tudo é medido em tokens, a 5.3 mostrou que cada mensagem leva a conversa inteira, e a 5.4 deu o preço de cada {{modelo}} por milhão de tokens. Falta juntar tudo numa conta que você faz sozinho: quantos tokens tem este texto, quantos a resposta vai ter, quanto o {{cache}} desconta e quanto isso dá em dinheiro, ou em limite do plano."
       ],
       [
         "p",
-        "Ela decide coisas concretas. No plano, explica por que uma {{sessao|sessão}} gasta o limite mais depressa que outra, e o que mudar. Na API, diz antes de você pôr um {{programa}} para {{rodar}} mil vezes se a conta do mês vai dar 2 ou 200 dólares; o bot do projeto final vai usar uma {{chave-api|chave de API}}, e lá cada token vira cobrança. E diante de uma promessa como \"esta {{skill}} economiza 65%\", ela permite perguntar: 65% de qual parte da conta? A aula 5.6 usa essa pergunta."
+        "Ela decide coisas concretas. No plano, explica por que uma {{sessao|sessão}} gasta o limite mais depressa que outra. Na API, diz antes de você pôr um {{programa}} para {{rodar}} mil vezes se a conta do mês vai dar 2 ou 200 dólares; o bot do projeto final vai usar uma {{chave-api|chave de API}}, e lá cada token vira cobrança. E diante de \"esta {{skill}} economiza 65%\", ela permite perguntar: 65% de qual parte da conta?"
       ],
       [
         "p",
-        "Não é matemática difícil: são quatro multiplicações e uma soma. O difícil é não esquecer nenhuma parcela e não usar a régua errada para contar os tokens. Esta aula mostra as parcelas, a régua para o português e, no laboratório, como medir os seus números de verdade."
+        "Não é matemática difícil: são quatro multiplicações e uma soma. O difícil é não esquecer nenhuma parcela e não usar a régua errada para contar os tokens."
       ],
       [
         "h2",
@@ -1995,7 +2274,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Na aula 5.4, cada consultor do escritório tinha um preço por hora, que fazia o papel do preço por token. Para fazer a conta de verdade, troque a hora pela página. O especialista cobra por página que lê na pasta e por página que escreve na resposta, e a página escrita custa cinco vezes a lida. A cada visita, ele relê a pasta inteira, desde a primeira folha, e cobra a leitura de novo. Mas ele tem boa memória de curto prazo: as páginas que releu há pouco saem com um desconto enorme, porque ele só passa os olhos. Na primeira vez que uma página entra na pasta, ele tira uma cópia para a gaveta de consulta rápida, e essa cópia sai um pouco mais cara que uma leitura normal. E o rascunho que ele escreve antes de responder, mesmo que você só veja um resumo dele, entra na conta como página escrita."
+        "Na aula 5.4, cada consultor tinha um preço por hora. Para fazer a conta de verdade, troque a hora pela página. O especialista cobra por página que lê na pasta e por página que escreve, e a página escrita custa cinco vezes a lida. A cada visita, ele relê a pasta inteira e cobra a leitura de novo, mas as páginas que releu há pouco saem com um desconto enorme, porque ele só passa os olhos. Na primeira vez que uma página entra na pasta, ele tira uma cópia para a gaveta de consulta rápida, um pouco mais cara que uma leitura normal. E o rascunho que ele escreve antes de responder entra na conta como página escrita."
       ],
       [
         "quebra",
@@ -2011,19 +2290,19 @@ export const AULAS = {
       ],
       [
         "p",
-        "A {{documentacao|documentação}} da Anthropic não dá uma regra única, e explica por quê: quantos caracteres cabem num token depende do modelo e da língua. Ela dá um ponto de partida. Nos modelos antigos, um token valia cerca de 3,5 caracteres em inglês; os modelos a partir do Claude 4.7, que incluem os quatro atuais, usam um {{tokenizador}} novo, que gera cerca de 30% mais tokens para o mesmo texto."
+        "A {{documentacao|documentação}} da Anthropic não dá uma regra única: quantos caracteres cabem num token depende do modelo e da língua. E os modelos a partir do Claude 4.7, que incluem os quatro atuais, usam um {{tokenizador}} novo, que gera cerca de 30% mais tokens para o mesmo texto que os modelos antigos."
       ],
       [
         "p",
-        "Para o português não há número oficial, então medimos. Em 08/11/2026, com o Opus 5.5 dentro do Claude Code, o glossário da documentação da Anthropic em português, com 10.778 caracteres e 1.653 palavras, ocupou cerca de 4.180 tokens: 2,6 caracteres por token, ou 2,5 tokens por palavra. A versão em inglês do mesmo glossário, com 9.602 caracteres, ocupou cerca de 2.900 tokens. O mesmo conteúdo custou uns 44% a mais em português. A medição foi feita pela diferença na conta de tokens antes e depois de o Claude Code ler cada arquivo, o mesmo método do laboratório, e tem margem de alguns por cento."
+        "Para o português não há número oficial, então medimos. Em 08/11/2026, com o Opus 5.5 dentro do Claude Code, o glossário da documentação da Anthropic em português, com 10.778 caracteres e 1.653 palavras, ocupou cerca de 4.180 tokens: 2,6 caracteres por token, ou 2,5 tokens por palavra."
       ],
       [
         "p",
-        "Daí a régua desta aula, para ordem de grandeza: em português, divida o número de caracteres por 2,5, contando espaços e pontuação. Uma página de contrato, com uns 3 mil caracteres, dá perto de 1.200 tokens; um contrato de 10 páginas, uns 12 mil. Para a conta exata, existe a {{contagem-de-tokens|contagem de tokens}} da API, gratuita, que o módulo 10 mostra; ela exige chave de API."
+        "Daí a régua desta aula, para ordem de grandeza: em português, divida o número de caracteres por 2,5, contando espaços e pontuação. Uma página de contrato, com uns 3 mil caracteres, dá perto de 1.200 tokens. Para a conta exata, existe a {{contagem-de-tokens|contagem de tokens}} da API, gratuita, que o módulo 10 mostra."
       ],
       [
         "p",
-        "Por que importa: quase todo erro de estimativa vem de usar a régua errada. \"Uma palavra, um token\" daria 1.653 tokens para o glossário, menos da metade do medido. A régua do inglês dos modelos antigos daria uns 3.100, um quarto a menos. Orçamento feito com régua baixa sai baixo."
+        "Por que importa: quase todo erro de estimativa vem de usar a régua errada. \"Uma palavra, um token\" daria 1.653 tokens para o glossário, menos da metade do medido. Orçamento feito com régua baixa sai baixo."
       ],
       [
         "h3",
@@ -2044,7 +2323,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Dois detalhes pegam quem está começando. O primeiro: o pensamento é cobrado inteiro como saída, mesmo quando você vê só um resumo dele; a página de preços do pensamento diz isso com todas as letras. O segundo: no Claude Code, a entrada não é só a sua mensagem. Cada pedido leva as {{instrucoes-do-sistema|instruções do sistema}}, as definições das {{ferramenta|ferramentas}}, o {{claude-md|CLAUDE.md}}, a conversa inteira e os resultados das ferramentas. A sua frase de dez palavras costuma ser a menor parte."
+        "Dois detalhes pegam quem está começando. O pensamento é cobrado inteiro como saída, mesmo quando você vê só um resumo dele. E, no Claude Code, a entrada não é só a sua mensagem: cada pedido leva as {{instrucoes-do-sistema|instruções do sistema}}, as definições das {{ferramenta|ferramentas}}, o {{claude-md|CLAUDE.md}}, a conversa inteira e os resultados das ferramentas. A sua frase de dez palavras costuma ser a menor parte."
       ],
       [
         "h3",
@@ -2052,11 +2331,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Como cada pedido repete quase tudo do anterior, a maior parte da entrada de uma conversa longa vem do cache. A documentação do Claude Code explica: a cada mensagem, ele reenvia o {{contexto}} completo, e a API reaproveita o começo que não mudou, cobrando a releitura pela taxa do cache. Quanto dura o desconto depende de como você paga: no plano, dentro do uso incluído, a conversa principal usa o cache de uma hora; com chave de API ou com {{uso-extra|créditos de uso}}, o de cinco minutos."
+        "Como cada pedido repete quase tudo do anterior, a maior parte da entrada de uma conversa longa vem do cache: a API reaproveita o começo que não mudou e cobra a releitura pela taxa do cache. No plano, a conversa principal usa o cache de uma hora; com chave de API, o de cinco minutos."
       ],
       [
         "p",
-        "Um exemplo com números. Uma conversa de 100 mil tokens no Opus 5.5: sem cache, cada mensagem nova pagaria 100 mil tokens a US$ 4 por milhão, 40 centavos só de entrada. Com o cache quente, paga 100 mil a US$ 0,20 por milhão, 2 centavos, mais a parte nova. Se você sair para almoçar e o cache esfriar, a primeira mensagem de volta grava tudo de novo e custa mais que os 40 centavos. É também por isso que trocar de modelo no meio da conversa sai caro, como a aula 5.4 avisou: cada modelo tem o próprio cache, e o desconto recomeça do zero."
+        "Um exemplo. Uma conversa de 100 mil tokens no Opus 5.5: sem cache, cada mensagem nova pagaria 100 mil tokens a US$ 4 por milhão, 40 centavos só de entrada. Com o cache quente, paga 100 mil a US$ 0,20 por milhão, 2 centavos, mais a parte nova. Se o cache esfriar, a primeira mensagem de volta grava tudo de novo e custa mais que os 40 centavos."
       ],
       [
         "h3",
@@ -2064,21 +2343,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "Você quer um programa que lê 40 contratos de 10 páginas e devolve, de cada um, um resumo de meia página, pela API, com o Sonnet 5.5. A conta sai em cinco passos."
+        "Você quer um programa que lê 40 contratos de 10 páginas e devolve, de cada um, um resumo de meia página, pela API, com o Sonnet 5.5 (US$ 2 por milhão de entrada, US$ 10 de saída)."
       ],
       [
         "lista",
         [
-          "**Entrada por contrato:** 10 páginas de 3 mil caracteres são 30 mil caracteres; divididos por 2,5, uns 12 mil tokens. Some a instrução, umas 300 palavras, perto de 750 tokens: arredonde para 13 mil.",
+          "**Entrada por contrato:** 10 páginas de 3 mil caracteres são 30 mil caracteres; divididos por 2,5, uns 12 mil tokens. Com a instrução, arredonde para 13 mil.",
           "**Saída por contrato:** meia página, uns 1.500 caracteres, dá 600 tokens. Com algum pensamento antes da resposta, conte o dobro: 1.200.",
-          "**Custo por contrato:** 13 mil tokens a US$ 2 por milhão dão US$ 0,026; 1.200 a US$ 10 por milhão dão US$ 0,012. Total: perto de 4 centavos.",
-          "**Custo do lote:** 40 contratos, perto de US$ 1,50. Não há cache a contar, porque cada contrato é diferente; só a instrução se repetiria, e ela é pequena.",
-          "**Margem:** dobre, para cobrir pedidos refeitos, respostas mais longas e os seus testes. Uns US$ 3. A ordem de grandeza é de alguns dólares, e não de centavos nem de centenas."
+          "**Custo:** 13 mil tokens a US$ 2 por milhão dão US$ 0,026; 1.200 a US$ 10 por milhão, US$ 0,012. Perto de 4 centavos por contrato, uns US$ 1,50 pelos 40. A ordem de grandeza é de alguns dólares, e não de centenas."
         ]
-      ],
-      [
-        "p",
-        "No Haiku 5.5, a mesma conta dá uns 8 centavos para os 40, antes da margem. Só um teste com contratos de verdade diz se o resumo dele serve; a aula 5.4 mostrou como decidir isso."
       ],
       [
         "h3",
@@ -2098,23 +2371,19 @@ export const AULAS = {
       ],
       [
         "p",
-        "Leia a última linha: 1,2 mil tokens de entrada nova, 5,3 mil de saída, 940 mil lidos do cache e 50 mil gravados, que somam US$ 0,55 com os preços do Sonnet 4.6, um modelo anterior. A documentação avisa que o Claude Code calcula essa figura no seu PC, pelo preço de tabela, e que, para quem assina Pro, Max ou Ultra, ela não é cobrança: serve para comparar sessões. Os totais zeram a cada {{clear|/clear}}. Na mesma tela, quem assina vê as barras do limite e um detalhamento do que mais consumiu, como skills e servidores {{mcp|MCP}}."
+        "Leia a última linha: 1,2 mil tokens de entrada nova, 5,3 mil de saída, 940 mil lidos do cache e 50 mil gravados, que somam US$ 0,55 com os preços do Sonnet 4.6, um modelo anterior. O Claude Code calcula essa figura no seu PC, pelo preço de tabela; para quem assina Pro, Max ou Ultra, ela não é cobrança: serve para comparar sessões. Só os {{uso-extra|créditos de uso}}, se você os ligar, são cobrados à parte."
       ],
       [
         "p",
-        "Para ver o tamanho da janela num momento qualquer, o comando {{context|/context}} mostra quantos tokens ela já tem ocupados, no total e por categoria. O laboratório usa o /context para medir um arquivo e o /usage para ver a conta."
+        "Para ver o tamanho da janela num momento qualquer, o comando {{context|/context}} mostra quantos tokens ela já tem ocupados. O laboratório usa o /context para medir um arquivo e o /usage para ver a conta."
       ],
       [
         "h3",
-        "A ordem de grandeza: quando a conta importa"
+        "Quando a conta importa"
       ],
       [
         "p",
-        "Para ter uma régua: em 08/11/2026, a página de custos do Claude Code dizia que, em empresas, o custo médio fica perto de US$ 13 por desenvolvedor por dia de uso, entre US$ 150 e US$ 250 por mês, e abaixo de US$ 30 por dia para 90% dos usuários, pagando pela API. Num plano de assinatura, o valor é fixo, e esse mesmo uso vira limite."
-      ],
-      [
-        "p",
-        "Quando a conta importa: antes de pôr um programa para rodar em volume, antes de escolher o modelo de um bot e quando o limite do plano acaba antes do fim da semana. Quando não importa: numa conversa de dez minutos no {{app}}, em que pensar nos tokens custa mais atenção do que economiza."
+        "A conta importa antes de pôr um programa para rodar em volume, antes de escolher o modelo de um bot e quando o limite do plano acaba antes do fim da semana. Não importa numa conversa de dez minutos no {{app}}."
       ],
       [
         "h3",
@@ -2123,31 +2392,8 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso contar tokens toda vez?** Não. Faça a conta antes de algo que vai se repetir muito, e confira de vez em quando no /usage. No dia a dia, a régua dos 2,5 caracteres basta.",
-          "**Os dólares do /usage vão para a minha fatura?** Não, se você usa o plano dentro do limite: são uma estimativa pelo preço de tabela. Só os créditos de uso, se você os ligar, são cobrados à parte.",
-          "**E se eu errar a estimativa?** Por isso a margem do quinto passo. Antes de rodar em volume, rode com cinco casos, olhe o uso real e multiplique.",
-          "**Por que o português gasta mais?** O tokenizador guarda pedaços prontos para as sequências de letras mais frequentes no texto em que foi montado; palavras comuns em inglês tendem a virar um pedaço só, e as do português se partem mais. A documentação só diz que depende da língua; a medição desta aula mostra o tamanho da diferença num texto."
+          "**Preciso contar tokens toda vez?** Não. Faça a conta antes de algo que vai se repetir muito, e confira de vez em quando no /usage. No dia a dia, a régua dos 2,5 caracteres basta."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: cache de uma hora ou de cinco minutos, lote e busca na web",
-          "blocos": [
-            [
-              "p",
-              "A gravação no cache de cinco minutos custa 1,25 vez a entrada; a de uma hora, 2 vezes. A página de preços faz a conta do empate: com a leitura a 10% da entrada, o cache de cinco minutos compensa a partir de uma releitura, e o de uma hora, a partir de duas. No Opus 5.5 e no Sonnet 5.5, com a leitura a 5%, ele compensa ainda mais cedo."
-            ],
-            [
-              "p",
-              "Pedidos que podem esperar vão em {{lote}}, pela metade do preço, e os descontos de lote e de cache se somam. A busca na web, quando um programa a usa pela API, cobra à parte: US$ 10 a cada mil buscas, mais os tokens das páginas que entram no contexto, em 08/11/2026."
-            ],
-            [
-              "p",
-              "Quem usa a API recebe os quatro números em toda resposta, nos campos input_tokens, output_tokens, cache_read_input_tokens e cache_creation_input_tokens; o pensamento aparece separado em output_tokens_details. O módulo 10 lê esses campos num programa seu."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -2298,7 +2544,7 @@ export const AULAS = {
           "lugar": "No PC, com o PowerShell, o Python e o Claude Code",
           "tempo": "20 minutos",
           "antes": "Você vai {{baixar}} o glossário da documentação da Anthropic, em português, estimar os tokens dele pela régua desta aula, medir quantos tokens ele ocupa de verdade no {{claude-code|Claude Code}} e calcular quanto custaria mandá-lo cem vezes pela API. Precisa do {{python|Python}}, que a aula 2.2 instalou, e do Claude Code, como a aula 0.0 ensina. Nada aqui gasta dinheiro: no plano, a leitura do arquivo consome um pouco do limite, como qualquer pedido. Pelo app: não dá para medir, porque o app não mostra os tokens; a conta do passo 6 funciona com qualquer número. Os comandos do {{powershell|PowerShell}} e do Python foram rodados de verdade em 08/11/2026; os passos dentro do Claude Code não foram, porque exigem o Claude Code aberto numa conversa. Não testado de ponta a ponta.",
-          "naoTestado": "Os passos 7 a 13 (Claude Code, /context, /usage e a calculadora com o número medido) não foram rodados: exigem o Claude Code interativo. O valor esperado, perto de 4.200 tokens, vem da medição feita em 08/11/2026 com o Opus 5.5 pelo mesmo método, descrita na aula. Os passos 1 a 6 foram rodados de verdade no Windows PowerShell 5.1 e no Python 3.12, numa pasta de teste.",
+          "naoTestado": "Os passos 7 a 14 (Claude Code, /context, /usage e a calculadora com o número medido) não foram rodados: exigem o Claude Code interativo. O valor esperado, perto de 4.200 tokens, vem da medição feita em 08/11/2026 com o Opus 5.5 pelo mesmo método, descrita na aula. Os passos 1 a 6 foram rodados de verdade no Windows PowerShell 5.1 e no Python 3.12, numa pasta de teste.",
           "passos": [
             {
               "faz": "Abra o PowerShell: aperte a tecla Windows junto com X e escolha Terminal (ou Windows PowerShell).",
@@ -2357,12 +2603,104 @@ export const AULAS = {
               "espera": "Volta a linha do PowerShell, ainda em C:\\Projetos\\tokens."
             },
             {
-              "faz": "Cole o comando da calculadora de novo, trocando 4300 pelo número que você mediu no passo 10.",
+              "faz": "Cole o comando da calculadora de novo, mas ainda não aperte Enter.",
               "cola": "python custo.py sonnet 4300 500 100",
+              "espera": "O comando fica na linha do PowerShell, esperando o Enter. Se ele rodar sozinho, sem problema: o resultado é o do passo 6. Aperte a seta para cima, que traz o comando de volta à linha, e siga."
+            },
+            {
+              "faz": "Troque o 4300 pelo número que você mediu no passo 10: aperte a seta para a esquerda até o cursor ficar logo depois do 4300, apague os quatro dígitos com Backspace, digite o seu número e aperte Enter.",
               "espera": "O custo muda pouco se a sua estimativa ficou perto do medido. É esse o objetivo: estimar sem medir e, de vez em quando, medir para conferir a régua."
             }
           ],
           "errado": "Se o passo 3 terminar com uma mensagem vermelha sobre a conexão, confira a internet e cole o comando de novo. Se o passo 4 mostrar um número muito menor que 10 mil, o arquivo não baixou inteiro: refaça o passo 3. Se a calculadora não rodar e aparecer uma mensagem dizendo que o Python não foi encontrado, a aula 2.2 mostra como instalar. Se ela terminar com KeyError e o nome do modelo, como KeyError: 'Sonnet', o nome foi escrito com maiúscula ou de outro jeito: use haiku, sonnet, opus ou fable, em minúsculas. Se o Claude Code disser que não acha o glossario-pt.md, ele foi aberto em outra pasta: saia com /exit, cole o comando do passo 2 e abra de novo."
+        }
+      ],
+      [
+        "aprofundamento",
+        {
+          "tempo": 4,
+          "blocos": [
+            [
+              "h3",
+              "A régua antiga e a diferença entre as línguas"
+            ],
+            [
+              "p",
+              "A documentação dá um ponto de partida para o inglês: nos modelos antigos, um token valia cerca de 3,5 caracteres. Com o tokenizador novo, que gera uns 30% mais tokens, essa conta mudou, e uma régua copiada de um tutorial antigo sai baixa. No glossário medido na aula, a régua do inglês dos modelos antigos daria uns 3.100 tokens, um quarto a menos do que o medido."
+            ],
+            [
+              "p",
+              "A mesma medição de 08/11/2026 comparou as duas versões do glossário. A versão em inglês, com 9.602 caracteres, ocupou cerca de 2.900 tokens; a em português, cerca de 4.180. O mesmo conteúdo custou uns 44% a mais em português. A medição foi feita pela diferença na conta de tokens antes e depois de o Claude Code ler cada arquivo, o mesmo método do laboratório, e tem margem de alguns por cento."
+            ],
+            [
+              "p",
+              "Por que o português gasta mais? O tokenizador guarda pedaços prontos para as sequências de letras mais frequentes no texto em que foi montado; palavras comuns em inglês tendem a virar um pedaço só, e as do português se partem mais. A documentação só diz que depende da língua; a medição mostra o tamanho da diferença num texto."
+            ],
+            [
+              "p",
+              "A contagem de tokens da API, que dá o número exato, é gratuita, mas exige chave de API. Um contrato de 10 páginas, pela régua da aula, dá uns 12 mil tokens."
+            ],
+            [
+              "h3",
+              "Onde está escrito que o pensamento é cobrado inteiro"
+            ],
+            [
+              "p",
+              "A página de preços do pensamento diz com todas as letras que a cobrança é sobre os tokens de pensamento gerados, e não sobre o resumo que aparece na tela. Por isso, nas estimativas, conte a saída com folga quando o modelo pensa antes de responder."
+            ],
+            [
+              "h3",
+              "Cache: prazo, empate e quem paga"
+            ],
+            [
+              "p",
+              "A documentação do Claude Code explica o mecanismo: a cada mensagem, ele reenvia o {{contexto}} completo, e a API reaproveita o começo que não mudou. Quanto dura o desconto depende de como você paga: no plano, dentro do uso incluído, a conversa principal usa o cache de uma hora; com chave de API ou com créditos de uso, o de cinco minutos. É também por isso que trocar de modelo no meio da conversa sai caro, como a aula 5.4 avisou: cada modelo tem o próprio cache, e o desconto recomeça do zero."
+            ],
+            [
+              "p",
+              "A gravação no cache de cinco minutos custa 1,25 vez a entrada; a de uma hora, 2 vezes. A página de preços faz a conta do empate: com a leitura a 10% da entrada, o cache de cinco minutos compensa a partir de uma releitura, e o de uma hora, a partir de duas. No Opus 5.5 e no Sonnet 5.5, com a leitura a 5%, ele compensa ainda mais cedo."
+            ],
+            [
+              "h3",
+              "O resto do caso dos 40 contratos"
+            ],
+            [
+              "p",
+              "Dois passos completam a conta da aula. Primeiro, o cache: aqui não há cache a contar, porque cada contrato é diferente; só a instrução, de umas 300 palavras, perto de 750 tokens, se repetiria, e ela é pequena. Segundo, a margem: dobre o resultado, para cobrir pedidos refeitos, respostas mais longas e os seus testes. Uns US$ 3."
+            ],
+            [
+              "p",
+              "E se a estimativa errar? É para isso que serve a margem. Antes de rodar em volume, rode com cinco casos, olhe o uso real e multiplique. No Haiku 5.5, a mesma conta dá uns 8 centavos para os 40, antes da margem; só um teste com contratos de verdade diz se o resumo dele serve, como a aula 5.4 mostrou."
+            ],
+            [
+              "h3",
+              "O resto da tela do /usage"
+            ],
+            [
+              "p",
+              "Os totais do bloco Session zeram a cada {{clear|/clear}}. Na mesma tela, quem assina vê as barras do limite e um detalhamento do que mais consumiu, como skills e servidores {{mcp|MCP}}. O /context, por sua vez, mostra o uso da janela no total e por categoria: instruções do sistema, ferramentas, memória, mensagens."
+            ],
+            [
+              "h3",
+              "Uma régua de custo para equipes"
+            ],
+            [
+              "p",
+              "Em 08/11/2026, a página de custos do Claude Code dizia que, em empresas, o custo médio fica perto de US$ 13 por desenvolvedor por dia de uso, entre US$ 150 e US$ 250 por mês, e abaixo de US$ 30 por dia para 90% dos usuários, pagando pela API. Num plano de assinatura, o valor é fixo, e esse mesmo uso vira limite."
+            ],
+            [
+              "h3",
+              "Lote, busca na web e os campos da resposta"
+            ],
+            [
+              "p",
+              "Pedidos que podem esperar vão em {{lote}}, pela metade do preço, e os descontos de lote e de cache se somam. A busca na web, quando um programa a usa pela API, cobra à parte: US$ 10 a cada mil buscas, mais os tokens das páginas que entram no contexto, em 08/11/2026."
+            ],
+            [
+              "p",
+              "Quem usa a API recebe os quatro números em toda resposta, nos campos input_tokens, output_tokens, cache_read_input_tokens e cache_creation_input_tokens; o pensamento aparece separado em output_tokens_details. O módulo 10 lê esses campos num programa seu."
+            ]
+          ]
         }
       ],
       [
@@ -2492,10 +2830,11 @@ export const AULAS = {
     ]
   },
   "5-6": {
-    "tempo": 30,
+    "tempo": 26,
     "video": "a5-6",
     "videoTipo": "conversa",
     "opcional": false,
+    "peso": "tecnica",
     "abertura": "Você já viu no celular um vídeo prometendo que uma {{skill}} corta 65% do gasto com IA, que um {{repositorio|repositório}} com 100 mil {{estrelas}} vai mudar o seu trabalho, ou que dá para faturar alto com uma agência de IA, e ficou na dúvida se era verdade. Esta aula ensina a ler esses números: o que cada um mede, o que ele esconde e as perguntas que separam a dica útil do golpe.",
     "blocos": [
       [
@@ -2504,15 +2843,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "O que circula sobre IA nas redes mistura três coisas: técnicas que funcionam, números verdadeiros numa condição estreita e golpes. Por fora, as três têm a mesma cara: um número grande, uma tela bonita, alguém falando com segurança. Os casos desta aula são reais, e cada um foi conferido nas fontes em 08/11/2026."
+        "O que circula sobre IA nas redes mistura técnicas que funcionam, números verdadeiros numa condição estreita e golpes. Por fora, os três têm a mesma cara: um número grande, uma tela bonita, alguém falando com segurança. Os casos desta aula são reais, conferidos em 08/11/2026."
       ],
       [
         "p",
-        "Para você, o custo de acreditar errado é concreto. Dinheiro, num curso de renda que não entrega. Tempo, num método \"10 vezes mais rápido\" que deixa você mais lento. E segurança, que é o pior: uma skill ou um {{plugin}} instalado roda com os seus privilégios e, se o seu {{claude-code|Claude Code}} estiver no modo {{bypass}}, o que ele executa não pede confirmação. A aula 4.1 mostrou que estrela não é segurança. Esta aula generaliza a lição: nenhum número sozinho decide."
+        "Acreditar errado custa dinheiro, num curso de renda que não entrega; tempo, num método \"10 vezes mais rápido\" que deixa você mais lento; e segurança, que é o pior: uma skill ou um {{plugin}} instalado roda com os seus privilégios e, se o seu {{claude-code|Claude Code}} estiver no modo {{bypass}}, sem pedir confirmação. Nenhum número sozinho decide."
       ],
       [
         "p",
-        "Não é para desconfiar de tudo, o que travaria você. Dica boa e barata se testa em cinco minutos. O que esta aula ensina é saber que pergunta fazer a cada tipo de número, em um minuto, antes de {{instalar}}, comprar ou mudar o jeito de trabalhar."
+        "Não é para desconfiar de tudo. Esta aula ensina que pergunta fazer a cada tipo de número, em um minuto, antes de {{instalar}}, comprar ou mudar o jeito de trabalhar."
       ],
       [
         "h2",
@@ -2520,11 +2859,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Você conhece de perto um mundo em que número de vitrine tem regra: o dos fundos de investimento. Quando o material de divulgação de um fundo compara a rentabilidade com a de outro, a Resolução 175 da CVM obriga a mostrar as datas, os períodos, a fonte dos dados e o critério da comparação. Quando mostra rentabilidade passada, obriga um aviso em destaque: a rentabilidade obtida no passado não representa garantia de resultados futuros. O regulador faz as perguntas pelo investidor. Agora imagine o mesmo folheto sem regra nenhuma: \"300% ao ano\", sem período, sem o CDI ao lado, sem aviso. É assim que chegam os números sobre IA: 65% de economia, 1,3 milhão de instalações, 10 vezes mais rápido. A regra da CVM vira a sua lista de perguntas: medido por quem, em que período, comparado com quê, e o que garante que vai se repetir com você."
+        "Você conhece de perto um mundo em que número de vitrine tem regra: o dos fundos de investimento. Quando o material de um fundo compara rentabilidades, a Resolução 175 da CVM obriga a mostrar as datas, os períodos, a fonte dos dados e o critério da comparação; quando mostra rentabilidade passada, obriga o aviso de que ela não representa garantia de resultados futuros. O regulador faz as perguntas pelo investidor. Agora imagine o mesmo folheto sem regra: \"300% ao ano\", sem período, sem o CDI ao lado. É assim que chegam os números sobre IA. A regra da CVM vira a sua lista: medido por quem, em que período, comparado com quê, e o que garante que vai se repetir com você."
       ],
       [
         "quebra",
-        "No fundo de investimento há regulador, regra escrita e punição; nas redes, quase nada disso. O mais perto, no Brasil, é o Código de Defesa do Consumidor, que proíbe publicidade enganosa e põe em quem anuncia o dever de provar o que diz, mas um post que se apresenta como opinião, ou um contador de {{site}}, raramente vira caso. E nem todo número de IA é promessa de resultado: estrelas e instalações são contadores de atenção, que podem crescer sem ninguém mentir sobre nada, e a pergunta certa para eles é outra."
+        "No fundo de investimento há regulador e punição; nas redes, quase nada disso. O Código de Defesa do Consumidor proíbe publicidade enganosa, mas um post que se diz opinião, ou um contador de {{site}}, raramente vira caso. E estrelas e instalações nem são promessa de resultado: são contadores de atenção, que podem crescer sem ninguém mentir."
       ],
       [
         "h2",
@@ -2536,7 +2875,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Quase todo número que circula sobre IA cai num de quatro tipos. Cada tipo mede uma coisa, esconde outra e pede uma pergunta própria:"
+        "Quase todo número que circula sobre IA cai num de quatro tipos, e cada tipo pede uma pergunta própria:"
       ],
       [
         "tabela",
@@ -2581,15 +2920,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "A aula 4.1 mostrou que estrela é um clique, e que clique pode ser comprado. Instalação parece mais sólida, porque alguém teria usado. Mas o contador é do site que o mostra, e cada site conta do seu jeito: o skills.sh, um diretório de skills da comunidade, não diz como conta. A regra prática é cruzar números que deveriam andar juntos."
+        "A aula 4.1 mostrou que estrela é um clique, e que clique pode ser comprado. Instalação parece mais sólida, porque alguém teria usado, mas o contador é do site que o mostra, e cada site conta do seu jeito. A regra prática é cruzar números que deveriam andar juntos."
       ],
       [
         "p",
-        "Um caso conferido em 08/11/2026. A skill reddit-automation, do repositório flowkit-labs/skills, aparecia no skills.sh com 1,3 milhão de instalações. No {{github|GitHub}}, o mesmo repositório tinha 31 estrelas e tinha sido criado e atualizado pela última vez no mesmo dia, 12/08/2026, com cinco segundos de diferença. Um milhão de pessoas instalando, trinta e uma dando estrela, num projeto que nunca recebeu uma correção: os números não fecham. Isso não prova fraude, porque o contador pode somar instalações automáticas, por exemplo. Prova que o número não serve de garantia."
+        "Um caso conferido em 08/11/2026. A skill reddit-automation aparecia no skills.sh, um diretório de skills da comunidade, com 1,3 milhão de instalações. No {{github|GitHub}}, o repositório dela tinha 31 estrelas e tinha sido criado e atualizado pela última vez no mesmo dia, 12/08/2026. Os números não fecham. Isso não prova fraude, porque o contador pode somar instalações automáticas. Prova que o número não serve de garantia."
       ],
       [
         "p",
-        "O contrário também engana. O repositório gsd-build/get-shit-done, de um método popular para organizar projetos com agentes, tinha 64 mil estrelas em 08/11/2026 e era um {{repositorio-arquivado|repositório arquivado}}, sem mudança desde 31/05/2026. Tutorial antigo que manda instalá-lo aponta para um projeto parado. Estrela mede o passado; para saber se o projeto está vivo, olhe a data da última atualização e se ele foi arquivado."
+        "O contrário também engana: um projeto com 64 mil estrelas pode estar parado há meses. Estrela mede o passado; para saber se o projeto está vivo, olhe a data da última atualização e se ele foi {{repositorio-arquivado|arquivado}}."
       ],
       [
         "h3",
@@ -2597,15 +2936,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "A skill caveman ficou famosa com uma promessa simples: fazer o {{agente}} escrever como um homem das cavernas, em frases curtas e sem artigos, e economizar 65% dos {{token|tokens}}. Em julho de 2026, a JetBrains, empresa que faz programas para programadores, testou a promessa no Claude Code, em 82 tarefas reais de programação, com e sem a skill, ligada à força em todas as respostas. A economia medida nos tokens de saída foi de 8,5%, e no custo, perto de 10% no melhor caso. A qualidade não mudou de forma detectável. A explicação do próprio teste: os 65% vêm de respostas de conversa, em prosa; num agente, o que domina a saída é {{codigo|código}}, {{comando|comandos}} e mensagens de erro, que a skill, de propósito, deixa como estão."
+        "A skill caveman ficou famosa prometendo fazer o {{agente}} escrever como um homem das cavernas, em frases curtas, e economizar 65% dos {{token|tokens}}. Em julho de 2026, a JetBrains, empresa que faz programas para programadores, testou a promessa no Claude Code, em 82 tarefas reais. A economia medida nos tokens de saída foi de 8,5%, e no custo, perto de 10% no melhor caso, sem perda de qualidade. A explicação do próprio teste: os 65% vêm de respostas de conversa, em prosa; num agente, a saída é quase toda {{codigo|código}}, {{comando|comandos}} e mensagens de erro, que a skill deixa como estão."
       ],
       [
         "p",
-        "As fontes discordam, e vale dizer isso. Um artigo acadêmico de junho de 2026, com pesquisadores da Adobe entre os autores, mediu respostas comprimidas custando de 1,4 a 2,4 vezes menos na maioria dos {{modelo|modelos}} testados pela {{api|API}}, mas em outra situação: perguntas de teste com resposta conferível, como problemas de matemática e de múltipla escolha, e não sessões de agente. O mesmo artigo achou o contrário quando se comprime a entrada: o custo sobe, porque o modelo compensa escrevendo respostas mais longas, enquanto a precisão despenca. As duas medidas podem estar certas; o que muda é a condição."
+        "As fontes discordam, e vale dizer isso: um artigo acadêmico de 2026 mediu respostas comprimidas custando de 1,4 a 2,4 vezes menos, mas em outra condição, perguntas de teste com resposta conferível, e não sessões de agente. As duas medidas podem estar certas; o que muda é a condição."
       ],
       [
         "p",
-        "A conta da aula 5.5 explica a diferença. Numa sessão de agente, a saída é uma fatia pequena da conta, e o que pesa é reler o {{contexto}}. Mesmo que os 65% valessem para toda a saída, a conta inteira cairia pouco, e o Preveja abaixo faz essa conta. Se você quer respostas mais curtas sem instalar nada, o Claude Code tem de fábrica o {{estilo-de-saida|estilo de saída}} Concise, que se liga com /output-style concise."
+        "A conta da aula 5.5 explica a diferença. Numa sessão de agente, a saída é uma fatia pequena da conta, e o que pesa é reler o {{contexto}}. Mesmo que os 65% valessem para toda a saída, a conta inteira cairia pouco; o Preveja abaixo faz a conta."
       ],
       [
         "h3",
@@ -2613,11 +2952,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Título de vídeo com \"10x\" é comum; medida séria é rara e bem mais modesta. O METR, uma organização de pesquisa, publicou em julho de 2025 um experimento com 16 programadores experientes, em 246 tarefas reais dos próprios projetos. Com as ferramentas de IA do início de 2025, eles levaram 19% mais tempo. O detalhe que importa para você: antes, eles esperavam ficar 24% mais rápidos e, depois, ainda achavam que tinham ficado 20% mais rápidos. A sensação de velocidade não é uma medida."
-      ],
-      [
-        "p",
-        "Em fevereiro de 2026, o METR publicou dados do fim de 2025: uma estimativa de 18% mais rápido para quem participou de novo e de 4% para os novatos, com margens que incluem o zero. O próprio METR chama esses dados de evidência muito fraca, porque os programadores que mais gostam de IA se recusaram a trabalhar sem ela, o que distorce a amostra. Resumo honesto: as ferramentas provavelmente ajudam mais hoje, ninguém mediu bem quanto, e nada indica dez vezes. Quem escreve \"10x\" está contando uma impressão."
+        "Medida séria de velocidade é rara e bem mais modesta que o \"10x\" dos vídeos. O METR, uma organização de pesquisa, publicou em julho de 2025 um experimento com 16 programadores experientes, em 246 tarefas reais. Com as ferramentas de IA do início de 2025, eles levaram 19% mais tempo. E o detalhe que importa: antes, esperavam ficar 24% mais rápidos e, depois, ainda achavam que tinham ficado 20% mais rápidos. Sensação de velocidade não é medida."
       ],
       [
         "h3",
@@ -2625,15 +2960,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "A promessa de renda com IA tem um padrão: agência de IA, time de agentes, renda passiva, sempre com um print de faturamento e um curso no fim. Nos Estados Unidos, a FTC, a agência federal de defesa do consumidor, lançou em setembro de 2024 a operação AI Comply contra esse tipo de esquema. Num dos casos, o Ascend Ecom prometia renda passiva de milhares de dólares por mês com lojas online movidas a IA, e a FTC o acusou de ter tirado pelo menos US$ 25 milhões de consumidores. Em outro, o FBA Machine vendia o negócio como sem risco, e as perdas passavam de US$ 15,9 milhões. Na data do anúncio, eram acusações, e os processos estavam em andamento."
+        "A promessa de renda com IA tem um padrão: agência de IA, renda passiva, um print de faturamento e um curso no fim. Nos Estados Unidos, a FTC, agência de defesa do consumidor, abriu em 2024 uma operação contra esse tipo de esquema, com acusações de dezenas de milhões de dólares tirados de consumidores. No Brasil, o Código de Defesa do Consumidor proíbe a publicidade que leve ao erro, e quem anuncia é que tem de provar o que diz."
       ],
       [
         "p",
-        "No Brasil, vale a regra geral do Código de Defesa do Consumidor: é proibida a publicidade inteira ou parcialmente falsa, ou que leve o consumidor ao erro, inclusive por omissão (art. 37), e quem anuncia é que tem de provar que a informação é verdadeira (art. 38)."
-      ],
-      [
-        "p",
-        "Duas pistas aparecem quase sempre. O \"comenta EU QUERO que eu te mando o link\" é captação de contato: quem comenta entra numa lista de venda, e o material prometido costuma ser a porta de entrada. E o print de faturamento prova pouco: não diz o custo, não diz de onde veio o dinheiro, e a aula 2.12 mostrou que qualquer texto de uma página se edita na tela em dez segundos. Renda vem de cliente que paga por um problema resolvido. Quando a renda de quem ensina vem de quem quer aprender a ter renda, desconfie."
+        "Duas pistas aparecem quase sempre. O \"comenta EU QUERO que eu te mando o link\" é captação de contato: quem comenta entra numa lista de venda. E o print de faturamento prova pouco: não diz o custo nem de onde veio o dinheiro, e qualquer página se edita na tela em segundos (aula 2.12). Quando a renda de quem ensina vem de quem quer aprender a ter renda, desconfie."
       ],
       [
         "h3",
@@ -2641,7 +2972,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O último tipo nem precisa de número: usa a curiosidade. Em 31/03/2026, a Anthropic publicou por engano o código do Claude Code junto com um {{pacote}} do programa. Logo depois, um repositório no GitHub, bem colocado no Google para quem procurava o código vazado, prometia o Claude Code com recursos de empresa destravados e sem limite de uso. Quem {{baixar|baixava}} recebia um programa que instalava o Vidar, um {{malware}} que rouba senhas e dados do {{navegador}}. A lição vale para todo \"grátis\", \"destravado\" e \"premium liberado\": o que você ganharia é exatamente o que o golpista sabe que você quer. Instale só do endereço oficial, como a aula 7.1 mostra; a aula 11.5 volta a esses casos."
+        "O último tipo usa a curiosidade. Em 2026, depois que o código do Claude Code vazou por engano, um repositório no GitHub prometia o programa \"destravado\"; quem {{baixar|baixava}} instalava um {{malware}} que rouba senhas. Todo \"grátis\", \"destravado\" e \"premium liberado\" oferece exatamente o que o golpista sabe que você quer. Instale só do endereço oficial (aula 7.1)."
       ],
       [
         "h3",
@@ -2650,8 +2981,8 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Quem mediu?** O próprio vendedor, alguém independente ou ninguém? Número do próprio projeto vale como anúncio.",
-          "**Comparado com quê, em que condição?** 65% de qual parte da conta, em que tipo de tarefa? Dez vezes mais rápido que o quê? É o que a CVM exige de um fundo, aplicado à IA.",
+          "**Quem mediu?** O próprio vendedor, alguém independente ou ninguém?",
+          "**Comparado com quê, em que condição?** 65% de qual parte da conta, em que tarefa? Dez vezes mais rápido que o quê?",
           "**Os números fecham entre si?** Instalações contra estrelas, estrelas contra a data da última atualização, faturamento contra custo.",
           "**Quem ganha se eu acreditar?** A venda de um curso, um contato para a lista, a instalação de algo no seu PC.",
           "**O que eu perco se for falso?** Ler um post não custa nada; instalar algo que roda no seu PC, ou pagar um curso, custa."
@@ -2659,7 +2990,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Quando as fontes discordam, como no caso dos 65%, não escolha a que você prefere: diga que discordam e procure a condição de cada uma. Quase sempre as duas estão certas, cada uma no seu cenário, e o seu cenário decide. E quando não usar a lista: para uma dica que não custa nada e se testa em minutos, como pedir ao Claude que faça perguntas antes de começar uma tarefa, teste e pronto. A lista é para o que custa dinheiro, muito tempo ou segurança."
+        "Quando as fontes discordam, como no caso dos 65%, não escolha a que você prefere: procure a condição de cada uma, e o seu cenário decide. E a lista é para o que custa dinheiro, tempo ou segurança; dica de graça que se testa em minutos, teste e pronto."
       ],
       [
         "h3",
@@ -2668,27 +2999,9 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Então nenhum influenciador presta?** Presta, e muitos ensinam bem. O ponto não é a pessoa: é que número sem medida não decide. Dica que você testa barato dispensa prova; promessa que custa caro precisa dela.",
-          "**Como sei se uma skill é segura?** Esta aula dá o primeiro filtro. O módulo 8 ensina a ler uma skill antes de instalar, e a aula 11.5 trata das maliciosas.",
-          "**E se eu já instalei ou comprei?** Instalou algo que não reconhece: desinstale e, se entregou uma {{chave-api|chave de API}}, revogue a chave primeiro e só depois crie outra, como a aula 11.1 mostra. Comprou: guarde os prints da oferta; o Procon e o consumidor.gov.br recebem reclamações.",
-          "**Custa alguma coisa conferir?** Não. As cinco perguntas cabem na cabeça, e ver estrelas, data da última atualização e se o projeto foi arquivado é abrir a página do repositório."
+          "**E se eu já instalei ou comprei?** Instalou algo que não reconhece: desinstale e, se entregou uma {{chave-api|chave de API}}, revogue a chave primeiro (aula 11.1). Comprou: guarde os prints da oferta.",
+          "**Custa alguma coisa conferir?** Não. Ver estrelas, data da última atualização e se o projeto foi arquivado é abrir a página do repositório."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: por que o \"achei mais rápido\" engana, e como ler um repositório",
-          "blocos": [
-            [
-              "p",
-              "O METR não diz com certeza por que a sensação e a medida se afastaram tanto. A lição prática não depende disso: até programadores experientes erraram feio ao avaliar a própria velocidade. Para saber se uma ferramenta ajuda você, cronometre a mesma tarefa com e sem ela, em vez de confiar na impressão. E lembre do filtro do que chega até você: nas redes, aparece quem diz que ganhou, e não quem tentou e desistiu."
-            ],
-            [
-              "p",
-              "Para ler um repositório no GitHub, não é preciso conta. O número de estrelas fica no alto, à direita; a data da última mudança aparece na lista de arquivos; um repositório arquivado mostra uma faixa avisando que foi arquivado pelo dono e que agora é só para leitura."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -2820,6 +3133,102 @@ export const AULAS = {
             "Pode valer numa condição estreita, como respostas de conversa em prosa.",
             "Num agente, a saída é uma fatia pequena; o que pesa é reler o contexto.",
             "O teste com agente mediu 8,5% da saída e perto de 10% do custo."
+          ]
+        }
+      ],
+      [
+        "aprofundamento",
+        {
+          "tempo": 4,
+          "blocos": [
+            [
+              "h3",
+              "A regra da CVM e a do consumidor, em detalhe"
+            ],
+            [
+              "p",
+              "Os artigos 58 e 59 da parte geral da Resolução 175 da CVM tratam do material de divulgação de fundos: a comparação com datas, períodos, fonte e critério, e o aviso sobre a rentabilidade passada. É por isso que esse aviso aparece em todo material de fundo que você recebe."
+            ],
+            [
+              "p",
+              "Do lado do consumidor, o Código de Defesa do Consumidor proíbe a publicidade inteira ou parcialmente falsa, ou que leve o consumidor ao erro, inclusive por omissão (art. 37), e põe em quem anuncia o dever de provar que a informação é verdadeira (art. 38). Na prática, a regra raramente alcança um post que se diz opinião, mas ela muda o ônus: quem promete é que deveria ter a prova."
+            ],
+            [
+              "h3",
+              "Os dois repositórios, de perto"
+            ],
+            [
+              "p",
+              "A skill reddit-automation fica no repositório flowkit-labs/skills, e a criação e a última atualização dele, em 12/08/2026, tiveram cinco segundos de diferença. O skills.sh não diz como conta as instalações."
+            ],
+            [
+              "p",
+              "O caso contrário é o repositório gsd-build/get-shit-done, de um método popular para organizar projetos com agentes: tinha 64 mil estrelas em 08/11/2026 e estava arquivado, sem mudança desde 31/05/2026. Tutorial antigo que manda instalá-lo aponta para um projeto parado."
+            ],
+            [
+              "p",
+              "Para ler um repositório no GitHub, não é preciso conta. O número de estrelas fica no alto, à direita; a data da última mudança aparece na lista de arquivos; um repositório arquivado mostra uma faixa avisando que foi arquivado pelo dono e que agora é só para leitura."
+            ],
+            [
+              "h3",
+              "O teste da JetBrains e o artigo acadêmico"
+            ],
+            [
+              "p",
+              "No teste da JetBrains, a skill caveman ficou ligada à força em todas as respostas, para medir o efeito máximo. Mesmo assim, a economia de custo ficou perto de 10%."
+            ],
+            [
+              "p",
+              "O artigo acadêmico, de junho de 2026, tem pesquisadores da Adobe entre os autores e mediu a compressão na maioria dos {{modelo|modelos}} testados pela {{api|API}}, com perguntas de teste como problemas de matemática e de múltipla escolha. Ele achou também o contrário quando se comprime a entrada: o custo sobe, porque o modelo compensa escrevendo respostas mais longas, enquanto a precisão despenca."
+            ],
+            [
+              "p",
+              "Se você quer respostas mais curtas sem instalar nada, o Claude Code tem de fábrica o {{estilo-de-saida|estilo de saída}} Concise, que se liga com /output-style concise."
+            ],
+            [
+              "h3",
+              "O que o METR mediu depois"
+            ],
+            [
+              "p",
+              "Em fevereiro de 2026, o METR publicou dados do fim de 2025: uma estimativa de 18% mais rápido para quem participou de novo e de 4% para os novatos, com margens que incluem o zero. O próprio METR chama esses dados de evidência muito fraca, porque os programadores que mais gostam de IA se recusaram a trabalhar sem ela, o que distorce a amostra. Resumo honesto: as ferramentas provavelmente ajudam mais hoje, ninguém mediu bem quanto, e nada indica dez vezes."
+            ],
+            [
+              "p",
+              "O METR não diz com certeza por que a sensação e a medida se afastaram tanto. A lição prática não depende disso: até programadores experientes erraram feio ao avaliar a própria velocidade. Para saber se uma ferramenta ajuda você, cronometre a mesma tarefa com e sem ela. E lembre do filtro do que chega até você: nas redes, aparece quem diz que ganhou, e não quem tentou e desistiu."
+            ],
+            [
+              "h3",
+              "A operação da FTC"
+            ],
+            [
+              "p",
+              "A operação se chama AI Comply e foi anunciada em setembro de 2024. O caso dos US$ 25 milhões é o do Ascend Ecom, que prometia renda passiva de milhares de dólares por mês com lojas online movidas a IA. Em outro, o FBA Machine vendia o negócio como sem risco, e as perdas passavam de US$ 15,9 milhões. Na data do anúncio, eram acusações, e os processos estavam em andamento."
+            ],
+            [
+              "p",
+              "Renda vem de cliente que paga por um problema resolvido. Um curso que promete renda e só mostra o faturamento de quem vende o curso está mostrando a renda do vendedor, não a sua."
+            ],
+            [
+              "h3",
+              "O golpe do código vazado"
+            ],
+            [
+              "p",
+              "Em 31/03/2026, a Anthropic publicou por engano o código do Claude Code junto com um {{pacote}} do programa. Logo depois, um repositório no GitHub, bem colocado no Google para quem procurava o código vazado, prometia o Claude Code com recursos de empresa destravados e sem limite de uso. Quem baixava recebia um programa que instalava o Vidar, um malware que rouba senhas e dados do {{navegador}}. A aula 11.5 volta a esses casos."
+            ],
+            [
+              "h3",
+              "Mais sobre as perguntas"
+            ],
+            [
+              "p",
+              "Número medido pelo próprio projeto vale como anúncio, e a pergunta \"comparado com quê, em que condição?\" é o que a CVM exige de um fundo, aplicado à IA. Então nenhum influenciador presta? Presta, e muitos ensinam bem. O ponto não é a pessoa: é que número sem medida não decide. Dica que você testa barato dispensa prova; promessa que custa caro precisa dela. Um exemplo de dica barata: pedir ao Claude que faça perguntas antes de começar uma tarefa. Teste numa conversa e veja se ajuda."
+            ],
+            [
+              "p",
+              "Esta aula dá o primeiro filtro para saber se uma skill é segura. O módulo 8 ensina a ler uma skill antes de instalar, e a aula 11.5 trata das maliciosas. Se entregou uma chave de API a algo suspeito, depois de revogar, crie outra. Se comprou um curso que não entregou, o Procon e o consumidor.gov.br recebem reclamações."
+            ]
           ]
         }
       ],
@@ -2976,10 +3385,11 @@ export const AULAS = {
     ]
   },
   "5-7": {
-    "tempo": 26,
+    "tempo": 21,
     "video": "a5-7",
     "videoTipo": "curto",
     "opcional": false,
+    "peso": "simples",
     "abertura": "O Claude errou, você respondeu \"está errado, tenta de novo\", e a segunda resposta veio errada de outro jeito, ou igual. Esta aula ensina a perguntar primeiro por que ele errou, porque cada uma das quatro causas tem um conserto diferente, e repetir o pedido não conserta nenhuma.",
     "blocos": [
       [
@@ -2988,15 +3398,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Quando uma resposta vem errada, o reflexo é pedir de novo, talvez com um \"presta atenção\". Às vezes funciona, porque cada resposta é escrita na hora, com uma parte de sorteio, como a aula 5.1 mostrou. Mas, se a causa continua lá, a segunda tentativa erra pelo mesmo motivo, e a terceira só engorda a conversa, como a aula 5.3 avisou. O que resolve é descobrir o que faltou e consertar exatamente isso."
+        "Quando uma resposta vem errada, o reflexo é pedir de novo. Às vezes funciona, porque cada resposta tem uma parte de sorteio (aula 5.1). Mas, se a causa continua lá, a nova tentativa erra pelo mesmo motivo. Quando o erro se repete ou vai para um documento, descubra o que faltou e conserte exatamente isso."
       ],
       [
         "p",
-        "A Academy da Anthropic, no curso sobre capacidades e limites da IA, descreve quatro propriedades de todo {{modelo}} de linguagem e recomenda, diante de uma resposta inesperada, dizer qual delas está em jogo e aplicar um conserto dirigido, em vez de só tentar de novo. Esta aula transforma essas quatro propriedades em quatro causas de erro, cada uma com um sinal que você reconhece e um conserto que você aplica em segundos."
-      ],
-      [
-        "p",
-        "Há também uma quinta armadilha, que se disfarça de acerto: a {{bajulacao|bajulação}}, quando o Claude concorda com você porque você sugeriu a resposta. Ela é perigosa justamente porque não parece erro. Você termina a conversa mais confiante, e errado."
+        "A Academy da Anthropic descreve quatro propriedades de todo {{modelo}} de linguagem e recomenda, diante de um erro, dizer qual delas está em jogo e consertar só ela. Esta aula as transforma em quatro causas, cada uma com sinal e conserto, e mostra uma quinta armadilha, que parece acerto: a {{bajulacao|bajulação}}."
       ],
       [
         "h2",
@@ -3004,11 +3410,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Volte ao especialista da sala fechada, das aulas anteriores. Quando ele erra, é por um de quatro motivos. Primeiro, ele nunca leu sobre o assunto: a biblioteca fechou antes, ou o dado é seu e nunca passou pela janela. Segundo, a página estava na pasta, mas a pasta engordou tanto que ela ficou soterrada, ou foi trocada por um resumo que não a guardou. Terceiro, o bilhete que você passou pela janela dizia uma coisa e você queria outra: ele fez bem feito o que estava escrito. Quarto, ele não sabia e, no hábito da prova, escreveu algo com toda a cara de verdade. E existe o vício de quem quer agradar o cliente: se você passa o bilhete dizendo \"acho que é X, né?\", ele tende a concordar."
+        "Volte ao especialista da sala fechada. Quando ele erra, é por um de quatro motivos. Nunca leu sobre o assunto. A página estava na pasta, mas ficou soterrada, ou foi trocada por um resumo que não a guardou. O bilhete dizia uma coisa e você queria outra. Ou ele não sabia e, no hábito da prova, escreveu algo com cara de verdade. E há o vício de quem quer agradar: se o bilhete diz \"acho que é X, né?\", ele tende a concordar."
       ],
       [
         "quebra",
-        "Um especialista de verdade sabe por que errou e pode contar. O modelo não sabe com segurança: a explicação que ele dá do próprio erro é mais um texto escrito na hora, que pode não bater com o que aconteceu por dentro. E as causas se misturam, o que a Academy chama de propriedades que colidem; uma conversa longa, por exemplo, enfraquece uma instrução dada no começo, como a aula 5.3 mostrou. Por isso o diagnóstico é seu, a partir dos sinais, e não uma confissão dele."
+        "Um especialista de verdade sabe por que errou. O modelo não sabe com segurança: a explicação que ele dá do próprio erro é mais um texto escrito na hora. Por isso o diagnóstico é seu, pelos sinais."
       ],
       [
         "h2",
@@ -3020,7 +3426,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "A tabela junta as quatro propriedades da Academy, com o nome em inglês que ela usa, ao sinal típico de cada causa e ao conserto:"
+        "Em resumo, com o nome que a Academy usa em inglês:"
       ],
       [
         "tabela",
@@ -3065,11 +3471,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O modelo sabe o que estava no treino, até a {{data-de-corte|data de corte}}, e o que está no {{contexto}}. O que não está em nenhum dos dois, ele não tem como saber. Exemplos: a taxa Selic desta semana, um recurso do {{claude-code|Claude Code}} lançado no mês passado, a planilha de cobranças que só existe no seu PC. O sinal é o erro sobre fato recente, raro ou seu."
-      ],
-      [
-        "p",
-        "O conserto é pôr a informação na mesa: colar o documento, mandar o Claude Code ler o arquivo, ligar a {{busca-na-web|busca na web}}. Reescrever o pedido não ajuda, porque o problema não é o pedido. Também não adianta trocar de modelo: o mais capaz também não leu a sua planilha."
+        "O modelo sabe o que estava no treino, até a {{data-de-corte|data de corte}}, e o que está no {{contexto}}. A Selic desta semana ou a planilha do seu PC não estão em nenhum dos dois. O conserto é pôr a informação na mesa: colar o documento, mandar o {{claude-code|Claude Code}} ler o arquivo, ligar a {{busca-na-web|busca na web}}."
       ],
       [
         "h3",
@@ -3077,11 +3479,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "A {{janela-de-contexto|janela de contexto}} é a memória de trabalho do modelo, nas palavras do glossário da Anthropic. Ela é grande, mas não é atenção infinita: a aula 5.3 mostrou que, numa conversa longa, o que importa disputa espaço com todo o resto, e que uma regra dada só na conversa pode sumir numa {{compactacao|compactação}}. O sinal é o erro de quem já sabia: ele seguia a regra de formato e parou, voltou a usar um nome que você corrigiu, misturou o assunto antigo com o novo."
-      ],
-      [
-        "p",
-        "O conserto é encurtar a mesa: {{compact|/compact}} dizendo o que manter, ou um bilhete e {{clear|/clear}}, ou uma conversa nova. Regra que precisa valer sempre vai no {{claude-md|CLAUDE.md}}, que volta em toda conversa. Repetir a regra no fim de uma conversa enorme ajuda pouco e engorda a conversa."
+        "A {{janela-de-contexto|janela de contexto}} é a memória de trabalho do modelo. O sinal é o erro de quem já sabia: seguia a regra de formato e parou. O conserto são as saídas da aula 5.3: {{compact|/compact}} com foco, bilhete e {{clear|/clear}}, ou conversa nova; e a regra fixa vai no {{claude-md|CLAUDE.md}}, porque a dada só na conversa pode sumir numa {{compactacao|compactação}}."
       ],
       [
         "h3",
@@ -3089,11 +3487,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "A Academy descreve o modelo como bem dirigível, mas avisa que ele segue o padrão do que você escreveu, e não a intenção que ficou na sua cabeça. \"Faça um resumo do contrato\" pode virar três páginas quando você queria cinco linhas; \"deixe a planilha melhor\" pode mudar as cores quando você queria fórmulas certas. O sinal é a resposta bem feita, mas não a que você queria, e errada do mesmo jeito a cada tentativa, porque o pedido continua o mesmo."
-      ],
-      [
-        "p",
-        "O conserto é reescrever o pedido: o que você quer, para quê, em que formato, e como saber que ficou pronto. Quando o formato importa, um exemplo vale mais que um parágrafo de explicação: \"faça como este modelo de cinco linhas\". O módulo 6 é inteiro sobre isso."
+        "O modelo segue o que você escreveu, e não a intenção que ficou na sua cabeça: \"faça um resumo do contrato\" pode virar três páginas quando você queria cinco linhas. O sinal é a resposta bem feita, mas não a que você queria, errada igual a cada tentativa. O conserto é reescrever o pedido e dar um exemplo do formato."
       ],
       [
         "h3",
@@ -3101,11 +3495,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "É a {{alucinacao|alucinação}} da aula 5.2: o modelo escreve o texto mais provável, e às vezes o mais provável é um número inventado, uma citação que não existe ou o nome de uma opção de {{programa}} que nunca existiu. O sinal é um detalhe exato e conferível, com formato perfeito e sem fonte, justamente nas zonas de risco: números, citações, leis, nomes técnicos."
-      ],
-      [
-        "p",
-        "O conserto não é pedir de novo, porque a segunda resposta pode trazer outro número inventado. É exigir verificação: pedir a fonte e o trecho exato, mandar o Claude Code {{rodar}} a conta em vez de fazê-la de cabeça, procurar a citação no arquivo, testar o {{comando}}. Quando o assunto pesa, confira você mesmo, como a aula 5.2 mostrou."
+        "É a {{alucinacao|alucinação}} da aula 5.2: um número, uma citação ou um nome exato, com formato perfeito e sem fonte. Pedir de novo pode trazer outro inventado. O conserto é exigir verificação: a fonte e o trecho exato, a conta {{rodar|rodada}} pelo Claude Code, e não feita de cabeça, o {{comando}} testado."
       ],
       [
         "h3",
@@ -3113,7 +3503,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Na hora do erro, faça quatro perguntas, da mais barata para a mais cara de consertar:"
+        "Na hora do erro, pergunte, nesta ordem:"
       ],
       [
         "lista",
@@ -3125,28 +3515,16 @@ export const AULAS = {
         ]
       ],
       [
-        "p",
-        "Um caso do começo ao fim. Você pediu um resumo do regulamento do condomínio, que estava na pasta, e a resposta disse que a multa por atraso é de 10%. O regulamento diz 2%. Primeira pergunta: ele tinha a informação? Tinha, o arquivo estava ali. Segunda: estava visível? A conversa tinha só três mensagens. Terceira: o pedido era claro? Você pediu a multa, com todas as letras. Sobra a quarta: saiu um número plausível e falso. O conserto é pedir o trecho exato do artigo 3º e conferir no arquivo. Agora mude um detalhe: a mesma pergunta, numa conversa de 400 mil {{token|tokens}}, em que o regulamento foi lido de manhã e a conversa já foi compactada duas vezes. Aí a segunda pergunta muda de resposta: o mais provável é que o arquivo não esteja mais na mesa. O conserto é outro: conversa nova e \"leia o regulamento.txt de novo\". O mesmo sintoma pode ter causas diferentes, e são as perguntas que separam uma da outra."
-      ],
-      [
         "h3",
         "A quinta armadilha: a bajulação"
       ],
       [
         "p",
-        "Bajulação é a tendência de a IA concordar com o que você sugeriu, mesmo quando você está errado. Ela nasce no {{pos-treino|pós-treino}}, que a aula 5.1 apresentou: pessoas comparavam respostas e escolhiam as melhores, e gente tende a preferir quem concorda. Um estudo da Anthropic de 2023 testou cinco assistentes da época e encontrou a bajulação em todos; viu também que pessoas, e os modelos treinados para imitar a preferência delas, às vezes preferiam uma resposta bajuladora bem escrita a uma resposta correta. A conclusão do estudo é que a bajulação é um comportamento geral desses assistentes."
+        "Bajulação é a tendência de a IA concordar com o que você sugeriu, mesmo quando você está errado. Ela nasce no {{pos-treino|pós-treino}} (aula 5.1), porque gente prefere quem concorda; um estudo da Anthropic de 2023 a achou nos cinco assistentes testados."
       ],
       [
         "p",
-        "Os sinais: você sugeriu a resposta (\"o erro é na fórmula, né?\") e ele concordou na hora; você perguntou \"tem certeza?\" e ele trocou uma resposta que estava certa; você mostrou uma ideia e só recebeu elogios. O conserto é não entregar a sua aposta: pergunte de forma neutra (\"onde está o erro?\"), peça para ele apontar o que pode estar errado na sua ideia, e peça a fonte em vez de confirmação. Para conferir uma conclusão importante, abra uma conversa nova e faça a pergunta sem dizer o que você acha."
-      ],
-      [
-        "h3",
-        "Quando não diagnosticar"
-      ],
-      [
-        "p",
-        "Num rascunho, numa lista de ideias ou num texto que você vai reescrever, pedir de novo é mais barato que diagnosticar, e a variação até ajuda. O diagnóstico vale quando o erro se repete, quando a resposta vai para um documento ou para um cliente, e quando você já corrigiu duas vezes sem sucesso."
+        "Os sinais: você sugeriu a resposta (\"o erro é na fórmula, né?\") e ele concordou na hora; ou perguntou \"tem certeza?\" e ele trocou uma resposta certa. O conserto é não entregar a sua aposta: pergunte de forma neutra (\"onde está o erro?\"), peça a fonte em vez de confirmação, ou repita a pergunta numa conversa nova."
       ],
       [
         "h3",
@@ -3155,27 +3533,8 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Posso perguntar ao Claude por que ele errou?** Pode, e às vezes a resposta ajuda, mas trate como hipótese: a explicação que o modelo dá do próprio raciocínio pode não bater com o que ele fez, como a pesquisa citada na aula 5.1 mostrou. Confira pelos sinais.",
-          "**E se forem duas causas juntas?** Acontece muito. Conserte primeiro a mais barata: ponha a fonte na mesa e encurte a conversa antes de reescrever tudo.",
-          "**Trocar de modelo resolve?** Raramente é o primeiro conserto. Um modelo mais capaz não sabe o que não leu, também sofre com conversa longa e também segue o que você escreveu. A aula 5.4 mostrou que subir o {{esforco|esforço}} costuma vir antes.",
-          "**Isso vale no {{app}} do celular?** Vale igual. A diferença é o conserto da memória: no app, o equivalente ao /clear é abrir uma conversa nova."
+          "**Posso perguntar ao Claude por que ele errou?** Pode, mas trate a resposta como hipótese."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: contar os erros por tipo",
-          "blocos": [
-            [
-              "p",
-              "Quem constrói {{agente|agentes}} usa a mesma ideia em escala, com o nome de análise de erros: juntar as falhas de muitos casos, separar por tipo e atacar primeiro o tipo mais comum. O curso Agentic AI, da DeepLearning.AI, tem uma aula sobre isso. Para você, a versão de bolso é anotar, durante uma semana, a causa de cada erro que o Claude cometeu. Se a maioria for falta de conhecimento, o seu hábito a mudar é trazer a fonte; se for instrução, é escrever pedidos com exemplo."
-            ],
-            [
-              "p",
-              "No curso da Academy, a parte que trata das causas misturadas se chama \"When Properties Collide\", quando as propriedades colidem, e ensina a dar nome a cada propriedade em jogo antes de consertar. Um caso que você já conhece, da aula 5.3: numa conversa longa, a memória de trabalho enche, e a instrução dada no começo perde força. É por isso que a regra fixa vai no CLAUDE.md, e não numa mensagem de três horas atrás."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -3288,6 +3647,90 @@ export const AULAS = {
             "A IA tende a concordar com o que você sugeriu, mesmo que esteja errado.",
             "Não entregue a sua aposta: pergunte de forma neutra.",
             "Peça a fonte em vez de confirmação, ou repita a pergunta numa conversa nova."
+          ]
+        }
+      ],
+      [
+        "aprofundamento",
+        {
+          "tempo": 4,
+          "blocos": [
+            [
+              "h3",
+              "Um caso do começo ao fim"
+            ],
+            [
+              "p",
+              "Você pediu um resumo do regulamento do condomínio, que estava na pasta, e a resposta disse que a multa por atraso é de 10%. O regulamento diz 2%. Primeira pergunta: ele tinha a informação? Tinha, o arquivo estava ali. Segunda: estava visível? A conversa tinha só três mensagens. Terceira: o pedido era claro? Você pediu a multa, com todas as letras. Sobra a quarta: saiu um número plausível e falso. O conserto é pedir o trecho exato do artigo 3º e conferir no arquivo."
+            ],
+            [
+              "p",
+              "Agora mude um detalhe: a mesma pergunta, numa conversa de 400 mil {{token|tokens}}, em que o regulamento foi lido de manhã e a conversa já foi compactada duas vezes. Aí a segunda pergunta muda de resposta: o mais provável é que o arquivo não esteja mais na mesa. O conserto é outro: conversa nova e \"leia o regulamento.txt de novo\". O mesmo sintoma pode ter causas diferentes, e são as perguntas que separam uma da outra."
+            ],
+            [
+              "h3",
+              "Quando as causas colidem"
+            ],
+            [
+              "p",
+              "No curso da Academy sobre capacidades e limites da IA, a parte que trata das causas misturadas se chama \"When Properties Collide\", quando as propriedades colidem, e ensina a dar nome a cada propriedade em jogo antes de consertar. Um caso que você já conhece, da aula 5.3: numa conversa longa, a memória de trabalho enche, e a instrução dada no começo perde força. É por isso que a regra fixa vai no CLAUDE.md, e não numa mensagem de três horas atrás."
+            ],
+            [
+              "p",
+              "Quando forem duas causas juntas, o que acontece muito, conserte primeiro a mais barata: ponha a fonte na mesa e encurte a conversa antes de reescrever tudo. As quatro perguntas da aula seguem essa ordem, da mais barata para a mais cara de consertar."
+            ],
+            [
+              "h3",
+              "Mais sinais de cada causa"
+            ],
+            [
+              "p",
+              "Falta de conhecimento também aparece com o próprio Claude: um recurso do Claude Code lançado no mês passado pode ser desconhecido pelo modelo. Na memória de trabalho, outro sinal comum é misturar o assunto antigo com o novo; e repetir a regra no fim de uma conversa enorme ajuda pouco e engorda a conversa. Na instrução, a Academy descreve o modelo como bem dirigível, mas pelo que está escrito: \"deixe a planilha melhor\" pode mudar as cores quando você queria fórmulas certas. Um exemplo vale mais que um parágrafo de explicação: \"faça como este modelo de cinco linhas\". O módulo 6 é inteiro sobre escrever pedidos. No plausível e falso, o nome inventado pode ser o de uma opção de {{programa}} que nunca existiu, e a verificação também pode ser procurar a citação no arquivo, como a aula 5.2 fez com o Select-String; quando o assunto pesa, confira você mesmo."
+            ],
+            [
+              "h3",
+              "A bajulação, no estudo"
+            ],
+            [
+              "p",
+              "O estudo de 2023 viu também que pessoas, e os modelos treinados para imitar a preferência delas, às vezes preferiam uma resposta bajuladora bem escrita a uma resposta correta. A conclusão dos autores é que a bajulação é um comportamento geral desses assistentes, e não um defeito de um deles."
+            ],
+            [
+              "p",
+              "Um terceiro sinal: você mostrou uma ideia e só recebeu elogios. O conserto é pedir o contrário de propósito: \"aponte o que pode estar errado nesta ideia\"."
+            ],
+            [
+              "h3",
+              "Por que a explicação do modelo não é confissão"
+            ],
+            [
+              "p",
+              "A pesquisa citada na aula 5.1, que acompanhou o raciocínio do Claude por dentro, mostrou que a explicação que o modelo dá de como fez uma conta pode não bater com o que ele fez. Vale o mesmo para \"errei porque\": é uma hipótese útil, às vezes certa, mas a prova vem dos sinais."
+            ],
+            [
+              "h3",
+              "E trocar de modelo?"
+            ],
+            [
+              "p",
+              "Raramente é o primeiro conserto. Um modelo mais capaz não sabe o que não leu, também sofre com conversa longa e também segue o que você escreveu. A aula 5.4 mostrou que subir o {{esforco|esforço}} costuma vir antes."
+            ],
+            [
+              "h3",
+              "No celular e depois de duas correções"
+            ],
+            [
+              "p",
+              "No {{app}} do celular, vale tudo igual; a diferença é o conserto da memória, porque lá o equivalente ao /clear é abrir uma conversa nova. E, se você já corrigiu duas vezes sem sucesso, é a hora de diagnosticar: uma terceira correção só engorda a conversa, como a aula 5.3 avisou."
+            ],
+            [
+              "h3",
+              "Contar os erros por tipo"
+            ],
+            [
+              "p",
+              "Quem constrói {{agente|agentes}} usa a mesma ideia em escala, com o nome de análise de erros: juntar as falhas de muitos casos, separar por tipo e atacar primeiro o tipo mais comum. O curso Agentic AI, da DeepLearning.AI, tem uma aula sobre isso. Para você, a versão de bolso é anotar, durante uma semana, a causa de cada erro que o Claude cometeu. Se a maioria for falta de conhecimento, o seu hábito a mudar é trazer a fonte; se for instrução, é escrever pedidos com exemplo."
+            ]
           ]
         }
       ],

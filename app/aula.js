@@ -19,6 +19,50 @@ function embedHTML(url, link) {
 }
 const NATUREZA = { oficial: 'oficial', comunidade: 'comunidade', imprensa: 'imprensa', 'opinião': 'opinião', opiniao: 'opinião', 'acadêmico': 'acadêmico', academico: 'acadêmico' };
 
+// Aprofundamento (formato de 13/11/2026): caixa opcional depois de "Para fechar", fechada por padrão. Dentro dela só
+// texto, tabela, código, saída e imagem (nada de exercício); outro tipo de bloco não é desenhado (o conferidor acusa).
+export const BLOCOS_APROFUNDAMENTO = ['h3', 'p', 'lista', 'fluxo', 'nota', 'tabela', 'codigo', 'saida', 'imagem'];
+// Blocos que encerram o "Como funciona" (além do próximo h2): é ali que entra o aviso do Aprofundamento.
+const FIM_DA_EXPLICACAO = ['prever', 'pergunta', 'parsons', 'erros', 'lembrar', 'lab', 'quebrado', 'simulador', 'fontes', 'aprofundamento'];
+function fimDoComoFunciona(blocos) {
+  const ini = blocos.findIndex(b => b[0] === 'h2' && /^como funciona$/i.test(String(b[1]).trim()));
+  if (ini < 0) return -1;
+  for (let k = ini + 1; k < blocos.length; k++) if (blocos[k][0] === 'h2' || FIM_DA_EXPLICACAO.includes(blocos[k][0])) return k;
+  return blocos.length;
+}
+const avisoAprof = i => `<p class="aviso-aprof">Quer mais detalhe? <a class="ir-aprof" href="#s${i}">Veja o Aprofundamento, no fim da aula.</a></p>`;
+// Abre o Aprofundamento, rola até ele e leva o foco ao cabeçalho (link do aviso e entrada do menu "Nesta aula").
+function abrirAprof(det) {
+  det.open = true;
+  det.scrollIntoView();
+  det.querySelector('summary')?.focus({ preventScroll: true });
+}
+
+// "Se der errado" do laboratório (achado dos revisores, 28/11/2026): texto com vários casos vira lista, um caso por item;
+// texto de um caso só continua num parágrafo. Os dados não mudam: os casos saem do próprio texto, separados por linha em
+// branco, ou cada um começando pelo sintoma em negrito, ou, no texto corrido, cada frase que começa com "Se". O corte
+// só cai no começo de frase, fora de crases; se algum pedaço ficasse com negrito, crase ou termo aberto, fica o parágrafo.
+export function casosErrado(txt) {
+  const t = String(txt).trim();
+  const inteiro = s => !((s.match(/\*\*/g) || []).length % 2) && !((s.match(/`/g) || []).length % 2) && (s.match(/\{\{/g) || []).length === (s.match(/\}\}/g) || []).length;
+  const fora = i => !((t.slice(0, i).match(/`/g) || []).length % 2);
+  const cortes = re => [...t.matchAll(re)].map(m => m.index + m[1].length).filter(i => i > 0 && fora(i));
+  const parte = c => c.map((i, k) => t.slice(k ? c[k - 1] : 0, i)).concat(t.slice(c[c.length - 1] || 0)).map(s => s.trim()).filter(Boolean);
+  let casos = [t];
+  if (/\n[ \t]*\n/.test(t)) casos = t.split(/\n[ \t]*\n/).map(s => s.trim()).filter(Boolean);
+  else {
+    const neg = cortes(/([.!?]["”)]?\s+)\*\*/g), se = cortes(/([.!?]["”)]?\s+)Se(?=[\s,])/g);
+    if (neg.length + (t.startsWith('**') ? 1 : 0) >= 2) casos = parte(neg);
+    else if (se.length + (/^se(?=[\s,])/i.test(t) ? 1 : 0) >= 2) casos = parte(se);
+  }
+  return casos.length > 1 && casos.every(inteiro) ? casos.map(s => s[0].toUpperCase() + s.slice(1)) : [t];
+}
+function erradoHTML(txt) {
+  const casos = casosErrado(txt);
+  if (casos.length < 2) return `<p class="espera errado"><strong>Se der errado:</strong> ${inline(txt)}</p>`;
+  return `<div class="espera errado"><p><strong>Se der errado:</strong></p><ul class="casos-errado">${casos.map(c => `<li>${inline(c)}</li>`).join('')}</ul></div>`;
+}
+
 // Passo de laboratório: objeto { faz, cola, saida, espera } (formato novo) ou [texto, código, espera] (antigo).
 const passoDe = p => (Array.isArray(p) ? { faz: p[0], cola: p[1], espera: p[2] } : p);
 // Linha do "Coloque na ordem": texto ou { t, recuo, etapa }.
@@ -53,6 +97,11 @@ export function blocoHTML(b, i, ctx) {
     case 'codigo': return `<div class="bloco-codigo" ${db}>${codigoHTML(d.texto ?? '', d.cola === true, d.linguagem, d.rotulo)}</div>`;
     case 'tabela': return `<div class="tab-rola" ${db} tabindex="0" role="region" aria-label="Tabela"><table class="tab"><thead><tr>${d.colunas.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${d.linhas.map(l => `<tr>${l.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     case 'fundo': return `<details class="fundo" ${db}><summary>${esc(d.titulo || 'Para ir mais fundo')}</summary><div class="fundo-corpo">${d.blocos.map((x, j) => blocoHTML(x, `${i}.${j}`, ctx)).join('')}</div></details>`;
+    // Os blocos de dentro levam data-b "i.j" (o índice no dado), como no "fundo": a Busca abre a caixa e rola até o trecho.
+    case 'aprofundamento': {
+      const min = Math.max(1, Math.round(+d.tempo || 0));
+      return `<details class="aprof" id="s${i}" ${db}><summary><span class="aprof-tit">Aprofundamento (opcional)</span><span class="aprof-frase">Vai além do que a aula precisa. Nada daqui cai nos exercícios.</span>${+d.tempo > 0 ? `<span class="aprof-tempo">${min} ${min === 1 ? 'minuto' : 'minutos'} de leitura</span>` : ''}</summary><div class="aprof-corpo">${(d.blocos || []).map((x, j) => (BLOCOS_APROFUNDAMENTO.includes(x[0]) ? blocoHTML(x, `${i}.${j}`, ctx) : '')).join('')}</div></details>`;
+    }
     case 'prever': {
       // vivo: [rótulo, código] desenha o HTML num iframe; [rótulo, código, saída] (ou linguagem que não é HTML) mostra a saída de terminal.
       const vivo = d.vivo || [];
@@ -80,7 +129,7 @@ export function blocoHTML(b, i, ctx) {
       const n = Array.isArray(d.r) ? d.r.length : 1;
       return `<section class="caixa lembrar" ${db} data-chave="${chave}"><h3>Tente lembrar</h3><p>${inline(d.p)}</p><p class="instr">Pense na resposta, sem olhar para cima. Você não precisa escrever nada.</p><button class="botao mostrar" type="button">Ver a resposta</button><div class="resposta" hidden><p class="dica-pontos">A resposta tem ${n} ${n === 1 ? 'ponto' : 'pontos'}. Toque em "Lembrei este" em cada um que você lembrou, depois em Registrar.</p>${pontosHTML(d.r)}<button class="botao cheio lembrar-pronto" type="button">Registrar</button><p class="lembrou-res" aria-live="polite"></p></div></section>`;
     }
-    case 'lab': return `<section class="caixa lab" id="s${i}" ${db}><h3>Laboratório: ${esc(d.titulo)}</h3><p class="onde">${esc(d.lugar)}${d.tempo ? `, ${esc(d.tempo)}` : ''}</p>${d.antes ? `<p>${inline(d.antes)}</p>` : ''}<div class="lab-bts">${d.link && !(d.embed && hostDe(d.link[1]) === hostDe(d.embed)) ? `<a class="botao" href="${esc(d.link[1])}" target="_blank" rel="noopener">${esc(d.link[0])}</a>` : ''}${d.arquivos ? `<a class="botao" href="${esc(d.arquivos)}" download>Baixar os arquivos</a>` : ''}</div>${d.embed ? embedHTML(d.embed, d.link) : ''}<ol>${d.passos.map(passoDe).map((p, k) => `<li><label class="passo"><input type="checkbox" data-lab="${i}-${k}"><span>${inline(p.faz)}</span></label>${p.cola ? codigoHTML(p.cola, true) : ''}${p.saida ? saidaHTML(p.saida, 'O que aparece') : ''}${p.embed ? embedHTML(p.embed) : ''}${p.espera ? `<p class="espera"><strong>O que deve acontecer:</strong> ${inline(p.espera)}</p>` : ''}</li>`).join('')}</ol>${d.errado ? `<p class="espera errado"><strong>Se der errado:</strong> ${inline(d.errado)}</p>` : ''}</section>`;
+    case 'lab': return `<section class="caixa lab" id="s${i}" ${db}><h3>Laboratório: ${esc(d.titulo)}</h3><p class="onde">${esc(d.lugar)}${d.tempo ? `, ${esc(d.tempo)}` : ''}</p>${d.antes ? `<p>${inline(d.antes)}</p>` : ''}<div class="lab-bts">${d.link && !(d.embed && hostDe(d.link[1]) === hostDe(d.embed)) ? `<a class="botao" href="${esc(d.link[1])}" target="_blank" rel="noopener">${esc(d.link[0])}</a>` : ''}${d.arquivos ? `<a class="botao" href="${esc(d.arquivos)}" download>Baixar os arquivos</a>` : ''}</div>${d.embed ? embedHTML(d.embed, d.link) : ''}<ol>${d.passos.map(passoDe).map((p, k) => `<li><label class="passo"><input type="checkbox" data-lab="${i}-${k}"><span>${inline(p.faz)}</span></label>${p.cola ? codigoHTML(p.cola, true) : ''}${p.saida ? saidaHTML(p.saida, 'O que aparece') : ''}${p.embed ? embedHTML(p.embed) : ''}${p.espera ? `<p class="espera"><strong>O que deve acontecer:</strong> ${inline(p.espera)}</p>` : ''}</li>`).join('')}</ol>${d.errado ? erradoHTML(d.errado) : ''}</section>`;
     case 'quebrado': return `<section class="caixa quebrado" ${db}><h3>${esc(d.titulo || 'Laboratório quebrado')}</h3><p>${inline(d.texto)}</p>${d.cola ? `<p class="instr">Para reproduzir, cole:</p>${codigoHTML(d.cola, true)}` : ''}${d.saida || d.codigo ? saidaHTML(d.saida || d.codigo, 'O que apareceu') : ''}<p class="dica"><strong>Dica:</strong> ${inline(d.dica)}</p><button class="botao mostrar" type="button">Ver a causa</button><div class="resposta" hidden>${inline(d.resposta)}</div></section>`;
     case 'simulador': return `<section class="caixa simulador" ${db} data-sim="${esc(d.id)}" data-opcoes="${esc(JSON.stringify(d))}"><h3>${esc(d.titulo || 'Simulador')}</h3><div class="sim-palco"><p>Carregando o simulador…</p></div></section>`;
     case 'fontes': return `<section class="fontes" id="s${i}" ${db}><h2>Fontes desta aula</h2><ul>${d.map(([t, u, n, data, pt]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a><small>${[NATUREZA[n] || n, data ? `conferida em ${data}` : '', pt === 'pt' ? 'em português' : 'em inglês'].filter(Boolean).map(esc).join(' · ')}</small></li>`).join('')}</ul></section>`;
@@ -97,7 +146,11 @@ export function telaAula(id, aula, modulo) {
   const opcional = aula.opcional ?? info.opcional;
   const ctx = { id, conta: { pergunta: 0, lembrar: 0 } };
   const temH2Lab = aula.blocos.some(b => b[0] === 'h2' && /^Laboratório$/i.test(b[1]));
-  const titulos = aula.blocos.map((b, i) => (b[0] === 'h2' ? [i, b[1]] : b[0] === 'lab' && !temH2Lab ? [i, 'Laboratório'] : b[0] === 'fontes' ? [i, 'Fontes'] : null)).filter(Boolean);
+  const titulos = aula.blocos.map((b, i) => (b[0] === 'h2' ? [i, b[1]] : b[0] === 'lab' && !temH2Lab ? [i, 'Laboratório'] : b[0] === 'aprofundamento' ? [i, 'Aprofundamento'] : b[0] === 'fontes' ? [i, 'Fontes'] : null)).filter(Boolean);
+  // Aprofundamento: o bloco sai do fluxo e entra depois de "Para fechar"; o aviso com link fecha o "Como funciona".
+  const iAprof = aula.blocos.findIndex(b => b[0] === 'aprofundamento');
+  const fimComo = iAprof < 0 ? -1 : fimDoComoFunciona(aula.blocos);
+  const aviso = i => (i === fimComo ? avisoAprof(iAprof) : '');
   const pos = todasAulas.findIndex(a => a.id === id);
   const ant = todasAulas[pos - 1], prox = todasAulas[pos + 1];
   const player = (rot) => `<div class="player-grade">${htmlPlayer(v, id)}${blocoCapitulos(v)}</div>${rot || ''}`;
@@ -123,9 +176,10 @@ export function telaAula(id, aula, modulo) {
           <div class="meta-aula"><span>${tempo} minutos com a prática</span><span class="tag-midia">${esc(MIDIA_NOME[info.midia] || '')}</span>${opcional ? '<span class="tag-opc grande">Opcional</span>' : ''}<button class="botao leve pular-aula" type="button">Já sei, pular</button></div>
           ${opcional ? '<p class="aviso-opc">Esta aula é opcional: nenhuma aula do caminho principal depende dela.</p>' : ''}
           <p class="abertura" data-b="abertura">${inline(aula.abertura)}</p>
-          ${aula.blocos.map((b, i) => (b[0] === 'fontes' ? '' : blocoHTML(b, i, ctx))).join('')}
+          ${aula.blocos.map((b, i) => aviso(i) + (b[0] === 'fontes' || b[0] === 'aprofundamento' ? '' : blocoHTML(b, i, ctx))).join('')}${aviso(aula.blocos.length)}
           ${aula.fixar ? blocoHTML(['pergunta', { titulo: 'Para fechar', p: aula.fixar.p || 'Qual frase resume melhor esta aula?', o: aula.fixar.o, c: aula.fixar.c }], 'fim', null) : ''}
           ${v && relembrar ? `<section class="relembrar" aria-label="Vídeo de relembrar"><h2 id="s-relembre">Relembre em 1 minuto</h2>${player()}</section>` : ''}
+          ${iAprof >= 0 ? blocoHTML(aula.blocos[iAprof], iAprof, ctx) : ''}
           ${v ? transcricao(v) : ''}
           ${aula.blocos.map((b, i) => (b[0] === 'fontes' ? blocoHTML(b, i, ctx) : '')).join('')}
           <div class="concluir"><span>${estado.feitas[id] ? 'Aula concluída.' : 'Terminou a prática?'}</span><button class="botao cheio marca-feita" type="button">${estado.feitas[id] ? 'Desmarcar aula' : 'Marcar como concluída'}</button></div>
@@ -235,6 +289,13 @@ export function ligarAula(id, aula, alvo) {
   const v = comVideo(aula.video);
   if (v) ligarPlayer(raiz, v);
   raiz.addEventListener('click', e => {
+    const irAprof = e.target.closest('.ir-aprof');
+    if (irAprof) {
+      e.preventDefault();
+      const det = raiz.querySelector('details.aprof');
+      if (det) abrirAprof(det);
+      return;
+    }
     const copiar = e.target.closest('.copiar');
     if (copiar) {
       const txt = copiar.parentElement.querySelector('code').textContent;
@@ -313,7 +374,8 @@ export function ligarAula(id, aula, alvo) {
   }
   ancoras.forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
-    document.getElementById(a.dataset.ancora)?.scrollIntoView();
+    const alvoNav = document.getElementById(a.dataset.ancora);
+    if (alvoNav?.matches('details.aprof')) abrirAprof(alvoNav); else alvoNav?.scrollIntoView();
     document.querySelector('.rail')?.classList.remove('aberta');
   }));
   const rail = document.querySelector('.rail');

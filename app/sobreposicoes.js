@@ -83,11 +83,14 @@ async function montarIndice() {
     add('abertura', aula.abertura);
     const varre = (blocos, pref) => blocos.forEach((bl, i) => {
       const [tipo, d] = bl, b = pref + i;
-      if (['p', 'h2', 'h3', 'quebra'].includes(tipo)) add(b, d);
+      if (['p', 'h2', 'h3', 'quebra', 'nota'].includes(tipo)) add(b, d);
       else if (tipo === 'lista') d.forEach(x => add(b, x));
       else if (tipo === 'erros') d.forEach(([x, y]) => add(b, `${x} ${y}`));
+      else if (tipo === 'fluxo') d.forEach(([x, y]) => add(b, `${x} ${y}`));
+      else if (tipo === 'tabela') d.linhas.forEach(l => add(b, l.join(' · ')));
       else if (tipo === 'imagem' && d.legenda) add(b, d.legenda);
-      else if (tipo === 'fundo') varre(d.blocos, `${b}.`);
+      // "Para ir mais fundo" e Aprofundamento: o achado abre a caixa (ligarAula) e rola até o trecho.
+      else if (tipo === 'fundo' || tipo === 'aprofundamento') varre(d.blocos || [], `${b}.`);
     });
     varre(aula.blocos, '');
   }

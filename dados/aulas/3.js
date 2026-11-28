@@ -2,7 +2,8 @@
 // Marcação no texto: {{termo}} ou {{termo|texto}} abre nota do glossário; `x` é código; **x** é destaque.
 export const AULAS = {
   "3-1": {
-    "tempo": 45,
+    "tempo": 39,
+    "peso": "tecnica",
     "video": "c2-git",
     "videoTipo": "conversa",
     "abertura": "Se você já salvou um arquivo como trabalho_final_AGORA_VAI, você já precisava do {{git|Git}}. Esta aula explica o que ele é e o que cada {{comando}} faz por baixo; os comandos aparecem para você reconhecer, porque quem digita pode ser o Claude.",
@@ -13,15 +14,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O Git é um programa que guarda o {{historico|histórico}} de uma pasta. Em vez de vinte arquivos com nomes parecidos, você tem uma pasta só, com todas as versões guardadas dentro, e pode voltar a qualquer uma delas. Quase todo projeto de programação do mundo usa Git, e o {{claude-code|Claude Code}} sabe usar também. Ele tira {{checkpoint|checkpoints}} automáticos dos arquivos que edita, mas {{commit}} só quando você pede; por isso a regra é pedir um commit antes de um pedido grande."
+        "O Git é um programa que guarda o {{historico|histórico}} de uma pasta. Em vez de vinte arquivos com nomes parecidos, você tem uma pasta só, com todas as versões guardadas dentro, e pode voltar a qualquer uma delas. Quase todo projeto de programação do mundo usa Git, e o {{claude-code|Claude Code}} sabe usar também."
       ],
       [
         "p",
-        "Para quem não lê {{codigo|código}}, o Git é ainda mais importante do que para quem lê. Você vai pedir ao Claude mudanças que não consegue conferir linha por linha. A rede de segurança é o histórico: se a mudança quebrou alguma coisa, você volta à versão anterior em um comando, sem precisar entender o que deu errado. Sem Git, \"voltar\" significa torcer para ter uma cópia em algum lugar."
-      ],
-      [
-        "p",
-        "Ele funciona melhor com arquivos de texto, como código, {{markdown|Markdown}} e {{html|HTML}}, porque consegue mostrar exatamente que linha mudou. Em Word e Excel, ele guarda as versões, mas só diz \"mudou\", sem mostrar o quê. E ele não foi feito para arquivos enormes: vídeos de um curso, por exemplo, ficam fora do {{repositorio|repositório}}, a pasta que o Git acompanha."
+        "Para quem não lê {{codigo|código}}, o Git é ainda mais importante do que para quem lê. Você vai pedir ao Claude mudanças que não consegue conferir linha por linha. A rede de segurança é o histórico: se a mudança quebrou alguma coisa, você volta à versão anterior em um comando, sem precisar entender o que deu errado."
       ],
       [
         "h2",
@@ -29,7 +26,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Imagine que, a cada avanço, você tira uma foto da pasta inteira e escreve no verso o que mudou: \"primeira versão\", \"exemplo numérico\", \"gráfico novo\". Essa foto é o {{commit}}. O álbum com todas as fotos, em ordem, é o histórico. A pasta que você fotografa é o repositório. Se algo der errado, você abre o álbum, escolhe uma foto antiga e a pasta volta a ficar exatamente como estava naquele dia."
+        "Imagine que, a cada avanço, você tira uma foto da pasta inteira e escreve no verso o que mudou: \"primeira versão\", \"exemplo numérico\", \"gráfico novo\". Essa foto é o {{commit}}. O álbum com todas as fotos, em ordem, é o histórico. A pasta que você fotografa é o {{repositorio|repositório}}. Se algo der errado, você abre o álbum, escolhe uma foto antiga e a pasta volta a ficar exatamente como estava naquele dia."
       ],
       [
         "quebra",
@@ -45,11 +42,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O Git {{rodar|roda}} no seu computador, sem internet, e não tem janela própria: ele é um comando do {{terminal}}, a janela em que você conversa com o computador por texto. Você digita ali, ou pede ao Claude, que digita por você, e a resposta aparece em texto, como as saídas desta aula. O {{vs-code|VS Code}} e o Claude Code é que mostram o resultado de um jeito bonito."
-      ],
-      [
-        "p",
-        "Qualquer pasta vira um repositório com um comando: `git init -b main`. O `-b main` dá o nome `main` ao caminho principal, o mesmo nome que o {{github|GitHub}} usa. Sem ele, o Git instalado no Windows costuma chamar o caminho principal de `master`; se acontecer, `git branch -M main` troca o nome, de preferência antes do primeiro envio ao GitHub. A resposta real é uma linha, com o caminho da sua pasta no lugar deste:"
+        "O Git {{rodar|roda}} no seu computador, sem internet: ele é um comando do {{terminal}}, que você digita ou pede ao Claude para digitar por você. Qualquer pasta vira um repositório com um comando: `git init -b main`. O `-b main` dá o nome `main` ao caminho principal, o mesmo nome que o {{github|GitHub}} usa. A resposta real é uma linha, com o caminho da sua pasta no lugar deste:"
       ],
       [
         "saida",
@@ -57,11 +50,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O que o comando fez foi criar, dentro da pasta, uma subpasta escondida chamada `.git`. É ali que ficam todas as fotos, o álbum, os nomes dos caminhos paralelos, tudo. Os seus arquivos continuam onde estavam e abrem do mesmo jeito. Se você apagar a pasta `.git`, a pasta volta a ser uma pasta comum, e o histórico some. Por isso a regra: não mexa na `.git`. Quem mexe nela é o Git."
-      ],
-      [
-        "p",
-        "Quando não usar um repositório: numa pasta de vídeos ou de fotos em lote, com arquivos de muitos megas que mudam sempre, porque cada versão nova ocupa espaço de novo; e numa pasta que outro programa já sincroniza ao mesmo tempo, como uma pasta do OneDrive, onde dois programas mexendo nos mesmos arquivos podem se atrapalhar. Para esses casos, a cópia da {{nuvem}} já basta. Para saber se uma pasta é sincronizada, olhe o caminho dela: se tiver \"OneDrive\" no nome, é."
+        "O comando criou, dentro da pasta, uma subpasta escondida chamada `.git`. É ali que ficam todas as fotos e o álbum. Por isso a regra: não mexa na `.git`. Quem mexe nela é o Git."
       ],
       [
         "p",
@@ -81,7 +70,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Aqui está a parte que confunde todo mundo, então vamos devagar. O Git enxerga três lugares. O primeiro é a **pasta** em si, onde você e o Claude editam. O segundo é a **área de preparação**, uma lista de \"o que vai entrar na próxima foto\". O terceiro é o **álbum**, com as fotos já tiradas. Um arquivo salvo no disco está só no primeiro lugar. Para chegar ao álbum, ele passa pela lista."
+        "O Git enxerga três lugares. O primeiro é a **pasta** em si, onde você e o Claude editam. O segundo é a **área de preparação**, uma lista de \"o que vai entrar na próxima foto\". O terceiro é o **álbum**, com as fotos já tiradas. Um arquivo salvo no disco está só no primeiro lugar. Para chegar ao álbum, ele passa pela lista."
       ],
       [
         "p",
@@ -101,7 +90,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O `git commit -m \"Primeira versão\"` tira a foto. Ela registra todos os arquivos acompanhados, cada um no estado em que está na lista de preparação; o que mudou e não entrou na lista sai como estava na foto anterior. O `-m` é a frase do verso. A saída real:"
+        "O `git commit -m \"Primeira versão\"` tira a foto do que está na lista. O `-m` é a frase do verso. A saída real:"
       ],
       [
         "saida",
@@ -109,31 +98,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "O `f793b0f` é o nome da foto, que o Git inventa a partir do conteúdo. \"1 file changed, 3 insertions\" diz que um arquivo mudou, com três linhas acrescentadas. E `create mode 100644 estudo.md` avisa que o arquivo entrou no álbum pela primeira vez; o número é o tipo do arquivo, o de um arquivo comum. Suponha que, depois disso, você editou o `estudo.md` e rodou `git status` de novo:"
-      ],
-      [
-        "saida",
-        "On branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   estudo.md\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")"
-      ],
-      [
-        "p",
-        "Mudou o aviso: agora é \"modified\", porque o Git já conhece o arquivo e viu que ele mudou. \"Changes not staged for commit\" é a tradução de \"mudanças que ainda não estão na lista da próxima foto\". O caminho é o mesmo: `git add .` e depois `git commit -m \"Exemplo numérico\"`. A linha do `git restore` ensina o contrário: jogar fora a mudança, voltando o arquivo ao que está na lista de preparação, que aqui é igual à última foto; o que não foi guardado se perde. E o `git commit -a`, da última linha, faz o add e o commit de uma vez, só para arquivos que o Git já acompanha."
-      ],
-      [
-        "p",
-        "Quando não usar esse caminho: para um arquivo que não deve ser acompanhado, como uma planilha pessoal que só por acaso está na pasta, e, acima de tudo, para segredos, como senhas e chaves. Esses ficam de fora da lista desde o começo, pelo `.gitignore`, visto acima."
+        "O `f793b0f` é o nome da foto, uma sequência de letras e números que o Git calcula a partir do conteúdo: se qualquer letra da foto mudar, o nome muda. É por esse nome que você volta a uma versão antiga."
       ],
       [
         "h3",
-        "O commit por dentro"
+        "O álbum: o git log"
       ],
       [
         "p",
-        "Cada commit guarda cinco coisas: a foto da pasta inteira naquele momento, quem tirou (nome e e-mail, que você configura uma vez), a data, a frase do verso e o nome da foto anterior, chamada de pai. É o pai que põe o álbum em ordem: cada foto aponta para a de antes, e só a primeira não tem pai. E cada commit recebe um nome, uma sequência de letras e números como `5526a28`, calculada a partir do conteúdo: se qualquer letra da foto mudar, o nome muda. É por esse nome que você volta a uma versão antiga."
-      ],
-      [
-        "p",
-        "O álbum se lê com `git log --oneline`, que mostra uma linha por foto, com a mais nova no alto. Saída real depois de três commits, a que o Claude vê ao rodar o comando; num terminal, a linha de cima traz também `(HEAD -> main)`:"
+        "A cada nova mudança, o caminho é o mesmo: `git add .` e `git commit`. O álbum se lê com `git log --oneline`, que mostra uma linha por foto, com a mais nova no alto. Saída real depois de três commits:"
       ],
       [
         "saida",
@@ -161,19 +134,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Ou seja: \"não sei para onde mandar; configure um remote\". O comando que grava o endereço com o apelido `origin` é `git remote add origin <endereço do repositório>`, com o endereço que o GitHub mostra quando você cria o repositório lá; ele não responde nada quando dá certo, e a aula 3.3 faz isso no seu PC. Na primeira vez, o envio completo é `git push -u origin main`, que manda as fotos e já grava que, daqui em diante, `git push` sozinho basta. Depois disso, o `git status` passa a comparar o seu PC com o GitHub; com tudo enviado, a saída real é esta:"
-      ],
-      [
-        "saida",
-        "On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean"
-      ],
-      [
-        "p",
-        "Em português: \"seu caminho está em dia com o main do origin; nada para fotografar, a pasta está limpa\". O Claude pode digitar esses comandos por você."
-      ],
-      [
-        "p",
-        "Quando não usar o GitHub: para arquivo com dado de cliente, documento pessoal ou qualquer coisa que não pode sair do seu PC, mesmo em repositório privado, porque privado quer dizer \"só quem tem acesso\", e o acesso pode mudar. E num projeto pequeno que só você usa, em um computador só, o Git local já guarda o histórico; o GitHub pode esperar até você precisar de uma cópia fora."
+        "Ou seja: \"não sei para onde mandar; configure um remote\". Na primeira vez, o envio completo é `git push -u origin main`, que manda as fotos e já grava que, daqui em diante, `git push` sozinho basta. A aula 3.3 grava o endereço e faz esse primeiro envio no seu PC."
       ],
       [
         "h3",
@@ -185,7 +146,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Deu certo? Você volta para a `main` com `git switch main` e junta os dois caminhos com `git merge ideia-nova`. Isso é o {{merge}}. Quando a `main` não mudou enquanto você trabalhava, o Git não precisa juntar nada: ele só move o nome `main` da foto antiga para a foto mais nova de `ideia-nova`. A saída real é esta:"
+        "Deu certo? Você volta para a `main` com `git switch main` e junta os dois caminhos com `git merge ideia-nova`. Isso é o {{merge}}. Quando a `main` não mudou enquanto você trabalhava, não há nada a juntar, e a saída real é esta:"
       ],
       [
         "saida",
@@ -193,11 +154,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "\"Fast-forward\" quer dizer \"avancei direto, sem conflito\", e \"c96902d..8ed95ff\" mostra o nome saindo de uma foto para a outra. Deu errado? Você joga a branch fora, e a `main` continua intacta. E quando os dois caminhos mudaram a mesma linha, o Git para e pede que você escolha: é o conflito, que a aula 3.4 ensina a resolver com calma."
-      ],
-      [
-        "p",
-        "Quando não usar uma branch: mudança pequena e segura, como corrigir uma palavra, vai direto na `main`, com um commit. E, enquanto você aprende, uma branch de cada vez: várias abertas viram mais chance de conflito na hora de juntar."
+        "\"Fast-forward\" quer dizer \"avancei direto, sem conflito\". Deu errado? Você joga a branch fora, e a `main` continua intacta. E quando os dois caminhos mudaram a mesma linha, o Git para e pede que você escolha: é o conflito, que a aula 3.4 ensina a resolver com calma."
       ],
       [
         "h3",
@@ -209,7 +166,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "E os {{checkpoint|checkpoints}}, as fotos automáticas que o Claude Code tira a cada pedido seu e que você desfaz com {{rewind|/rewind}}? Ajudam no dia a dia, mas não substituem o Git. Duram cerca de 30 dias. Voltam o que o Claude editou com as ferramentas de edição dele e, num arquivo que ele já editou, também o que um comando mudou depois; mas um arquivo que só um comando ou um {{script}} mudou fica de fora, e as edições de {{subagente|subagentes}}, em geral, não voltam. E não saem do seu PC. A própria documentação do Claude Code diz que eles não substituem o controle de versão, e a aula 7.15 mostra os limites com calma."
+        "E os {{checkpoint|checkpoints}}, as fotos automáticas que o Claude Code tira a cada pedido seu e que você desfaz com {{rewind|/rewind}}? Ajudam no dia a dia, mas não substituem o Git: duram cerca de 30 dias, não cobrem tudo o que um comando altera e não saem do seu PC. E commit o Claude só faz quando você pede; por isso a regra é pedir um commit antes de um pedido grande."
       ],
       [
         "h3",
@@ -221,7 +178,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Se a chave já foi para um commit, a ordem certa é: primeiro {{revogar}} a chave, ou seja, cancelá-la no site de onde ela veio; depois criar outra; depois trocar nos programas que usavam; depois conferir o gasto, para ver se alguém usou a chave enquanto ela estava exposta; e só então, se ainda fizer sentido, limpar o histórico. O que o GitHub e a Anthropic fazem sozinhos depende de o repositório ser público ou privado, e a aula 11.1 explica."
+        "Se a chave já foi para um commit, a ordem certa é: primeiro {{revogar}} a chave, ou seja, cancelá-la no site de onde ela veio; depois criar outra; depois trocar nos programas que usavam; depois conferir o gasto, para ver se alguém usou a chave enquanto ela estava exposta; e só então, se ainda fizer sentido, limpar o histórico."
       ],
       [
         "h3",
@@ -230,33 +187,9 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso instalar o Git?** Para o Claude Code rodar esses comandos, o Git precisa estar no PC. A aula 3.3 confere se já está e instala se não estiver.",
           "**Custa alguma coisa?** Não. O Git é gratuito e de {{codigo-aberto|código aberto}}. A conta do GitHub também, inclusive com repositórios privados.",
-          "**E se eu errar um comando?** Depois de um commit, nada se perde: você volta à foto. O comando mais perigoso é o que apaga mudanças que ainda não foram fotografadas. A aula 3.9 ensina a voltar no tempo com segurança.",
-          "**Onde ficam as fotos?** Na pasta escondida `.git`, dentro do repositório. Não abra nem apague nada ali.",
-          "**O que é o \"origin\"?** O apelido do endereço do GitHub para o qual o seu repositório manda as fotos, como no `git push -u origin main` visto acima.",
-          "**Posso usar o Git em uma pasta com Word e Excel?** Pode, e ele guarda as versões. Só não vai mostrar o que mudou dentro do arquivo, porque esses formatos não são texto puro."
+          "**E se eu errar um comando?** Depois de um commit, nada se perde: você volta à foto. A aula 3.9 ensina a voltar no tempo com segurança."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: de onde veio o Git e por que os nomes são estranhos",
-          "blocos": [
-            [
-              "p",
-              "O Git foi criado em 2005 por Linus Torvalds, o criador do Linux, para organizar milhares de pessoas trabalhando no mesmo código. Por isso ele é tão bom em caminhos paralelos e em juntar trabalho de gente diferente, e por isso a terminologia parece feita para engenheiros: era."
-            ],
-            [
-              "p",
-              "O nome de cada commit, como `f793b0f`, é o começo de uma sequência de 40 caracteres no formato comum, calculada a partir do conteúdo, um \"hash\". Dois commits com conteúdo diferente, na prática, nunca têm o mesmo nome, e um commit alterado por fora ganha outro nome na hora. É isso que faz o histórico ser confiável."
-            ],
-            [
-              "p",
-              "O GitHub não é o único site do tipo: GitLab e Bitbucket fazem o mesmo. Este curso usa o GitHub porque é onde o Claude Code e a maioria dos projetos abertos estão."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -268,7 +201,7 @@ export const AULAS = {
           "pergunta": "Num repositório novo, criado com `git init -b main`, você criou o arquivo `estudo.md` e rodou os dois comandos abaixo. O que você acha que o `git status` mostra agora?",
           "codigo": "git add .\ngit status",
           "linguagem": "texto",
-          "resposta": "O arquivo mudou de lugar: saiu só da pasta e entrou na lista da próxima foto. A saída real diz `Changes to be committed:`, \"mudanças que vão entrar na foto\", e embaixo `new file:   estudo.md`, \"arquivo novo\". O \"Untracked files\" sumiu, porque agora o Git acompanha o arquivo. E \"No commits yet\" continua, porque a foto ainda não foi tirada: falta o `git commit`. A linha `(use \"git rm --cached <file>...\" to unstage)` ensina a tirar o arquivo da lista, se você mudar de ideia."
+          "resposta": "O arquivo mudou de lugar: saiu só da pasta e entrou na lista da próxima foto. A saída real diz `Changes to be committed:`, \"mudanças que vão entrar na foto\", e embaixo `new file:   estudo.md`, \"arquivo novo\". O \"Untracked files\" sumiu, porque agora o Git acompanha o arquivo. E \"No commits yet\" continua, porque a foto ainda não foi tirada: falta o `git commit`. E uma linha a mais, a do `git rm --cached`, ensina a tirar o arquivo da lista, se você mudar de ideia."
         }
       ],
       [
@@ -460,6 +393,154 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 6,
+          "blocos": [
+            [
+              "h3",
+              "A pasta .git e a instalação"
+            ],
+            [
+              "p",
+              "Com o `git init`, os seus arquivos continuam onde estavam e abrem do mesmo jeito; tudo o que é do Git fica na `.git`. Se você apagar a pasta `.git`, a pasta volta a ser uma pasta comum, e o histórico some."
+            ],
+            [
+              "p",
+              "Para o Claude Code rodar os comandos do Git, o Git precisa estar no PC. A aula 3.3 confere se já está e instala se não estiver."
+            ],
+            [
+              "h3",
+              "Que arquivos o Git acompanha bem"
+            ],
+            [
+              "p",
+              "O Git funciona melhor com arquivos de texto, como código, {{markdown|Markdown}} e {{html|HTML}}, porque consegue mostrar exatamente que linha mudou. Em Word e Excel, ele guarda as versões do mesmo jeito, mas só diz \"mudou\", sem mostrar o quê, porque esses formatos não são texto puro. E ele não foi feito para arquivos enormes: os vídeos de um curso, por exemplo, ficam fora do repositório."
+            ],
+            [
+              "p",
+              "Pelo mesmo motivo, não vale a pena criar um repositório numa pasta de vídeos ou de fotos em lote, com arquivos de muitos megas que mudam sempre, porque cada versão nova ocupa espaço de novo. Nem numa pasta que outro programa já sincroniza ao mesmo tempo, como uma pasta do OneDrive, onde dois programas mexendo nos mesmos arquivos podem se atrapalhar. Para esses casos, a cópia da {{nuvem}} já basta. Para saber se uma pasta é sincronizada, olhe o caminho dela: se tiver \"OneDrive\" no nome, é."
+            ],
+            [
+              "p",
+              "O Git não tem janela própria, e a resposta dele é sempre texto, como as saídas desta aula. Quem mostra o resultado de um jeito bonito são o {{vs-code|VS Code}} e o Claude Code."
+            ],
+            [
+              "h3",
+              "main ou master: o nome do caminho principal"
+            ],
+            [
+              "p",
+              "Sem o `-b main` no `git init`, o Git instalado no Windows costuma chamar o caminho principal de `master`. Se acontecer, `git branch -M main` troca o nome, de preferência antes do primeiro envio ao GitHub, que usa `main`."
+            ],
+            [
+              "h3",
+              "O que cada commit guarda"
+            ],
+            [
+              "p",
+              "Cada commit guarda cinco coisas: a foto da pasta inteira naquele momento, quem tirou (nome e e-mail, que você configura uma vez), a data, a frase do verso e o nome da foto anterior, chamada de pai. É o pai que põe o álbum em ordem: cada foto aponta para a de antes, e só a primeira não tem pai."
+            ],
+            [
+              "p",
+              "O nome de cada commit, como `f793b0f`, é o começo de uma sequência de 40 caracteres no formato comum, calculada a partir do conteúdo, um {{hash}}. Dois commits com conteúdo diferente, na prática, nunca têm o mesmo nome, e um commit alterado por fora ganha outro nome na hora. É isso que faz o histórico ser confiável."
+            ],
+            [
+              "p",
+              "A foto registra todos os arquivos acompanhados, cada um no estado em que está na lista de preparação; o que mudou e não entrou na lista sai como estava na foto anterior. Na saída do primeiro commit, \"1 file changed, 3 insertions\" diz que um arquivo mudou, com três linhas acrescentadas, e a linha `create mode 100644 estudo.md` avisa que o arquivo entrou no álbum pela primeira vez; o número é o tipo do arquivo, o de um arquivo comum."
+            ],
+            [
+              "p",
+              "A saída do `git log --oneline` mostrada na aula é a que o Claude vê ao rodar o comando. Num terminal, a linha de cima traz também `(HEAD -> main)`."
+            ],
+            [
+              "h3",
+              "O git status depois de uma edição"
+            ],
+            [
+              "p",
+              "Suponha que, depois do primeiro commit, você editou o `estudo.md` e rodou `git status` de novo. A saída real muda:"
+            ],
+            [
+              "saida",
+              "On branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   estudo.md\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")"
+            ],
+            [
+              "p",
+              "Agora o aviso é \"modified\", porque o Git já conhece o arquivo e viu que ele mudou. \"Changes not staged for commit\" é a tradução de \"mudanças que ainda não estão na lista da próxima foto\". O caminho para guardar é o de sempre: `git add .` e depois `git commit -m \"Exemplo numérico\"`."
+            ],
+            [
+              "p",
+              "A linha do `git restore` ensina o contrário: jogar fora a mudança, voltando o arquivo ao que está na lista de preparação, que aqui é igual à última foto; o que não foi guardado se perde. É o tipo de comando mais perigoso do Git, o que apaga mudanças que ainda não foram fotografadas. E o `git commit -a`, da última linha, faz o add e o commit de uma vez, só para arquivos que o Git já acompanha."
+            ],
+            [
+              "p",
+              "Esse caminho do add e do commit não serve para um arquivo que não deve ser acompanhado, como uma planilha pessoal que só por acaso está na pasta, e, acima de tudo, para segredos, como senhas e chaves. Esses ficam de fora da lista desde o começo, pelo `.gitignore`."
+            ],
+            [
+              "h3",
+              "O endereço do GitHub e o status em dia"
+            ],
+            [
+              "p",
+              "O comando que grava o endereço com o apelido `origin` é `git remote add origin <endereço do repositório>`, com o endereço que o GitHub mostra quando você cria o repositório lá. Ele não responde nada quando dá certo."
+            ],
+            [
+              "p",
+              "Depois do primeiro `git push -u origin main`, o `git status` passa a comparar o seu PC com o GitHub. Com tudo enviado, a saída real é esta:"
+            ],
+            [
+              "saida",
+              "On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean"
+            ],
+            [
+              "p",
+              "Em português: \"seu caminho está em dia com o main do origin; nada para fotografar, a pasta está limpa\"."
+            ],
+            [
+              "h3",
+              "Quando não usar o GitHub"
+            ],
+            [
+              "p",
+              "Arquivo com dado de cliente, documento pessoal ou qualquer coisa que não pode sair do seu PC não vai para o GitHub, mesmo em repositório privado, porque privado quer dizer \"só quem tem acesso\", e o acesso pode mudar. E num projeto pequeno que só você usa, em um computador só, o Git local já guarda o histórico; o GitHub pode esperar até você precisar de uma cópia fora."
+            ],
+            [
+              "p",
+              "O que o GitHub e a Anthropic fazem sozinhos quando uma chave vaza depende de o repositório ser público ou privado, e a aula 11.1 explica. E o GitHub não é o único site do tipo: GitLab e Bitbucket fazem o mesmo. Este curso usa o GitHub porque é onde o Claude Code e a maioria dos projetos abertos estão."
+            ],
+            [
+              "h3",
+              "A branch por baixo, e quando não usar"
+            ],
+            [
+              "p",
+              "Por baixo, o merge sem conflito não junta nada: o Git só move o nome `main` da foto antiga para a foto mais nova de `ideia-nova`. É o que o \"c96902d..8ed95ff\" da saída mostra: o nome saindo de uma foto para a outra."
+            ],
+            [
+              "p",
+              "Nem toda mudança pede uma branch: mudança pequena e segura, como corrigir uma palavra, vai direto na `main`, com um commit. E, enquanto você aprende, uma branch de cada vez: várias abertas viram mais chance de conflito na hora de juntar."
+            ],
+            [
+              "h3",
+              "Os limites dos checkpoints"
+            ],
+            [
+              "p",
+              "Os checkpoints voltam o que o Claude editou com as ferramentas de edição dele e, num arquivo que ele já editou, também o que um comando mudou depois. Mas um arquivo que só um comando ou um {{script}} mudou fica de fora, e as edições de {{subagente|subagentes}}, em geral, não voltam. A própria documentação do Claude Code diz que eles não substituem o controle de versão, e a aula 7.15 mostra os limites com calma."
+            ],
+            [
+              "h3",
+              "De onde veio o Git, e por que os nomes são estranhos"
+            ],
+            [
+              "p",
+              "O Git foi criado em 2005 por Linus Torvalds, o criador do Linux, para organizar milhares de pessoas trabalhando no mesmo código. Por isso ele é tão bom em caminhos paralelos e em juntar trabalho de gente diferente, e por isso a terminologia parece feita para engenheiros: era."
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -586,7 +667,8 @@ export const AULAS = {
     ]
   },
   "3-2": {
-    "tempo": 54,
+    "tempo": 48,
+    "peso": "tecnica",
     "video": "a3-2",
     "videoTipo": "relembrar",
     "opcional": false,
@@ -598,15 +680,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "A aula 3.1 mostrou o {{git|Git}} trabalhando no seu PC e o GitHub como a cópia do álbum na internet. Esta aula olha o GitHub pelo outro lado: pelo site, sem {{terminal}} nenhum. Tudo aqui se faz clicando, no PC ou no navegador do celular, e você não precisa ter o Git instalado."
+        "A aula 3.1 mostrou o {{git|Git}} no seu PC e o GitHub como a cópia do álbum na internet. Esta aula olha o GitHub pelo site, sem {{terminal}}: tudo se faz clicando, no PC ou no celular, sem instalar o Git."
       ],
       [
         "p",
-        "Isso serve para três coisas que você vai fazer de verdade. A primeira é guardar um projeto seu com {{historico|histórico}}, fora do PC, em poucos cliques. A segunda é avaliar um projeto de outra pessoa antes de usar: uma {{skill}} que um amigo mandou, um {{servidor}} {{mcp|MCP}} que apareceu num vídeo, uma {{biblioteca}}. A página do repositório diz se o projeto está vivo, quem mantém, se você pode usar e que problemas as pessoas estão relatando. A terceira é conferir o que o {{claude-code|Claude Code}} fez: quando ele diz \"criei o repositório e mandei os arquivos\", é no site que você confere se o repositório é privado, se os arquivos certos foram e se nada que devia ficar de fora foi junto."
-      ],
-      [
-        "p",
-        "Ao longo da aula aparecem as peças que todo repositório tem: o {{readme|README}}, a lista de arquivos ignorados, a {{licenca|licença}}, a página de {{commit|commits}}, as {{issues}} e o botão que oferece {{clonar}} ou baixar um {{zip|ZIP}}. No fim, você vai saber o que o Claude Code faz quando você pede \"crie um repositório\", e como pedir para ele não tomar decisões que deveriam ser suas."
+        "Isso serve para três coisas: guardar um projeto seu com {{historico|histórico}} fora do PC, em poucos cliques; avaliar um projeto de outra pessoa antes de usar, como uma {{skill}} que um amigo mandou; e conferir o que o {{claude-code|Claude Code}} fez quando diz \"criei o repositório e mandei os arquivos\": se ficou privado e se foram os arquivos certos."
       ],
       [
         "h2",
@@ -614,7 +692,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Continue com o álbum de fotos da aula 3.1. Criar um repositório no GitHub é colocar esse álbum numa estante de biblioteca. O **README** é a capa, que diz do que o álbum trata. A **licença** é a etiqueta com as regras de cópia: pode xerocar, não pode, pode desde que cite. O **{{gitignore|.gitignore}}** é o aviso de \"o que não entra no álbum\". A **página de commits** é a lista de todas as fotos, na ordem. As **issues** são o caderno de pedidos ao lado da estante, onde qualquer leitor anota \"a foto 12 está borrada\". **Público ou privado** é a estante aberta ao público ou trancada, com chave só para quem você chamar. E **clonar** é levar para casa uma cópia do álbum inteiro, com todas as fotos; baixar o **ZIP** é tirar uma cópia só da última página."
+        "Continue com o álbum de fotos da aula 3.1. Criar um repositório no GitHub é colocar esse álbum numa estante de biblioteca. O **{{readme|README}}** é a capa, que diz do que o álbum trata. A **{{licenca|licença}}** é a etiqueta com as regras de cópia. O **{{gitignore|.gitignore}}** é o aviso de \"o que não entra no álbum\". A **página de commits** é a lista de todas as fotos, na ordem. As **{{issues}}** são o caderno de pedidos ao lado da estante. **Público ou privado** é a estante aberta ou trancada. E **{{clonar|clonar}}** é levar para casa uma cópia do álbum inteiro; baixar o **{{zip|ZIP}}** é tirar uma cópia só da última página."
       ],
       [
         "quebra",
@@ -630,19 +708,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "No GitHub, com a sua conta aberta, o caminho é o botão **+** no canto de cima, à direita, e depois **New repository** (a documentação em português chama de \"Novo repositório\"). A tela pede, em ordem: o dono, que é a sua conta; o nome do repositório; uma descrição opcional; a {{visibilidade}}, pública ou privada; e três caixas opcionais: criar um README, escolher um modelo de .gitignore e escolher uma licença. No fim, o botão **Create repository**, \"Criar repositório\"."
+        "No GitHub, com a sua conta aberta, o caminho é o botão **+** no canto de cima, à direita, e depois **New repository**, \"Novo repositório\". A tela pede o nome, uma descrição opcional, a {{visibilidade}}, pública ou privada, e três caixas opcionais: criar um README, escolher um modelo de .gitignore e escolher uma licença. No fim, o botão **Create repository**, \"Criar repositório\"."
       ],
       [
         "p",
-        "O nome aceita até 100 caracteres, com letras sem acento, números, ponto, hífen e sublinhado. Sem espaço e sem acento, então \"Relatório Mensal\" vira algo como `relatorio-mensal`. O nome vai parar no endereço do repositório, que fica assim: `github.com/SeuNome/relatorio-mensal`."
+        "Exemplo, que é o laboratório desta aula: você cria `ola-mundo`, privado, com o README e o modelo de .gitignore chamado {{python|Python}}, sem licença. O GitHub abre a página do repositório com os dois arquivos, o README exibido abaixo da lista e um contador de **1 commit**, na {{branch}} `main`."
       ],
       [
         "p",
-        "Um exemplo do começo ao fim, que é o laboratório desta aula: você cria `ola-mundo`, privado, marca o README e escolhe o modelo de .gitignore chamado {{python|Python}}, sem licença. O GitHub abre a página do repositório com dois arquivos, `README.md` e `.gitignore`, o README aparece logo abaixo da lista de arquivos, e um contador mostra que já existe **1 commit**. Por baixo, o site fez no computador dele o mesmo que você faria no seu com `git init` e um primeiro commit, na {{branch}} `main`. É um commit como os da aula 3.1, com nome, data e autor."
-      ],
-      [
-        "p",
-        "Quando não marcar nenhuma das três caixas: quando você vai mandar para lá uma pasta que já existe no seu PC, o caminho da aula 3.3. A própria documentação do GitHub pede: para evitar erros, não crie o repositório com README, licença ou .gitignore nesse caso. Se criar, o GitHub fica com um commit que o seu PC não tem, e o primeiro envio é recusado. A aula 3.3 mostra a mensagem e o conserto."
+        "Quando não marcar nenhuma das três caixas: quando você vai mandar para lá uma pasta que já existe no seu PC, o caminho da aula 3.3. A documentação do GitHub pede o repositório vazio nesse caso. Se marcar, o GitHub fica com um commit que o seu PC não tem, e o primeiro envio é recusado."
       ],
       [
         "h3",
@@ -650,11 +724,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Um repositório **público** pode ser visto por qualquer pessoa na internet: ela lê os arquivos, baixa, vê o histórico inteiro. Ver não é alterar: só muda alguma coisa quem você der permissão. Um repositório **privado** só pode ser visto por você e por quem você convidar. No plano gratuito do GitHub, os repositórios privados são ilimitados. Essa escolha é a {{visibilidade}} do repositório, e dá para mudar depois, em Settings, na área de perigo do fim da página."
+        "Um repositório **público** pode ser visto por qualquer pessoa na internet, com o histórico inteiro; ver não é alterar. Um **privado** só pode ser visto por você e por quem você convidar, e no plano gratuito eles são ilimitados. A visibilidade muda depois, em Settings."
       ],
       [
         "p",
-        "A regra prática: comece privado, sempre. Torne público só o que foi feito para os outros verem, como uma skill para dividir com amigos, um portfólio ou um site publicado pelo GitHub Pages. E antes de tornar público, lembre que o histórico inteiro vai junto: um arquivo com senha que entrou num commit antigo e saiu depois continua lá, na foto velha. A aula 3.6 ensina a não deixar isso acontecer, e a aula 11.1 diz o que fazer se aconteceu."
+        "A regra prática: comece privado, sempre, e torne público só o que foi feito para os outros verem. Ao tornar público, o histórico inteiro vai junto: um arquivo com senha que entrou num commit antigo e saiu depois continua lá, na foto velha."
       ],
       [
         "h3",
@@ -662,11 +736,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O README é um arquivo de texto, quase sempre `README.md`, escrito em {{markdown|Markdown}}. O GitHub reconhece o arquivo sozinho e mostra o conteúdo dele na página principal, logo abaixo da lista de arquivos. Por isso, ele costuma ser a primeira coisa que um visitante lê. A documentação do GitHub sugere quatro respostas: o que o projeto faz e por que é útil, como começar a usar, onde pedir ajuda e quem mantém."
-      ],
-      [
-        "p",
-        "Para você, o README tem dois usos. Num projeto de outra pessoa, é por ele que você decide se vale a pena continuar lendo: um README vazio ou de três anos atrás é sinal fraco. Num projeto seu, é o recado para você mesmo daqui a seis meses: \"este repositório guarda o site da landing page; para publicar, peça ao Claude para {{rodar}} tal coisa\". Peça ao Claude um README curto em todo projeto novo. Quando não usar: README não é lugar de senha, endereço de cliente ou qualquer dado que não possa aparecer numa página pública, porque é o arquivo mais visível de todos."
+        "O README é um arquivo de texto, quase sempre `README.md`, escrito em {{markdown|Markdown}}. O GitHub mostra o conteúdo dele já formatado na página principal, abaixo da lista de arquivos: é a primeira coisa que um visitante lê, com o que o projeto faz e como usar. Por isso, nada de senha ou dado de cliente nele."
       ],
       [
         "h3",
@@ -674,11 +744,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O .gitignore é a lista de arquivos novos que o Git não deve acompanhar. Na criação do repositório, o GitHub oferece modelos prontos, um por linguagem, tirados do repositório público `github/gitignore`. O modelo Python, por exemplo, tem cerca de 220 linhas, e entre elas estão `__pycache__/`, a pasta de rascunhos que o Python gera sozinho, `.venv`, a pasta das bibliotecas instaladas, e o {{env|.env}}, o arquivo onde ficam as chaves."
-      ],
-      [
-        "p",
-        "Começar com esse modelo protege o primeiro commit: se mais tarde você ou o Claude colocarem um `.env` na pasta, ele já nasce ignorado. Só que o .gitignore vale apenas para arquivo novo; o que já entrou numa foto continua sendo acompanhado. A aula 3.6 é inteira sobre isso. Quando o modelo não serve: numa pasta de anotações em Markdown, o modelo Python não atrapalha, mas também não ajuda; uma lista curta feita por você, como a da aula 3.6, explica melhor o que está sendo protegido."
+        "Na criação, o GitHub oferece modelos prontos de .gitignore, um por linguagem. O modelo Python já traz o {{env|.env}}, o arquivo onde ficam as chaves. Começar com ele protege o primeiro commit: se mais tarde um `.env` aparecer na pasta, ele já nasce ignorado. Mas o .gitignore vale só para arquivo novo; a aula 3.6 é inteira sobre isso."
       ],
       [
         "h3",
@@ -686,11 +752,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Sem licença, valem as regras padrão de direito autoral: segundo a documentação do GitHub, ninguém pode reproduzir, distribuir ou criar trabalhos derivados do seu {{codigo|código}}. Ou seja, um repositório público sem licença pode ser lido, mas não pode ser reaproveitado legalmente. Há uma ressalva, na mesma página: ao publicar um repositório público, você aceita os Termos de Serviço do GitHub, que dão aos outros usuários o direito de ver o repositório e de fazer uma cópia dele dentro do próprio GitHub; fora disso, vale a regra acima. Escolher uma licença é dizer o que os outros podem fazer. A MIT, por exemplo, deixa qualquer pessoa usar, copiar e alterar, desde que mantenha o aviso com o seu nome. O site `choosealicense.com`, feito pelo GitHub, compara as opções. O próprio GitHub avisa que não é conselho jurídico."
-      ],
-      [
-        "p",
-        "Duas situações em que isso importa para você. Num repositório privado, a licença quase não faz diferença, porque ninguém de fora vê o código; por isso o laboratório deixa sem. E num projeto de outra pessoa, a licença diz se você pode copiar aquele código para um projeto da sua empresa: sem licença, a resposta é não."
+        "Sem licença, valem as regras padrão de direito autoral: segundo a documentação do GitHub, ninguém pode reproduzir, distribuir ou criar trabalhos derivados do seu {{codigo|código}}. Ou seja, um repositório público sem licença pode ser lido, mas não pode ser reaproveitado legalmente. Escolher uma licença é dizer o que os outros podem fazer. A MIT, por exemplo, deixa qualquer pessoa usar, copiar e alterar, desde que mantenha o aviso com o seu nome."
       ],
       [
         "h3",
@@ -698,11 +760,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Dentro de um arquivo, o ícone de lápis abre a edição no próprio navegador. Você muda o texto e clica em **Commit changes**, \"Confirmar alterações\". Abre uma caixa que pede a mensagem do commit, a frase do verso da foto, e pergunta onde guardar: direto na `main` ou numa branch nova, com um pedido para juntar depois, o {{pull-request|pull request}}. Confirmou, e a foto foi tirada no computador do GitHub. O seu PC só fica sabendo quando trouxer as fotos de lá, com um {{pull}}."
-      ],
-      [
-        "p",
-        "Isso é ótimo para corrigir uma palavra no README pelo celular, no meio da viagem. Não é bom para mudar muitos arquivos de uma vez, nem para nada que precise ser testado antes: aí o caminho é o PC, com o Claude Code e as aulas 3.3 e 3.4."
+        "Dentro de um arquivo, o ícone de lápis abre a edição no navegador. Você muda o texto e clica em **Commit changes**, \"Confirmar alterações\". A caixa pede a mensagem do commit e pergunta onde guardar: direto na `main` ou numa branch nova, com um pedido para juntar depois, o {{pull-request|pull request}}. Confirmou, e a foto foi tirada no computador do GitHub. O seu PC só fica sabendo quando trouxer as fotos de lá, com um {{pull}}."
       ],
       [
         "h3",
@@ -710,11 +768,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Acima da lista de arquivos aparece um contador com um relógio, como \"3 Commits\". Clicando, você vê a lista de todas as fotos, da mais nova para a mais antiga, com a mensagem, o autor, a data e o começo do nome de cada commit, como `f793b0f`. Clicando num commit, o GitHub mostra o que mudou: linhas em vermelho saíram, linhas em verde entraram. A aula 3.5 ensina a ler essa comparação com calma."
+        "Acima da lista de arquivos, um contador com um relógio, como \"3 Commits\", abre a lista de todas as fotos, da mais nova para a mais antiga, com mensagem, autor e data. Clicando num commit, você vê o que mudou: linhas em vermelho saíram, linhas em verde entraram. A aula 3.5 ensina a ler essa comparação."
       ],
       [
         "p",
-        "É aqui que você confere o trabalho do Claude sem ler código: se ele disse \"mandei a correção do preço\", a página de commits tem que mostrar um commit novo, com uma mensagem que fala do preço e uma mudança no arquivo da página. Se não aparece, o envio não aconteceu. Num projeto de outra pessoa, a data do último commit diz se alguém ainda cuida dele."
+        "É aqui que você confere o trabalho do Claude sem ler código: se ele disse \"mandei a correção do preço\", a página de commits tem que mostrar um commit novo, com uma mensagem que fala do preço. Se não aparece, o envio não aconteceu. Num projeto de outra pessoa, a data do último commit diz se alguém ainda cuida dele."
       ],
       [
         "h3",
@@ -722,7 +780,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "A aba **Issues** guarda relatos de problemas, pedidos e ideias. Cada issue tem um título, uma descrição, comentários e, às vezes, etiquetas coloridas, como `bug`. Você abre uma com **New issue** e fecha quando o assunto acabou. Num projeto seu, as issues viram uma lista de tarefas com histórico: \"o botão some no celular\" fica registrado, com a data e a discussão. Num projeto de outra pessoa, são o primeiro lugar para ver se o erro que você encontrou já é conhecido. A aula 3.5 ensina a procurar e a reconhecer um bom relato."
+        "A aba **Issues** guarda relatos de problemas, pedidos e ideias, cada um com título, descrição e comentários. Num projeto seu, as issues viram uma lista de tarefas com histórico. Num projeto de outra pessoa, são o primeiro lugar para ver se o erro que você encontrou já é conhecido."
       ],
       [
         "h3",
@@ -730,11 +788,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O botão verde **Code**, acima da lista de arquivos, oferece duas saídas. **Clonar** é baixar o repositório inteiro, com todas as versões de cada arquivo, já ligado ao endereço de origem: depois, um pull traz o que mudou lá, e um {{push}} manda o que você mudou aqui. O {{comando}} é `git clone` seguido do endereço que o botão mostra. Esse é o significado de {{clonar}}. **Download ZIP** baixa só um instantâneo dos arquivos, sem histórico e sem ligação nenhuma: é uma pasta comum, sem a pasta escondida `.git`."
+        "O botão verde **Code**, acima da lista de arquivos, oferece duas saídas. **Clonar** é baixar o repositório inteiro, com todas as versões, já ligado ao endereço de origem: depois, um pull traz o que mudou lá, e um {{push}} manda o que você mudou aqui. **Download ZIP** baixa só um instantâneo dos arquivos, sem histórico e sem ligação nenhuma: é uma pasta comum."
       ],
       [
         "p",
-        "Exemplo: um amigo manda a skill dele. Se você só quer olhar o que tem dentro, antes de decidir instalar, o ZIP basta, e é o mais seguro, porque nada fica ligado a nada. Se você quer acompanhar as atualizações, ou pedir ao Claude para melhorar a skill e devolver, clone. Num repositório privado, os dois caminhos só funcionam para quem tem acesso."
+        "Para só olhar uma skill que um amigo mandou, antes de decidir instalar, o ZIP basta e é o mais seguro, porque nada fica ligado a nada. Para acompanhar as atualizações, clone."
       ],
       [
         "h3",
@@ -742,11 +800,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O pedido é ambíguo. \"Repositório\" pode ser só local, com `git init` na pasta, ou um repositório novo no GitHub. Quando o pedido envolve o GitHub, o Claude costuma usar o {{gh-cli|GitHub CLI}}, o programa `gh`. A documentação de boas práticas do Claude Code diz que, com o `gh` instalado e com login feito, o Claude abre pull requests e lê comentários de revisão sem nenhuma explicação sua. Para criar, o comando é `gh repo create`. A ajuda dele, rodada de verdade, diz que, sem perguntas na tela, ele precisa receber uma de três opções, `--public`, `--private` ou `--internal`; que `--source` usa uma pasta do seu PC como origem; e que `--push` manda os commits dessa pasta para o repositório novo."
+        "O pedido é ambíguo: \"repositório\" pode ser só local, com `git init` na pasta, ou um repositório novo no GitHub. Para o GitHub, o Claude costuma usar o {{gh-cli|GitHub CLI}}, o programa `gh`, cujo comando `gh repo create` exige uma escolha entre público e privado. Ou seja: se você não disser, quem escolhe é o Claude. Diga sempre."
       ],
       [
         "p",
-        "Ou seja: se você não disser, quem escolhe entre público e privado é o Claude. Diga sempre. Um pedido seguro tem quatro partes: \"Crie um repositório **privado** no GitHub chamado relatorio-mensal, com o conteúdo desta pasta. Antes do primeiro commit, confira se há arquivo com senha ou chave e coloque no .gitignore. No fim, me dê o endereço.\" Se o `gh` não estiver instalado ou estiver sem login, o Claude vai dizer isso; o caminho então é criar o repositório vazio pelo site, como nesta aula, e entregar o endereço para ele, como na aula 3.3. Para conferir, abra o endereço: ao lado do nome do repositório aparece a etiqueta **Private** ou **Public**."
+        "Um pedido seguro: \"Crie um repositório **privado** no GitHub chamado relatorio-mensal, com o conteúdo desta pasta. Antes do primeiro commit, confira se há arquivo com senha ou chave e coloque no .gitignore. No fim, me dê o endereço.\" Para conferir, abra o endereço: ao lado do nome do repositório aparece a etiqueta **Private** ou **Public**."
       ],
       [
         "h3",
@@ -755,28 +813,10 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso instalar alguma coisa?** Para esta aula, não: é tudo no navegador. Para o Claude criar repositórios por você, o `gh` precisa estar no PC; o comando oficial para instalar é `winget install --id GitHub.cli --source winget`, e o login se faz uma vez com `gh auth login`, por você.",
-          "**Custa?** Não. A conta gratuita do GitHub tem repositórios privados ilimitados, com um conjunto menor de recursos que os planos pagos.",
-          "**E se eu errar o nome ou a visibilidade?** Os dois mudam depois, em Settings. Apagar o repositório também é em Settings, na área de perigo, e não tem volta.",
-          "**Funciona no celular?** Funciona: o site do GitHub abre no navegador do celular, e existe o app GitHub Mobile. Para ler e corrigir uma palavra, basta; para trabalho grande, use o PC.",
+          "**Custa?** Não. A conta gratuita do GitHub tem repositórios privados ilimitados.",
+          "**E se eu errar o nome ou a visibilidade?** Os dois mudam depois, em Settings.",
           "**Preciso de conta para ver projetos dos outros?** Para ver repositórios públicos, não. Para criar, editar ou abrir uma issue, sim."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: os nomes em português e em inglês",
-          "blocos": [
-            [
-              "p",
-              "A documentação do GitHub em português traduz os nomes da tela: \"Novo repositório\", \"Confirmar alterações\", \"Mesclar solicitação de pull\". Mas o site costuma aparecer em inglês: New repository, Commit changes, {{merge|Merge}} pull request. Esta aula dá os dois. A documentação também chama issues de \"problemas\" e pull requests de \"solicitações de pull\"; no dia a dia, quase todo mundo fala os nomes em inglês."
-            ],
-            [
-              "p",
-              "O README pode ficar em três lugares: na raiz do repositório, na pasta `docs` ou na pasta escondida `.github`. Se houver mais de um, o GitHub mostra o da `.github` primeiro. Um repositório público com o mesmo nome do seu usuário, como `SeuNome/SeuNome`, tem o README exibido na sua página de perfil."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -1058,6 +1098,130 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 6,
+          "blocos": [
+            [
+              "h3",
+              "Os detalhes da primeira tela"
+            ],
+            [
+              "p",
+              "No exemplo do `ola-mundo`, o site fez no computador dele o mesmo que você faria no seu com `git init` e um primeiro commit: é um commit como os da aula 3.1, com nome, data e autor."
+            ],
+            [
+              "p",
+              "A tela de criação começa pelo dono do repositório, que é a sua conta. O nome aceita até 100 caracteres, com letras sem acento, números, ponto, hífen e sublinhado. Sem espaço e sem acento, então \"Relatório Mensal\" vira algo como `relatorio-mensal`. O nome vai parar no endereço do repositório, que fica assim: `github.com/SeuNome/relatorio-mensal`."
+            ],
+            [
+              "p",
+              "Quem manda uma pasta do PC para um repositório que nasceu com README, licença ou .gitignore recebe uma recusa no primeiro envio, porque os dois lados têm fotos diferentes. A aula 3.3 mostra a mensagem e o conserto."
+            ],
+            [
+              "h3",
+              "Mudar a visibilidade e apagar"
+            ],
+            [
+              "p",
+              "A visibilidade fica em Settings, na área de perigo do fim da página. Ali também fica o botão de apagar o repositório, que não tem volta. A conta gratuita tem privados ilimitados, com um conjunto menor de recursos que os planos pagos."
+            ],
+            [
+              "p",
+              "Costumam ser públicos uma skill para dividir com amigos, um portfólio e um site publicado pelo GitHub Pages. Ver um repositório público não dá direito de mudar nada: só altera quem você der permissão. Antes de abrir um repositório que já tem histórico, vale a regra das aulas seguintes: a 3.6 ensina a não deixar segredo entrar num commit, e a 11.1 diz o que fazer se entrou."
+            ],
+            [
+              "h3",
+              "Avaliar um projeto de outra pessoa"
+            ],
+            [
+              "p",
+              "A avaliação vale para qualquer projeto: uma skill, um {{servidor}} {{mcp|MCP}} que apareceu num vídeo, uma {{biblioteca}}. A página do repositório diz se o projeto está vivo (a data do último commit), quem mantém, se você pode usar (a licença) e que problemas as pessoas estão relatando (as issues). E, num repositório que o Claude criou para você, vale conferir também se nada que devia ficar de fora foi junto."
+            ],
+            [
+              "h3",
+              "O que um bom README responde"
+            ],
+            [
+              "p",
+              "A documentação do GitHub sugere quatro respostas para um README: o que o projeto faz e por que é útil, como começar a usar, onde pedir ajuda e quem mantém. Num projeto de outra pessoa, é por ele que você decide se vale a pena continuar lendo: um README vazio ou de três anos atrás é sinal fraco. Num projeto seu, ele é o recado para você mesmo daqui a seis meses, algo como \"este repositório guarda o site da landing page; para publicar, peça ao Claude para {{rodar}} tal coisa\". Peça ao Claude um README curto em todo projeto novo."
+            ],
+            [
+              "p",
+              "O README pode ficar em três lugares: na raiz do repositório, na pasta `docs` ou na pasta escondida `.github`. Se houver mais de um, o GitHub mostra o da `.github` primeiro. Um repositório público com o mesmo nome do seu usuário, como `SeuNome/SeuNome`, tem o README exibido na sua página de perfil."
+            ],
+            [
+              "h3",
+              "De onde vêm os modelos de .gitignore"
+            ],
+            [
+              "p",
+              "Os modelos saem do repositório público `github/gitignore`. O modelo Python tem cerca de 220 linhas: além do `.env`, aparecem `__pycache__/`, a pasta de rascunhos que o Python gera sozinho, e `.venv`, a pasta das bibliotecas instaladas. Numa pasta de anotações em Markdown, o modelo Python não atrapalha, mas também não ajuda: uma lista curta feita por você, como a da aula 3.6, explica melhor o que está sendo protegido."
+            ],
+            [
+              "h3",
+              "A licença em repositório privado, a ressalva e onde comparar"
+            ],
+            [
+              "p",
+              "Num repositório privado, a licença quase não faz diferença, porque ninguém de fora vê o código; por isso o laboratório deixa sem. Num projeto de outra pessoa, é ela que diz se você pode copiar aquele código para um projeto da sua empresa: sem licença, a resposta é não."
+            ],
+            [
+              "p",
+              "Há uma ressalva na regra do \"sem licença, ninguém reaproveita\". Ao publicar um repositório público, você aceita os Termos de Serviço do GitHub, que dão aos outros usuários o direito de ver o repositório e de fazer uma cópia dele dentro do próprio GitHub; fora disso, vale o direito autoral. Para escolher, o site `choosealicense.com`, feito pelo GitHub, compara as opções. O próprio GitHub avisa que não é conselho jurídico."
+            ],
+            [
+              "h3",
+              "Quando editar pelo site, e quando não"
+            ],
+            [
+              "p",
+              "Editar pelo site é ótimo para corrigir uma palavra no README pelo celular, no meio da viagem. Não é bom para mudar muitos arquivos de uma vez, nem para nada que precise ser testado antes: aí o caminho é o PC, com o Claude Code e as aulas 3.3 e 3.4. O site do GitHub abre no navegador do celular, e existe também o app GitHub Mobile."
+            ],
+            [
+              "p",
+              "Na lista de commits, cada foto mostra também o começo do nome dela, como `f793b0f`, o mesmo nome curto que o `git log` mostra no PC."
+            ],
+            [
+              "h3",
+              "Issues por dentro"
+            ],
+            [
+              "p",
+              "Além de título, descrição e comentários, uma issue pode ter etiquetas coloridas, como `bug`. Você abre uma com **New issue** e fecha quando o assunto acabou. Um relato como \"o botão some no celular\" fica registrado, com a data e a discussão. Na página de um projeto, as issues também mostram que problemas as pessoas estão relatando. A aula 3.5 ensina a procurar e a reconhecer um bom relato."
+            ],
+            [
+              "h3",
+              "O comando do clone, e repositórios privados"
+            ],
+            [
+              "p",
+              "Por baixo do botão, o {{comando}} do clone é `git clone` seguido do endereço que o botão **Code** mostra. O ZIP, por não ter histórico, vem sem a pasta escondida `.git`. Num repositório privado, os dois caminhos, clone e ZIP, só funcionam para quem tem acesso. E o clone é o caminho também quando você quer pedir ao Claude para melhorar a skill de um amigo e devolver."
+            ],
+            [
+              "h3",
+              "O gh repo create por dentro"
+            ],
+            [
+              "p",
+              "A documentação de boas práticas do Claude Code diz que, com o `gh` instalado e com login feito, o Claude abre pull requests e lê comentários de revisão sem nenhuma explicação sua. A ajuda do `gh repo create`, rodada de verdade, diz que, sem perguntas na tela, ele precisa receber uma de três opções, `--public`, `--private` ou `--internal`; que `--source` usa uma pasta do seu PC como origem; e que `--push` manda os commits dessa pasta para o repositório novo."
+            ],
+            [
+              "p",
+              "O `gh` precisa estar no PC. O comando oficial para instalar é `winget install --id GitHub.cli --source winget`, e o login se faz uma vez com `gh auth login`, por você. Se o `gh` não estiver instalado ou estiver sem login, o Claude vai dizer isso; o caminho então é criar o repositório vazio pelo site, como nesta aula, e entregar o endereço para ele, como na aula 3.3."
+            ],
+            [
+              "h3",
+              "Os nomes em português e em inglês"
+            ],
+            [
+              "p",
+              "A documentação do GitHub em português traduz os nomes da tela: \"Novo repositório\", \"Confirmar alterações\", \"Mesclar solicitação de pull\". Mas o site costuma aparecer em inglês: New repository, Commit changes, {{merge|Merge}} pull request. Esta aula dá os dois. A documentação também chama issues de \"problemas\" e pull requests de \"solicitações de pull\"; no dia a dia, quase todo mundo fala os nomes em inglês."
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -1216,7 +1380,8 @@ export const AULAS = {
     ]
   },
   "3-3": {
-    "tempo": 50,
+    "tempo": 44,
+    "peso": "tecnica",
     "video": "a3-3",
     "videoTipo": "curto",
     "opcional": false,
@@ -1228,15 +1393,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "A aula 3.1 explicou o que cada {{comando}} faz, e a 3.2 mostrou o GitHub pelo site. Agora é a rotina de verdade, no seu PC, numa pasta de verdade. São os mesmos quatro comandos do dia a dia, `git status`, `git add`, `git commit` e `git push`, mais três que só aparecem uma vez: o que diz ao Git quem você é, o que transforma a pasta em repositório e o que grava o endereço do GitHub."
+        "Esta aula é a rotina de verdade, numa pasta sua: os quatro {{comando|comandos}} do dia a dia, `git status`, `git add`, `git commit` e `git push`, mais três que só aparecem uma vez: o que diz ao Git quem você é, o que transforma a pasta em repositório e o que grava o endereço do GitHub."
       ],
       [
         "p",
-        "Por que fazer você mesmo, se o Claude faz? Porque é você quem decide o que entra na foto. O Claude {{rodar|roda}} `git add` e `git commit` quando você pede, mas quem sabe que aquela planilha tem dados de um cliente, ou que aquele arquivo tem uma senha, é você. Fazendo uma vez com as próprias mãos, você passa a ler o que o Claude mostra e a perceber quando algo entrou sem querer. E passa a pedir commits melhores: com a mensagem certa, o histórico vira um diário que você e o próprio Claude conseguem ler meses depois."
+        "Por que fazer você mesmo, se o Claude faz? Porque quem sabe que aquela planilha tem dados de um cliente, ou que aquele arquivo tem uma senha, é você. Fazendo uma vez com as próprias mãos, você passa a ler o que o Claude mostra e a perceber quando algo entrou sem querer."
       ],
       [
         "p",
-        "A regra que esta aula põe em prática vem da 3.1: commit antes de cada pedido grande ao Claude, e push no fim do dia. O commit é o ponto de volta no seu PC; o push é a cópia fora dele, que sobrevive a um PC queimado ou roubado."
+        "A regra que esta aula põe em prática vem da 3.1: commit antes de cada pedido grande ao Claude, e push no fim do dia."
       ],
       [
         "h2",
@@ -1260,7 +1425,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O teste é pedir a versão. No {{powershell|PowerShell}}, `git --version` responde com uma linha só. Esta é a saída real no PC em que a aula foi testada:"
+        "O teste é pedir a versão. No {{powershell|PowerShell}}, `git --version` responde com uma linha só, e o número exato não importa. Saída real:"
       ],
       [
         "saida",
@@ -1268,7 +1433,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Se aparecer um número, está instalado, e o número exato não importa para esta aula. Se o Git não estiver instalado, a resposta é esta, também real, num PowerShell sem o Git no caminho:"
+        "Sem o Git, a resposta é um erro, também real, com \"The term 'git' is not recognized\", \"o termo git não é reconhecido\":"
       ],
       [
         "saida",
@@ -1276,11 +1441,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Em português: \"o termo git não é reconhecido como nome de um comando\". Para instalar, o caminho oficial é a página `git-scm.com/install/windows`, que em 02/11/2026 oferecia a versão 2.56.0, de 26/10/2026. A mesma página dá o comando do {{winget}}, `winget install --id Git.Git -e --source winget`, com um aviso: o pacote do winget não é mantido pelo projeto do Git para Windows e pode chegar atrasado. As opções padrão do instalador servem. Depois de instalar, feche o {{terminal}} e abra outro, porque só os terminais novos enxergam o programa."
-      ],
-      [
-        "p",
-        "Um detalhe que confunde: o Claude Code funciona sem o Git. A documentação de instalação diz que, no Windows, o Git é opcional para o próprio Claude Code, que usa o PowerShell quando o Git não está lá. Mas para ele rodar `git commit` por você, o Git precisa estar instalado. Com o Git para Windows instalado, o Claude Code passa a usar também o Git Bash, que vem junto."
+        "Para instalar, o caminho oficial é a página `git-scm.com/install/windows`, com as opções padrão do instalador. Depois, feche o {{terminal}} e abra outro."
       ],
       [
         "h3",
@@ -1296,7 +1457,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Em português: \"autor desconhecido; diga quem você é\". A própria mensagem dá os dois comandos. Com `--global`, a configuração vale para todos os repositórios deste PC, e você faz uma vez só. Os dois comandos não respondem nada quando dão certo. Para conferir, pergunte o nome de volta:"
+        "Em português: \"autor desconhecido; diga quem você é\". A própria mensagem dá os dois comandos. Com `--global`, a configuração vale para todos os repositórios deste PC, e você faz uma vez só. Para conferir, pergunte o nome de volta:"
       ],
       [
         "saida",
@@ -1304,7 +1465,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Cuidado com o e-mail: ele vai dentro de cada commit, e quem vê o repositório no GitHub vê o e-mail. Se não quiser expor o seu, use o endereço sem resposta que o GitHub oferece, na página Emails das configurações da sua conta, aquele que termina em `users.noreply.github.com`. Quando não usar `--global`: num PC dividido com outra pessoa. Aí rode os mesmos comandos sem o `--global`, dentro do repositório, e a configuração vale só para ele, como a própria mensagem explica."
+        "Cuidado com o e-mail: ele vai dentro de cada commit, e quem vê o repositório no GitHub vê o e-mail. Para não expor o seu, use o endereço sem resposta que o GitHub oferece na página Emails das configurações da conta, o que termina em `users.noreply.github.com`."
       ],
       [
         "h3",
@@ -1312,7 +1473,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O plano desta aula é trabalhar numa **cópia** de uma pasta real sua, como uma pasta de estudos, fora do {{nuvem|OneDrive}}. Cópia porque, se algo der errado, a original continua intacta. No teste, a pasta tinha três arquivos e uma subpasta: `resumo-juros.md`, `exercicios.md`, `notas.csv` e `rascunhos`. Dentro dela, `git init -b main` respondeu, com o caminho encurtado:"
+        "Trabalhe numa **cópia** de uma pasta real sua, fora do {{nuvem|OneDrive}}: se algo der errado, a original continua intacta. No teste, a pasta tinha `resumo-juros.md`, `exercicios.md`, `notas.csv` e a subpasta `rascunhos`. Dentro dela, `git init -b main` respondeu, com o caminho encurtado:"
       ],
       [
         "saida",
@@ -1320,7 +1481,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Os arquivos não mudaram nada; só nasceu a pasta escondida `.git`, o álbum vazio. O passo seguinte, antes de qualquer `add`, é olhar a mesa com `git status`:"
+        "Use sempre o `-b main`: sem ele, o Git para Windows costuma chamar o caminho principal de `master`, e o laboratório quebrado mostra o que acontece. O passo seguinte, antes de qualquer `add`, é olhar a mesa com `git status`:"
       ],
       [
         "saida",
@@ -1328,11 +1489,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Repare em `rascunhos/`, com a barra no fim: o Git mostra uma subpasta nova como uma linha só, sem listar o que tem dentro. Ela vai inteira no próximo `git add .`. Este é o momento de ler a lista com calma e perguntar, arquivo por arquivo: isto pode ir para uma foto que fica para sempre no histórico? Se aparecer {{env|`.env`}}, um arquivo com senha, uma planilha com dados de clientes, pare aqui e monte o {{gitignore|.gitignore}} antes, como ensina a aula 3.6."
-      ],
-      [
-        "p",
-        "Não é exagero. Em outubro de 2026, o próprio Claude Code mudou as mensagens de erro de um recurso de revisão de {{codigo|código}} para parar de sugerir `git add .`, porque a sugestão podia levar para o commit arquivos não acompanhados como o `.env`. Se até a ferramenta mudou a dica, vale para você: `git add .` não escolhe nada, leva tudo o que mudou."
+        "A subpasta `rascunhos/`, com a barra no fim, vai inteira no próximo `git add .`. Leia a lista e pergunte, arquivo por arquivo: isto pode ir para uma foto que fica para sempre no histórico? Se aparecer {{env|`.env`}}, um arquivo com senha ou uma planilha com dados de clientes, pare e monte o {{gitignore|.gitignore}} antes, como ensina a aula 3.6."
       ],
       [
         "h3",
@@ -1340,7 +1497,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O `git add` aceita um arquivo só, pelo nome, ou tudo, com o ponto. No teste, primeiro entrou só o resumo, com `git add resumo-juros.md`, e o commit fotografou só ele. Depois, com o resto conferido, `git add .` levou os outros, e o `git status` mostrou a lista da próxima foto:"
+        "O `git add` aceita um arquivo só, pelo nome, ou tudo, com o ponto. No teste, primeiro entrou só o resumo, com `git add resumo-juros.md`, para o primeiro commit; depois, com o resto conferido, `git add .` levou os outros, e o `git status` mostrou:"
       ],
       [
         "saida",
@@ -1348,7 +1505,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "\"Changes to be committed\" quer dizer \"mudanças que vão entrar na foto\". Agora a subpasta aparece aberta, com o arquivo de dentro. Essa lista é a {{area-de-preparacao|área de preparação}} da aula 3.1. Se algo entrou sem querer, a linha de cima ensina a tirar: `git restore --staged` seguido do nome. Antes do primeiro commit do repositório, o comando é outro, `git rm --cached` seguido do nome, e o próprio `git status` mostra qual usar. Os dois tiram o arquivo da lista sem apagar nada do disco."
+        "\"Changes to be committed\" é a lista da próxima foto, a {{area-de-preparacao|área de preparação}} da aula 3.1. Se algo entrou sem querer, `git restore --staged` seguido do nome tira da lista; antes do primeiro commit do repositório, o comando é `git rm --cached`. Os dois tiram o arquivo da lista sem apagar nada do disco."
       ],
       [
         "h3",
@@ -1364,7 +1521,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Agora um caso de todo dia: você descobre que o exercício 3 estava com a taxa errada, ao ano em vez de ao mês, e corrige o arquivo. Antes do `add`, o comando `git diff` mostra exatamente o que mudou desde a última foto. Saída real:"
+        "Agora um caso de todo dia: você corrige a taxa do exercício 3, que estava ao ano em vez de ao mês. Antes do `add`, o comando `git diff` mostra exatamente o que mudou desde a última foto. Saída real:"
       ],
       [
         "saida",
@@ -1372,11 +1529,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "As quatro primeiras linhas dizem qual arquivo está sendo comparado. O `@@ -2,4 +2,4 @@` diz que o trecho mostrado começa na linha 2. Depois vem o trecho: linhas com espaço na frente não mudaram e estão ali só para você se localizar; a linha com `-` saiu, e a linha com `+` entrou no lugar. Essa comparação é o {{diff}}, e ela aparece de novo no GitHub e no {{vs-code|VS Code}}, em vermelho e verde."
+        "As primeiras linhas dizem qual arquivo está sendo comparado. No trecho, linhas com espaço na frente não mudaram e estão ali para você se localizar; a linha com `-` saiu, e a com `+` entrou no lugar. Essa comparação é o {{diff}}, que o GitHub mostra em vermelho e verde."
       ],
       [
         "p",
-        "Repare: o diff já mostra **o quê** mudou. Por isso a mensagem do commit tem um trabalho diferente, que é dizer **por quê**. Compare três mensagens para essa mesma correção. \"Atualiza exercicios.md\" repete o que o diff já diz. \"Ajustes\" não diz nada. \"Corrige o exercício 3: a taxa é ao mês, como no enunciado da lista\" diz o motivo, e daqui a um mês você sabe, sem abrir nada, por que aquela linha mudou. O livro Pro Git recomenda uma primeira linha curta, de até uns 50 caracteres, e, quando precisar, uma explicação maior depois de uma linha em branco, com a motivação da mudança. O exemplo bom acima passa disso, com 66: é uma recomendação, não uma trava, e o Git aceita a linha de qualquer tamanho. No dia a dia, uma linha que diz o porquê já resolve. O histórico do teste ficou assim:"
+        "O diff já mostra **o quê** mudou; a mensagem do commit tem outro trabalho: dizer **por quê**. \"Atualiza exercicios.md\" repete o diff. \"Ajustes\" não diz nada. \"Corrige o exercício 3: a taxa é ao mês, como no enunciado da lista\" diz o motivo. O livro Pro Git recomenda uma primeira linha curta, de até uns 50 caracteres. O histórico do teste ficou assim:"
       ],
       [
         "saida",
@@ -1384,7 +1541,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Isso também vale para o Claude. Ele lê o `git log` para entender um projeto. Peça commits assim: \"faça o commit com uma mensagem que diga o porquê da mudança, não só o que mudou\"."
+        "Isso também vale para o Claude, que lê o `git log` para entender um projeto. Peça: \"faça o commit com uma mensagem que diga o porquê da mudança, não só o que mudou\"."
       ],
       [
         "h3",
@@ -1392,15 +1549,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Para o push, o repositório precisa de um endereço, o {{remote}}. Primeiro crie no GitHub um repositório **vazio** e privado, sem {{readme|README}}, sem .gitignore e sem {{licenca|licença}}, como explicou a aula 3.2. A página que abre mostra o endereço HTTPS, algo como `https://github.com/SeuNome/estudos.git`. Com ele, `git remote add origin` seguido do endereço grava o apelido {{origin}}. O comando não responde nada; para conferir, `git remote -v` mostra o endereço, uma vez para trazer e outra para mandar. Saídas reais:"
+        "Para o push, o repositório precisa de um endereço, o {{remote}}. Crie no GitHub um repositório **vazio** e privado, sem {{readme|README}}, .gitignore nem {{licenca|licença}}, e copie o endereço HTTPS que a página mostra. Com ele, `git remote add origin` seguido do endereço grava o apelido {{origin}}. O comando não responde nada, e `git remote -v` confere. Saídas reais:"
       ],
       [
         "saida",
         "PS> git remote add origin https://github.com/SeuNome/estudos.git\nPS> git remote -v\norigin\thttps://github.com/SeuNome/estudos.git (fetch)\norigin\thttps://github.com/SeuNome/estudos.git (push)"
-      ],
-      [
-        "p",
-        "Se você rodar o `remote add` de novo, o Git avisa que o apelido já existe, com `error: remote origin already exists.`, e não muda nada. Para corrigir um endereço errado, o comando é `git remote set-url origin` seguido do endereço certo."
       ],
       [
         "h3",
@@ -1408,7 +1561,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O envio da primeira vez é `git push -u origin main`: manda a {{branch}} `main` para o `origin` e, com o `-u`, grava que daqui em diante `git push` sozinho basta. Para escrever esta aula, o envio foi testado contra uma cópia de teste no próprio PC, porque o envio ao GitHub de verdade exige a sua conta e não foi testado. A saída real foi esta, com o caminho encurtado:"
+        "O envio da primeira vez é `git push -u origin main`: manda a {{branch}} `main` para o `origin` e, com o `-u`, grava que daqui em diante `git push` sozinho basta. Saída real, num teste contra uma cópia do repositório no próprio PC:"
       ],
       [
         "saida",
@@ -1416,19 +1569,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Com o GitHub, a linha `To` mostra o endereço do GitHub. No seu terminal, antes dela aparecem também linhas de progresso, como `Enumerating objects`: o Git só as mostra quando a saída vai para um terminal aberto na tela, e por isso elas não estão na saída acima, que foi gravada por um programa. No primeiro envio, o Git para Windows abre uma janela para você entrar na sua conta do GitHub; entrar é com você, e o Git guarda a autorização para as próximas vezes. As duas últimas linhas são as que importam: `[new branch] main -> main` diz que a branch chegou lá, e a última confirma a ligação. Daí em diante, com nada novo para mandar, `git push` responde `Everything up-to-date`, \"tudo em dia\"."
+        "No primeiro envio ao GitHub, o Git para Windows abre uma janela para você entrar na sua conta; entrar é com você. As duas últimas linhas são as que importam: `[new branch] main -> main` diz que a branch chegou lá, e a última confirma a ligação."
       ],
       [
         "p",
-        "O erro mais comum do primeiro envio acontece quando o repositório foi criado no site com README. O GitHub tem um commit que o seu PC não tem, e recusa. Saída real, com o endereço encurtado:"
-      ],
-      [
-        "saida",
-        "To C:/Users/SeuNome/github-de-mentira/rejeitado.git\n ! [rejected]        main -> main (fetch first)\nerror: failed to push some refs to 'C:/Users/SeuNome/github-de-mentira/rejeitado.git'\nhint: Updates were rejected because the remote contains work that you do not\nhint: have locally. This is usually caused by another repository pushing to\nhint: the same ref. If you want to integrate the remote changes, use\nhint: 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details."
-      ],
-      [
-        "p",
-        "Em português: \"recusado, porque o outro lado tem trabalho que você não tem aqui; traga antes de mandar\". No teste, `git pull --rebase origin main` trouxe o commit do README e recolocou o seu commit depois dele, respondendo `Successfully rebased and updated refs/heads/main.`; em seguida, o mesmo `git push -u origin main` passou. Se a sua pasta também tiver um `README.md`, o pull para no meio, com `CONFLICT (add/add): Merge conflict in README.md`, e a mensagem sugere, entre outras saídas, `git rebase --skip`. Não use: no teste, o `--skip` jogou fora o seu commit, e os arquivos dele sumiram da pasta. Use `git rebase --abort`, que no teste deixou tudo como antes do pull. Se preferir não mexer nisso, apague o repositório do site e crie de novo, vazio."
+        "Se o repositório foi criado no site com README, o push é recusado com `[rejected]` e `(fetch first)`: o GitHub tem um commit que o seu PC não tem. O conserto testado é `git pull --rebase origin main` e o push de novo; se o pull parar com `CONFLICT`, `git rebase --abort`, nunca `--skip`, que joga fora o seu commit."
       ],
       [
         "h3",
@@ -1436,7 +1581,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Tudo acima vale quando você pede \"faça o commit e mande para o GitHub\". A diferença é que você confere em vez de digitar. Um bom pedido: \"Rode git status e me mostre a lista. Não use git add ponto: adicione os arquivos pelo nome, deixando de fora qualquer coisa com senha ou chave. Faça o commit com uma mensagem que diga o porquê e depois o push. Me mostre a saída exata de cada comando.\" Com as saídas na tela, você sabe ler cada uma: a lista do status, a linha do commit com o nome da foto e a linha `main -> main` do push."
+        "Quando você pede \"faça o commit e mande para o GitHub\", você confere em vez de digitar. Um bom pedido: \"Rode git status e me mostre a lista. Não use git add ponto: adicione os arquivos pelo nome, deixando de fora qualquer coisa com senha ou chave. Faça o commit com uma mensagem que diga o porquê e depois o push. Me mostre a saída exata de cada comando.\""
       ],
       [
         "h3",
@@ -1445,32 +1590,9 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso instalar alguma coisa?** Só o Git, se o `git --version` não responder com um número. É gratuito.",
           "**Custa?** Nada. O Git é gratuito, e o repositório privado no GitHub também.",
-          "**E se eu errar a mensagem do commit?** Antes do push, dá para corrigir a mensagem do último commit; peça ao Claude: \"corrija a mensagem do último commit, que ainda não foi enviado\". Depois do push, deixe como está e capriche na próxima.",
-          "**De quanto em quanto tempo faço commit?** A cada passo que funciona, e sempre antes de um pedido grande ao Claude. O push pode esperar o fim do dia.",
-          "**Posso fazer isso numa pasta do OneDrive?** Melhor não: dois programas mexendo nos mesmos arquivos ao mesmo tempo podem se atrapalhar, como disse a aula 3.1. Use uma pasta fora dele, como C:\\Projetos."
+          "**Preciso instalar alguma coisa?** Só o Git, se o `git --version` não responder com um número."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: o -u, o master e o histórico do PowerShell",
-          "blocos": [
-            [
-              "p",
-              "O `-u` é a forma curta de `--set-upstream`: ele liga a sua `main` à `main` do `origin`. É por isso que, depois, o `git status` passa a dizer se você está em dia com o GitHub, e o `git push` sozinho sabe para onde mandar."
-            ],
-            [
-              "p",
-              "No Git instalado no Windows, a configuração geral do sistema costuma definir `master` como nome do primeiro caminho. No PC do teste, a linha estava no arquivo de configuração do próprio Git, com o valor `master`. Por isso esta aula usa sempre `git init -b main`, e o laboratório quebrado mostra o que acontece sem o `-b main`."
-            ],
-            [
-              "p",
-              "O PowerShell guarda o histórico do que você digita. Nunca escreva uma senha ou uma chave num comando, nem mesmo num `git config`: ela fica no histórico do terminal. A aula 11.1 mostra o jeito seguro de lidar com chaves."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -1714,6 +1836,127 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 6,
+          "blocos": [
+            [
+              "h3",
+              "Instalar o Git: versão, winget e o Git Bash"
+            ],
+            [
+              "p",
+              "Em 02/11/2026, a página oficial `git-scm.com/install/windows` oferecia a versão 2.56.0, de 26/10/2026. A mesma página dá o comando do {{winget}}, `winget install --id Git.Git -e --source winget`, com um aviso: o pacote do winget não é mantido pelo projeto do Git para Windows e pode chegar atrasado. Depois de instalar, é preciso abrir um terminal novo, porque só os terminais abertos depois da instalação enxergam o programa."
+            ],
+            [
+              "p",
+              "O Claude Code funciona sem o Git, mas, para rodar `git commit` por você, precisa dele instalado. A documentação de instalação do Claude Code diz que, no Windows, o Git é opcional para o próprio Claude Code, que usa o PowerShell quando o Git não está lá. Com o Git para Windows instalado, o Claude Code passa a usar também o Git Bash, que vem junto."
+            ],
+            [
+              "h3",
+              "O carimbo num PC dividido"
+            ],
+            [
+              "p",
+              "Os dois comandos do `git config` não respondem nada quando dão certo. Num PC dividido com outra pessoa, não use `--global`: rode os mesmos comandos sem ele, dentro do repositório, e a configuração vale só para aquele repositório, como a própria mensagem do Git explica na linha \"Omit --global\"."
+            ],
+            [
+              "h3",
+              "Por que até o Claude Code parou de sugerir git add ."
+            ],
+            [
+              "p",
+              "Em outubro de 2026, o próprio Claude Code mudou as mensagens de erro de um recurso de revisão de {{codigo|código}} para parar de sugerir `git add .`, porque a sugestão podia levar para o commit arquivos não acompanhados como o `.env`. Se até a ferramenta mudou a dica, vale para você: o ponto leva tudo o que mudou, sem escolher."
+            ],
+            [
+              "p",
+              "Repare também na saída do `git status` depois do `git add .`: a subpasta, que antes aparecia como uma linha só, `rascunhos/`, agora aparece aberta, com o arquivo de dentro, `rascunhos/ideia.txt`. E a linha de cima dessa lista já diz qual dos dois comandos usar para tirar um arquivo dela, o `git restore --staged` ou o `git rm --cached`."
+            ],
+            [
+              "h3",
+              "O diff linha por linha"
+            ],
+            [
+              "p",
+              "Na saída do `git diff`, o `@@ -2,4 +2,4 @@` diz onde começa o trecho mostrado: na linha 2, com quatro linhas, antes e depois. A mesma comparação aparece no {{vs-code|VS Code}}, também em vermelho e verde."
+            ],
+            [
+              "h3",
+              "A mensagem de commit longa"
+            ],
+            [
+              "p",
+              "Além da primeira linha curta, o Pro Git recomenda, quando precisar, uma explicação maior depois de uma linha em branco, com a motivação da mudança. O exemplo bom da aula passa dos 50 caracteres, com 66, e o Git aceita: a linha pode ter qualquer tamanho. No dia a dia, uma linha que diz o porquê já resolve. Com mensagens assim, o histórico vira um diário que você e o próprio Claude conseguem ler meses depois."
+            ],
+            [
+              "h3",
+              "Corrigir o endereço do origin"
+            ],
+            [
+              "p",
+              "Se você rodar o `git remote add` de novo, o Git avisa que o apelido já existe, com `error: remote origin already exists.`, e não muda nada. Para corrigir um endereço errado, o comando é `git remote set-url origin` seguido do endereço certo. Na saída do `git remote -v`, o endereço aparece duas vezes, uma para trazer (fetch) e outra para mandar (push)."
+            ],
+            [
+              "h3",
+              "O que mais aparece no push"
+            ],
+            [
+              "p",
+              "A saída do push mostrada na aula veio de um teste contra uma cópia do repositório no próprio PC, porque o envio ao GitHub de verdade exige a sua conta; com o GitHub, a linha `To` mostra o endereço do GitHub. No seu terminal, antes da linha `To`, aparecem também linhas de progresso, como `Enumerating objects`. O Git só as mostra quando a saída vai para um terminal aberto na tela, e por isso elas não estão na saída da aula, que foi gravada por um programa. Depois do login da primeira vez, o Git guarda a autorização para as próximas. E, com nada novo para mandar, `git push` responde `Everything up-to-date`, \"tudo em dia\"."
+            ],
+            [
+              "p",
+              "O `-u` é a forma curta de `--set-upstream`: ele liga a sua `main` à `main` do `origin`. É por isso que, depois, o `git status` passa a dizer se você está em dia com o GitHub, e o `git push` sozinho sabe para onde mandar."
+            ],
+            [
+              "h3",
+              "O push recusado, passo a passo"
+            ],
+            [
+              "p",
+              "Esta é a saída real da recusa, com o endereço encurtado:"
+            ],
+            [
+              "saida",
+              "To C:/Users/SeuNome/github-de-mentira/rejeitado.git\n ! [rejected]        main -> main (fetch first)\nerror: failed to push some refs to 'C:/Users/SeuNome/github-de-mentira/rejeitado.git'\nhint: Updates were rejected because the remote contains work that you do not\nhint: have locally. This is usually caused by another repository pushing to\nhint: the same ref. If you want to integrate the remote changes, use\nhint: 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details."
+            ],
+            [
+              "p",
+              "Em português: \"recusado, porque o outro lado tem trabalho que você não tem aqui; traga antes de mandar\". No teste, `git pull --rebase origin main` trouxe o commit do README e recolocou o seu commit depois dele, respondendo `Successfully rebased and updated refs/heads/main.`; em seguida, o mesmo `git push -u origin main` passou."
+            ],
+            [
+              "p",
+              "Se a sua pasta também tiver um `README.md`, o pull para no meio, com `CONFLICT (add/add): Merge conflict in README.md`, e a mensagem sugere, entre outras saídas, `git rebase --skip`. No teste, o `--skip` jogou fora o seu commit, e os arquivos dele sumiram da pasta; o `git rebase --abort` deixou tudo como antes do pull. Se preferir não mexer nisso, apague o repositório do site e crie de novo, vazio."
+            ],
+            [
+              "h3",
+              "O master e o histórico do PowerShell"
+            ],
+            [
+              "p",
+              "No Git instalado no Windows, a configuração geral do sistema costuma definir `master` como nome do primeiro caminho. No PC do teste, a linha estava no arquivo de configuração do próprio Git, com o valor `master`. Por isso esta aula usa sempre `git init -b main`, e o laboratório quebrado mostra o que acontece sem o `-b main`."
+            ],
+            [
+              "p",
+              "O PowerShell guarda o histórico do que você digita. Nunca escreva uma senha ou uma chave num comando, nem mesmo num `git config`: ela fica no histórico do terminal. A aula 11.1 mostra o jeito seguro de lidar com chaves."
+            ],
+            [
+              "h3",
+              "Mais perguntas de quem está começando"
+            ],
+            [
+              "lista",
+              [
+                "**De quanto em quanto tempo faço commit?** A cada passo que funciona, e sempre antes de um pedido grande ao Claude. O push pode esperar o fim do dia: o commit é o ponto de volta no seu PC; o push é a cópia fora dele, que sobrevive a um PC queimado ou roubado.",
+                "**E se eu errar a mensagem do commit?** Antes do push, dá para corrigir a mensagem do último commit; peça ao Claude: \"corrija a mensagem do último commit, que ainda não foi enviado\". Depois do push, deixe como está e capriche na próxima.",
+                "**Posso fazer isso numa pasta do OneDrive?** Melhor não: dois programas mexendo nos mesmos arquivos ao mesmo tempo podem se atrapalhar, como diz a aula 3.1. Use uma pasta fora dele, como C:\\Projetos.",
+                "**Com o Claude digitando, o que eu leio?** As saídas que você já conhece: a lista do status, a linha do commit com o nome da foto e a linha `main -> main` do push."
+              ]
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -1859,7 +2102,8 @@ export const AULAS = {
     ]
   },
   "3-4": {
-    "tempo": 47,
+    "tempo": 44,
+    "peso": "tecnica",
     "video": "a3-4",
     "videoTipo": "relembrar",
     "opcional": false,
@@ -1871,15 +2115,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "A aula 3.1 apresentou a branch como um caminho paralelo e mostrou o merge mais simples. Esta aula faz os três casos que você vai encontrar: o merge em que só um caminho andou, o merge em que os dois andaram sem se atrapalhar e o merge em que os dois mexeram no mesmo lugar. O terceiro é o conflito, e é ele que assusta. Depois desta aula, ele vira uma pergunta simples: qual das duas versões fica?"
+        "A aula 3.1 mostrou a branch e o merge mais simples. Esta aula faz os três casos que você vai encontrar: só um caminho andou; os dois andaram sem se atrapalhar; e os dois mexeram no mesmo lugar. O terceiro é o conflito, e aqui ele vira uma pergunta simples: qual das duas versões fica?"
       ],
       [
         "p",
-        "Para você, isso importa por três motivos. Primeiro, testar sem medo: \"crie uma branch e experimente um layout novo\" deixa a versão que funciona intacta, e jogar a ideia fora custa um {{comando}}. Segundo, o {{claude-code|Claude Code}} trabalha com branches: quando ele abre um {{pull-request|pull request}}, como na aula 3.5, o trabalho dele está numa branch esperando o merge. Terceiro, conflitos acontecem mesmo sem ninguém errar: basta você corrigir uma palavra pelo site do {{github|GitHub}} enquanto o Claude muda a mesma linha no PC, ou duas {{sessao|sessões}} do Claude mexerem no mesmo arquivo."
+        "Isso importa por três motivos. Testar sem medo: uma branch deixa a versão que funciona intacta, e jogar a ideia fora custa um {{comando}}. O {{claude-code|Claude Code}} trabalha com branches: o {{pull-request|pull request}} dele, na aula 3.5, é uma branch esperando o merge. E conflitos acontecem sem ninguém errar, como quando duas {{sessao|sessões}} do Claude mexem no mesmo arquivo."
       ],
       [
         "p",
-        "E num conflito, a decisão é sua. O Claude sabe resolver a parte técnica, mas, se uma branch diz que o preço é R$ 59 e a outra diz R$ 39, qual fica é uma decisão de negócio. O Git, de propósito, não escolhe: ele para e mostra os dois lados."
+        "E num conflito, a decisão é sua. O Claude resolve a parte técnica, mas, se uma branch diz que o preço é R$ 59 e a outra diz R$ 39, qual fica é decisão de negócio. O Git, de propósito, não escolhe: ele para e mostra os dois lados."
       ],
       [
         "h2",
@@ -1903,7 +2147,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Os exemplos desta aula usam uma página pequena, `index.html`, com um título, um preço e um botão. Com a `main` limpa, `git switch -c titulo-novo` cria a branch e já entra nela; a resposta real é `Switched to a new branch 'titulo-novo'`. Você muda o título e faz o {{commit}} normalmente. Repare no nome entre colchetes na saída real:"
+        "Os exemplos usam uma página pequena, `index.html`, com um título, um preço e um botão. Com a `main` limpa, `git switch -c titulo-novo` cria a branch e já entra nela, respondendo `Switched to a new branch 'titulo-novo'`. Você muda o título e faz o {{commit}} normalmente. Repare no nome entre colchetes na saída real:"
       ],
       [
         "saida",
@@ -1911,27 +2155,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O commit foi para `titulo-novo`, não para a `main`. O comando `git branch` lista os caminhos e marca com asterisco aquele em que você está:"
-      ],
-      [
-        "saida",
-        "  main\n* titulo-novo"
+        "O commit foi para `titulo-novo`, não para a `main`. E o que surpreende quem começa: trocar de caminho muda os arquivos da pasta. Com `git switch main`, o `index.html` volta a ter o título antigo, na hora; o novo está na foto da branch e volta quando você voltar para ela. Uma branch não é uma pasta: é um nome apontando para uma foto, e a pasta mostra a foto do caminho em que você está."
       ],
       [
         "p",
-        "Agora a parte que surpreende quem começa: trocar de caminho muda os arquivos da pasta. Com `git switch main`, que responde `Switched to branch 'main'`, o `index.html` volta a ter o título antigo, na hora. O título novo não se perdeu: está guardado na foto da branch, e volta quando você voltar para ela. Por isso uma branch não é uma pasta: é um nome apontando para uma foto, e a pasta mostra a foto do caminho em que você está."
-      ],
-      [
-        "p",
-        "Por esse mesmo motivo, o Git não deixa trocar de caminho se a troca fosse apagar uma mudança que ainda não virou foto. Saída real, com uma edição sem commit no `index.html`:"
-      ],
-      [
-        "saida",
-        "error: Your local changes to the following files would be overwritten by checkout:\n\tindex.html\nPlease commit your changes or stash them before you switch branches.\nAborting"
-      ],
-      [
-        "p",
-        "Em português: \"as suas mudanças seriam sobrescritas; faça commit ou guarde antes de trocar\". A regra prática: commit antes de trocar de caminho. O \"guardar\" da mensagem é o `git stash`, que a aula 3.9 mostra."
+        "Pelo mesmo motivo, o Git não deixa trocar de caminho se a troca apagaria uma mudança que ainda não virou foto. Regra prática: commit antes de trocar."
       ],
       [
         "h3",
@@ -1947,7 +2175,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "É o {{fast-forward}}, o caso que a aula 3.1 já mostrou: o Git só passou o post-it `main` para a frente, sem criar foto nova. O {{historico|histórico}} continua uma linha reta. Com o trabalho junto, a branch pode sair: `git branch -d titulo-novo` responde `Deleted branch titulo-novo (was c2a9452).` Apagar o post-it não apaga a foto, que agora também é da `main`."
+        "É o {{fast-forward}}, o caso que a aula 3.1 já mostrou: o Git só passou o post-it `main` para a frente, sem criar foto nova, e o {{historico|histórico}} continua uma linha reta. Com o trabalho junto, `git branch -d titulo-novo` apaga a branch. Apagar o post-it não apaga a foto, que agora também é da `main`."
       ],
       [
         "h3",
@@ -1955,7 +2183,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Agora uma página de cinco linhas: título, descrição, preço, uma frase e o botão. Na branch `botao-verde`, o botão ganha uma cor; enquanto isso, na `main`, a descrição muda. As duas mudanças estão longe uma da outra, com duas linhas intactas entre elas. O merge foi {{rodar|rodado}} com `git merge --no-edit botao-verde`, e a saída real foi:"
+        "Agora uma página de cinco linhas. Na branch `botao-verde`, o botão ganha uma cor; enquanto isso, na `main`, a descrição muda, com duas linhas intactas entre as duas mudanças. O merge foi {{rodar|rodado}} com `git merge --no-edit botao-verde`, e a saída real foi:"
       ],
       [
         "saida",
@@ -1963,7 +2191,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "\"Auto-merging\" é o Git juntando sozinho; \"Merge made by the 'ort' strategy\" diz que deu certo, e `ort` é só o nome do método que ele usa. Desta vez ele criou uma foto nova, a de junção, que tem duas fotos anteriores. O `git log --oneline --graph` desenha os galhos com barras:"
+        "\"Auto-merging\" é o Git juntando sozinho, e a segunda linha diz que deu certo. Desta vez ele criou uma foto nova, a de junção, que tem duas fotos anteriores. O `git log --oneline --graph` desenha os galhos com barras:"
       ],
       [
         "saida",
@@ -1971,7 +2199,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Leia de baixo para cima: a página inicial, depois os dois caminhos lado a lado, um em cada coluna, e no alto a foto que junta os dois. O arquivo final tem a descrição nova e o botão verde. E o `--no-edit`? Sem ele, o Git abre um editor de texto para você confirmar a frase da foto de junção, e quem nunca viu esse editor fica preso nele. Com `--no-edit`, ele aceita a frase padrão, `Merge branch 'botao-verde'`."
+        "Leia de baixo para cima: a página inicial, os dois caminhos lado a lado, um em cada coluna, e no alto a foto que junta os dois. O `--no-edit` aceita a frase padrão da foto de junção, `Merge branch 'botao-verde'`, sem abrir um editor de texto."
       ],
       [
         "h3",
@@ -1987,7 +2215,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Em português: \"conflito de conteúdo no index.html; a junção automática falhou; resolva os conflitos e depois faça o commit\". Nada se perdeu, e o merge ficou pela metade, esperando você. O `git status` confirma:"
+        "Em português: \"conflito no index.html; a junção automática falhou; resolva e depois faça o commit\". Nada se perdeu: o merge ficou pela metade, esperando você. O `git status` confirma, com \"both modified\", \"os dois modificaram\":"
       ],
       [
         "saida",
@@ -1995,7 +2223,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "\"both modified\" é \"os dois modificaram\". E o arquivo agora tem as duas versões, cercadas por três linhas que o Git escreveu:"
+        "E o arquivo agora tem as duas versões, cercadas por três linhas que o Git escreveu:"
       ],
       [
         "saida",
@@ -2011,7 +2239,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Resolver é editar o arquivo para ele ficar como deve ser: escolher uma versão, ou combinar as duas, e apagar as três linhas de marcação. Dá para fazer no Bloco de Notas, no {{vs-code|VS Code}}, que mostra botões para aceitar um lado ou o outro (aula 3.7), ou pedindo ao Claude: \"resolva o conflito do index.html mantendo o preço de lançamento, R$ 39, e apague as marcas\". Depois, `git add index.html` avisa ao Git que o conflito acabou, e o `git status` muda:"
+        "Resolver é editar o arquivo para ele ficar como deve ser: escolher uma versão, ou combinar as duas, e apagar as três linhas de marcação. Dá para fazer no Bloco de Notas ou pedindo ao Claude: \"resolva o conflito do index.html mantendo o preço de lançamento, R$ 39, e apague as marcas\". Depois, `git add index.html` avisa ao Git que o conflito acabou, e o `git status` muda:"
       ],
       [
         "saida",
@@ -2027,11 +2255,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Repare que, diferente de um commit comum, a saída não traz a contagem de arquivos mudados. Depois dele, o `git log --oneline --graph` desenha os dois galhos se juntando nessa foto, como no caso 2. Atenção a um detalhe que derruba muita gente: o `git add` não confere se as marcas foram apagadas. Ele aceita o arquivo do jeito que estiver, inclusive com `<<<<<<<` no meio, e a página vai ao ar com as marcas. O laboratório quebrado desta aula é exatamente esse caso. Se você tentar o commit antes do `add`, o Git recusa, e essa recusa é real:"
-      ],
-      [
-        "saida",
-        "error: Committing is not possible because you have unmerged files.\nhint: Fix them up in the work tree, and then use 'git add/rm <file>'\nhint: as appropriate to mark resolution and make a commit.\nfatal: Exiting because of an unresolved conflict.\nU\tindex.html"
+        "Atenção a um detalhe que derruba muita gente: o `git add` não confere se as marcas foram apagadas. Ele aceita o arquivo do jeito que estiver, inclusive com `<<<<<<<` no meio, e a página vai ao ar com as marcas; o laboratório quebrado desta aula é esse caso. Já o commit antes do `add` o Git recusa, com `error: Committing is not possible because you have unmerged files.`"
       ],
       [
         "h3",
@@ -2039,7 +2263,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Se o conflito apareceu e você não quer decidir agora, `git merge --abort` desfaz a tentativa de junção. Ele não responde nada; depois dele, o `git status` diz `nothing to commit, working tree clean`, e o arquivo volta a ser exatamente o da `main` antes do merge. A branch continua lá, com o trabalho dela, para você juntar outro dia."
+        "Se o conflito apareceu e você não quer decidir agora, `git merge --abort` desfaz a tentativa de junção. O arquivo volta a ser exatamente o da `main` antes do merge, e a branch continua lá, com o trabalho dela, para você juntar outro dia."
       ],
       [
         "h3",
@@ -2047,15 +2271,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "No primeiro teste desta aula, numa página de três linhas, uma branch mudou o botão e a `main` acrescentou uma frase logo abaixo do botão. Nenhuma linha foi mudada pelos dois, e mesmo assim o merge deu `CONFLICT`. O arquivo ficou assim:"
-      ],
-      [
-        "saida",
-        "<h1>Finanças para quem começa do zero</h1>\n<p>Preço: R$ 49</p>\n<<<<<<< HEAD\n<button>Comprar</button>\n<p>Dúvidas: contato pelo site</p>\n=======\n<button class=\"verde\">Comprar</button>\n>>>>>>> botao-verde"
-      ],
-      [
-        "p",
-        "O Git compara blocos de linhas. Quando as duas mudanças encostam, ele não arrisca adivinhar a ordem e pergunta. A resposta aqui é combinar: o botão verde e, embaixo, a frase do contato. Quanto mais tempo uma branch fica separada, mais coisas encostam, e mais conflitos aparecem. Por isso a dica: branches curtas, juntadas logo."
+        "O Git compara blocos de linhas, e não linha por linha. Se uma branch muda o botão e a `main` acrescenta uma frase logo abaixo dele, nenhuma linha foi mudada pelos dois, e mesmo assim o merge dá `CONFLICT`: quando as duas mudanças encostam, o Git não arrisca adivinhar a ordem e pergunta. Quanto mais tempo uma branch fica separada, mais coisas encostam. Por isso a dica: branches curtas, juntadas logo."
       ],
       [
         "h3",
@@ -2063,11 +2279,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Tudo isso vale quando quem digita é o Claude. Um pedido seguro: \"crie uma branch chamada layout-novo, faça as mudanças nela e não faça merge sem me perguntar\". Para juntar: \"faça o merge da layout-novo na main; se der conflito, me mostre as duas versões de cada trecho e espere eu escolher\". Assim, a parte técnica fica com ele, e a decisão fica com você. Depois, confira com `git log --oneline --graph`."
-      ],
-      [
-        "p",
-        "Quando não usar branch: para uma mudança pequena e segura, como corrigir uma palavra, um commit direto na `main` basta. E, enquanto você aprende, uma branch de cada vez: cada branch aberta é mais um caminho para lembrar e mais chance de conflito."
+        "Tudo isso vale quando quem digita é o Claude. Um pedido seguro: \"crie uma branch chamada layout-novo, faça as mudanças nela e não faça merge sem me perguntar\". Para juntar: \"faça o merge da layout-novo na main; se der conflito, me mostre as duas versões de cada trecho e espere eu escolher\". A parte técnica fica com ele, e a decisão fica com você."
       ],
       [
         "h3",
@@ -2076,32 +2288,9 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso instalar alguma coisa?** Só o Git, como na aula 3.3. Branch e merge fazem parte dele.",
           "**Custa?** Nada. E criar uma branch não copia arquivos: é só um nome novo apontando para uma foto.",
-          "**E se eu me perder no meio de um conflito?** `git merge --abort` volta tudo a como estava antes do merge.",
-          "**Apagar uma branch apaga o trabalho?** O `git branch -d` só apaga branch já juntada. Se não foi, ele recusa com `error: the branch 'ideia-abandonada' is not fully merged` e ensina o `-D`, que apaga mesmo assim. Use o `-D` só quando quiser jogar a ideia fora.",
-          "**Como sei em que branch estou?** A primeira linha do `git status` diz, como `On branch main`. O VS Code e o Claude Code também mostram."
+          "**Como sei em que branch estou?** A primeira linha do `git status` diz, como `On branch main`."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: HEAD, a foto de junção e o rebase",
-          "blocos": [
-            [
-              "p",
-              "HEAD é um ponteiro para o ponteiro: ele aponta para a branch em que você está, e a branch aponta para a foto. Trocar de branch é mudar para onde o HEAD aponta. Por isso, no conflito, `HEAD` quer dizer \"a versão do caminho em que eu estou\"."
-            ],
-            [
-              "p",
-              "A foto de junção, o merge commit, é a única com dois pais. É por eles que o `git log --graph` sabe desenhar os galhos. No fast-forward não há foto de junção, e o histórico fica reto."
-            ],
-            [
-              "p",
-              "Existe outro jeito de juntar, o rebase, que regrava as fotos de uma branch como se ela tivesse começado depois. A aula 3.3 usou um rebase sem dizer o nome, no `git pull --rebase`. Ele deixa o histórico reto, mas muda o nome das fotos regravadas: nunca use em fotos que outras pessoas já baixaram."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -2359,6 +2548,118 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 3,
+          "blocos": [
+            [
+              "h3",
+              "Ver as branches e trocar com mudança pendente"
+            ],
+            [
+              "p",
+              "O comando `git branch` lista os caminhos e marca com asterisco aquele em que você está. Depois do commit na `titulo-novo`, a saída real foi:"
+            ],
+            [
+              "saida",
+              "  main\n* titulo-novo"
+            ],
+            [
+              "p",
+              "O `git switch main` responde `Switched to branch 'main'`. Se houver uma edição sem commit que a troca apagaria, o Git recusa. Saída real, com uma edição sem commit no `index.html`:"
+            ],
+            [
+              "saida",
+              "error: Your local changes to the following files would be overwritten by checkout:\n\tindex.html\nPlease commit your changes or stash them before you switch branches.\nAborting"
+            ],
+            [
+              "p",
+              "Em português: \"as suas mudanças seriam sobrescritas; faça commit ou guarde antes de trocar\". O \"guardar\" da mensagem é o `git stash`, que a aula 3.9 mostra. Além da primeira linha do `git status`, o {{vs-code|VS Code}} e o Claude Code também mostram em que branch você está."
+            ],
+            [
+              "h3",
+              "Apagar uma branch"
+            ],
+            [
+              "p",
+              "No caso 1, o `git branch -d titulo-novo` respondeu `Deleted branch titulo-novo (was c2a9452).` O `-d` só apaga branch já juntada. Se não foi, ele recusa com `error: the branch 'ideia-abandonada' is not fully merged` e ensina o `-D`, que apaga mesmo assim. Use o `-D` só quando quiser jogar a ideia fora."
+            ],
+            [
+              "h3",
+              "O ort e o editor do merge"
+            ],
+            [
+              "p",
+              "No caso 2, o arquivo final ficou com a descrição nova e o botão verde. Na saída, \"Merge made by the 'ort' strategy\" diz que a junção deu certo, e `ort` é só o nome do método que o Git usa. Sem o `--no-edit`, o Git abre um editor de texto para você confirmar a frase da foto de junção, e quem nunca viu esse editor fica preso nele. Por isso a aula usa o `--no-edit` nos comandos."
+            ],
+            [
+              "h3",
+              "HEAD, a foto de junção e o rebase"
+            ],
+            [
+              "p",
+              "HEAD é um ponteiro para o ponteiro: ele aponta para a branch em que você está, e a branch aponta para a foto. Trocar de branch é mudar para onde o HEAD aponta. Por isso, no conflito, `HEAD` quer dizer \"a versão do caminho em que eu estou\"."
+            ],
+            [
+              "p",
+              "A foto de junção, o merge commit, é a única com dois pais. É por eles que o `git log --graph` sabe desenhar os galhos. No fast-forward não há foto de junção, e o histórico fica reto."
+            ],
+            [
+              "p",
+              "Depois do commit que fecha um conflito, como no caso 3, o `git log --oneline --graph` também desenha os dois galhos se juntando nessa foto. E, diferente de um commit comum, a saída desse commit não traz a contagem de arquivos mudados."
+            ],
+            [
+              "p",
+              "Existe outro jeito de juntar, o rebase, que regrava as fotos de uma branch como se ela tivesse começado depois. A aula 3.3 usou um rebase sem dizer o nome, no `git pull --rebase`. Ele deixa o histórico reto, mas muda o nome das fotos regravadas: nunca use em fotos que outras pessoas já baixaram."
+            ],
+            [
+              "h3",
+              "Ferramentas para resolver e conferir"
+            ],
+            [
+              "p",
+              "O VS Code mostra botões para aceitar um lado, o outro ou os dois, e a aula 3.7 volta a ele. Para achar marcas esquecidas, `git diff --check` acusa antes do `add`; depois do `add`, só `git diff --cached --check` acusa. A recusa do commit antes do `add` vem completa assim, de verdade:"
+            ],
+            [
+              "saida",
+              "error: Committing is not possible because you have unmerged files.\nhint: Fix them up in the work tree, and then use 'git add/rm <file>'\nhint: as appropriate to mark resolution and make a commit.\nfatal: Exiting because of an unresolved conflict.\nU\tindex.html"
+            ],
+            [
+              "p",
+              "Com `git merge --abort`, o comando não responde nada; depois dele, o `git status` diz `nothing to commit, working tree clean`."
+            ],
+            [
+              "h3",
+              "O exemplo das linhas vizinhas"
+            ],
+            [
+              "p",
+              "No primeiro teste desta aula, numa página de três linhas, uma branch mudou o botão e a `main` acrescentou uma frase logo abaixo do botão. O merge deu `CONFLICT`, e o arquivo ficou assim:"
+            ],
+            [
+              "saida",
+              "<h1>Finanças para quem começa do zero</h1>\n<p>Preço: R$ 49</p>\n<<<<<<< HEAD\n<button>Comprar</button>\n<p>Dúvidas: contato pelo site</p>\n=======\n<button class=\"verde\">Comprar</button>\n>>>>>>> botao-verde"
+            ],
+            [
+              "p",
+              "A resposta aqui é combinar: o botão verde e, embaixo, a frase do contato."
+            ],
+            [
+              "h3",
+              "Quando não usar branch, e como conferir"
+            ],
+            [
+              "p",
+              "Para uma mudança pequena e segura, como corrigir uma palavra, um commit direto na `main` basta. E, enquanto você aprende, uma branch de cada vez: cada branch aberta é mais um caminho para lembrar e mais chance de conflito. Depois de um merge feito pelo Claude, confira com `git log --oneline --graph`."
+            ],
+            [
+              "p",
+              "Um conflito comum, sem ninguém errar: você corrige uma palavra pelo site do {{github|GitHub}} enquanto o Claude muda a mesma linha no PC. Branch e merge fazem parte do Git, sem nada para instalar além dele, como na aula 3.3. E, se você se perder no meio de um conflito, o `git merge --abort` volta tudo a como estava antes do merge."
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -2477,7 +2778,8 @@ export const AULAS = {
     ]
   },
   "3-5": {
-    "tempo": 37,
+    "tempo": 33,
+    "peso": "tecnica",
     "video": "a3-5",
     "videoTipo": "curto",
     "opcional": false,
@@ -2489,11 +2791,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Um pull request é um pedido para juntar uma {{branch}} na `main`, com espaço para conferir antes. Você vai receber pedidos assim do Claude: nas {{sessao-na-nuvem|sessões na nuvem}}, que a aula 3.8 apresenta, ele trabalha numa branch e você cria o pull request quando a sessão termina; no PC, com o programa `gh` instalado, ele mesmo abre o pedido; e, mais adiante no curso, ele pode revisar pull requests sozinho pelo {{github|GitHub}} Actions. Em todos os casos, a pergunta é a mesma: aceito ou não? Para responder sem ler código, você precisa saber onde olhar."
+        "Um pull request é um pedido para juntar uma {{branch}} na `main`, com espaço para conferir antes. Você vai receber pedidos assim do Claude: no PC, com o programa `gh` instalado, ele mesmo abre o pedido; nas {{sessao-na-nuvem|sessões na nuvem}}, da aula 3.8, ele trabalha numa branch e você cria o pedido no fim. Em todos os casos, a pergunta é a mesma: aceito ou não? Para responder sem ler código, você precisa saber onde olhar."
       ],
       [
         "p",
-        "A issue é o outro lado. Quando o Claude Code, uma {{skill}} ou uma {{biblioteca}} dá erro, há grande chance de outra pessoa já ter visto o mesmo erro e relatado. Procurar antes economiza horas: às vezes a issue já tem a solução, ou diz que a versão nova corrigiu. E, se ninguém relatou, saber escrever um relato com o mínimo necessário faz o erro ser corrigido mais depressa. Esse jeito de relatar volta nas aulas 7.18, 9.4 e 13.2, e serve também para quando você pede ajuda ao próprio Claude."
+        "A issue é o outro lado. Quando o Claude Code, uma {{skill}} ou uma {{biblioteca}} dá erro, há grande chance de outra pessoa já ter visto o mesmo erro e relatado. Procurar antes economiza horas: às vezes a issue já tem a solução. E, se ninguém relatou, um relato com o mínimo necessário faz o erro ser corrigido mais depressa."
       ],
       [
         "p",
@@ -2521,11 +2823,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Todo pull request tem um número, como `#7`, e um estado, numa etiqueta colorida logo abaixo do título: **Open**, em verde, esperando decisão; **Draft**, em cinza, um rascunho, que não pode ser juntado; **Merged**, em roxo, já juntado; **Closed**, em vermelho, recusado ou abandonado. Uma frase diz quem quer juntar quantos commits, de que branch, em qual: algo como \"quer juntar 1 commit na main a partir de preco-promo\"."
+        "Todo pull request tem um número, como `#7`, e um estado, numa etiqueta colorida abaixo do título: **Open**, em verde, esperando decisão; **Merged**, em roxo, já juntado; **Closed**, em vermelho, recusado ou abandonado. Uma frase diz quem quer juntar quantos commits, de que branch, em qual."
       ],
       [
         "p",
-        "Abaixo, as abas. A documentação do GitHub em português chama de **Conversa**, **Commits**, **Verificações** e **Arquivos alterados**; no site, costumam aparecer em inglês: Conversation, Commits, Checks e Files changed. A Conversa reúne a descrição, a linha do tempo, os comentários e as revisões. Commits lista as fotos da branch. Verificações mostra os testes automáticos. Arquivos alterados mostra as diferenças que você confere."
+        "Abaixo, as abas, que no site costumam aparecer em inglês. **Conversa** (Conversation) reúne a descrição, os comentários e as revisões. **Commits** lista as fotos da branch. **Verificações** (Checks) mostra os testes automáticos. **Arquivos alterados** (Files changed) mostra as diferenças que você confere."
       ],
       [
         "h3",
@@ -2533,7 +2835,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Comece pela aba Conversa, pela descrição. Um bom pull request do Claude diz o que mudou, por quê, como ele conferiu e o que não conseguiu confirmar. Compare com o que você pediu. Você pediu \"troque o preço para R$ 39\" e a descrição fala em \"refatorei o layout e troquei o preço\"? Refatorar é reorganizar o código por dentro, em tese sem mudar o que a página faz; só que esse \"refatorei o layout\" não foi pedido, pode ter mexido em arquivos que você nem citou, e é ali que mora o risco. Se a descrição for vaga, peça: \"reescreva a descrição do pull request dizendo arquivo por arquivo o que mudou e por quê\"."
+        "Comece pela descrição, na aba Conversa. Um bom pull request do Claude diz o que mudou, por quê, como ele conferiu e o que não conseguiu confirmar. Compare com o que você pediu. Você pediu \"troque o preço para R$ 39\" e a descrição fala em \"refatorei o layout e troquei o preço\"? Esse \"refatorei\", reorganizar o código por dentro, não foi pedido e pode ter mexido em arquivos que você nem citou: é ali que mora o risco."
       ],
       [
         "h3",
@@ -2541,7 +2843,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "É a mesma comparação da aula 3.3, o {{diff}}, com cores: linhas em vermelho, com `-`, saem; linhas em verde, com `+`, entram. No topo aparece quantos arquivos mudaram e quantas linhas entraram e saíram. Pelo ícone de engrenagem, dá para ver as versões lado a lado em vez de uma embaixo da outra, e a caixa **Viewed**, \"Visualizado\", no cabeçalho de cada arquivo, recolhe o que você já conferiu."
+        "É a mesma comparação da aula 3.3, o {{diff}}, com cores: linhas em vermelho, com `-`, saem; linhas em verde, com `+`, entram. No topo aparece quantos arquivos mudaram e quantas linhas entraram e saíram."
       ],
       [
         "p",
@@ -2553,11 +2855,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Passando o mouse sobre o número de uma linha, aparece um ícone azul de comentário: você escreve ali, preso àquela linha. O primeiro comentário pode começar uma revisão, com **Start a review**, \"Iniciar uma revisão\"; os comentários ficam pendentes, só para você, até o envio. No fim, o botão **Review changes**, \"Revisar alterações\", pede um resumo e um tipo de revisão: **Comment**, um comentário geral; **Approve**, \"Aprovar\"; ou **Request changes**, \"Solicitar alterações\", que diz que os pontos precisam ser resolvidos antes do merge. Depois, **Submit review**."
+        "Passando o mouse sobre o número de uma linha, aparece um ícone azul de comentário: você escreve ali, preso àquela linha. No fim, o botão **Review changes**, \"Revisar alterações\", pede um resumo e um tipo: **Comment**, um comentário geral; **Approve**, \"Aprovar\"; ou **Request changes**, \"Solicitar alterações\", quando os pontos precisam ser resolvidos antes do merge."
       ],
       [
         "p",
-        "Por que isso importa para você: com o `gh` instalado e com login, o Claude lê os comentários de revisão sozinho, segundo a documentação de boas práticas. Um comentário preso à linha certa, como \"aqui o preço tem que ser R$ 39, não R$ 49\", vira uma instrução precisa para a próxima rodada: \"leia os comentários do pull request 7 e corrija\"."
+        "Com o `gh` instalado e com login, o Claude lê esses comentários sozinho. Um comentário preso à linha certa, como \"aqui o preço tem que ser R$ 39, não R$ 49\", vira uma instrução precisa para a próxima rodada: \"leia os comentários do pull request 7 e corrija\"."
       ],
       [
         "h3",
@@ -2565,11 +2867,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Os checks são programas que rodam sozinhos a cada mudança do pull request: testes, montagem do site, conferências de estilo. Cada um termina com um sinal: verde, quando passou; vermelho, quando falhou; amarelo, enquanto roda. Se um check for obrigatório numa branch protegida, ele precisa passar antes do merge; um check que falhou e não é obrigatório não bloqueia, mas quase sempre merece uma olhada no detalhe. Num repositório novo seu, é normal não haver check nenhum, e a aba fica vazia."
+        "Os checks são programas que rodam sozinhos a cada mudança do pull request: testes, montagem do site, conferências de estilo. Cada um termina com um sinal: verde, passou; vermelho, falhou; amarelo, ainda rodando. Num repositório novo seu, é normal não haver check nenhum."
       ],
       [
         "p",
-        "Cuidado com o verde. Ele diz que os testes que existem passaram, não que o pedido foi atendido. Sem teste nenhum, tudo passa. Se um check falhar, abra o detalhe e peça ao Claude: \"leia o erro do check que falhou e me explique antes de corrigir\". As sessões na nuvem do Claude Code ainda oferecem um recurso que observa o pull request e corrige falhas de check e comentários de revisão conforme chegam."
+        "Cuidado com o verde. Ele diz que os testes que existem passaram, não que o pedido foi atendido. Sem teste nenhum, tudo passa. Se um check falhar, abra o detalhe e peça ao Claude: \"leia o erro do check que falhou e me explique antes de corrigir\"."
       ],
       [
         "h3",
@@ -2577,7 +2879,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Com tudo conferido, o botão **Merge pull request**, \"Mesclar solicitação de pull\", e depois **Confirm merge**, \"Confirmar mesclagem\". O pedido fica roxo, Merged, e aparece a opção de apagar a branch, que já não faz falta. Se as duas branches mexeram na mesma linha, o GitHub impede o merge até o {{conflito}} ser resolvido, como na aula 3.4. Depois do merge, a `main` do GitHub mudou, mas a do seu PC, não: um `git pull` traz a novidade."
+        "Com tudo conferido, o botão **Merge pull request** e depois **Confirm merge**. O pedido fica roxo, Merged, e aparece a opção de apagar a branch. Antes disso, a `main` não muda: abrir o pedido não junta nada. Se as duas branches mexeram na mesma linha, o GitHub impede o merge até o {{conflito}} ser resolvido, como na aula 3.4."
       ],
       [
         "h3",
@@ -2585,11 +2887,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "A aba **Issues** tem uma barra de busca que já vem com um filtro, `is:issue state:open`, ou seja, \"issues abertas\". Você acrescenta filtros e palavras. Os {{rotulo|rótulos}} são etiquetas que os mantenedores põem nas issues, e o repositório do Claude Code tem dezenas, como `bug`, `platform:windows`, `area:vscode`, `duplicate`, `needs-info` e `has repro`. Uma busca como `is:issue state:open label:bug label:platform:windows` mostra só os erros abertos marcados como Windows; em 02/11/2026, eram cerca de 2,8 mil. Acrescentando uma palavra do seu erro, como {{powershell|`PowerShell`}}, a lista encolhe para o que interessa."
+        "A aba **Issues** tem uma barra de busca que já vem com um filtro, `is:issue state:open`, \"issues abertas\", e você acrescenta filtros e palavras. Os {{rotulo|rótulos}} são etiquetas que os mantenedores põem nas issues, como `bug`, `platform:windows` e `needs-info`. A busca `is:issue state:open label:bug label:platform:windows` mostra só os erros abertos marcados como Windows; acrescentando uma palavra do seu erro, como {{powershell|`PowerShell`}}, a lista encolhe para o que interessa."
       ],
       [
         "p",
-        "Leia os títulos, abra os mais parecidos e confira três coisas: se a versão relatada é parecida com a sua, se alguém achou um jeito de contornar, e se a issue foi marcada como duplicada de outra. Troque `state:open` por `state:closed` para ver as fechadas: às vezes o erro já foi corrigido numa versão nova, e a solução é atualizar. Achou a sua? Não comente \"+1\": use a reação de polegar para cima, que conta sem encher a conversa de avisos, e comente só se tiver informação nova."
+        "Abra as mais parecidas e confira se a versão relatada é parecida com a sua e se alguém achou um jeito de contornar. Troque `state:open` por `state:closed` para ver as fechadas: às vezes o erro já foi corrigido numa versão nova, e a solução é atualizar. Achou a sua? Não comente \"+1\": use a reação de polegar para cima, e comente só se tiver informação nova."
       ],
       [
         "h3",
@@ -2597,15 +2899,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O próprio repositório do Claude Code dá o roteiro. O modelo de relato de erro dele pede, antes de tudo, três confirmações: que você procurou nas issues existentes, que o relato trata de um erro só e que você está na versão mais recente. Depois, os campos obrigatórios: o que está errado, o que deveria acontecer, os passos para reproduzir, se o erro é uma regressão, ou seja, algo que funcionava antes, a versão do Claude Code (o modelo manda rodar `claude --version` e colar a saída), a plataforma de {{api|API}}, o sistema operacional e o {{terminal}}. Mensagens de erro, o {{modelo|modelo de IA}} usado e a última versão que funcionava são opcionais, mas ajudam muito."
+        "O próprio repositório do Claude Code dá o roteiro: o modelo de relato de erro dele pede que você procure antes, relate um erro só e esteja na versão mais recente, e tem campos para o problema, o esperado, os passos, a versão e o sistema."
       ],
       [
         "p",
-        "Tudo isso cabe em quatro perguntas, que valem para qualquer projeto: **o que você fez**, em passos que outra pessoa consiga repetir; **o que esperava** que acontecesse; **o que aconteceu**, com a mensagem de erro exata, copiada como texto; e **em que ambiente**: versão do programa, sistema e terminal. E o relato mínimo também é o que **não** entra: a história de como você chegou ali, opiniões sobre o produto, a tela inteira num print quando o texto do erro basta, e, acima de tudo, chave, senha, e-mail ou caminho com o seu nome. Uma issue em repositório público fica visível para qualquer pessoa."
-      ],
-      [
-        "p",
-        "Dentro do Claude Code, existe outro caminho: o {{comando}} `/bug` relata um erro direto para a Anthropic, com o contexto da sessão, e mostra uma tela de consentimento para você escolher quanto da conversa vai junto antes de enviar. A issue no GitHub é pública e serve para ver e discutir; o `/bug` é privado e vai para a equipe. E pergunta de uso, como \"como faço tal coisa\", não é issue: o repositório do Claude Code aponta para a documentação e para a comunidade no Discord."
+        "Tudo isso cabe em quatro perguntas, que valem para qualquer projeto: **o que você fez**, em passos que outra pessoa consiga repetir; **o que esperava** que acontecesse; **o que aconteceu**, com a mensagem de erro exata, copiada como texto; e **em que ambiente**: versão do programa, sistema e terminal. E o relato mínimo também é o que **não** entra: a história de como você chegou ali, opiniões, a tela inteira num print quando o texto do erro basta e, acima de tudo, chave, senha, e-mail ou caminho com o seu nome. Uma issue em repositório público fica visível para qualquer pessoa."
       ],
       [
         "h3",
@@ -2615,31 +2913,8 @@ export const AULAS = {
         "lista",
         [
           "**Preciso de conta?** Para ler pull requests e issues de projetos públicos, não. Para comentar, revisar, abrir issue ou fazer merge, sim.",
-          "**Custa?** Nada. Pull requests e issues fazem parte do GitHub gratuito.",
-          "**E se eu fizer merge de algo errado?** A `main` muda, mas nada se perde: a aula 3.9 ensina a desfazer um commit com outro, o {{git-revert|revert}}. E o pull request continua lá, com o histórico da conversa.",
-          "**Preciso entender o código para aprovar?** Não para tudo. Arquivos, tamanho, apagados e textos visíveis você julga. O que exige ler código, peça ao Claude para explicar, ou a um segundo leitor, como a aula 16.6 ensina.",
-          "**Posso abrir issue em português?** Num projeto brasileiro, sim. No repositório do Claude Code, os relatos são em inglês; peça ao Claude para traduzir o seu relato, e confira se a mensagem de erro ficou exatamente igual."
+          "**E se eu fizer merge de algo errado?** A `main` muda, mas nada se perde: a aula 3.9 ensina a desfazer um commit com outro, o {{git-revert|revert}}."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: rascunho, número compartilhado e a aba Descobertas",
-          "blocos": [
-            [
-              "p",
-              "Um pull request em rascunho, Draft, serve para mostrar trabalho em andamento sem pedir revisão; ele não pode ser juntado até alguém marcar como pronto para revisão. O Claude pode abrir assim, se você pedir \"abra como rascunho\"."
-            ],
-            [
-              "p",
-              "Issues e pull requests dividem a mesma numeração: se a última issue é a #5, o próximo pull request vira #6. E escrever `#5` num comentário vira um link para a issue 5. Para o pull request fechar a issue quando for juntado, ele tem de ir para a branch padrão, a `main`, e o GitHub precisa saber qual issue é, de um destes três jeitos, segundo a documentação: uma palavra-chave em inglês antes do número na descrição, como `Closes #5`, `Fixes #5` ou `Resolves #5`; a mesma palavra-chave na mensagem de um dos commits; ou à mão, no item Development (Desenvolvimento) da barra da direita. Escrever \"fecha a #5\", em português, só cria o link."
-            ],
-            [
-              "p",
-              "A documentação do GitHub lista ainda uma quinta aba, Descobertas, com resultados automáticos de análise de código."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -2778,7 +3053,7 @@ export const AULAS = {
           "titulo": "Procure uma issue no repositório do Claude Code",
           "lugar": "No navegador, no PC ou no celular",
           "tempo": "15 minutos",
-          "antes": "Você vai procurar erros conhecidos no repositório público do Claude Code, ler uma issue com o olhar desta aula e, no fim, abrir um pull request de outra pessoa só para reconhecer as abas. Não precisa de conta, e nada é alterado: é só leitura. Parte conferida: em 02/11/2026, a busca, os rótulos e a contagem foram conferidos sem login pela API pública do GitHub. Não testado: os cliques, que não foram feitos num navegador; os nomes podem aparecer em inglês.",
+          "antes": "Você vai procurar erros conhecidos no repositório público do Claude Code, ler uma issue com o olhar desta aula e, no fim, abrir um pull request de outra pessoa só para reconhecer as abas. Não precisa de conta, e nada é alterado: é só leitura. Parte conferida: em 02/11/2026, a busca, os rótulos e a contagem foram conferidos sem login pela {{api|API}} pública do GitHub. Não testado: os cliques, que não foram feitos num navegador; os nomes podem aparecer em inglês.",
           "naoTestado": "Os cliques não foram feitos num navegador. As páginas, os rótulos (bug, platform:windows) e a busca foram conferidos sem login, pela API pública do GitHub, em 02/11/2026.",
           "passos": [
             {
@@ -2844,6 +3119,114 @@ export const AULAS = {
             }
           ],
           "errado": "se a busca não devolver nada, confira se o filtro foi colado inteiro, com os dois-pontos e sem espaço depois deles. Se o GitHub pedir login para ver a página, volte ao endereço do passo 1: a leitura de repositório público não exige conta. Se a página estiver em inglês e você se perder, use a tradução do navegador, mas copie mensagens de erro sempre do original."
+        }
+      ],
+      [
+        "aprofundamento",
+        {
+          "tempo": 5,
+          "blocos": [
+            [
+              "h3",
+              "De onde vêm os pull requests do Claude"
+            ],
+            [
+              "p",
+              "Além do PC e das sessões na nuvem, mais adiante no curso o Claude pode revisar pull requests sozinho pelo GitHub Actions. As sessões na nuvem do Claude Code ainda oferecem um recurso que observa o pull request e corrige falhas de check e comentários de revisão conforme chegam. E a documentação de boas práticas do Claude Code é a fonte de que, com o `gh` instalado e com login, ele abre pull requests e lê os comentários de revisão."
+            ],
+            [
+              "p",
+              "O jeito de relatar desta aula volta nas aulas 7.18, 9.4 e 13.2, e serve também para quando você pede ajuda ao próprio Claude."
+            ],
+            [
+              "h3",
+              "O rascunho e os nomes das abas"
+            ],
+            [
+              "p",
+              "Há um quarto estado, **Draft**, em cinza. Um pull request em rascunho, Draft, serve para mostrar trabalho em andamento sem pedir revisão; ele não pode ser juntado até alguém marcar como pronto para revisão. O Claude pode abrir assim, se você pedir \"abra como rascunho\"."
+            ],
+            [
+              "p",
+              "A frase abaixo do título é algo como \"quer juntar 1 commit na main a partir de preco-promo\". A documentação do GitHub em português chama as abas de Conversa, Commits, Verificações e Arquivos alterados, e a aba Conversa mostra também a linha do tempo do pedido. A documentação do GitHub lista ainda uma quinta aba, Descobertas, com resultados automáticos de análise de código."
+            ],
+            [
+              "h3",
+              "A descrição vaga e o diff por dentro"
+            ],
+            [
+              "p",
+              "Refatorar, em tese, é reorganizar o código sem mudar o que a página faz. Se a descrição for vaga, peça: \"reescreva a descrição do pull request dizendo arquivo por arquivo o que mudou e por quê\"."
+            ],
+            [
+              "p",
+              "Na aba Arquivos alterados, pelo ícone de engrenagem, dá para ver as versões lado a lado em vez de uma embaixo da outra. A caixa **Viewed**, \"Visualizado\", no cabeçalho de cada arquivo, recolhe o que você já conferiu."
+            ],
+            [
+              "h3",
+              "A revisão em etapas"
+            ],
+            [
+              "p",
+              "O primeiro comentário numa linha pode começar uma revisão, com **Start a review**, \"Iniciar uma revisão\": os comentários ficam pendentes, só para você, até o envio. Depois do resumo e do tipo de revisão, o botão **Submit review** envia tudo de uma vez. E aprovar não é juntar: no GitHub, aprovar e fazer o merge são dois botões diferentes."
+            ],
+            [
+              "h3",
+              "Checks obrigatórios"
+            ],
+            [
+              "p",
+              "Se um check for obrigatório numa branch protegida, ele precisa passar antes do merge. Um check que falhou e não é obrigatório não bloqueia, mas quase sempre merece uma olhada no detalhe. Num repositório sem checks, a aba Verificações fica vazia."
+            ],
+            [
+              "h3",
+              "Depois do merge, e o número compartilhado"
+            ],
+            [
+              "p",
+              "Os botões do merge, na documentação em português, são \"Mesclar solicitação de pull\" e \"Confirmar mesclagem\". Depois do merge, a `main` do GitHub mudou, mas a do seu PC, não: um `git pull` traz a novidade. E o pull request continua lá, com o histórico da conversa, mesmo depois de juntado."
+            ],
+            [
+              "p",
+              "Issues e pull requests dividem a mesma numeração: se a última issue é a #5, o próximo pull request vira #6. E escrever `#5` num comentário vira um link para a issue 5. Para o pull request fechar a issue quando for juntado, ele tem de ir para a branch padrão, a `main`, e o GitHub precisa saber qual issue é, de um destes três jeitos, segundo a documentação: uma palavra-chave em inglês antes do número na descrição, como `Closes #5`, `Fixes #5` ou `Resolves #5`; a mesma palavra-chave na mensagem de um dos commits; ou à mão, no item Development (Desenvolvimento) da barra da direita. Escrever \"fecha a #5\", em português, só cria o link."
+            ],
+            [
+              "h3",
+              "A busca de issues por dentro"
+            ],
+            [
+              "p",
+              "O repositório do Claude Code tem dezenas de rótulos, como `area:vscode`, `duplicate` e `has repro`, além dos da aula. Em 02/11/2026, a busca de erros abertos marcados como Windows devolvia cerca de 2,8 mil issues. Ao abrir uma issue parecida com a sua, confira também se ela foi marcada como duplicada de outra."
+            ],
+            [
+              "h3",
+              "O modelo de relato do Claude Code, campo a campo"
+            ],
+            [
+              "p",
+              "O modelo de relato de erro do repositório do Claude Code pede, antes de tudo, três confirmações: que você procurou nas issues existentes, que o relato trata de um erro só e que você está na versão mais recente. Os campos obrigatórios são: o que está errado, o que deveria acontecer, os passos para reproduzir, se o erro é uma regressão, ou seja, algo que funcionava antes, a versão do Claude Code (o modelo manda rodar `claude --version` e colar a saída), a plataforma de API, o sistema operacional e o {{terminal}}. Mensagens de erro, o {{modelo|modelo de IA}} usado e a última versão que funcionava são opcionais, mas ajudam muito."
+            ],
+            [
+              "h3",
+              "O /bug e as perguntas de uso"
+            ],
+            [
+              "p",
+              "Dentro do Claude Code, existe outro caminho: o {{comando}} `/bug` relata um erro direto para a Anthropic, com o contexto da sessão, e mostra uma tela de consentimento para você escolher quanto da conversa vai junto antes de enviar. A issue no GitHub é pública e serve para ver e discutir; o `/bug` é privado e vai para a equipe. E pergunta de uso, como \"como faço tal coisa\", não é issue: o repositório do Claude Code aponta para a documentação e para a comunidade no Discord."
+            ],
+            [
+              "h3",
+              "Mais perguntas de quem está começando"
+            ],
+            [
+              "lista",
+              [
+                "**Custa?** Nada. Pull requests e issues fazem parte do GitHub gratuito.",
+                "**Preciso entender o código para aprovar?** Não para tudo. Arquivos, tamanho, apagados e textos visíveis você julga. O que exige ler código, peça ao Claude para explicar, ou a um segundo leitor, como a aula 16.6 ensina.",
+                "**Posso abrir issue em português?** Num projeto brasileiro, sim. No repositório do Claude Code, os relatos são em inglês; peça ao Claude para traduzir o seu relato, e confira se a mensagem de erro ficou exatamente igual."
+              ]
+            ]
+          ]
         }
       ],
       [
@@ -2993,10 +3376,11 @@ export const AULAS = {
     ]
   },
   "3-6": {
-    "tempo": 26,
+    "tempo": 23,
     "video": "a3-6",
     "videoTipo": "curto",
     "opcional": false,
+    "peso": "tecnica",
     "abertura": "Você já viu o {{git|Git}} listar um arquivo que você jurava ter mandado ignorar, ou ficou na dúvida se a sua {{chave-api|chave}} foi para o {{github|GitHub}} junto com o resto. Esta aula monta o {{gitignore|.gitignore}} do jeito certo, mostra por que ele só vale para arquivo novo e mostra três armadilhas do Windows que fazem a lista parecer certa sem funcionar.",
     "blocos": [
       [
@@ -3009,11 +3393,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Você vai precisar disso logo. A partir do módulo 10, seus projetos vão ter um arquivo {{env|.env}} com uma chave de API. O {{claude-code|Claude Code}} cria pastas que não devem ir para o {{repositorio|repositório}}, como `.venv`, com as {{biblioteca|bibliotecas}} instaladas, e `__pycache__`, com rascunhos que o {{python|Python}} gera sozinho. E as suas pastas de trabalho têm arquivos que não são para ninguém ver, como uma planilha com dados de clientes. A lista certa, criada antes do primeiro commit, cuida de tudo isso."
-      ],
-      [
-        "p",
-        "O problema é que a lista falha em silêncio. Se ela tiver o nome errado, a {{codificacao|codificação}} errada, ou se o arquivo protegido tiver um nome um pouco diferente, nada avisa: o Git simplesmente acompanha o arquivo. Por isso, esta aula ensina a montar a lista e, principalmente, a conferir se ela funciona. Todas as saídas foram {{rodar|rodadas}} de verdade, com chaves falsas criadas só para o teste. A aula 11.1 continua daqui, com o {{gitleaks|Gitleaks}} e o que fazer se uma chave vazar."
+        "Você vai precisar disso logo: a partir do módulo 10, seus projetos vão ter um arquivo {{env|.env}} com uma chave de API, e o {{claude-code|Claude Code}} cria pastas que não devem ir para o {{repositorio|repositório}}, como a `.venv`, com as {{biblioteca|bibliotecas}} do {{python|Python}}. O problema é que a lista falha em silêncio: com o nome errado, a {{codificacao|codificação}} errada, ou com o arquivo protegido num nome um pouco diferente, nada avisa, e o Git simplesmente acompanha o arquivo. Por isso, esta aula ensina a montar a lista e, principalmente, a conferir se ela funciona."
       ],
       [
         "h2",
@@ -3021,7 +3401,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Pense num segurança na porta de uma festa, com uma **lista de barrados**. A festa é o que o Git acompanha; a lista é o .gitignore. O segurança confere cada pessoa **que chega**, ou seja, cada arquivo novo, e barra quem está na lista. Mas quem **já entrou** antes de a lista existir continua lá dentro: o .gitignore não expulsa ninguém. Para tirar alguém que já está dentro, você precisa acompanhá-lo até a saída, e esse é o `git rm --cached`. E o segurança confere o nome exato: quem chega com outro nome no documento, como `.env.txt` em vez de `.env`, passa. Se a lista estiver escrita numa língua que ele não lê, ou guardada numa pasta com o nome errado, é como se não existisse."
+        "Pense num segurança na porta de uma festa, com uma **lista de barrados**. A festa é o que o Git acompanha; a lista é o .gitignore. O segurança confere cada pessoa **que chega**, ou seja, cada arquivo novo, e barra quem está na lista. Mas quem **já entrou** antes de a lista existir continua lá dentro: o .gitignore não expulsa ninguém, e, para tirar alguém, você o acompanha até a saída, com o `git rm --cached`. E o segurança confere o nome exato: quem chega como `.env.txt` em vez de `.env` passa. Lista escrita numa língua que ele não lê, ou guardada com o nome errado, é como se não existisse."
       ],
       [
         "quebra",
@@ -3037,7 +3417,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O .gitignore é um arquivo de texto comum, chamado exatamente `.gitignore`, sem nada depois, na pasta principal do repositório. A documentação do GitHub manda colocar na raiz e fazer commit dele, para que a regra valha para quem baixar o projeto. Este é o arquivo usado no teste:"
+        "O .gitignore é um arquivo de texto comum, chamado exatamente `.gitignore`, sem nada depois, na pasta principal do repositório. Ele entra no commit, para a regra valer para quem baixar o projeto. Este é o arquivo usado no teste:"
       ],
       [
         "saida",
@@ -3045,7 +3425,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Linha por linha. O `#` começa um comentário, que o Git ignora e que serve para você lembrar por que cada regra existe. `.env` pega o arquivo com esse nome exato. `.venv/`, com a barra no fim, pega uma pasta inteira e tudo o que tem dentro. `*.log` usa o asterisco, que quer dizer \"qualquer coisa\": pega `execucao.log`, `erro.log` e qualquer outro arquivo terminado em `.log`. Linhas em branco não fazem nada e só deixam a lista legível."
+        "Linha por linha. O `#` começa um comentário, que o Git ignora e que serve para você lembrar por que cada regra existe. `.env` pega o arquivo com esse nome exato. `.venv/`, com a barra no fim, pega uma pasta inteira e tudo o que tem dentro. `*.log` usa o asterisco, que quer dizer \"qualquer coisa\": pega `execucao.log`, `erro.log` e qualquer outro arquivo terminado em `.log`."
       ],
       [
         "p",
@@ -3089,7 +3469,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "A linha entre parênteses ensina a furar a lista, com `git add -f`, de \"forçar\". No teste, `git add -f .env` colocou o `.env` na lista da próxima foto, mesmo ignorado. Esse comando existe para casos raros, e nunca deve ser usado com segredo. Se o Claude sugerir um `-f`, pergunte por quê."
+        "A linha entre parênteses ensina a furar a lista, com `git add -f`, de \"forçar\". Nunca use isso com segredo."
       ],
       [
         "h3",
@@ -3105,7 +3485,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "\"modified: .env\": o Git continua acompanhando o arquivo, porque ele já estava na festa. Para tirá-lo, `git rm --cached .env`, que respondeu `rm '.env'`. O nome assusta, mas o `--cached` quer dizer \"só do Git\": o arquivo continua no disco. O `git status` seguinte mostra `deleted: .env` em \"Changes to be committed\", o que também assusta: é a próxima foto que não vai ter o `.env`, não a sua pasta. O commit confirmou, com a linha `delete mode 100644 .env`, e depois o `git status --ignored --short` mostrou `!! .env`: o arquivo existe na pasta, e agora é ignorado."
+        "\"modified: .env\": o Git continua acompanhando o arquivo, porque ele já estava na festa. Para tirá-lo, `git rm --cached .env`, que respondeu `rm '.env'`. O nome assusta, mas o `--cached` quer dizer \"só do Git\": o arquivo continua no disco. Um commit registra a saída, e dali em diante o `.env` é ignorado."
       ],
       [
         "p",
@@ -3117,7 +3497,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "A foto `ea83bc0` tem o `.env`, com a chave dentro, para sempre. Por isso a ordem certa, quando uma chave entrou num commit, é: primeiro revogar a chave, no site de onde ela veio; depois criar outra; depois trocar nos programas; e só então tirar o arquivo do Git, como acima. A aula 11.1 detalha cada passo e mostra o Gitleaks procurando chaves no histórico."
+        "A foto `ea83bc0` guarda o `.env`, com a chave dentro, para sempre. Por isso, quando uma chave entra num commit, a ordem é: primeiro revogar a chave, no site de onde ela veio; depois criar outra e trocar nos programas; só então tirar o arquivo do Git, como acima. A aula 11.1 detalha cada passo, com o {{gitleaks|Gitleaks}}."
       ],
       [
         "h3",
@@ -3125,7 +3505,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O Bloco de Notas pode salvar o arquivo como `.env.txt` em vez de `.env`, e o Windows esconde o `.txt` se as {{extensao|extensões}} estiverem ocultas. A regra `.env` pega só o nome exato. No teste, com um `.env.txt` na pasta, o `git check-ignore -v .env.txt` não respondeu nada, e o `git status` listou o `.env.txt` como arquivo novo, pronto para entrar. Um `git add .` depois disso levou a chave:"
+        "O Bloco de Notas pode salvar o arquivo como `.env.txt` em vez de `.env`, e o Windows esconde o `.txt` se as {{extensao|extensões}} estiverem ocultas. A regra `.env` pega só o nome exato: no teste, o `git check-ignore -v .env.txt` não respondeu nada, e um `git add .` levou a chave:"
       ],
       [
         "saida",
@@ -3133,7 +3513,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O conserto: ligar a exibição de extensões no {{explorador|Explorador}}, como na aula 0.1, e renomear o arquivo para `.env`. Se ele já entrou na lista da próxima foto, como acima, e ainda não houve commit, `git rm --cached .env.txt` tira da lista; no teste, respondeu `rm '.env.txt'`. O mais simples, para não cair nisso: peça ao Claude para criar o `.env` vazio e cole a chave você, no editor."
+        "O conserto: ligar a exibição de extensões no {{explorador|Explorador}}, como na aula 0.1, e renomear o arquivo para `.env`. O mais simples, para não cair nisso: peça ao Claude para criar o `.env` vazio e cole a chave você, no editor."
       ],
       [
         "h3",
@@ -3149,7 +3529,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Este foi um achado do teste, e é o mais traiçoeiro. No Windows {{powershell|PowerShell}} 5.1, o que vem com o Windows 11, o comando `echo \".env\" > .gitignore` cria o arquivo com o nome certo e o texto certo, mas numa codificação chamada UTF-16, que o Git não lê como lista. O arquivo começa com dois bytes invisíveis, `FF FE`, e o `git status` continuou mostrando o `.env` como se a lista não existisse. Pelo Bloco de Notas, o arquivo parece perfeito."
+        "O mais traiçoeiro, achado no teste. No Windows {{powershell|PowerShell}} 5.1, o que vem com o Windows 11, `echo \".env\" > .gitignore` cria o arquivo com o nome e o texto certos, mas numa codificação chamada UTF-16, que o Git não lê como lista: o `git status` continuou mostrando o `.env`. Pelo Bloco de Notas, o arquivo parece perfeito."
       ],
       [
         "p",
@@ -3161,7 +3541,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O primeiro cria a lista com a linha `.env`; o segundo acrescenta uma linha no fim, sem apagar o resto. A resposta do `check-ignore` diz a linha da lista que pegou o arquivo; o nome aparece com números no lugar do `ó` porque o Git escreve assim as letras acentuadas, e isso não é erro. Não esqueça o `-Encoding utf8`: sem ele, o `Set-Content` do 5.1 grava na codificação antiga do Windows. Uma regra só com letras sem acento, como `.env`, funciona igual; mas, no teste, a regra `relatório.xlsx` gravada assim não pegou o arquivo, o `check-ignore` não respondeu nada, e o `git status` continuou listando a planilha como arquivo novo, sem aviso nenhum. Também funcionam: criar a lista pelo {{vs-code|VS Code}}, pelo Bloco de Notas do Windows 11, que salva em {{utf8|UTF-8}}, cuidando do nome, ou pedir ao Claude. E depois de criar, por qualquer caminho, confira com `git check-ignore -v .env`."
+        "O primeiro cria a lista com a linha `.env`; o segundo acrescenta uma linha no fim, sem apagar o resto. Os números no lugar do `ó` são o jeito de o Git escrever letras acentuadas, e não são erro. Também funcionam: criar a lista pelo {{vs-code|VS Code}}, pelo Bloco de Notas do Windows 11, que salva em {{utf8|UTF-8}}, cuidando do nome, ou pedir ao Claude. Por qualquer caminho, confira depois com `git check-ignore -v .env`."
       ],
       [
         "h3",
@@ -3169,11 +3549,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Para os projetos deste curso, a lista básica tem: `.env`, para as chaves; `.venv/` e `__pycache__/`, que o Python gera; `*.log`, os registros de execução; e `node_modules/`, a pasta de bibliotecas de projetos em JavaScript, que aparece no módulo 15. Acrescente o que for seu: a planilha com dados de clientes, a pasta de vídeos grandes. Para um ponto de partida maior, o GitHub mantém modelos por linguagem no repositório `github/gitignore`, os mesmos da aula 3.2."
-      ],
-      [
-        "p",
-        "Um detalhe do Claude Code: na primeira vez que ele grava o arquivo de configurações pessoais de um projeto, o `.claude/settings.local.json`, ele mesmo acrescenta esse arquivo a uma lista de ignorados que vale para todos os repositórios do PC, segundo a documentação de configurações. Já o `.claude/settings.json`, sem o \"local\", é feito para ir no commit e ser dividido com quem usa o projeto."
+        "Para os projetos deste curso, a lista básica tem `.env`, para as chaves; `.venv/` e `__pycache__/`, que o Python gera; e `*.log`, os registros de execução. Acrescente o que for seu: a planilha com dados de clientes, a pasta de vídeos grandes."
       ],
       [
         "p",
@@ -3187,26 +3563,8 @@ export const AULAS = {
         "lista",
         [
           "**Preciso instalar ou pagar alguma coisa?** Não. O .gitignore é um arquivo de texto, e o Git, que é gratuito, já sabe ler.",
-          "**E se eu puser algo na lista por engano?** O arquivo só deixa de aparecer no `git status`; nada é apagado. Tire a linha da lista, e ele volta a aparecer.",
-          "**O .gitignore protege a pasta no meu PC?** Não. Ele só decide o que entra nas fotos. Quem lê a pasta, como o Claude ou um programa, continua lendo. A aula 11.1 mostra como impedir o Claude de ler o .env.",
-          "**Preciso de um .gitignore em cada pasta?** Não. Um só, na pasta principal, vale para todas as subpastas."
+          "**O .gitignore protege a pasta no meu PC?** Não. Ele só decide o que entra nas fotos. Quem lê a pasta, como o Claude ou um programa, continua lendo. A aula 11.1 mostra como impedir o Claude de ler o .env."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: listas que valem só para você",
-          "blocos": [
-            [
-              "p",
-              "Além do .gitignore do repositório, existem dois outros lugares para regras, segundo a documentação do GitHub. Uma lista global, que vale para todos os repositórios do PC, no arquivo `ignore` dentro da pasta `.config\\git` da sua {{pasta-pessoal|pasta de usuário}}; é nela que o Claude Code põe o `settings.local.json`. E o arquivo `.git\\info\\exclude`, dentro de um repositório, que vale só para a sua cópia e não vai no commit."
-            ],
-            [
-              "p",
-              "Uma regra que começa com `!` abre uma exceção: com `*.log` e depois `!importante.log`, todos os registros são ignorados, menos esse. E uma regra que começa com `/`, como `/rascunho.md`, vale só para a pasta principal, não para subpastas."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -3349,6 +3707,93 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 4,
+          "blocos": [
+            [
+              "h3",
+              "Furar a lista: o git add -f"
+            ],
+            [
+              "p",
+              "A linha entre parênteses do `git status --ignored` sugere o `git add -f`, de \"forçar\". No teste, `git add -f .env` colocou o `.env` na lista da próxima foto, mesmo ignorado: a lista vale para o `git add .` e para o `git status`, mas o `-f` passa por cima dela. O comando existe para casos raros, como um arquivo de exemplo guardado numa pasta que a lista ignora, e nunca deve ser usado com segredo. Se o Claude sugerir um `-f`, pergunte por quê."
+            ],
+            [
+              "h3",
+              "O caminho inteiro de tirar um arquivo que já estava no Git"
+            ],
+            [
+              "p",
+              "Depois do `git rm --cached .env`, o `git status` mostra `deleted: .env` em \"Changes to be committed\". Assusta, mas é a descrição da próxima foto, que não vai ter o `.env`, e não da sua pasta, onde o arquivo continua. O commit confirmou, com a linha `delete mode 100644 .env`; o número é o jeito de o Git anotar que era um arquivo comum. Depois, o `git status --ignored --short`, a versão resumida, mostrou `!! .env`: os dois pontos de exclamação querem dizer \"existe na pasta e é ignorado\". É a prova de que deu certo."
+            ],
+            [
+              "p",
+              "O mesmo vale para o `.env.txt` da armadilha do Bloco de Notas. Se o `git add .` já o pôs na lista da próxima foto e ainda não houve commit, `git rm --cached .env.txt` tira da lista sem apagar o arquivo; no teste, respondeu `rm '.env.txt'`. Depois, renomeie para `.env`. Se já houve commit, vale a regra de qualquer chave que entrou numa foto: revogar primeiro."
+            ],
+            [
+              "h3",
+              "Por baixo da armadilha do echo: bytes"
+            ],
+            [
+              "p",
+              "O arquivo gravado pelo `echo` do PowerShell 5.1 começa com dois bytes invisíveis, `FF FE`, a marca do UTF-16, e cada letra ocupa dois bytes, com um zero no meio. O Git compara as regras com os nomes dos arquivos byte a byte; com esses zeros no meio, nenhuma regra bate. O Bloco de Notas entende as duas codificações, e por isso mostra o arquivo perfeito."
+            ],
+            [
+              "p",
+              "O `Set-Content` tem uma armadilha mais sutil. Sem o `-Encoding utf8`, o do PowerShell 5.1 grava na codificação antiga do Windows. Uma regra só com letras sem acento, como `.env`, funciona igual, porque essas letras têm os mesmos bytes nas duas codificações. Mas, no teste, a regra `relatório.xlsx` gravada assim não pegou o arquivo: o `check-ignore` não respondeu nada, e o `git status` continuou listando a planilha como arquivo novo, sem aviso nenhum. O `ó` tinha virado outro byte."
+            ],
+            [
+              "p",
+              "E os números da resposta do `check-ignore`, em `relat\\303\\263rio.xlsx`: em UTF-8, o `ó` ocupa dois bytes, e o Git os escreve em octal, a contagem na base 8, depois de uma barra: `303` e `263`. Ele faz isso com nomes acentuados para não depender de como o terminal mostra acentos."
+            ],
+            [
+              "h3",
+              "O que mais pôr na lista"
+            ],
+            [
+              "p",
+              "No módulo 15, com projetos em JavaScript, entra `node_modules/`, a pasta de bibliotecas desses projetos, que pode ter milhares de arquivos. Para um ponto de partida maior, o GitHub mantém modelos por linguagem no repositório `github/gitignore`, os mesmos da aula 3.2."
+            ],
+            [
+              "h3",
+              "Listas que valem só para você"
+            ],
+            [
+              "p",
+              "Além do .gitignore do repositório, existem dois outros lugares para regras, segundo a documentação do GitHub. Uma lista global, que vale para todos os repositórios do PC, no arquivo `ignore` dentro da pasta `.config\\git` da sua {{pasta-pessoal|pasta de usuário}}; é nela que o Claude Code põe o `settings.local.json`. E o arquivo `.git\\info\\exclude`, dentro de um repositório, que vale só para a sua cópia e não vai no commit."
+            ],
+            [
+              "p",
+              "Um detalhe do Claude Code: na primeira vez que ele grava o arquivo de configurações pessoais de um projeto, o `.claude/settings.local.json`, ele mesmo acrescenta esse arquivo a uma lista de ignorados que vale para todos os repositórios do PC, segundo a documentação de configurações. Já o `.claude/settings.json`, sem o \"local\", é feito para ir no commit e ser dividido com quem usa o projeto."
+            ],
+            [
+              "h3",
+              "Exceções, a pasta principal e as linhas em branco"
+            ],
+            [
+              "p",
+              "Uma regra que começa com `!` abre uma exceção: com `*.log` e depois `!importante.log`, todos os registros são ignorados, menos esse. E uma regra que começa com `/`, como `/rascunho.md`, vale só para a pasta principal, não para subpastas."
+            ],
+            [
+              "p",
+              "Linhas em branco não fazem nada: só deixam a lista legível, separando os grupos de regras."
+            ],
+            [
+              "h3",
+              "Mais duas dúvidas de quem está começando"
+            ],
+            [
+              "lista",
+              [
+                "**E se eu puser algo na lista por engano?** O arquivo só deixa de aparecer no `git status`; nada é apagado. Tire a linha da lista, e ele volta a aparecer.",
+                "**Preciso de um .gitignore em cada pasta?** Não. Um só, na pasta principal, vale para todas as subpastas."
+              ]
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -3467,10 +3912,11 @@ export const AULAS = {
     ]
   },
   "3-7": {
-    "tempo": 51,
+    "tempo": 45,
     "video": "a3-7",
     "videoTipo": "curto",
     "opcional": false,
+    "peso": "simples",
     "abertura": "O {{claude-code|Claude Code}} respondeu \"alterei três arquivos\" e você quis ver o que mudou, ou passou a tarde pulando entre o {{explorador|Explorador}}, o Bloco de Notas e o {{terminal}}. O {{vs-code|VS Code}} junta tudo numa janela só, e esta aula mostra só o mínimo: abrir a pasta, editar, usar o terminal de dentro e ver o que mudou.",
     "blocos": [
       [
@@ -3479,15 +3925,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Até aqui, o módulo 3 usou o terminal para tudo: o `git status` diz que arquivo mudou, o `git diff` mostra as linhas. Funciona, mas é texto puro. O VS Code é um editor gratuito da Microsoft que mostra a mesma coisa com cores e cliques: a árvore de pastas à esquerda, o arquivo aberto no meio, o terminal embaixo, e uma aba que lista tudo o que mudou desde o último {{commit}}, com as linhas que saíram em vermelho e as que entraram em verde."
-      ],
-      [
-        "p",
-        "Para quem não lê {{codigo|código}}, isso muda o jeito de conferir o Claude. Quando ele mexe em três arquivos, você abre a aba de mudanças e vê, arquivo por arquivo, o que saiu e o que entrou, sem pedir nada. Quando dá um {{conflito}} como o da aula 3.4, o VS Code põe botões em cima das marcas: aceitar uma versão, a outra ou as duas. E o Claude Code tem uma extensão para o VS Code, que mostra as edições dele lado a lado com o original."
-      ],
-      [
-        "p",
-        "Esta aula é o mínimo de propósito. O VS Code tem centenas de recursos; aqui ficam os cinco que você vai usar toda semana: abrir uma pasta, editar e salvar, o terminal integrado, a aba de mudanças do {{git|Git}} e a extensão do Claude Code. O resto você descobre quando precisar."
+        "Até aqui, o módulo 3 usou o terminal para tudo. O VS Code, um editor gratuito da Microsoft, mostra o mesmo com cores e cliques: as pastas à esquerda, o arquivo no meio, o terminal embaixo e uma aba com o que o {{git|Git}} vê de diferente desde o último {{commit}}, em vermelho e verde. Para quem não lê {{codigo|código}}, é o jeito mais fácil de conferir o Claude: quando ele mexe em três arquivos, você vê o que saiu e o que entrou em cada um."
       ],
       [
         "h2",
@@ -3495,11 +3933,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Pense numa **mesa de trabalho bem arrumada**. À esquerda, o **armário de pastas**: o Explorer, com a árvore de arquivos do projeto. No centro, a **folha em que você está escrevendo**: o editor, com o arquivo aberto. Embaixo, o **interfone** com o computador: o terminal integrado, o mesmo {{powershell|PowerShell}} de sempre, já na pasta certa. Num canto, a **bandeja \"mudou desde a última foto\"**: a aba Source Control, que lista o que o Git vê de diferente. E, sentado ao lado, o **assistente**: a extensão do Claude Code, que faz mudanças e mostra cada uma ao lado do original."
+        "Pense numa **mesa de trabalho bem arrumada**. À esquerda, o **armário de pastas**: o Explorer, com a árvore de arquivos. No centro, a **folha em que você escreve**: o editor. Embaixo, o **interfone** com o computador: o terminal integrado, o mesmo {{powershell|PowerShell}} de sempre. Num canto, a **bandeja \"mudou desde a última foto\"**: a aba Source Control. E, ao lado, o **assistente**: a extensão do Claude Code, que mostra cada mudança dele ao lado do original."
       ],
       [
         "quebra",
-        "Numa mesa de verdade, o que você escreve na folha já está no papel; no VS Code, o que você digita só vai para o arquivo quando você salva, e, até lá, o Git e o Claude não veem nada. E o VS Code não guarda uma cópia própria dos arquivos: ele abre os arquivos de verdade da pasta. Apagar um arquivo pelo Explorer do VS Code tira o arquivo da pasta de verdade; por padrão, ele vai para a Lixeira do Windows, como quando você apaga pelo Explorador."
+        "Numa mesa de verdade, o que você escreve já está no papel; no VS Code, o que você digita só vai para o arquivo quando você salva. Até lá, o Git e o Claude não veem nada."
       ],
       [
         "h2",
@@ -3511,7 +3949,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O teste é o mesmo do Git: pedir a versão no PowerShell. No PC em que a aula foi testada, `code --version` respondeu três linhas, a versão, um código que identifica a montagem e o tipo de processador:"
+        "No PowerShell, `code --version` responde com três linhas; a primeira é a versão. No PC de teste:"
       ],
       [
         "saida",
@@ -3519,7 +3957,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Se aparecer `The term 'code' is not recognized`, o VS Code não está instalado, ou foi instalado depois de o terminal abrir. Para instalar, a página oficial é `code.visualstudio.com/download`. A documentação do VS Code oferece dois instaladores para Windows: o de usuário, que instala só para a sua conta e não pede administrador, e o de sistema, que instala para todos e pede. O de usuário basta. O instalador coloca o {{comando}} `code` no caminho do sistema; depois, feche o terminal e abra outro, como manda a documentação. Esta aula não instalou nada: só conferiu a versão."
+        "Se aparecer `The term 'code' is not recognized`, baixe o VS Code em `code.visualstudio.com/download`, com o instalador de usuário, e abra um terminal novo."
       ],
       [
         "h3",
@@ -3527,15 +3965,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O VS Code trabalha melhor com uma **pasta** aberta, não com um arquivo solto. O caminho é o menu **File**, depois **Open Folder** (se o VS Code estiver em português, Arquivo e Abrir Pasta), e escolher a pasta do projeto, como a `C:\\Projetos\\git-conflito` da aula 3.4. Outro caminho: no PowerShell, dentro da pasta, o comando `code .`, em que o ponto quer dizer \"esta pasta\"."
+        "Abra uma **pasta**, não um arquivo solto: menu **File**, **Open Folder** (em português, Arquivo, Abrir Pasta), e escolha a pasta do projeto. Assim, o Explorer mostra a árvore, o terminal abre dentro dela e a aba do Git encontra o {{repositorio|repositório}}; com um arquivo solto, nada disso funciona."
       ],
       [
         "p",
-        "Na primeira vez que você abre uma pasta, o VS Code pergunta se você confia nos autores dos arquivos dela. É a confiança no espaço de trabalho. Numa pasta sua, confie. Numa pasta baixada da internet, que você ainda não conhece, recuse: o VS Code abre em Modo Restrito, que, segundo a documentação, desliga {{agente|agentes de IA}}, o terminal, tarefas, depuração, configurações da pasta e extensões. É uma proteção contra projetos que tentam {{rodar}} alguma coisa assim que são abertos."
-      ],
-      [
-        "p",
-        "Por que pasta e não arquivo: com a pasta aberta, o Explorer mostra a árvore, o terminal abre já dentro dela e a aba do Git encontra o {{repositorio|repositório}}. Com um arquivo solto, nada disso funciona."
+        "Na primeira vez, o VS Code pergunta se você confia nos autores da pasta. Numa pasta sua, confie. Numa baixada da internet, recuse: ele abre em Modo Restrito, que desliga o terminal, as extensões e os {{agente|agentes de IA}}, para o projeto não {{rodar}} nada sozinho."
       ],
       [
         "h3",
@@ -3543,11 +3977,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Um clique no arquivo, no Explorer, abre o arquivo numa aba. Você muda o texto, e uma bolinha aparece no nome da aba: quer dizer \"mudado e não salvo\". `Ctrl+S` salva, e a bolinha some. Isso importa mais do que parece: enquanto a bolinha estiver lá, o arquivo no disco é o antigo, e o Git e o Claude veem a versão antiga. Existe a opção de salvar sozinho, no menu File, chamada Auto Save, que vem desligada."
-      ],
-      [
-        "p",
-        "Um exemplo do começo ao fim: você abre o `index.html` da aula 3.4, troca `R$ 39` por `R$ 45`, vê a bolinha, aperta `Ctrl+S`. Nesse instante, o arquivo mudou no disco, e duas coisas acontecem sozinhas: a aba do Git ganha um número 1, e o nome do arquivo ganha uma letra ao lado. É a próxima seção."
+        "Um clique no arquivo, no Explorer, abre uma aba. Ao mudar o texto, aparece uma bolinha no nome da aba: mudado e não salvo. `Ctrl+S` salva, e a bolinha some. Enquanto ela estiver lá, o disco tem a versão antiga, e é essa que o Git e o Claude veem."
       ],
       [
         "h3",
@@ -3555,11 +3985,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O menu **Terminal**, depois **New Terminal**, abre um terminal na parte de baixo da janela. O atalho aparece ao lado do item, no próprio menu, e o nome da tecla muda conforme o teclado: o da documentação vale para o teclado americano. O menu é o caminho que não falha. No Windows, em geral, é o PowerShell, e, segundo a documentação, ele começa na pasta principal do espaço de trabalho: o caminho antes do cursor já é o da pasta do projeto. Tudo o que você fez nas aulas 3.3 e 3.4 funciona ali, igual. Um `git status` nesse terminal, depois da troca de preço, mostra `modified:   index.html`, a mesma saída da aula 3.3."
-      ],
-      [
-        "p",
-        "O terminal integrado não é um terminal especial: é o mesmo programa, só que dentro da janela. A vantagem é não precisar abrir o terminal na pasta certa. O ícone de lixeira, no canto do painel, fecha o terminal; o `x` só esconde o painel."
+        "O menu **Terminal**, depois **New Terminal**, abre embaixo o mesmo PowerShell de sempre, já na pasta do projeto. Não é um terminal especial: tudo o que você fez nas aulas 3.3 e 3.4 funciona ali, igual."
       ],
       [
         "h3",
@@ -3567,23 +3993,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "A aba **Source Control**, aberta pelo ícone de ramificação na barra da esquerda ou com `Ctrl+Shift+G`, é o `git status` com cliques. Ela lista os arquivos mudados, cada um com uma letra: **U** para um arquivo novo, que o Git ainda não acompanha, e **M** para um arquivo modificado. Clicando no nome, o VS Code abre a comparação, o {{diff}}, com a versão da última foto de um lado e a atual do outro, em vermelho e verde. É o jeito mais rápido de conferir o trabalho do Claude: um clique por arquivo."
+        "A aba **Source Control**, aberta com `Ctrl+Shift+G` ou pelo ícone de ramificação na barra da esquerda, é o `git status` com cliques. Cada arquivo mudado tem uma letra: **U** para um arquivo novo, que o Git ainda não acompanha, e **M** para um modificado. Clicar no nome abre a comparação, o {{diff}}: a última foto de um lado e a versão atual do outro."
       ],
       [
         "p",
-        "Os botões fazem os comandos que você já conhece. O **+** ao lado de um arquivo, Stage Changes, é o `git add`: o arquivo sobe para a lista Staged Changes, a próxima foto, que é a {{area-de-preparacao|área de preparação}} da aula 3.1. A caixa de mensagem no topo e o botão **Commit** fazem o `git commit -m`. A documentação do VS Code avisa duas coisas: a aba usa o Git instalado no PC, então sem o Git ela não funciona; e o commit só registra a foto no {{historico|histórico}} do seu PC, sem mandar nada para um {{servidor}}. O envio ao {{github|GitHub}} continua sendo o {{push}}; nesta fase, use o `git push` no terminal, cuja saída você já sabe ler."
+        "O **+** ao lado de um arquivo é o `git add`: o arquivo sobe para Staged Changes, a {{area-de-preparacao|área de preparação}} da aula 3.1. A caixa de mensagem e o botão **Commit** fazem o `git commit -m`, e a foto fica só no seu PC: mandar ao {{github|GitHub}} continua sendo o {{push}}."
       ],
       [
         "p",
-        "No conflito, o VS Code mostra, em cima das marcas, as opções Accept Current Change, Accept Incoming Change, Accept Both Changes e Compare Changes. Num {{merge}}, segundo a documentação, Current é a versão da {{branch}} em que você está, a do `<<<<<<< HEAD`, e Incoming é a da branch que está chegando. Clicar numa delas apaga as marcas e deixa a versão escolhida. Depois, salvar, `+` e Commit, como na aula 3.4."
-      ],
-      [
-        "h3",
-        "A paleta de comandos"
-      ],
-      [
-        "p",
-        "Tudo o que o VS Code faz tem um nome, e `Ctrl+Shift+P` abre a {{paleta-de-comandos|paleta de comandos}}, uma caixa de busca por esses nomes. Digite \"git init\" e aparece Git: Initialize Repository; digite \"Claude\" e aparecem os comandos da extensão do Claude Code. Quando não achar um botão, procure ali."
+        "No {{conflito}} da aula 3.4, o VS Code põe botões em cima das marcas: Accept Current Change, Accept Incoming Change e Accept Both Changes. Num {{merge}}, Current é a versão da {{branch}} em que você está, a do `<<<<<<< HEAD`, e Incoming é a da branch que está chegando. O clique apaga as marcas e deixa a escolhida; depois, salvar, `+` e Commit."
       ],
       [
         "h3",
@@ -3591,23 +4009,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "A extensão oficial se instala pela aba de extensões, `Ctrl+Shift+X`: busque \"Claude Code\" e clique em Install. Antes de instalar, confira o publicador, que tem de ser **Anthropic**, e o identificador, `anthropic.claude-code`. Extensão é programa: uma com nome parecido e publicador desconhecido pode ser falsa, e a aula 11.5 mostra um caso real. A documentação pede o VS Code 1.94.0 ou mais novo. No PC de teste, `code --list-extensions` listou `anthropic.claude-code`: estava instalada."
+        "Instale pela aba de extensões, `Ctrl+Shift+X`: busque \"Claude Code\" e clique em Install. Antes, confira o publicador, **Anthropic**, e o identificador, `anthropic.claude-code`. Extensão é programa: uma com nome parecido e publicador desconhecido pode ser falsa."
       ],
       [
         "p",
-        "Para abrir: o ícone de faísca, no canto de cima à direita quando há um arquivo aberto, ou o item **✻ Claude Code** na barra de baixo, ou a paleta, com \"Claude Code: Open in New Tab\". O painel conversa como o Claude Code do terminal, com três diferenças úteis. No modo Manual, o que pede permissão antes de editar arquivos e de rodar a maioria dos comandos, quando o Claude quer editar um arquivo, o painel mostra a comparação lado a lado do original com a mudança proposta e pede permissão, e dá para aceitar ou recusar cada mudança separadamente; é assim que a documentação descreve. No {{modo-automatico|modo automático}}, que a documentação dá como o inicial nas versões recentes, no de editar sem perguntar (Edit automatically) e no {{bypass}}, a maioria das edições entra direto, sem pergunta: você confere depois, na aba Source Control. Só alguns caminhos protegidos, como a pasta `.git`, ainda passam por uma conferência nesses modos, menos no bypass. Com `@` e o nome de um arquivo, você aponta exatamente o que ele deve ler. E no modo de planejamento, o plano abre como um documento em que você comenta antes de ele começar."
-      ],
-      [
-        "p",
-        "Duas coisas que a documentação esclarece. O histórico de conversas e as configurações do arquivo `settings.json` são os mesmos da versão do terminal: uma conversa começada no painel continua no terminal com `claude --resume`. Mas a extensão traz a própria cópia do Claude Code para o painel e não coloca o comando `claude` no caminho do sistema: para digitar `claude` no terminal integrado, o Claude Code precisa estar instalado do jeito normal, como na aula 0.0."
-      ],
-      [
-        "h3",
-        "Quando não usar"
-      ],
-      [
-        "p",
-        "Para dar uma olhada rápida num arquivo, o Bloco de Notas basta. No celular, o VS Code não existe; lá o caminho é o app do Claude, como mostra a aula 3.8. E o VS Code não substitui o terminal do Claude Code: muita gente usa os dois, o Claude no terminal fazendo o trabalho e o VS Code aberto ao lado, só para ver as mudanças."
+        "Para abrir, clique no item **✻ Claude Code**, na barra de baixo, ou no ícone de faísca, no canto de cima à direita. O painel conversa como o Claude Code do terminal e mostra cada edição ao lado do original. Um detalhe: a extensão traz uma cópia própria do Claude Code, só para o painel, e não põe o {{comando}} `claude` no caminho do sistema; para digitar `claude` no terminal, vale a instalação normal da aula 0.0."
       ],
       [
         "h3",
@@ -3616,28 +4022,9 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso instalar?** O VS Code, se o `code --version` não responder, e a extensão, se quiser o painel do Claude. Os dois são gratuitos.",
-          "**Custa?** O VS Code é gratuito. O Claude no painel gasta do mesmo limite do seu plano que o Claude no terminal.",
-          "**E se eu apagar um arquivo sem querer pelo Explorer?** Se ele estava num commit, `git restore` seguido do nome traz de volta a versão da última foto; a aula 3.9 mostra. Se nunca entrou num commit, procure na Lixeira do Windows.",
-          "**Preciso usar a aba Source Control?** Não. O terminal faz tudo. A aba só deixa a conferência mais rápida e visual.",
-          "**O VS Code fica em português?** Dá para instalar um pacote de idioma pela aba de extensões. Esta aula dá os nomes em inglês, que é como ele vem."
+          "**Custa?** O VS Code e a extensão são gratuitos. O Claude no painel gasta do mesmo limite do seu plano que o Claude no terminal.",
+          "**Preciso usar a aba Source Control?** Não. O terminal faz tudo. A aba só deixa a conferência mais rápida e visual."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: ver um arquivo de um commit antigo e as letras do Explorer",
-          "blocos": [
-            [
-              "p",
-              "As letras U e M aparecem também ao lado do nome no Explorer, e a pasta que contém um arquivo mudado ganha um ponto colorido. É o mesmo aviso da aba Source Control, espalhado pela árvore."
-            ],
-            [
-              "p",
-              "O livro Pro Git, em português, tem um apêndice sobre o Git no Visual Studio Code, com a lista do que a aba Source Control faz: ver as mudanças, fazer commit, trocar de branch, resolver conflitos. Ele confirma a regra desta aula: a aba é uma interface para o mesmo Git do terminal."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -3881,6 +4268,130 @@ export const AULAS = {
         }
       ],
       [
+        "aprofundamento",
+        {
+          "tempo": 5,
+          "blocos": [
+            [
+              "h3",
+              "Instalar e conferir: os detalhes"
+            ],
+            [
+              "p",
+              "As três linhas do `code --version` são a versão, um código que identifica a montagem exata e o tipo de processador, `x64` na maioria dos PCs. A documentação do VS Code oferece dois instaladores para Windows: o de usuário, que instala só para a sua conta e não pede administrador, e o de sistema, que instala para todos e pede. O instalador põe o comando `code` no caminho do sistema, e um terminal aberto antes da instalação não fica sabendo disso; por isso a documentação manda fechar o terminal e abrir outro."
+            ],
+            [
+              "p",
+              "Outro jeito de abrir uma pasta: no PowerShell, dentro dela, o comando `code .`, em que o ponto quer dizer \"esta pasta\"."
+            ],
+            [
+              "h3",
+              "O Modo Restrito, por dentro"
+            ],
+            [
+              "p",
+              "Segundo a documentação, o Modo Restrito desliga agentes de IA, o terminal, tarefas, depuração, configurações da própria pasta e extensões. É uma proteção contra projetos que tentam rodar alguma coisa assim que são abertos."
+            ],
+            [
+              "h3",
+              "Salvar: um caso do começo ao fim, e o Auto Save"
+            ],
+            [
+              "p",
+              "Você abre o `index.html` da aula 3.4, troca `R$ 39` por `R$ 45`, vê a bolinha e aperta `Ctrl+S`. Nesse instante, o arquivo muda no disco, e duas coisas acontecem sozinhas: o ícone de Source Control, na barra da esquerda, ganha um número 1, e o nome do arquivo ganha uma letra ao lado, o M de modificado."
+            ],
+            [
+              "p",
+              "Existe a opção de salvar sozinho, no menu File, chamada Auto Save, que vem desligada. Ligada, o arquivo é gravado um instante depois de cada mudança, e a bolinha quase não aparece. Desligada, que é o padrão, quem decide quando o Git e o Claude passam a ver a sua edição é o seu `Ctrl+S`."
+            ],
+            [
+              "h3",
+              "Terminal integrado: atalho, lixeira e o x"
+            ],
+            [
+              "p",
+              "O atalho do terminal aparece ao lado do item, no próprio menu Terminal, e o nome da tecla muda conforme o teclado: o da documentação vale para o teclado americano. Por isso o menu é o caminho que não falha. Segundo a documentação, o terminal começa na pasta principal do espaço de trabalho: o caminho antes do cursor já é o da pasta do projeto. Depois da troca de preço, um `git status` ali mostra `modified:   index.html`, a mesma saída da aula 3.3."
+            ],
+            [
+              "p",
+              "No canto do painel do terminal, o ícone de lixeira fecha o terminal; o `x` só esconde o painel, e o terminal continua aberto por trás."
+            ],
+            [
+              "h3",
+              "Source Control: o que a documentação avisa"
+            ],
+            [
+              "p",
+              "A aba usa o Git instalado no PC: sem o Git, ela não funciona. E o commit pelos botões registra a foto só no {{historico|histórico}} do seu PC, sem mandar nada para um {{servidor}}. Por isso esta aula manda fazer o push no terminal, cuja saída você já sabe ler."
+            ],
+            [
+              "p",
+              "No conflito, além dos três botões, há o Compare Changes, que mostra as duas versões lado a lado antes de você escolher."
+            ],
+            [
+              "p",
+              "As letras U e M aparecem também ao lado do nome no Explorer, e a pasta que contém um arquivo mudado ganha um ponto colorido. É o mesmo aviso da aba Source Control, espalhado pela árvore."
+            ],
+            [
+              "p",
+              "O livro Pro Git, em português, tem um apêndice sobre o Git no Visual Studio Code, com a lista do que a aba Source Control faz: ver as mudanças, fazer commit, trocar de branch, resolver conflitos. Ele confirma a regra desta aula: a aba é uma interface para o mesmo Git do terminal."
+            ],
+            [
+              "h3",
+              "A paleta de comandos"
+            ],
+            [
+              "p",
+              "Tudo o que o VS Code faz tem um nome, e `Ctrl+Shift+P` abre a {{paleta-de-comandos|paleta de comandos}}, uma caixa de busca por esses nomes. Digite \"git init\" e aparece Git: Initialize Repository; digite \"Claude\" e aparecem os comandos da extensão do Claude Code. Quando não achar um botão, procure ali."
+            ],
+            [
+              "p",
+              "É por ela que se roda o Developer: Reload Window, que recarrega a janela quando uma extensão recém-instalada não aparece, como sugere a documentação."
+            ],
+            [
+              "h3",
+              "A extensão do Claude Code em detalhe"
+            ],
+            [
+              "p",
+              "A documentação pede o VS Code 1.94.0 ou mais novo. No PC de teste, `code --list-extensions`, que lista as extensões instaladas, mostrou `anthropic.claude-code`. Além da barra de baixo e da faísca, a paleta abre o painel, com \"Claude Code: Open in New Tab\". A aula 11.5 mostra um caso real de extensão falsa."
+            ],
+            [
+              "p",
+              "O jeito como as edições aparecem depende do modo de permissão. No modo Manual, o que pede permissão antes de editar arquivos e de rodar a maioria dos comandos, o painel mostra a comparação lado a lado do original com a mudança proposta e pede permissão, e dá para aceitar ou recusar cada mudança separadamente. No {{modo-automatico|modo automático}}, que a documentação dá como o inicial nas versões recentes, no de editar sem perguntar (Edit automatically) e no {{bypass}}, a maioria das edições entra direto, sem pergunta. Só alguns {{caminho-protegido|caminhos protegidos}}, como a pasta `.git`, ainda passam por uma conferência nesses modos, menos no bypass."
+            ],
+            [
+              "p",
+              "Mais dois recursos do painel: com `@` e o nome de um arquivo, você aponta exatamente o que ele deve ler; e, no {{modo-plano|modo de planejamento}}, o plano abre como um documento em que você comenta antes de ele começar."
+            ],
+            [
+              "p",
+              "O histórico de conversas e as configurações do arquivo `settings.json` são os mesmos da versão do terminal: uma conversa começada no painel continua no terminal com `claude --resume`. Só o comando `claude` fica de fora, porque a cópia do Claude Code que vem com a extensão serve apenas ao painel."
+            ],
+            [
+              "h3",
+              "Quando não usar"
+            ],
+            [
+              "p",
+              "Para dar uma olhada rápida num arquivo, o Bloco de Notas basta. No celular, o VS Code não existe; lá o caminho é o app do Claude, como mostra a aula 3.8. E o VS Code não substitui o terminal do Claude Code: muita gente usa os dois, o Claude no terminal fazendo o trabalho e o VS Code aberto ao lado, só para ver as mudanças."
+            ],
+            [
+              "h3",
+              "Mais perguntas de quem está começando"
+            ],
+            [
+              "lista",
+              [
+                "**Preciso instalar?** O VS Code, se o `code --version` não responder, e a extensão, se quiser o painel do Claude.",
+                "**E se eu apagar um arquivo sem querer pelo Explorer?** Apagar pelo Explorer do VS Code apaga da pasta de verdade; por padrão, o arquivo vai para a Lixeira do Windows, como quando você apaga pelo Explorador. Se ele estava num commit, `git restore` seguido do nome traz de volta a versão da última foto; a aula 3.9 mostra.",
+                "**O VS Code fica em português?** Dá para instalar um pacote de idioma pela aba de extensões. Esta aula dá os nomes em inglês, que é como ele vem."
+              ]
+            ]
+          ]
+        }
+      ],
+      [
         "fontes",
         [
           [
@@ -4014,10 +4525,11 @@ export const AULAS = {
     ]
   },
   "3-8": {
-    "tempo": 27,
+    "tempo": 21,
     "video": "a3-8",
     "videoTipo": "conversa",
     "opcional": false,
+    "peso": "tecnica",
     "abertura": "Você já ficou longe do PC, só com o celular, com uma ideia para o projeto e sem saber se dava para pedir ao {{claude-code|Claude Code}} dali. Ou abriu o app do Claude, o {{vs-code|VS Code}} e o {{terminal}} e não entendeu se eram o mesmo Claude; esta aula põe tudo numa tabela: onde ele {{rodar|roda}} em cada caso, o que precisa estar ligado, o que ele enxerga e quanto custa.",
     "blocos": [
       [
@@ -4026,15 +4538,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "O Claude Code não mora num lugar só. Você pode falar com ele pelo terminal, pelo VS Code, pelo app do Claude no computador, pelo {{navegador}} e pelo app do celular. A documentação oficial diz que o mecanismo por baixo é o mesmo em todos os lugares, e que cada um é ajustado para um jeito de trabalhar. Para quem usa o Claude no PC na maior parte do tempo, mas passa dias só com o celular, escolher o lugar certo é a diferença entre conseguir trabalhar e ficar esperando voltar para casa."
+        "O Claude Code não mora num lugar só: terminal, VS Code, app do Claude no computador, {{navegador}} e app do celular, com o mesmo mecanismo por baixo, segundo a documentação oficial. Para quem passa dias só com o celular, escolher o lugar certo é a diferença entre conseguir trabalhar e esperar voltar para casa."
       ],
       [
         "p",
-        "Quatro perguntas decidem a escolha, e esta aula responde cada uma para cada caminho. **Onde o Claude roda**: no seu PC ou num computador da Anthropic, na {{nuvem}}? **O que precisa estar ligado**: o seu PC, com o Claude Code aberto, ou nada? **O que ele enxerga**: os arquivos do seu PC, com as suas ferramentas e os seus {{servidor|servidores}} {{mcp|MCP}}, ou só uma cópia do {{repositorio|repositório}} que está no {{github|GitHub}}? E **quanto custa**: tudo sai do limite do seu plano, ou alguma coisa cobra à parte?"
-      ],
-      [
-        "p",
-        "Não precisa decorar. No fim da aula há uma lista de situações com a escolha certa para cada uma, e a pergunta de \"Pare e responda\" é exatamente isso: um caso, e você escolhe onde."
+        "Quatro perguntas decidem a escolha. **Onde o Claude roda**: no seu PC ou num computador da Anthropic, na {{nuvem}}? **O que precisa estar ligado**: o seu PC, com o Claude Code aberto, ou nada? **O que ele enxerga**: os arquivos do seu PC, com as suas ferramentas e os seus {{servidor|servidores}} {{mcp|MCP}}, ou só uma cópia do {{repositorio|repositório}} que está no {{github|GitHub}}? E **quanto custa**?"
       ],
       [
         "h2",
@@ -4042,11 +4550,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Volte ao **estagiário muito rápido** da aula 0.0, que trabalha numa sala do seu escritório: ele é o Claude Code, e o jeito de trabalhar dele é sempre o mesmo. O que muda é em que escritório ele está e como você fala com ele. No **terminal**, você está no seu escritório, ao lado dele, falando direto. No **VS Code** e no **app do computador**, você continua no mesmo escritório, mas numa mesa com uma tela grande, onde cada mudança dele aparece desenhada, ao lado do original. No **{{remote-control|Remote Control}}**, você está longe e telefona para ele, que continua **no seu escritório**, com as suas pastas e ferramentas: o escritório precisa estar aberto. Na **nuvem**, ele trabalha num **escritório alugado**, com uma cópia das pastas que você mandou pelo GitHub: funciona com o seu escritório fechado, mas lá não estão os seus arquivos."
+        "Volte ao **estagiário muito rápido** da aula 0.0: ele é o Claude Code, e trabalha sempre do mesmo jeito. O que muda é em que escritório ele está e como você fala com ele. No **terminal**, você está ao lado dele, no seu escritório. No **VS Code** e no **app do computador**, também, mas numa mesa com uma tela grande, onde cada mudança aparece desenhada. No **{{remote-control|Remote Control}}**, você está longe e telefona para ele, que continua **no seu escritório**, com as suas pastas: o escritório precisa estar aberto. Na **nuvem**, ele trabalha num **escritório alugado**, com uma cópia das pastas que você mandou pelo GitHub: funciona com o seu escritório fechado, mas lá não estão os seus arquivos."
       ],
       [
         "quebra",
-        "Um estagiário ao telefone faz o que entendeu, e você só vê o resultado quando volta; no Remote Control, você acompanha pelo celular cada passo que ele dá no PC, na hora, e quem entrar na sua conta dirige o seu PC do mesmo jeito. E o escritório alugado não é um trabalho separado para sempre: o que o Claude faz na nuvem volta como uma {{branch}} no GitHub, que você junta ao seu projeto com um {{pull-request|pull request}}, como na aula 3.5."
+        "Um estagiário ao telefone faz o que entendeu, e você só vê o resultado quando volta; no Remote Control, você acompanha pelo celular cada passo que ele dá no PC, na hora. E quem entrar na sua conta dirige o seu PC do mesmo jeito que você."
       ],
       [
         "h2",
@@ -4058,7 +4566,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "A documentação oficial tem uma página de plataformas com uma tabela de onde usar o Claude Code e outra de como trabalhar longe do terminal. A tabela abaixo junta as duas, com a coluna que mais importa para quem viaja: precisa do PC ligado? Ela vem da página do celular, que diz: se o computador estiver desligado, use {{sessao-na-nuvem|sessões na nuvem}}; o Remote Control e o {{dispatch|Dispatch}} dirigem a sua própria máquina, que precisa ficar ligada."
+        "A coluna que mais importa para quem viaja é a do meio: precisa do PC ligado? Os nomes novos, {{sessao-na-nuvem|sessão na nuvem}} e {{dispatch|Dispatch}}, ganham uma seção cada, logo abaixo."
       ],
       [
         "tabela",
@@ -4124,28 +4632,12 @@ export const AULAS = {
         }
       ],
       [
-        "p",
-        "A documentação acrescenta um detalhe que ajuda: configurações, a memória do projeto e os servidores MCP são compartilhados entre os caminhos que rodam no seu PC. Terminal, VS Code e app desktop leem os mesmos arquivos. A nuvem é outra máquina, e lê bem menos."
-      ],
-      [
         "h3",
-        "Terminal: o mais completo"
+        "No PC: terminal, VS Code e app desktop"
       ],
       [
         "p",
-        "É o que você já usa. A documentação o chama de superfície mais completa: alguns recursos só existem ali, como rodar o Claude dentro de um {{script}}. Tudo roda no seu PC, com acesso a todos os arquivos e ferramentas. Use para o trabalho de verdade, no PC. Não serve quando você não está no PC, e é o menos visual: as mudanças aparecem como texto."
-      ],
-      [
-        "h3",
-        "VS Code e app desktop: o mesmo Claude, com janelas"
-      ],
-      [
-        "p",
-        "A extensão do VS Code, da aula 3.7, mostra cada edição lado a lado com o original e divide o histórico de conversas com o terminal; só no modo Manual ela pede permissão antes de aplicar, e nos outros você confere depois. O app do Claude para Windows tem uma aba **Code**, que é o Claude Code com janelas e botões: a documentação destaca a visualização das diferenças arquivo por arquivo, sessões em paralelo e, para quem não gosta de terminal, o mesmo mecanismo numa interface gráfica. No app, um seletor escolhe onde o Claude roda: **Local**, no seu PC, ou **Nuvem**, na Anthropic, entre outras opções. E dá para pular de um para o outro: no terminal, o {{comando}} `/desktop` continua a sessão atual no app, e, nas versões recentes, `claude --desktop` abre o app na pasta em que você está."
-      ],
-      [
-        "p",
-        "Quando usar: quando você quer ver cada mudança com calma, em cores, ou prefere clicar a digitar. Quando não: longe do PC, porque os dois rodam nele."
+        "O terminal é o que você já usa, e a documentação o chama de superfície mais completa. A extensão do VS Code, da aula 3.7, e a aba **Code** do app do Claude para Windows são o mesmo Claude Code com janelas e botões, que mostram cada mudança ao lado do original. No app, um seletor escolhe onde ele roda: **Local**, no seu PC, ou **Nuvem**, na Anthropic. Os três servem para o trabalho de verdade, no PC; longe dele, nenhum serve."
       ],
       [
         "h3",
@@ -4153,15 +4645,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Uma {{sessao-na-nuvem|sessão na nuvem}} roda num computador da Anthropic, não no seu. Segundo a documentação, ela continua depois que você fecha o notebook, e você acompanha de qualquer aparelho. Para trabalhar, ela precisa do seu {{codigo|código}}, e o caminho normal é o GitHub: você liga a sua conta do GitHub uma vez, e a máquina na nuvem copia o repositório do GitHub: pelo celular ou pelo site, na branch que você escolher; pelo terminal, com `claude --cloud`, na branch em que você está. Por isso a regra da documentação: faça o {{push}} antes, porque a nuvem não vê os {{commit|commits}} que ficaram só no PC. Quando termina, o trabalho fica numa branch, e você cria o pull request para conferir e juntar."
+        "Uma sessão na nuvem roda num computador da Anthropic, continua depois que você fecha o notebook e pode ser acompanhada de qualquer aparelho. Para trabalhar, ela copia o seu {{codigo|código}} do GitHub; basta ligar a sua conta do GitHub uma vez. Por isso, faça o {{push}} antes: a nuvem não vê os {{commit|commits}} que ficaram só no PC. Quando termina, o trabalho fica numa {{branch}}, e você cria o {{pull-request|pull request}} para conferir e juntar, como na aula 3.5."
       ],
       [
         "p",
-        "Daí vem o limite mais importante: a nuvem **não enxerga o seu PC**. As anotações do Obsidian, os arquivos fora do repositório, os servidores MCP que rodam no seu computador e o {{env|`.env`}}, que nunca vai para o GitHub, nada disso está lá. Para tarefas que precisam disso, a nuvem não serve. Do terminal, dá para mandar trabalho para a nuvem com `claude --cloud` seguido do pedido, e trazer uma sessão da nuvem para o terminal com `claude --teleport` ou `/teleport`. A transferência, pela {{linha-de-comando|linha de comando}}, é de mão única: da nuvem para o terminal, não o contrário."
-      ],
-      [
-        "p",
-        "Quando usar: tarefa longa, num projeto que está no GitHub, que pode seguir sem você olhando, inclusive com o PC desligado. Quando não: quando o trabalho depende de arquivos ou ferramentas do seu PC, ou quando a pasta nem é um repositório."
+        "Daí vem o limite mais importante: a nuvem **não enxerga o seu PC**. As anotações do Obsidian, os arquivos fora do repositório, os servidores MCP do seu computador e o {{env|`.env`}}, que nunca vai para o GitHub, não estão lá. Ela serve para tarefa longa num projeto que está no GitHub, mesmo com o PC desligado."
       ],
       [
         "h3",
@@ -4169,11 +4657,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O Claude Code não tem um app de celular separado: tudo fica na aba **Code** do app do Claude, para iPhone e Android, com a mesma conta. Dali você abre quatro coisas: sessões na nuvem, como acima; os projetos, uma conversa em que o Claude toca, na nuvem, várias frentes de um mesmo trabalho e avisa quais terminaram; o Remote Control, para dirigir uma sessão que está rodando no seu PC; e o {{dispatch|Dispatch}}, que manda uma tarefa para o app desktop no seu PC. No terminal do PC, o comando `/mobile` mostra um código QR que abre a loja certa para baixar o app."
-      ],
-      [
-        "p",
-        "O celular tem limites, segundo a documentação. Comandos que só existem no terminal, como `/plugin` e `/resume`, não funcionam pelo app. E o app não deixa escolher o modo de permissão que libera tudo sem perguntar: na nuvem, os modos são aceitar edições, planejar e automático; no Remote Control, também o Manual, o que pede permissão antes de editar arquivos e de rodar a maioria dos comandos. É uma proteção: pelo celular, você não liga o modo mais arriscado."
+        "O Claude Code não tem um app de celular separado: tudo fica na aba **Code** do app do Claude, para iPhone e Android, com a mesma conta. Dali você abre sessões na nuvem, o Remote Control e o Dispatch. Uma proteção: pelo app, não dá para escolher o modo de permissão que libera tudo sem perguntar, o mais arriscado."
       ],
       [
         "h3",
@@ -4181,15 +4665,15 @@ export const AULAS = {
       ],
       [
         "p",
-        "O {{remote-control|Remote Control}} liga o app do celular, ou o claude.ai no navegador de outro computador, a uma sessão do Claude Code que está rodando no seu PC. A execução e os arquivos continuam no PC; o celular vira o telefone para o escritório. Você começa de dois jeitos: no terminal, dentro da pasta do projeto, `claude remote-control`, que na primeira vez pergunta `Enable Remote Control? (y/n)`, mostra um endereço e, apertando a barra de espaço, um código QR; ou, numa sessão já aberta, o comando `/remote-control`, que também aceita a forma curta `/rc`. No celular, a sessão aparece na aba Code. Com o Remote Control ativo, o Claude pode mandar avisos para o celular quando termina uma tarefa longa ou precisa de uma decisão sua."
+        "O Remote Control liga o app do celular, ou o claude.ai no navegador de outro computador, a uma sessão do Claude Code que está rodando no seu PC. A execução e os arquivos continuam no PC. Para começar, no terminal, dentro da pasta do projeto, rode `claude remote-control`, ou, numa sessão já aberta, o {{comando}} `/remote-control`; a sessão aparece na aba Code do celular."
       ],
       [
         "p",
-        "As regras que a documentação deixa claras. O processo no PC precisa continuar rodando: fechou o terminal, a sessão fica fora do ar. Se o notebook dormir ou a internet cair, ela se reconecta sozinha quando o PC volta; mas, enquanto ele dorme, nada roda. No modo iniciado por `claude remote-control`, sem rede por cerca de 10 minutos, o processo desiste e encerra. Funciona nos planos Pro, Max, Ultra, Team e Enterprise, e **não aceita {{chave-api|chave de API}}**: se uma `ANTHROPIC_API_KEY` estiver em uso, ele recusa com `Remote Control requires claude.ai subscription auth.`. E, enquanto está conectado, a conversa fica guardada nos servidores da Anthropic para sincronizar os aparelhos; a execução continua no PC."
+        "A regra: o processo no PC precisa continuar rodando. Fechou o terminal, a sessão sai do ar; se o PC dormir ou desligar, nada roda até ele voltar. Enquanto está conectado, a conversa fica guardada nos servidores da Anthropic para sincronizar os aparelhos, mas a execução continua no PC."
       ],
       [
         "p",
-        "O cuidado de segurança: quem entra na sua conta do claude.ai pode dirigir o seu PC pelo Remote Control. Por isso existe a opção **Require trusted devices**, \"exigir dispositivos confiáveis\", em fase beta, desligada por padrão nos planos Pro, Max e Ultra, que você liga nas configurações da conta. Com ela, só aparelhos cadastrados depois de um login recente veem e controlam as sessões. Se o seu PC está num modo em que o Claude não pede confirmação, ligue. A aula 11.7 volta a esse assunto."
+        "O cuidado de segurança: quem entra na sua conta do claude.ai pode dirigir o seu PC pelo Remote Control. Por isso existe a opção **Require trusted devices**, \"exigir dispositivos confiáveis\", que você liga nas configurações da conta: com ela, só aparelhos cadastrados controlam as sessões. Se o seu PC está num modo em que o Claude não pede confirmação, ligue."
       ],
       [
         "h3",
@@ -4197,7 +4681,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O Dispatch é o caminho mais curto: no app do celular, você manda uma tarefa, e o app desktop no seu PC cria uma sessão para fazê-la e avisa quando termina ou precisa de aprovação. Exige um plano Pro, Max ou Ultra, e o PC ligado com o app desktop aberto. Use quando a tarefa é simples e você não quer configurar nada; para acompanhar de perto, o Remote Control dá mais controle."
+        "No Dispatch, você manda uma tarefa pelo app do celular, e o app desktop no seu PC cria uma sessão para fazê-la e avisa quando termina ou precisa de aprovação. Exige o PC ligado, com o app desktop aberto. Serve para tarefa simples, sem configurar nada."
       ],
       [
         "h3",
@@ -4205,11 +4689,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "A resposta curta: o mesmo limite do plano, em todos os caminhos. O terminal, o VS Code, o app desktop, o Remote Control e o Dispatch usam o login da sua assinatura e gastam das mesmas barras de uso que o comando {{usage|/usage}} mostra. Sobre a nuvem, a documentação é explícita: a sessão conta para os {{limite-de-uso|limites de uso}} do seu plano, junto com o resto do seu uso, e não há cobrança separada pela máquina na nuvem."
+        "O mesmo limite do plano, em todos os caminhos: todos usam o login da sua assinatura e gastam das mesmas barras que o comando {{usage|/usage}} mostra. A nuvem também: segundo a documentação, a sessão conta para os {{limite-de-uso|limites de uso}} do plano, sem cobrança separada pela máquina."
       ],
       [
         "p",
-        "Duas coisas que confundem. Os créditos mensais de {{api|API}} que vêm com os planos Max e Ultra **não cobrem o Claude Code**: a página oficial lista o Claude Code entre o que não é coberto. Eles servem para os seus programas que chamam a API, como o assistente do projeto final. E o {{uso-extra|uso extra}}, os créditos de uso para continuar depois de bater o limite, é cobrado à parte e só funciona se você ligar; nenhum dos caminhos desta aula liga sozinho. O que realmente muda o gasto não é a janela, é o volume: cinco sessões na nuvem ao mesmo tempo gastam o limite cinco vezes mais depressa que uma."
+        "Duas coisas que confundem. Os créditos mensais de {{api|API}} que vêm com os planos Max e Ultra **não cobrem o Claude Code**: servem para os seus programas que chamam a API. E o {{uso-extra|uso extra}}, para continuar depois de bater o limite, é cobrado à parte e só funciona se você ligar. O que muda o gasto é o volume: cinco sessões ao mesmo tempo gastam o limite cinco vezes mais depressa."
       ],
       [
         "h3",
@@ -4218,13 +4702,11 @@ export const AULAS = {
       [
         "lista",
         [
-          "**No PC, trabalho de verdade nos seus arquivos**: terminal, ou o VS Code se quiser ver cada mudança em cores, ao lado do original.",
-          "**Saiu de casa no meio de uma tarefa no PC**: Remote Control, deixando o PC ligado e o Claude Code aberto.",
-          "**Viagem, PC desligado, projeto no GitHub**: sessão na nuvem pela aba Code do celular.",
-          "**Tarefa longa que pode seguir sozinha**: nuvem, e você acompanha pelo celular.",
-          "**O trabalho precisa de arquivos ou ferramentas do PC**, como o cofre de anotações ou um servidor MCP local: só os caminhos que rodam no PC, ou seja, terminal, VS Code, app desktop ou Remote Control.",
-          "**A pasta não está no GitHub**: os caminhos do PC; para a nuvem, primeiro o push, como na aula 3.3.",
-          "**Uma tarefa simples, sem querer configurar nada, com o PC ligado**: Dispatch."
+          "**No PC, nos seus arquivos**: terminal, ou o VS Code para ver cada mudança em cores.",
+          "**Saiu de casa no meio de uma tarefa no PC**: Remote Control, com o PC ligado.",
+          "**Viagem, PC desligado, projeto no GitHub**: sessão na nuvem, pela aba Code do celular.",
+          "**Precisa de arquivos ou ferramentas do PC**, como as anotações ou um servidor MCP local: só os caminhos que rodam no PC.",
+          "**Tarefa simples, com o PC ligado, sem configurar nada**: Dispatch."
         ]
       ],
       [
@@ -4235,27 +4717,8 @@ export const AULAS = {
         "lista",
         [
           "**Preciso instalar alguma coisa?** No celular, o app do Claude. No PC, o app desktop é opcional; o terminal você já tem.",
-          "**Algum caminho custa mais?** Não por ser outro caminho: todos usam o limite do plano. Gasta mais quem pede mais, ou abre várias sessões ao mesmo tempo.",
-          "**Posso começar no celular e terminar no PC?** Sim. Uma sessão na nuvem vem para o terminal com `claude --teleport`. No Remote Control, a sessão já é a do PC: é só voltar a ela.",
-          "**E se o PC desligar no meio do Remote Control?** A sessão fica fora do ar até ele voltar. Para trabalhar com o PC desligado, só a nuvem.",
-          "**A nuvem vê o meu .env?** Não, porque ele não vai para o GitHub, e não deve ir. Se a tarefa na nuvem precisar de uma chave, a documentação de ambientes na nuvem mostra como cadastrar {{variavel|variáveis de ambiente}} lá; isso é assunto do módulo 11."
+          "**Posso começar no celular e terminar no PC?** Sim. Uma sessão na nuvem vem para o terminal com `claude --teleport`. No Remote Control, a sessão já é a do PC: é só voltar a ela."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: outros jeitos de trabalhar longe do terminal",
-          "blocos": [
-            [
-              "p",
-              "A página de plataformas lista mais caminhos. O Channels manda mensagens de um app de conversa, como o Telegram, para uma sessão no seu PC; a aula 14.2 testa. As tarefas agendadas rodam um pedido em horário fixo, no PC ou na nuvem. E o Claude no Slack responde a menções num canal e devolve pull requests, nos planos Pro, Max e Ultra, usando as sessões na nuvem."
-            ],
-            [
-              "p",
-              "O `claude --cloud` tem um detalhe: se o repositório não tem endereço do GitHub, ou se o app do Claude no GitHub não está instalado nele, o Claude Code empacota o repositório do seu PC e manda para a sessão na nuvem, em vez de copiar do GitHub. A documentação lista limites de tamanho para isso."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -4370,6 +4833,102 @@ export const AULAS = {
             "Todos gastam o limite do plano, inclusive a nuvem, sem cobrança separada pela máquina.",
             "Os créditos de API não cobrem o Claude Code.",
             "O uso extra é cobrado à parte e só se você ligar."
+          ]
+        }
+      ],
+      [
+        "aprofundamento",
+        {
+          "tempo": 5,
+          "blocos": [
+            [
+              "h3",
+              "De onde vem a tabela"
+            ],
+            [
+              "p",
+              "A documentação oficial tem uma página de plataformas, com uma tabela de onde usar o Claude Code e outra de como trabalhar longe do terminal. Ela diz que o mecanismo é o mesmo em todos os lugares, e que cada um é ajustado para um jeito de trabalhar. A coluna \"precisa do PC ligado?\" vem da página do celular, que resume a regra em duas frases: se o computador estiver desligado, use sessões na nuvem; o Remote Control e o Dispatch dirigem a sua própria máquina, que precisa ficar ligada."
+            ],
+            [
+              "h3",
+              "Terminal, VS Code e app desktop: o que cada um tem a mais"
+            ],
+            [
+              "p",
+              "Configurações, a memória do projeto e os servidores MCP são compartilhados entre os caminhos que rodam no seu PC: terminal, VS Code e app desktop leem os mesmos arquivos. A nuvem é outra máquina, e lê bem menos."
+            ],
+            [
+              "p",
+              "Alguns recursos só existem no terminal, como rodar o Claude dentro de um {{script}}. Em troca, ele é o menos visual: as mudanças aparecem como texto. A extensão do VS Code divide o histórico de conversas com o terminal; só no modo Manual ela pede permissão antes de aplicar uma edição, e, nos outros modos, você confere depois. Prefira o VS Code ou o app quando quiser ver cada mudança com calma, em cores, ou quando preferir clicar a digitar."
+            ],
+            [
+              "p",
+              "Na aba Code do app desktop, a documentação destaca a visualização das diferenças arquivo por arquivo, as sessões em paralelo e, para quem não gosta de terminal, o mesmo mecanismo numa interface gráfica. O seletor de ambiente tem, além de Local e Nuvem, outras opções. E dá para pular do terminal para o app: o comando `/desktop` continua a sessão atual no app, e, nas versões recentes, `claude --desktop` abre o app na pasta em que você está; o changelog registra esse comando na versão 2.1.285."
+            ],
+            [
+              "h3",
+              "Nuvem: como o código chega lá e como ele volta"
+            ],
+            [
+              "p",
+              "Pelo celular ou pelo site claude.ai/code, você escolhe o repositório e a branch de onde a nuvem copia. Pelo terminal, `claude --cloud` seguido do pedido manda o trabalho para a nuvem, a partir da branch em que você está. Para trazer uma sessão da nuvem para o terminal, `claude --teleport` ou, de dentro de uma sessão, `/teleport`. A transferência pela {{linha-de-comando|linha de comando}} é de mão única: da nuvem para o terminal, não o contrário."
+            ],
+            [
+              "p",
+              "Se a pasta nem é um repositório, ou ainda não está no GitHub, o caminho natural são os do PC; para usar a nuvem, primeiro o push, como na aula 3.3. E, quando o trabalho depende de arquivos ou ferramentas que só existem no seu computador, a nuvem não serve, por mais longa que seja a tarefa."
+            ],
+            [
+              "p",
+              "O `claude --cloud` tem um detalhe: se o repositório não tem endereço do GitHub, ou se o app do Claude no GitHub não está instalado nele, o Claude Code empacota o repositório do seu PC e manda para a sessão na nuvem, em vez de copiar do GitHub. A documentação lista limites de tamanho para isso."
+            ],
+            [
+              "p",
+              "Se a tarefa na nuvem precisar de uma chave, que fica no `.env` e não vai para o GitHub, a documentação de ambientes na nuvem mostra como cadastrar {{variavel|variáveis de ambiente}} lá. Isso é assunto do módulo 11, com o cuidado que chave pede."
+            ],
+            [
+              "h3",
+              "Celular: projetos, o código QR e os limites do app"
+            ],
+            [
+              "p",
+              "Além de sessões na nuvem, Remote Control e Dispatch, a aba Code do celular tem os projetos: uma conversa em que o Claude toca, na nuvem, várias frentes de um mesmo trabalho e avisa quais terminaram. Para instalar o app, o comando `/mobile`, no terminal do PC, mostra um código QR que abre a loja certa."
+            ],
+            [
+              "p",
+              "O app tem limites, segundo a documentação. Comandos que só existem no terminal, como `/plugin` e `/resume`, não funcionam por ele. E os modos de permissão que ele oferece são, na nuvem, aceitar edições, planejar e automático; no Remote Control, também o Manual, o que pede permissão antes de editar arquivos e de rodar a maioria dos comandos. O modo que libera tudo fica de fora nos dois."
+            ],
+            [
+              "h3",
+              "Remote Control: os detalhes"
+            ],
+            [
+              "p",
+              "Na primeira vez, `claude remote-control` explica o que faz e pergunta `Enable Remote Control? (y/n)`. Depois, fica rodando no terminal, esperando conexões, mostra um endereço e, apertando a barra de espaço, um código QR. Numa sessão aberta, o `/remote-control` aceita a forma curta `/rc`. Com o Remote Control ativo, o Claude pode mandar avisos ao celular quando termina uma tarefa longa ou precisa de uma decisão sua."
+            ],
+            [
+              "p",
+              "Se o notebook dormir ou a internet cair, a sessão se reconecta sozinha quando o PC volta. Mas, no modo iniciado por `claude remote-control`, sem rede por cerca de 10 minutos, o processo desiste e encerra. Funciona nos planos Pro, Max, Ultra, Team e Enterprise, e não aceita {{chave-api|chave de API}}: se uma `ANTHROPIC_API_KEY` estiver em uso, ele recusa com `Remote Control requires claude.ai subscription auth.`."
+            ],
+            [
+              "p",
+              "A opção de dispositivos confiáveis está em fase beta e vem desligada por padrão nos planos Pro, Max e Ultra. Ligada, só aparelhos cadastrados depois de um login recente veem e controlam as sessões. A aula 11.7 volta a esse assunto."
+            ],
+            [
+              "h3",
+              "Dispatch e custos: o que a documentação acrescenta"
+            ],
+            [
+              "p",
+              "O Dispatch exige um plano Pro, Max ou Ultra, e é o caminho mais curto; para acompanhar a tarefa de perto, o Remote Control dá mais controle. E sobre os créditos de API: a página oficial dos créditos para assinantes lista o Claude Code, com todas as letras, entre o que não é coberto. Eles servem para os seus programas que chamam a API, como o assistente do projeto final. Nenhum dos caminhos desta aula liga o uso extra sozinho."
+            ],
+            [
+              "h3",
+              "Outros jeitos de trabalhar longe do terminal"
+            ],
+            [
+              "p",
+              "A página de plataformas lista mais caminhos. O Channels manda mensagens de um app de conversa, como o Telegram, para uma sessão no seu PC; a aula 14.2 testa. As tarefas agendadas rodam um pedido em horário fixo, no PC ou na nuvem. E o Claude no Slack responde a menções num canal e devolve pull requests, nos planos Pro, Max e Ultra, usando as sessões na nuvem."
+            ]
           ]
         }
       ],
@@ -4520,10 +5079,11 @@ export const AULAS = {
     ]
   },
   "3-9": {
-    "tempo": 49,
+    "tempo": 43,
     "video": "a3-9",
     "videoTipo": "curto",
     "opcional": false,
+    "peso": "tecnica",
     "abertura": "O {{claude-code|Claude Code}} mexeu no site, a página quebrou, e você não sabe se dá para voltar sem perder o que estava bom. Esta aula mostra os jeitos de voltar no tempo com o {{git|Git}}, qual deles apaga trabalho de vez e como achar em que {{commit}} uma coisa mudou.",
     "blocos": [
       [
@@ -4532,15 +5092,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "A regra da aula 3.1 é fazer commit antes de cada pedido grande ao Claude. Esta aula é a outra metade da regra: como voltar quando o pedido deu errado. Sem ela, o Git vira uma cópia de segurança que você não sabe usar. Com ela, \"o Claude estragou o site\" deixa de ser um susto e vira uma pergunta com resposta: a mudança ruim já virou commit ou não? Já foi para o {{github|GitHub}} ou não? Para cada resposta, há um {{comando}}, e só um deles é perigoso."
-      ],
-      [
-        "p",
-        "Antes de voltar, muitas vezes é preciso achar. \"Em que dia o preço mudou?\", \"quem trocou o título?\", \"qual foi o último commit em que o botão funcionava?\" são perguntas que o {{historico|histórico}} responde em segundos, se você souber perguntar, ou pedir ao Claude para perguntar. A aula começa por aí."
-      ],
-      [
-        "p",
-        "E existe o atalho do próprio Claude Code: o {{checkpoint}}, que você desfaz com {{rewind|/rewind}}. Ele ajuda muito, mas não cobre tudo, e a aula compara os dois no fim, para você saber quando cada um serve."
+        "A regra da aula 3.1 é fazer commit antes de cada pedido grande ao Claude; esta aula é a outra metade: como voltar quando ele erra. \"O Claude estragou o site\" vira duas perguntas: a mudança ruim já virou commit? Já foi para o {{github|GitHub}}? Para cada resposta há um {{comando}}, e só um deles é perigoso. A aula também mostra como achar no {{historico|histórico}} onde algo mudou e compara o Git com o {{checkpoint}} do Claude Code, que você desfaz com {{rewind|/rewind}}."
       ],
       [
         "h2",
@@ -4548,11 +5100,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Volte ao álbum de fotos da aula 3.1, com a mesa de trabalho ao lado, onde está o rascunho que ainda não virou foto. Voltar no tempo tem quatro gestos. **{{git-restore|Restore}}** é rasgar o rascunho da mesa e voltar ao que mostra a última foto: o rascunho nunca foi fotografado, então some. **{{git-revert|Revert}}** é colar no álbum uma foto nova, que desfaz a anterior: nada é arrancado, e quem olhar o álbum vê o erro e o conserto. **{{git-reset|Reset --hard}}** é arrancar as últimas páginas do álbum e, de quebra, varrer a mesa: o rascunho vai junto. **{{git-stash|Stash}}** é guardar o rascunho numa gaveta e deixar a mesa limpa, para pegar de volta depois. E existe o **caderninho do fotógrafo**, o {{reflog}}, que anota cada vez que você mexeu nas páginas, inclusive as arrancadas."
+        "Volte ao álbum de fotos da aula 3.1, com a mesa de trabalho ao lado, onde está o rascunho que ainda não virou foto. Voltar no tempo tem quatro gestos. **{{git-restore|Restore}}** é rasgar o rascunho da mesa e voltar ao que mostra a última foto. **{{git-revert|Revert}}** é colar no álbum uma foto nova, que desfaz a anterior. **{{git-reset|Reset --hard}}** é arrancar as últimas páginas do álbum e, de quebra, varrer a mesa. **{{git-stash|Stash}}** é guardar o rascunho numa gaveta, para pegar de volta depois. E o **caderninho do fotógrafo**, o {{reflog}}, anota cada vez que você mexeu nas páginas, inclusive as arrancadas."
       ],
       [
         "quebra",
-        "Página arrancada de um álbum de papel vai para o lixo na hora; no Git, o commit arrancado pelo reset continua guardado por um tempo, e o caderninho diz onde está. Já o rascunho que nunca virou foto não está em caderninho nenhum: o Git nunca o viu. E o álbum desta analogia é o do seu PC: se você já mandou as páginas para o GitHub, arrancá-las aqui não as tira de lá, e os dois álbuns passam a discordar."
+        "Página arrancada de um álbum de papel vai para o lixo na hora; no Git, o commit arrancado pelo reset continua guardado por um tempo, e o caderninho diz onde está. Já o rascunho que nunca virou foto não está em caderninho nenhum: o Git nunca o viu."
       ],
       [
         "h2",
@@ -4572,7 +5124,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Aqui as mensagens são boas, e dá para achar a mudança de preço lendo. Mas, com cinquenta commits de mensagem vaga, ler não basta. O `git log -S` procura no conteúdo: ele lista os commits em que um texto apareceu ou sumiu. No {{powershell|PowerShell}}, use aspas simples quando o texto tiver cifrão, que é um caractere especial ali. O comando `git log -S 'R$ 39' --oneline` respondeu:"
+        "Com cinquenta commits de mensagem vaga, ler não basta. O `git log -S` procura no conteúdo: lista os commits em que um texto apareceu ou sumiu. No {{powershell|PowerShell}}, ponha o texto entre aspas simples quando tiver cifrão. `git log -S 'R$ 39' --oneline` respondeu:"
       ],
       [
         "saida",
@@ -4580,11 +5132,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O preço R$ 39 entrou nesse commit. Com `git log -S 'R$ 49' --oneline`, aparecem dois: `c2eca91` e `8fb1373`, porque o R$ 49 entrou na página inicial e saiu na mudança de preço. E `git log -S 'Preço' --oneline` mostra só `8fb1373`: a palavra \"Preço\" entrou na página inicial e, depois, nunca mais mudou de quantidade. O `-S` conta quantas vezes o texto aparece; ele não acha um commit em que a linha mudou, mas o texto procurado continuou lá."
-      ],
-      [
-        "p",
-        "Achado o commit, o `git show` com o nome dele mostra quem fez, quando e o que mudou. Saída real:"
+        "Achado o commit, o `git show` com o nome dele mostra quem fez, quando e o que mudou:"
       ],
       [
         "saida",
@@ -4592,7 +5140,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Outro jeito de perguntar é linha por linha: o `git blame index.html` diz, para cada linha do arquivo, o último commit que a mudou, o autor e a data:"
+        "E o `git blame index.html` diz, para cada linha do arquivo, o último commit que a mudou, o autor e a data:"
       ],
       [
         "saida",
@@ -4600,7 +5148,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "A linha 3, a do preço, foi mudada pela última vez em 27/10, no `c2eca91`. O `^` na frente de `8fb1373` marca o primeiro commit do álbum. Você não precisa digitar nada disso: o pedido \"em que commit o preço da página mudou? Use git log -S e me mostre a saída exata\" faz o Claude {{rodar}} e mostrar. O seu trabalho é ler a resposta."
+        "A linha 3, a do preço, mudou pela última vez no `c2eca91`. Você não precisa digitar nada disso: peça \"em que commit o preço da página mudou? Use git log -S e me mostre a saída exata\", e o Claude roda e mostra."
       ],
       [
         "h3",
@@ -4616,15 +5164,19 @@ export const AULAS = {
       ],
       [
         "p",
-        "O conserto é `git restore index.html`, que o próprio `git status` sugere na linha `(use \"git restore <file>...\" to discard changes in working directory)`, ou seja, \"use git restore com o nome do arquivo para descartar as mudanças na pasta\". Ele não responde nada; depois dele, o `git status` diz `nothing to commit, working tree clean`, e o arquivo voltou a ser o da última foto. O `git restore` é rápido e certeiro, mas apaga de vez a mudança descartada: o Git nunca a guardou. Antes de rodar, tenha certeza de que nada ali presta."
+        "O conserto é `git restore index.html`, que o próprio `git status` sugere nesta linha:"
+      ],
+      [
+        "saida",
+        "  (use \"git restore <file>...\" to discard changes in working directory)"
       ],
       [
         "p",
-        "Um caso que engana: o `git restore` copia o arquivo da lista da próxima foto, a {{area-de-preparacao|área de preparação}}, e não do último commit. Sem `git add`, as duas são iguais, e tudo funciona como acima. Mas, se o estrago já passou por um `git add`, o que o Claude costuma fazer, ele não muda nada: no teste, depois de um `git add` e do `git restore index.html`, o `git status --short` continuou mostrando `M  index.html`, com o M na primeira coluna, a da lista, e o arquivo continuou estragado. O comando para esse caso é `git restore --staged --worktree index.html`, que tira a mudança da lista e da pasta: no teste, ele não respondeu nada, e o `git status` seguinte disse `nothing to commit, working tree clean`, com o arquivo de volta à última foto."
+        "Ou seja: use `git restore` com o nome do arquivo para descartar as mudanças na pasta. Ele não responde nada, e o arquivo volta a ser o da última foto. A mudança descartada se perde de vez, porque o Git nunca a guardou: antes de rodar, tenha certeza de que nada ali presta."
       ],
       [
         "p",
-        "O restore também traz de volta um arquivo como ele era num commit antigo, sem mexer no resto. No teste, `git restore --source=8fb1373 index.html` deixou o arquivo exatamente como na página inicial, com o preço de R$ 49, e o `git status` passou a mostrar essa volta como uma mudança, pronta para um commit novo, se você quiser ficar com ela."
+        "Um caso que engana: se o estrago já passou por um `git add`, o que o Claude costuma fazer, o `git restore` sozinho não muda nada. Aí o comando é `git restore --staged --worktree index.html`, que tira a mudança da lista da próxima foto e da pasta."
       ],
       [
         "h3",
@@ -4632,7 +5184,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Segundo caso: o Claude estragou e fez commit, com a mensagem \"Novo layout da página\". O conserto seguro é o `git revert`: ele cria um commit novo, o contrário do commit ruim. Com `git revert --no-edit HEAD`, em que {{head|HEAD}} é o último commit e o `--no-edit` aceita a mensagem padrão sem abrir editor, a saída real foi:"
+        "Segundo caso: o Claude estragou e fez commit, com a mensagem \"Novo layout da página\". O conserto seguro é o `git revert`, que cria um commit novo, o contrário do ruim. Em `git revert --no-edit HEAD`, {{head|HEAD}} é o último commit, e o `--no-edit` aceita a mensagem padrão sem abrir editor. Saída real:"
       ],
       [
         "saida",
@@ -4648,7 +5200,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O commit ruim continua no álbum, e logo acima está o que o desfaz. O arquivo voltou a ser o de antes do erro. Por que isso é o seguro: nada foi arrancado, então, se você já tinha feito {{push}}, basta mandar o revert também, e o GitHub fica igual ao seu PC. É o comando para \"desfiz, e quero que fique registrado\". Dá para reverter um commit mais antigo, pelo nome; se os commits depois dele mexeram nas mesmas linhas, aparece um {{conflito}}, e você resolve como na aula 3.4."
+        "O commit ruim continua no álbum, com o que o desfaz logo acima, e o arquivo voltou a ser o de antes. É o seguro porque nada foi arrancado: se você já tinha feito {{push}}, basta mandar o revert também, e o GitHub fica igual ao seu PC."
       ],
       [
         "h3",
@@ -4656,7 +5208,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Terceiro caso: um commit \"Faixa de promoção\" que você quer simplesmente apagar. O `git reset` com `--hard` volta o nome da {{branch}} para trás e deixa a pasta igual àquele ponto. O `HEAD~1` quer dizer \"uma foto antes do HEAD\". Saída real de `git reset --hard HEAD~1`:"
+        "Terceiro caso: um commit \"Faixa de promoção\" que você quer simplesmente apagar. O `git reset --hard` volta a {{branch}} para trás e deixa a pasta igual àquele ponto; `HEAD~1` é \"uma foto antes do HEAD\". Saída real de `git reset --hard HEAD~1`:"
       ],
       [
         "saida",
@@ -4664,7 +5216,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O commit da faixa sumiu do `git log`. O perigo está no `--hard`: além de arrancar o commit, ele apaga todas as mudanças sem commit nos arquivos que o Git acompanha, em toda a pasta, sem perguntar. Arquivos novos que nunca passaram por `git add` ficam: no teste, um `ideias.txt` sem commit continuou na pasta depois do reset. Já um arquivo novo que passou por `git add`, como acontece depois de um `git add .` do Claude, é apagado da pasta: em outro teste, com dois arquivos novos, o `novo-staged.txt`, que tinha passado por `git add`, sumiu, e só o `novo-solto.txt` ficou. Duas regras: nunca rode `reset --hard` com mudança sem commit na pasta, e nunca rode em commits que já foram para o GitHub; para esses, use o revert."
+        "O commit da faixa sumiu do `git log`. O perigo está no `--hard`: além de arrancar o commit, ele apaga, sem perguntar, todas as mudanças sem commit nos arquivos que o Git acompanha. Duas regras: nunca rode `reset --hard` com mudança sem commit na pasta, e nunca rode em commits que já foram para o GitHub; para esses, use o revert."
       ],
       [
         "h3",
@@ -4680,15 +5232,11 @@ export const AULAS = {
       ],
       [
         "p",
-        "Leia de cima para baixo: agora (`HEAD@{0}`) você está depois do reset; um passo antes (`HEAD@{1}`), estava no commit da faixa, o `b4472f7`; dois passos antes (`HEAD@{2}`), no revert. Repare que o `HEAD@{0}` e o `HEAD@{2}` têm o mesmo nome, `a65356a`, o mesmo do `HEAD is now at` acima: o reset levou a branch de volta à foto em que ela estava antes da faixa. Para trazer a faixa de volta, `git reset --hard 'HEAD@{1}'` respondeu `HEAD is now at b4472f7 Faixa de promoção`, e o commit voltou ao `git log`. As aspas simples são obrigatórias no PowerShell, porque as chaves têm significado especial ali: sem elas, o PowerShell entende o `{1}` como um bloco de comandos e entrega ao Git outra coisa, e o Git reclama de uma opção que não conhece. No Windows PowerShell 5.1, a resposta real começa assim e continua com uma lista longa de opções, cortada aqui:"
-      ],
-      [
-        "saida",
-        "error: unknown switch `e'\nusage: git reset [--mixed | --soft | --hard | --merge | --keep] [-q] [<commit>]\n   or: git reset [-q] [<tree-ish>] [--] <pathspec>...\n   or: git reset [-q] [--pathspec-from-file [--pathspec-file-nul]] [<tree-ish>]\n   or: git reset --patch [<tree-ish>] [--] [<pathspec>...]\n   or: DEPRECATED: git reset [-q] [--stdin [-z]] [<tree-ish>]"
+        "Leia de cima para baixo: agora (`HEAD@{0}`) você está depois do reset; um passo antes (`HEAD@{1}`), estava no commit da faixa, o `b4472f7`. Para trazer a faixa de volta, `git reset --hard 'HEAD@{1}'` respondeu `HEAD is now at b4472f7 Faixa de promoção`, e o commit voltou ao `git log`. As aspas simples são obrigatórias no PowerShell, que dá outro sentido às chaves: sem elas, o Git responde com um erro."
       ],
       [
         "p",
-        "O reflog tem limites. Ele fica só no seu PC. E guarda por um tempo: segundo a documentação do Git, as entradas de commits que saíram de todo caminho expiram, por padrão, em 30 dias. E, acima de tudo, ele só conhece commits: o que nunca virou commit não aparece nele."
+        "O reflog tem limites. Fica só no seu PC. Guarda por um tempo: segundo a documentação do Git, as entradas de commits que saíram de todo caminho expiram, por padrão, em 30 dias. E só conhece commits: o que nunca virou commit não aparece nele."
       ],
       [
         "h3",
@@ -4696,7 +5244,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "Às vezes você não quer jogar fora nem guardar num commit: quer só tirar da mesa por um tempo, por exemplo para trocar de branch, como na mensagem de erro da aula 3.4. O `git stash` guarda as mudanças sem commit e deixa a pasta limpa. Saída real, com a faixa de volta e uma frase nova sem commit no `index.html`:"
+        "Às vezes você só quer tirar o trabalho da mesa por um tempo, por exemplo para trocar de branch. O `git stash` guarda as mudanças sem commit e deixa a pasta limpa. Saída real, com uma frase nova sem commit no `index.html`:"
       ],
       [
         "saida",
@@ -4704,7 +5252,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "\"WIP\" é \"trabalho em andamento\". O `git stash list` mostra a gaveta, com a linha `stash@{0}: WIP on main: b4472f7 Faixa de promoção`, e o `git stash pop` devolve as mudanças à pasta e esvazia a gaveta, terminando com a linha `Dropped refs/stash@{0}` e um código entre parênteses. Se o que volta da gaveta bater de frente com uma mudança feita depois, o pop dá conflito, como na aula 3.4, e avisa `The stash entry is kept in case you need it again.`: a gaveta fica guardada até você resolver. Um cuidado: por padrão, a gaveta guarda mudanças em arquivos que o Git já acompanha e arquivos novos que já passaram por `git add`; os arquivos novos que nunca passaram por `git add` ficam na pasta, fora da gaveta."
+        "\"WIP\" é \"trabalho em andamento\". O `git stash pop` devolve as mudanças à pasta e esvazia a gaveta. Se o que volta bater com uma mudança feita depois, o pop dá conflito, e a gaveta fica guardada até você resolver. Um cuidado: a gaveta guarda mudanças em arquivos que o Git já acompanha e arquivos novos que passaram por `git add`; os novos que nunca passaram por `git add` ficam na pasta, fora dela."
       ],
       [
         "h3",
@@ -4712,44 +5260,7 @@ export const AULAS = {
       ],
       [
         "p",
-        "O Claude Code tira um checkpoint antes de cada pedido seu que começa um turno, e o `/rewind`, ou `Esc` duas vezes com a caixa de texto vazia, abre o menu para voltar. A documentação lista as opções: restaurar {{codigo|código}} e conversa, só a conversa ou só o código, além de resumir parte da conversa. É o jeito mais rápido de desfazer o que o Claude acabou de fazer nesta sessão. Mas a mesma documentação lista os limites: um arquivo mudado só por comandos do {{terminal}} não é rastreado; edições de {{subagente|subagentes}} em geral não voltam; mudanças que você fez fora do Claude Code normalmente não são capturadas; e os arquivos guardados são apagados cerca de 30 dias depois. E diz, com todas as letras, que o checkpoint não substitui o controle de versão."
-      ],
-      [
-        "tabela",
-        {
-          "colunas": [
-            "",
-            "Checkpoint (/rewind)",
-            "Git"
-          ],
-          "linhas": [
-            [
-              "Quem tira a foto",
-              "O Claude Code, sozinho, a cada pedido",
-              "Você, ou o Claude quando você pede"
-            ],
-            [
-              "O que cobre",
-              "O que o Claude editou com as ferramentas dele",
-              "A pasta inteira, de quem quer que tenha mudado"
-            ],
-            [
-              "Quanto dura",
-              "Cerca de 30 dias",
-              "Para sempre, enquanto o {{repositorio|repositório}} existir"
-            ],
-            [
-              "Onde fica",
-              "Só no seu PC",
-              "No PC e, com push, no GitHub"
-            ],
-            [
-              "Melhor para",
-              "Desfazer o último pedido, agora",
-              "Qualquer volta, de qualquer dia"
-            ]
-          ]
-        }
+        "O Claude Code tira um checkpoint antes de cada pedido seu, e o `/rewind`, ou `Esc` duas vezes com a caixa vazia, abre o menu para voltar o {{codigo|código}}, a conversa ou os dois: é o jeito mais rápido de desfazer o último pedido. Mas a documentação lista limites: arquivo mudado só por comandos do {{terminal}} não é rastreado; mudanças feitas fora do Claude Code normalmente não são capturadas; e os checkpoints são apagados cerca de 30 dias depois. E diz, com todas as letras, que ele não substitui o controle de versão."
       ],
       [
         "h3",
@@ -4758,17 +5269,17 @@ export const AULAS = {
       [
         "lista",
         [
-          "**A mudança ruim não virou commit**: `git restore` no arquivo; se ela já passou por `git add`, `git restore --staged --worktree`. Perde de vez a mudança descartada, e é isso que você quer.",
-          "**A mudança ruim virou commit, enviado ou não**: `git revert`. Nada se perde, e o histórico mostra o erro e o conserto.",
-          "**Commits ruins só no PC, e nada sem commit na pasta**: `git reset --hard`. Os commits arrancados ficam no reflog por um tempo.",
-          "**Quer tirar o trabalho da mesa sem decidir agora**: `git stash`, e depois `git stash pop`.",
+          "**Sem commit**: `git restore` no arquivo; se já passou por `git add`, `git restore --staged --worktree`.",
+          "**Com commit, enviado ou não**: `git revert`. Nada se perde.",
+          "**Commits ruins só no PC, e nada sem commit na pasta**: `git reset --hard`.",
+          "**Tirar da mesa sem decidir agora**: `git stash`, e depois `git stash pop`.",
           "**Arrancou o que não devia**: `git reflog` e `git reset --hard` com o `HEAD@{n}` certo, entre aspas simples.",
-          "**O Claude acabou de errar nesta sessão, só com as ferramentas dele**: o `/rewind` é o mais rápido."
+          "**O Claude acabou de errar nesta sessão, com as ferramentas dele**: o `/rewind`."
         ]
       ],
       [
         "p",
-        "E o pedido que protege você de um reset apressado, inclusive quando o Claude Code roda comandos sem pedir confirmação: \"Antes de qualquer git reset, me mostre o git status e o git log --oneline -5 e diga o que vai se perder. Prefira git revert.\" A aula 7.5 ensina a deixar esse tipo de regra escrita para todas as sessões."
+        "E o pedido que protege você de um reset apressado: \"Antes de qualquer git reset, me mostre o git status e o git log --oneline -5 e diga o que vai se perder. Prefira git revert.\""
       ],
       [
         "h3",
@@ -4777,31 +5288,8 @@ export const AULAS = {
       [
         "lista",
         [
-          "**Preciso instalar ou pagar alguma coisa?** Não: tudo isso já vem no Git, que é gratuito.",
-          "**E se eu rodar o comando errado?** Se foi um reset, o reflog quase sempre traz os commits de volta. Se foi um restore ou um reset com mudanças sem commit, o que não tinha commit se perdeu para o Git; o `/rewind` pode ajudar, se quem fez a mudança foi o Claude nesta sessão.",
-          "**Posso voltar o site inteiro para como estava na semana passada?** Pode, sem apagar nada: peça \"faça git revert de todos os commits depois do c2eca91\". Cada um vira um commit novo de desfazer.",
-          "**E o que já está no GitHub?** Use revert e mande com push. Reset em commits já enviados faz o seu PC e o GitHub discordarem, e o push seguinte é recusado."
+          "**Preciso instalar ou pagar alguma coisa?** Não: tudo isso já vem no Git, que é gratuito."
         ]
-      ],
-      [
-        "fundo",
-        {
-          "titulo": "Para ir mais fundo: o reset sem --hard e a última chance do git add",
-          "blocos": [
-            [
-              "p",
-              "O reset tem modos mais brandos. Com `--soft`, ele volta o nome da branch, mas deixa as mudanças daqueles commits na lista da próxima foto: serve para refazer os últimos commits em um só. Sem modo nenhum, deixa as mudanças na pasta, fora da lista. Só o `--hard` apaga."
-            ],
-            [
-              "p",
-              "Uma última chance: se a mudança sem commit tinha passado por um `git add` antes do reset, o Git chegou a guardar uma cópia do arquivo, solta, sem commit. No teste, depois de um `git add` e um `git reset --hard`, o comando `git fsck --lost-found` respondeu `dangling blob d7c962c60dd4f20c99da4c3c7363c39f6712aa82`, \"objeto solto\", e `git show` com esse nome mostrou o texto perdido inteiro. Num repositório com mais vaivém, como o desta aula, depois de resets e stashes, aparecem várias linhas, algumas com `dangling commit`; o texto perdido está numa das que dizem `blob`. Sem o `git add`, não há cópia nenhuma."
-            ],
-            [
-              "p",
-              "O `git clean` apaga arquivos novos que o Git não acompanha, os que o reset deixa. Com `-n`, ele só mostra o que apagaria, sem apagar: no teste, `git clean -n` respondeu `Would remove ideias.txt`. Sem o `-n`, apaga de vez."
-            ]
-          ]
-        }
       ],
       [
         "h2",
@@ -5017,7 +5505,7 @@ export const AULAS = {
           "texto": "Você tinha reescrito a descrição da página no index.html, sem commit. Pediu ao Claude um visual mais limpo, e ele fez um commit no estilo.css que deixou o texto branco no fundo branco. Para desfazer o estrago, alguém rodou git reset --hard HEAD~1. O site voltou ao normal, mas a sua descrição nova sumiu. Abaixo, a saída do reset, do git status e do git reflog, nesta ordem. O que ainda dá para recuperar?",
           "saida": "HEAD is now at 33c6415 Página inicial com estilo\n\nPS> git status\nOn branch main\nnothing to commit, working tree clean\n\nPS> git reflog\n33c6415 HEAD@{0}: reset: moving to HEAD~1\ne3bf94c HEAD@{1}: commit: Deixa o visual mais limpo\n33c6415 HEAD@{2}: commit (initial): Página inicial com estilo",
           "dica": "O problema está na palavra --hard e no que estava na pasta antes do comando. Procure, nas três linhas do reflog, alguma que guarde a descrição nova.",
-          "resposta": "O `--hard` voltou o álbum e a pasta. A descrição nova nunca virou commit, nem passou por `git add`, então o Git nunca a guardou: ela não aparece no reflog, e o \"nothing to commit\" confirma que sumiu da pasta. Para o Git, está perdida de vez. O que dá para recuperar é o commit ruim, `e3bf94c`, no `HEAD@{1}`, com `git reset --hard 'HEAD@{1}'`, e ninguém quer esse. O comando certo era o revert: `git revert HEAD` desfaz só o commit do estilo.css e deixa a descrição sem commit no index.html intacta. Ou guardar antes, com `git stash`. Duas chances fora do Git: se quem escreveu a descrição foi o Claude, nesta sessão, com as ferramentas de edição dele, o `/rewind` pode restaurá-la; e, se ela tivesse passado por `git add`, o `git fsck --lost-found` a acharia, como mostra a caixa \"Para ir mais fundo\"."
+          "resposta": "O `--hard` voltou o álbum e a pasta. A descrição nova nunca virou commit, nem passou por `git add`, então o Git nunca a guardou: ela não aparece no reflog, e o \"nothing to commit\" confirma que sumiu da pasta. Para o Git, está perdida de vez. O que dá para recuperar é o commit ruim, `e3bf94c`, no `HEAD@{1}`, com `git reset --hard 'HEAD@{1}'`, e ninguém quer esse. O comando certo era o revert: `git revert HEAD` desfaz só o commit do estilo.css e deixa a descrição sem commit no index.html intacta. Ou guardar antes, com `git stash`. Duas chances fora do Git: se quem escreveu a descrição foi o Claude, nesta sessão, com as ferramentas de edição dele, o `/rewind` pode restaurá-la; e, se ela tivesse passado por `git add`, o `git fsck --lost-found` a acharia, como mostra o Aprofundamento, no fim da aula."
         }
       ],
       [
@@ -5033,6 +5521,158 @@ export const AULAS = {
             "restore",
             "revert",
             "reset"
+          ]
+        }
+      ],
+      [
+        "aprofundamento",
+        {
+          "tempo": 5,
+          "blocos": [
+            [
+              "h3",
+              "O que o git log -S conta, de verdade"
+            ],
+            [
+              "p",
+              "Com `git log -S 'R$ 49' --oneline`, aparecem dois commits: `c2eca91` e `8fb1373`, porque o R$ 49 entrou na página inicial e saiu na mudança de preço. E `git log -S 'Preço' --oneline` mostra só `8fb1373`: a palavra \"Preço\" entrou na página inicial e, depois, nunca mais mudou de quantidade. O `-S` conta quantas vezes o texto aparece; ele não acha um commit em que a linha mudou, mas o texto procurado continuou lá."
+            ],
+            [
+              "p",
+              "No `git blame`, o `^` na frente de `8fb1373` marca o primeiro commit do álbum."
+            ],
+            [
+              "h3",
+              "Restore: o caso do git add, passo a passo"
+            ],
+            [
+              "p",
+              "O `git restore` copia o arquivo da lista da próxima foto, a {{area-de-preparacao|área de preparação}}, e não do último commit. Sem `git add`, as duas são iguais, e tudo funciona como na aula. Mas, no teste, depois de um `git add` e do `git restore index.html`, o `git status --short` continuou mostrando `M  index.html`, com o M na primeira coluna, a da lista, e o arquivo continuou estragado. O `git restore --staged --worktree index.html` não respondeu nada, e o `git status` seguinte disse `nothing to commit, working tree clean`, com o arquivo de volta à última foto."
+            ],
+            [
+              "p",
+              "O restore também traz de volta um arquivo como ele era num commit antigo, sem mexer no resto. No teste, `git restore --source=8fb1373 index.html` deixou o arquivo exatamente como na página inicial, com o preço de R$ 49, e o `git status` passou a mostrar essa volta como uma mudança, pronta para um commit novo, se você quiser ficar com ela."
+            ],
+            [
+              "h3",
+              "Revert de um commit mais antigo"
+            ],
+            [
+              "p",
+              "Dá para reverter um commit que não é o último: no lugar do `HEAD`, vai o nome dele. Se os commits depois dele mexeram nas mesmas linhas, aparece um {{conflito}}, e você resolve como na aula 3.4. Para voltar o site inteiro a como estava num dia, sem apagar nada, o pedido é \"faça git revert de todos os commits depois do c2eca91\": cada um vira um commit novo de desfazer."
+            ],
+            [
+              "h3",
+              "O que o reset --hard apaga, e o que deixa"
+            ],
+            [
+              "p",
+              "E os arquivos novos, que o Git ainda não acompanhava? Os que nunca passaram por `git add` ficam: no teste, um `ideias.txt` sem commit continuou na pasta depois do reset. Já um arquivo novo que passou por `git add`, como acontece depois de um `git add .` do Claude, é apagado da pasta: em outro teste, com dois arquivos novos, o `novo-staged.txt`, que tinha passado por `git add`, sumiu, e só o `novo-solto.txt` ficou."
+            ],
+            [
+              "p",
+              "O reset tem modos mais brandos. Com `--soft`, ele volta o nome da branch, mas deixa as mudanças daqueles commits na lista da próxima foto: serve para refazer os últimos commits em um só. Sem modo nenhum, deixa as mudanças na pasta, fora da lista. Só o `--hard` apaga."
+            ],
+            [
+              "h3",
+              "O reflog por dentro e o erro das chaves"
+            ],
+            [
+              "p",
+              "No `git reflog -3` da aula, o `HEAD@{2}` é o revert, e o nome dele, `a65356a`, é o mesmo do `HEAD@{0}` e do `HEAD is now at` do reset: o reset levou a branch de volta à foto em que ela estava antes da faixa. O reflog anota posições, e a mesma foto pode aparecer em mais de uma linha."
+            ],
+            [
+              "p",
+              "Sem as aspas simples, o PowerShell entende o `{1}` como um bloco de comandos e entrega ao Git outra coisa, e o Git reclama de uma opção que não conhece. No Windows PowerShell 5.1, a resposta real começa assim e continua com uma lista longa de opções, cortada aqui:"
+            ],
+            [
+              "saida",
+              "error: unknown switch `e'\nusage: git reset [--mixed | --soft | --hard | --merge | --keep] [-q] [<commit>]\n   or: git reset [-q] [<tree-ish>] [--] <pathspec>...\n   or: git reset [-q] [--pathspec-from-file [--pathspec-file-nul]] [<tree-ish>]\n   or: git reset --patch [<tree-ish>] [--] [<pathspec>...]\n   or: DEPRECATED: git reset [-q] [--stdin [-z]] [<tree-ish>]"
+            ],
+            [
+              "p",
+              "Além dos 30 dias para as entradas de commits que saíram de todo caminho, a documentação do Git dá 90 dias, por padrão, para as demais. Depois que a entrada expira, uma limpeza automática pode apagar de vez o commit que só ela guardava."
+            ],
+            [
+              "h3",
+              "Stash: as saídas inteiras"
+            ],
+            [
+              "p",
+              "O `git stash list` mostra o que está na gaveta, com a linha `stash@{0}: WIP on main: b4472f7 Faixa de promoção`. O `git stash pop` termina com a linha `Dropped refs/stash@{0}` e um código entre parênteses. Quando o pop dá conflito, o aviso que mantém a gaveta é `The stash entry is kept in case you need it again.`."
+            ],
+            [
+              "h3",
+              "Checkpoint ou Git, lado a lado"
+            ],
+            [
+              "p",
+              "Além dos limites da aula, a documentação dos checkpoints avisa que edições de {{subagente|subagentes}} em geral não voltam, e que o menu do `/rewind` também oferece resumir parte da conversa. A tabela compara os dois jeitos de voltar:"
+            ],
+            [
+              "tabela",
+              {
+                "colunas": [
+                  "",
+                  "Checkpoint (/rewind)",
+                  "Git"
+                ],
+                "linhas": [
+                  [
+                    "Quem tira a foto",
+                    "O Claude Code, sozinho, a cada pedido",
+                    "Você, ou o Claude quando você pede"
+                  ],
+                  [
+                    "O que cobre",
+                    "O que o Claude editou com as ferramentas dele",
+                    "A pasta inteira, de quem quer que tenha mudado"
+                  ],
+                  [
+                    "Quanto dura",
+                    "Cerca de 30 dias",
+                    "Para sempre, enquanto o {{repositorio|repositório}} existir"
+                  ],
+                  [
+                    "Onde fica",
+                    "Só no seu PC",
+                    "No PC e, com push, no GitHub"
+                  ],
+                  [
+                    "Melhor para",
+                    "Desfazer o último pedido, agora",
+                    "Qualquer volta, de qualquer dia"
+                  ]
+                ]
+              }
+            ],
+            [
+              "p",
+              "A aula 7.5 ensina a deixar escrita, para todas as sessões, a regra de mostrar o `git status` e o `git log` antes de qualquer reset. Ela vale mais quando o Claude Code roda comandos sem pedir confirmação."
+            ],
+            [
+              "h3",
+              "A última chance do git add, e o git clean"
+            ],
+            [
+              "p",
+              "Uma última chance: se a mudança sem commit tinha passado por um `git add` antes do reset, o Git chegou a guardar uma cópia do arquivo, solta, sem commit. No teste, depois de um `git add` e um `git reset --hard`, o comando `git fsck --lost-found` respondeu `dangling blob d7c962c60dd4f20c99da4c3c7363c39f6712aa82`, \"objeto solto\", e `git show` com esse nome mostrou o texto perdido inteiro. Num repositório com mais vaivém, como o desta aula, depois de resets e stashes, aparecem várias linhas, algumas com `dangling commit`; o texto perdido está numa das que dizem `blob`. Sem o `git add`, não há cópia nenhuma."
+            ],
+            [
+              "p",
+              "O `git clean` apaga arquivos novos que o Git não acompanha, os que o reset deixa. Com `-n`, ele só mostra o que apagaria, sem apagar: no teste, `git clean -n` respondeu `Would remove ideias.txt`. Sem o `-n`, apaga de vez."
+            ],
+            [
+              "h3",
+              "Mais perguntas de quem está começando"
+            ],
+            [
+              "lista",
+              [
+                "**E se eu rodar o comando errado?** Se foi um reset, o reflog quase sempre traz os commits de volta. Se foi um restore ou um reset com mudanças sem commit, o que não tinha commit se perdeu para o Git; o `/rewind` pode ajudar, se quem fez a mudança foi o Claude nesta sessão.",
+                "**E o que já está no GitHub?** Use revert e mande com push. Reset em commits já enviados faz o seu PC e o GitHub discordarem, e o push seguinte é recusado."
+              ]
+            ]
           ]
         }
       ],
